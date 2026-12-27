@@ -1,0 +1,20 @@
+# Reference photos of someone else's project. Never commit.
+.reference/
+# Project brief, kept private.
+PROMPT.md
+
+node_modules/
+# Agent skills are installed from skills-lock.json.
+.claude/
+.svelte-kit/
+build/
+pipeline/.cache/
+test-results/
+playwright-report/
+.lighthouseci/
+.playwright-cli/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.local

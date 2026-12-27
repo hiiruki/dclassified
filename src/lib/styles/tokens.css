@@ -1,0 +1,19 @@
+/* The single source of color. CSS uses the custom properties; the map style parses this file. */
+:root {
+	--ground: #0b1114;
+	--panel: #141c20;
+	--text: #dce8e8;
+	--muted: #8fa6a8;
+	/* Borders and icons only, never body text. */
+	--line: #5f7678;
+	--signal: #6fe3e6;
+	--road-minor: #3e8c93;
+	--mass: #2f6f78;
+	/* The one selected target only. */
+	--lock: #b4f85a;
+	--site: #ff9a4d;
+	--notice: #ffd91f;
+	--fault: #ff6b5e;
+	/* Map only: sea and lakes, one step below ground. */
+	--water: #070c0f;
+}

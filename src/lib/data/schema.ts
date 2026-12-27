@@ -1,0 +1,137 @@
+import * as v from 'valibot';
+
+/** Most to least precise. The site index stores positions in this array. */
+export const PRECISIONS = ['building', 'address', 'city', 'country'] as const;
+/** The site index stores positions in this array. */
+export const STATUSES = ['operating', 'construction', 'planned'] as const;
+/** A `region` is a cloud region an operator publishes without naming its buildings. */
+export const KINDS = ['site', 'region'] as const;
+
+export type Precision = (typeof PRECISIONS)[number];
+export type Status = (typeof STATUSES)[number];
+
+const Text = v.pipe(v.string(), v.trim(), v.nonEmpty());
+const IsoDate = v.pipe(v.string(), v.isoDate());
+/** Source text is untrusted: only http and https links ever reach the page. */
+const WebUrl = v.pipe(v.string(), v.url(), v.regex(/^https?:\/\//i));
+const Slug = v.pipe(v.string(), v.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/));
+const Id = v.pipe(v.number(), v.integer(), v.minValue(1));
+const CountryCode = v.pipe(v.string(), v.regex(/^[A-Z]{2}$/));
+const Count = v.pipe(v.number(), v.integer(), v.minValue(0));
+const LonLat = v.tuple([
+	v.pipe(v.number(), v.minValue(-180), v.maxValue(180)),
+	v.pipe(v.number(), v.minValue(-90), v.maxValue(90))
+]);
+/** `osm:way/123`, `curated:aws/ap-southeast-3`, `wikidata:Q42` */
+const Ref = v.pipe(v.string(), v.regex(/^(osm|curated|wikidata):\S+$/));
+
+/**
+ * Every published value with its source. The first claim is the one displayed;
+ * the rest are kept because sources disagree. Empty means no public record.
+ */
+const claims = <T extends v.GenericSchema>(value: T) =>
+	v.array(v.strictObject({ value, source: WebUrl, accessed: IsoDate }));
+
+export const FacilitySchema = v.strictObject({
+	id: Id,
+	slug: Slug,
+	kind: v.picklist(KINDS),
+	name: claims(Text),
+	operator: claims(Text),
+	/** Wikidata item of the displayed operator. */
+	operatorQid: v.nullable(v.pipe(v.string(), v.regex(/^Q\d+$/))),
+	address: claims(Text),
+	city: claims(Text),
+	/** ISO 3166-1 alpha-2, derived from the position. */
+	country: CountryCode,
+	status: v.pipe(claims(v.picklist(STATUSES)), v.minLength(1)),
+	capacityMw: claims(v.pipe(v.number(), v.gtValue(0))),
+	website: claims(WebUrl),
+	location: v.strictObject({
+		position: LonLat,
+		precision: v.picklist(PRECISIONS),
+		source: WebUrl,
+		accessed: IsoDate
+	}),
+	/** Outer rings of the building, only when precision is `building`. */
+	footprint: v.nullable(v.pipe(v.array(v.pipe(v.array(LonLat), v.minLength(4))), v.minLength(1))),
+	refs: v.pipe(v.array(Ref), v.minLength(1)),
+	/** Date a source last confirmed this record. */
+	checked: IsoDate,
+	/** Date the site left every source. Its page and ID stay. */
+	removed: v.nullable(IsoDate)
+});
+export type Facility = v.InferOutput<typeof FacilitySchema>;
+
+/** `static/data/details/<country>.json` */
+export const DetailsSchema = v.array(FacilitySchema);
+
+/** `static/data/index.json`, everything the map needs and nothing else. */
+export const SiteIndexSchema = v.strictObject({
+	generated: IsoDate,
+	operators: v.array(Text),
+	countries: v.array(CountryCode),
+	/** id, name, operator index or -1, country index, status index, precision index, lon, lat */
+	sites: v.array(
+		v.tuple([
+			Id,
+			v.nullable(Text),
+			v.pipe(v.number(), v.integer(), v.minValue(-1)),
+			Count,
+			v.pipe(Count, v.maxValue(STATUSES.length - 1)),
+			v.pipe(Count, v.maxValue(PRECISIONS.length - 1)),
+			LonLat.items[0],
+			LonLat.items[1]
+		])
+	)
+});
+export type SiteIndex = v.InferOutput<typeof SiteIndexSchema>;
+
+/** `static/data/meta.json`, inlined into prerendered pages. */
+export const MetaSchema = v.strictObject({
+	generated: IsoDate,
+	total: Count,
+	operators: Count,
+	countries: Count,
+	precision: v.strictObject({ building: Count, address: Count, city: Count, country: Count }),
+	status: v.strictObject({ operating: Count, construction: Count, planned: Count })
+});
+export type Meta = v.InferOutput<typeof MetaSchema>;
+
+/** `data/ids.json`. Append-only: IDs and slugs are public URLs. */
+export const IdMapSchema = v.array(
+	v.strictObject({
+		id: Id,
+		slug: Slug,
+		refs: v.pipe(v.array(Ref), v.minLength(1)),
+		removed: v.nullable(IsoDate)
+	})
+);
+export type IdMap = v.InferOutput<typeof IdMapSchema>;
+
+/** `data/curated/<file>.json`: facts operators publish themselves. */
+export const CuratedFileSchema = v.strictObject({
+	operator: Text,
+	entries: v.array(
+		v.strictObject({
+			/** Unique and stable within the file. */
+			key: Slug,
+			kind: v.picklist(KINDS),
+			name: Text,
+			address: v.optional(Text),
+			city: v.optional(Text),
+			country: CountryCode,
+			status: v.picklist(STATUSES),
+			capacityMw: v.optional(v.pipe(v.number(), v.gtValue(0))),
+			website: v.optional(WebUrl),
+			precision: v.picklist(PRECISIONS),
+			position: LonLat,
+			/** Where the coordinates come from. */
+			positionSource: WebUrl,
+			/** Where every other fact in this entry comes from. */
+			source: WebUrl,
+			accessed: IsoDate
+		})
+	)
+});
+export type CuratedFile = v.InferOutput<typeof CuratedFileSchema>;
