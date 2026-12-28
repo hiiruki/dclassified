@@ -247,10 +247,14 @@ export function alone(candidates: Site[], degrees: number): Site {
 	return found;
 }
 
-/** A mapped building with much on record, and nothing else around. */
+/** A mapped building with much on record, an operator with another site, and nothing else around. */
+const operatorCounts = new Map<string, number>();
+for (const { operator } of sites)
+	if (operator) operatorCounts.set(operator, (operatorCounts.get(operator) ?? 0) + 1);
 export const building = alone(
 	sites.filter((site) => {
 		if (site.precision !== 'building') return false;
+		if (!site.operator || (operatorCounts.get(site.operator) ?? 0) < 2) return false;
 		const { name, operator, address, footprint } = facilityOf(site);
 		return name.length > 1 && operator.length > 0 && address.length > 0 && footprint;
 	}),
