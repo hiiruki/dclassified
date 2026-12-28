@@ -53,6 +53,17 @@ export const test = base.extend<Fixtures>({
 			});
 			context.on('weberror', (error) => note(String(error.error())));
 			const own = new URL(baseURL as string).origin;
+			// Photographs are served from R2 by the Worker; the preview server has no /photos/.
+			await context.route(`${own}/photos/**`, (route) =>
+				route.fulfill({
+					status: 200,
+					contentType: 'image/png',
+					body: Buffer.from(
+						'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+						'base64'
+					)
+				})
+			);
 			await context.route(
 				(url) =>
 					url.protocol.startsWith('http') && url.origin !== own && url.origin !== TILE_ORIGIN,
