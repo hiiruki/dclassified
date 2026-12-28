@@ -180,7 +180,9 @@ test('the page of a site leads to the map and the list, and loads no script', as
 	await page.goBack();
 	await expect(heading(page)).toHaveText(building.name as string);
 	await page
-		.getByRole('link', { name: `${count(ofOperator)} sites of ${building.operator}` })
+		.getByRole('link', {
+			name: `${count(ofOperator)} ${ofOperator === 1 ? 'site' : 'sites'} of ${building.operator}`
+		})
 		.click();
 	await expect(page).toHaveURL(/\/list#/);
 	expect(linkOf(page).get('operator')).toBe(building.operator);
