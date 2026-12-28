@@ -4,6 +4,7 @@
 import { createHash, createHmac } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const account = process.env.R2_ACCOUNT_ID || process.env.CLOUDFLARE_ACCOUNT_ID || '';
 const bucket = process.env.R2_BUCKET || 'dclassified-dc';
@@ -77,10 +78,14 @@ function sign(
 }
 
 async function put({ key, file }: { key: string; file: string }) {
-	const body = readFileSync(file);
+	const raw = readFileSync(file);
+	const gzipped = key.endsWith('.html');
+	const body = gzipped ? gzipSync(raw) : raw;
 	const path = `/${bucket}/${key.split('/').map(encodeURIComponent).join('/')}`;
-	const type = key.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/octet-stream';
-	const { authorization, headers } = sign('PUT', path, '', { 'content-type': type }, body);
+	const headersIn: Record<string, string> = gzipped
+		? { 'content-type': 'text/html; charset=utf-8', 'content-encoding': 'gzip' }
+		: { 'content-type': 'application/octet-stream' };
+	const { authorization, headers } = sign('PUT', path, '', headersIn, body);
 	const response = await fetch(`${origin}${path}`, {
 		method: 'PUT',
 		headers: { ...headers, authorization },
@@ -93,7 +98,7 @@ async function put({ key, file }: { key: string; file: string }) {
 
 let index = 0;
 let done = 0;
-const workers = Array.from({ length: 32 }, async () => {
+const workers = Array.from({ length: 192 }, async () => {
 	while (index < files.length) {
 		const file = files[index++];
 		if (file) await put(file);

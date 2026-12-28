@@ -57,12 +57,10 @@ export default {
 		}
 		const object = await env.PAGES.get(`dc/${match[1]}.html`);
 		if (!object) return notFound(env);
-		return new Response(request.method === 'HEAD' ? null : object.body, {
-			headers: {
-				...HEADERS,
-				'content-type': 'text/html; charset=utf-8',
-				etag: object.httpEtag
-			}
-		});
+		const headers = new Headers(HEADERS);
+		headers.set('etag', object.httpEtag);
+		object.writeHttpMetadata(headers);
+		headers.set('cache-control', HEADERS['cache-control']);
+		return new Response(request.method === 'HEAD' ? null : object.body, { headers });
 	}
 };
