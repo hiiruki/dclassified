@@ -16,7 +16,14 @@ Set up once:
 
 - A Pages project `dclassified` without a Git connection, production branch `main`.
 - The custom domain `dclassified.hiiruki.moe` on that project, and a proxied `CNAME` record from it to `dclassified.pages.dev` in the zone `hiiruki.moe`.
+- A configuration rule in the zone that turns Web Analytics off for `dclassified.hiiruki.moe` only. The zone adds it to every other host, and the about page promises no tracking.
 - An account API token named `dclassified GitHub Actions` with one permission, **Cloudflare Pages > Edit**, for this account only. Cloudflare cannot limit it to one project, so it could also deploy to the other Pages projects of the account. To replace it, roll it under **Manage Account > Account API Tokens** and save the new value as the secret below.
+
+What the zone does to `dclassified.hiiruki.moe`, and not to `dclassified.pages.dev`:
+
+- **Bot Fight Mode** adds an inline script to every page. The Content Security Policy blocks it, which leaves an error in the console and changes nothing else. On the Free plan it can only be turned off for the whole zone.
+- **Speed Brain** makes browsers fetch a page before a click. Cloudflare answers 503 to such a request when the page is not in its cache. The visit itself gets a 200.
+- **Managed robots.txt** puts rules against crawlers for AI training in front of ours.
 
 ## 2. GitHub secrets and variables
 
