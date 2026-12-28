@@ -63,20 +63,22 @@ const POSITION_RANK: Record<string, number> = {
 	osm: 0,
 	curated: 1,
 	peeringdb: 2,
-	datacentermap: 3,
-	baxtel: 4
+	datacentreinfo: 3,
+	datacentermap: 4,
+	baxtel: 5
 };
 /** Whose words are displayed. The operator's own first, then the map, then directories. */
 const TRUST_RANK: Record<string, number> = {
 	curated: 0,
 	osm: 1,
 	peeringdb: 2,
-	datacentermap: 3,
-	baxtel: 4
+	datacentreinfo: 3,
+	datacentermap: 4,
+	baxtel: 5
 };
 const sourceOf = (draft: Draft) => draft.refs[0]?.split(':')[0] ?? '';
-const positionRank = (draft: Draft) => POSITION_RANK[sourceOf(draft)] ?? 5;
-const trustRank = (draft: Draft) => TRUST_RANK[sourceOf(draft)] ?? 5;
+const positionRank = (draft: Draft) => POSITION_RANK[sourceOf(draft)] ?? 6;
+const trustRank = (draft: Draft) => TRUST_RANK[sourceOf(draft)] ?? 6;
 
 /** How far apart two listings of one site may be put by their sources. */
 const LISTING_WITHIN_M = 300;
@@ -479,7 +481,8 @@ export function dedupe(records: SourceRecord[], withheld = new Set<string>()): D
 /** Keeps each distinct value once, from the first source that gives it. */
 export function distinct<T extends { value: unknown }>(claims: T[]): T[] {
 	const seen = new Set<unknown>();
-	return claims.filter(({ value }) => !seen.has(value) && seen.add(value));
+	const key = (value: unknown) => (typeof value === 'object' ? JSON.stringify(value) : value);
+	return claims.filter(({ value }) => !seen.has(key(value)) && seen.add(key(value)));
 }
 
 function combine({ members, campus }: Cluster, area: (record: SourceRecord) => number): Draft {
@@ -529,6 +532,30 @@ function combine({ members, campus }: Cluster, area: (record: SourceRecord) => n
 			: {}),
 		...(byTrust.some((draft) => draft.photos)
 			? { photos: distinct(byTrust.flatMap((draft) => draft.photos ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.tier)
+			? { tier: distinct(byTrust.flatMap((draft) => draft.tier ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.technicalSpace)
+			? { technicalSpace: distinct(byTrust.flatMap((draft) => draft.technicalSpace ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.certifications)
+			? { certifications: distinct(byTrust.flatMap((draft) => draft.certifications ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.connectivity)
+			? { connectivity: distinct(byTrust.flatMap((draft) => draft.connectivity ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.technical)
+			? { technical: distinct(byTrust.flatMap((draft) => draft.technical ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.sustainability)
+			? { sustainability: distinct(byTrust.flatMap((draft) => draft.sustainability ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.conveniences)
+			? { conveniences: distinct(byTrust.flatMap((draft) => draft.conveniences ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.datasheet)
+			? { datasheet: distinct(byTrust.flatMap((draft) => draft.datasheet ?? [])) }
 			: {})
 	};
 	// Records of different operators are never merged, so an item of one is the item of all.

@@ -2,6 +2,7 @@ import { gzipSync } from 'node:zlib';
 import {
 	type Facility,
 	type IdMap,
+	type Logos,
 	type Meta,
 	PRECISIONS,
 	type SearchIndex,
@@ -98,7 +99,8 @@ export function buildFiles(
 	reviews: Review[],
 	index: SiteIndex,
 	search: SearchIndex,
-	meta: Meta
+	meta: Meta,
+	logos: Logos = {}
 ): Map<string, string> {
 	const indexText = `{"generated":${JSON.stringify(index.generated)},
 "operators":${lines(index.operators)},
@@ -115,7 +117,8 @@ export function buildFiles(
 		['data/review.json', `${lines(reviews)}\n`],
 		['static/data/index.json', indexText],
 		['static/data/search.json', `${lines(search)}\n`],
-		['static/data/meta.json', `${JSON.stringify(meta)}\n`]
+		['static/data/meta.json', `${JSON.stringify(meta)}\n`],
+		['static/data/logos.json', `${JSON.stringify(logos)}\n`]
 	]);
 	for (const country of unique(facilities.map((facility) => facility.country))) {
 		const records = facilities.filter((facility) => facility.country === country);

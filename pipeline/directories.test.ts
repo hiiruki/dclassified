@@ -1,0 +1,59 @@
+import { expect, test } from 'vitest';
+import type { DirectoryFile } from '../src/lib/data/schema.ts';
+import { readDirectory } from './directories.ts';
+
+const file: DirectoryFile = {
+	source: 'https://datacentreinfo.com/datacentres/',
+	accessed: '2026-12-29',
+	entries: [
+		{
+			key: 'neutradc-surabaya',
+			url: 'https://datacentreinfo.com/neutradc-surabaya/',
+			name: 'NeutraDC Surabaya',
+			operator: 'NeutraDC',
+			address: 'Jl. Raya Bukit Bali B3 No. 2, Surabaya, East Java, Indonesia',
+			city: 'Surabaya',
+			country: 'ID',
+			position: [112.678, -7.291],
+			precision: 'address',
+			positionSource: 'https://www.openstreetmap.org/way/1',
+			status: 'operating',
+			capacityMw: 3,
+			tier: 'Tier IV',
+			technicalSpace: '4,000m²',
+			certifications: ['ISO 27001', 'PCI-DSS'],
+			technical: ['2N power', 'CRAC units at N+1'],
+			yearBuilt: 2008,
+			description: 'A four-storey data centre in Surabaya.'
+		}
+	]
+};
+
+test('directory entries keep position quality, position source and their facts', () => {
+	const [record] = readDirectory('datacentreinfo', file);
+	expect(record?.draft.location).toEqual({
+		position: [112.678, -7.291],
+		precision: 'address',
+		source: 'https://www.openstreetmap.org/way/1',
+		accessed: '2026-12-29'
+	});
+	expect(record?.draft.capacityMw).toEqual([
+		{ value: 3, source: 'https://datacentreinfo.com/neutradc-surabaya/', accessed: '2026-12-29' }
+	]);
+	expect(record?.draft.tier?.[0]?.value).toBe('Tier IV');
+	expect(record?.draft.certifications?.[0]?.value).toEqual(['ISO 27001', 'PCI-DSS']);
+	expect(record?.draft.technical?.[0]?.value).toEqual(['2N power', 'CRAC units at N+1']);
+	expect(record?.draft.yearBuilt?.[0]?.value).toBe(2008);
+});
+
+test('a listing without its own coordinates names the source it was placed by', () => {
+	const [first] = file.entries;
+	if (!first) throw new Error('fixture entry missing');
+	const { positionSource: _positionSource, ...rest } = first;
+	const [record] = readDirectory('datacentreinfo', {
+		...file,
+		entries: [{ ...rest, precision: 'city' }]
+	});
+	expect(record?.draft.location.precision).toBe('city');
+	expect(record?.draft.location.source).toBe('https://datacentreinfo.com/neutradc-surabaya/');
+});

@@ -36,6 +36,20 @@ export function readDirectory(name: string, { accessed, entries }: DirectoryFile
 			...(entry.networks === undefined ? {} : { networks: claim(entry.networks) }),
 			...(entry.carriers === undefined ? {} : { carriers: claim(entry.carriers) }),
 			...(entry.ixs === undefined ? {} : { ixs: claim(entry.ixs) }),
+			...(entry.tier === undefined ? {} : { tier: claim(entry.tier) }),
+			...(entry.technicalSpace === undefined
+				? {}
+				: { technicalSpace: claim(entry.technicalSpace) }),
+			...(entry.certifications === undefined
+				? {}
+				: { certifications: claim(entry.certifications) }),
+			...(entry.connectivity === undefined ? {} : { connectivity: claim(entry.connectivity) }),
+			...(entry.technical === undefined ? {} : { technical: claim(entry.technical) }),
+			...(entry.sustainability === undefined
+				? {}
+				: { sustainability: claim(entry.sustainability) }),
+			...(entry.conveniences === undefined ? {} : { conveniences: claim(entry.conveniences) }),
+			...(entry.datasheet === undefined ? {} : { datasheet: claim(entry.datasheet) }),
 			...(photos.length === 0
 				? {}
 				: { photos: photos.map((value) => ({ value, source: url, accessed })) })
@@ -50,13 +64,13 @@ export function readDirectory(name: string, { accessed, entries }: DirectoryFile
 				city: claim(city),
 				country: entry.country,
 				status: claim(status),
-				capacityMw: [],
+				capacityMw: claim(entry.capacityMw),
 				website: claim(website),
 				...extra,
 				location: {
 					position: round(entry.position, 6),
-					precision: 'address',
-					source: url,
+					precision: entry.precision ?? 'address',
+					source: entry.positionSource ?? url,
 					accessed
 				},
 				footprint: null,

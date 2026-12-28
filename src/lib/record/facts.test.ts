@@ -49,6 +49,8 @@ test('sources are named by what a reader knows them as', () => {
 	expect(sourceLabel('https://www.openstreetmap.org/way/1')).toBe('OpenStreetMap');
 	expect(sourceLabel('https://www.wikidata.org/wiki/Q1')).toBe('Wikidata');
 	expect(sourceLabel('https://www.digitalrealty.com/data-centers')).toBe('digitalrealty.com');
+	expect(sourceLabel('https://datacentreinfo.com/neutradc-surabaya/')).toBe('Data Centre Info');
+	expect(sourceLabel('https://www.datacenters.com/providers/equinix')).toBe('Datacenters.com');
 	// Not every address that mentions a source is that source.
 	expect(sourceLabel('https://openstreetmap.org.example.com/')).toBe(
 		'openstreetmap.org.example.com'
@@ -132,6 +134,32 @@ test('claims that read the same are one claim with both sources', () => {
 		sources: [osm.source, list.source],
 		others: [{ text: 'example.com/b', sources: [list.source] }]
 	});
+});
+
+test("a directory's extra facts show only when it has them", () => {
+	const source = {
+		source: 'https://datacentreinfo.com/neutradc-surabaya/',
+		accessed: '2026-12-29'
+	};
+	const rows = facts(site, {
+		...record,
+		tier: [{ value: 'Tier IV', ...source }],
+		technicalSpace: [{ value: '4,000m²', ...source }],
+		certifications: [{ value: ['ISO 27001', 'PCI-DSS'], ...source }],
+		technical: [{ value: ['2N power', 'CRAC units at N+1'], ...source }],
+		datasheet: [{ value: 'https://example.com/factsheet.pdf', ...source }]
+	});
+	expect(rowOf(rows, 'Tier')).toMatchObject({ text: 'Tier IV', sources: [source.source] });
+	expect(rowOf(rows, 'Technical space')).toMatchObject({ text: '4,000m²' });
+	expect(rowOf(rows, 'Certifications')).toMatchObject({ text: 'ISO 27001; PCI-DSS' });
+	expect(rowOf(rows, 'Technical details')).toMatchObject({
+		text: '2N power; CRAC units at N+1'
+	});
+	expect(rowOf(rows, 'Datasheet')).toMatchObject({
+		text: 'example.com/factsheet.pdf',
+		href: 'https://example.com/factsheet.pdf'
+	});
+	expect(rowOf(facts(site, record), 'Tier')).toBeUndefined();
 });
 
 test('a list of sites only calls their places unpublished when they are', () => {

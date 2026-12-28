@@ -16,6 +16,8 @@ const IsoDate = v.pipe(v.string(), v.isoDate());
 const WebUrl = v.pipe(v.string(), v.url(), v.regex(/^https?:\/\//i));
 /** A photograph served from our own origin, under the prefix the Worker reads from R2. */
 const PhotoPath = v.pipe(v.string(), v.regex(/^\/photos\/[a-z0-9][a-z0-9/_-]*\.[a-z0-9]{2,5}$/));
+/** An operator logo, served like `/photos/`. */
+const LogoPath = v.pipe(v.string(), v.regex(/^\/logos\/[a-z0-9][a-z0-9/_-]*\.[a-z0-9]{2,5}$/));
 /** A photo URL as a directory publishes it. Only these hosts are taken. */
 const PhotoSource = v.pipe(
 	v.string(),
@@ -35,7 +37,7 @@ const LonLat = v.tuple([
 /** `osm:way/123`, `curated:aws/ap-southeast-3`, `wikidata:Q42`, `peeringdb:fac/1`, `baxtel:slug` */
 const Ref = v.pipe(
 	v.string(),
-	v.regex(/^(osm|curated|wikidata|peeringdb|baxtel|datacentermap):\S+$/)
+	v.regex(/^(osm|curated|wikidata|peeringdb|baxtel|datacentermap|datacentreinfo):\S+$/)
 );
 
 /**
@@ -74,6 +76,15 @@ export const FacilitySchema = v.strictObject({
 	ixs: v.optional(claims(Count)),
 	/** Photographs of the site, from the listings that link them. */
 	photos: v.optional(claims(PhotoPath)),
+	/** Facts a directory checked against the operator's own publication. */
+	tier: v.optional(claims(Text)),
+	technicalSpace: v.optional(claims(Text)),
+	certifications: v.optional(claims(v.array(Text))),
+	connectivity: v.optional(claims(v.array(Text))),
+	technical: v.optional(claims(v.array(Text))),
+	sustainability: v.optional(claims(v.array(Text))),
+	conveniences: v.optional(claims(v.array(Text))),
+	datasheet: v.optional(claims(WebUrl)),
 	location: v.strictObject({
 		position: LonLat,
 		precision: v.picklist(PRECISIONS),
@@ -158,7 +169,7 @@ export const WithheldSchema = v.array(
 		ref: v.pipe(
 			v.string(),
 			v.regex(
-				/^(osm:(node|way|relation)\/\d+|curated:[a-z0-9-]+\/[a-z0-9-]+|peeringdb:fac\/\d+|baxtel:[a-z0-9-]+|datacentermap:\d+)$/
+				/^(osm:(node|way|relation)\/\d+|curated:[a-z0-9-]+\/[a-z0-9-]+|peeringdb:fac\/\d+|baxtel:[a-z0-9-]+|datacentermap:\d+|datacentreinfo:[a-z0-9-]+)$/
 			)
 		),
 		reason: Text,
@@ -195,11 +206,54 @@ export const DirectoryFileSchema = v.strictObject({
 			networks: v.optional(Count),
 			carriers: v.optional(Count),
 			ixs: v.optional(Count),
-			photos: v.optional(v.array(PhotoSource))
+			photos: v.optional(v.array(PhotoSource)),
+			capacityMw: v.optional(v.pipe(v.number(), v.gtValue(0))),
+			tier: v.optional(Text),
+			technicalSpace: v.optional(Text),
+			certifications: v.optional(v.array(Text)),
+			connectivity: v.optional(v.array(Text)),
+			technical: v.optional(v.array(Text)),
+			sustainability: v.optional(v.array(Text)),
+			conveniences: v.optional(v.array(Text)),
+			datasheet: v.optional(WebUrl),
+			/** Position quality, where the directory itself does not give coordinates. */
+			precision: v.optional(v.picklist(PRECISIONS)),
+			/** Where the coordinates come from, when not the listing's own page. */
+			positionSource: v.optional(WebUrl)
 		})
 	)
 });
 export type DirectoryFile = v.InferOutput<typeof DirectoryFileSchema>;
+
+/**
+ * `data/logos.json`: operator logos from a provider directory, mirrored under `/logos/` by
+ * scripts/directories/logos.mjs. `path` is the copy the site shows; `logo` is the original.
+ */
+export const LogoFileSchema = v.strictObject({
+	source: WebUrl,
+	accessed: IsoDate,
+	entries: v.array(
+		v.strictObject({
+			key: Slug,
+			name: Text,
+			/** Page of the provider in the directory. */
+			page: WebUrl,
+			logo: WebUrl,
+			path: LogoPath
+		})
+	)
+});
+export type LogoFile = v.InferOutput<typeof LogoFileSchema>;
+
+/** `static/data/logos.json`: operator name to logo and the page that credits it. */
+export const LogosSchema = v.record(
+	v.string(),
+	v.strictObject({
+		path: LogoPath,
+		source: WebUrl
+	})
+);
+export type Logos = v.InferOutput<typeof LogosSchema>;
 
 /** `data/curated/<file>.json`: facts operators publish themselves. */
 export const CuratedFileSchema = v.strictObject({

@@ -143,6 +143,19 @@
 				<dd>Public listings, each entry links to its page</dd>
 			</div>
 			<div>
+				<dt><a href="https://datacentreinfo.com/datacentres/">Data Centre Info</a></dt>
+				<dd>
+					Sites, design power, technical space, tier, year opened, certifications, connectivity,
+					technical details and descriptions
+				</dd>
+				<dd>Public listings, each entry links to its page and the operator page it checked</dd>
+			</div>
+			<div>
+				<dt><a href="https://www.datacenters.com/providers">Datacenters.com</a></dt>
+				<dd>Operator logos</dd>
+				<dd>Public provider listing, each logo links to its provider page</dd>
+			</div>
+			<div>
 				<dt><a href="https://www.wikidata.org/wiki/Wikidata:Licensing">Wikidata</a></dt>
 				<dd>Operators and their websites, center points of cities and countries</dd>
 				<dd>CC0</dd>
@@ -174,6 +187,7 @@
 				<li>OpenStreetMap</li>
 				<li>Wikidata</li>
 				<li>PeeringDB</li>
+				<li>Data Centre Info</li>
 				<li>Data Center Map</li>
 				<li>Baxtel</li>
 			</ol>

@@ -1,8 +1,8 @@
-// Serves /dc/<slug> and /photos/... from the dclassified-dc R2 bucket. Cloudflare Pages Free holds
-// 20,000 files, and one prerendered page per site outgrows that. Routes:
-// dclassified.hiiruki.moe/dc/*, dclassified.hiiruki.moe/photos/*
+// Serves /dc/<slug>, /photos/... and /logos/... from the dclassified-dc R2 bucket. Cloudflare Pages
+// Free holds 20,000 files, and one prerendered page per site outgrows that. Routes:
+// dclassified.hiiruki.moe/dc/*, dclassified.hiiruki.moe/photos/*, dclassified.hiiruki.moe/logos/*
 const SLUG = /^\/dc\/([a-z0-9-]+)\/?$/;
-const PHOTO = /^\/photos\/([a-z0-9][a-z0-9/_-]*\.(jpg|jpeg|png|webp|gif|avif))$/;
+const ASSET = /^\/(?:photos|logos)\/([a-z0-9][a-z0-9/_-]*\.(jpg|jpeg|png|webp|gif|avif))$/;
 const TYPES = {
 	jpg: 'image/jpeg',
 	jpeg: 'image/jpeg',
@@ -36,15 +36,17 @@ export default {
 		if (request.method !== 'GET' && request.method !== 'HEAD') {
 			return new Response('Method not allowed', { status: 405, headers: HEADERS });
 		}
-		const photo = PHOTO.exec(url.pathname);
-		if (photo) {
+		const asset = ASSET.exec(url.pathname);
+		if (asset) {
 			const object = await env.PAGES.get(url.pathname.slice(1));
 			if (!object) return notFound(env);
 			return new Response(request.method === 'HEAD' ? null : object.body, {
 				headers: {
 					...HEADERS,
-					'cache-control': 'public, max-age=604800',
-					'content-type': TYPES[photo[2]],
+					'cache-control': url.pathname.startsWith('/logos/')
+						? 'public, max-age=2592000'
+						: 'public, max-age=604800',
+					'content-type': TYPES[asset[2]],
 					etag: object.httpEtag
 				}
 			});
