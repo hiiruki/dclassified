@@ -20,9 +20,11 @@ export default defineConfig(({ mode }) => {
 						// `#lock=…` and `#operator=…` are state for the map and the list, not places on them.
 						if (!id.includes('=')) throw new Error(message);
 					},
-					// Photographs are served from R2 by the Worker, not from files in this build.
+					// Photographs and logos are served from R2 by the Worker, not from files in this build.
 					handleHttpError: ({ path, message }) => {
-						if (!path.startsWith('/photos/')) throw new Error(message);
+						if (!path.startsWith('/photos/') && !path.startsWith('/logos/')) {
+							throw new Error(message);
+						}
 					}
 				},
 				csp: {

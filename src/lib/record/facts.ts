@@ -64,7 +64,9 @@ const SOURCE_NAMES: Record<string, string> = {
 	'wikidata.org': 'Wikidata',
 	'peeringdb.com': 'PeeringDB',
 	'datacentermap.com': 'Data Center Map',
-	'baxtel.com': 'Baxtel'
+	'baxtel.com': 'Baxtel',
+	'datacentreinfo.com': 'Data Centre Info',
+	'datacenters.com': 'Datacenters.com'
 };
 
 export function sourceLabel(url: string): string {
@@ -128,6 +130,7 @@ export function facts(site: Site, record: Facility | null): Row[] {
 		return shown ? { label, ...shown, others } : { label, missing: 'none' };
 	}
 	const text = (value: string) => ({ text: value });
+	const list = (value: string[]) => ({ text: value.join('; ') });
 	// A mapper marks what is planned or being built. That a site operates is only the lack of that.
 	const status = (value: Status, source?: string) =>
 		value === 'operating' && source && sourceLabel(source) === 'OpenStreetMap'
@@ -168,12 +171,23 @@ export function facts(site: Site, record: Facility | null): Row[] {
 		row('Capacity', record?.capacityMw, (value) => ({ text: `${count(value)} MW` })),
 		...extra('Year built', record?.yearBuilt, (value) => ({ text: String(value) })),
 		...extra('PUE', record?.pue, (value) => ({ text: String(value) })),
+		...extra('Tier', record?.tier, text),
+		...extra('Technical space', record?.technicalSpace, text),
 		...extra('Utility provider', record?.utility, text),
 		...extra('Lot size', record?.lotSize, text),
 		...extra('Networks', record?.networks, (value) => ({ text: count(value) })),
 		...extra('Carriers', record?.carriers, (value) => ({ text: count(value) })),
 		...extra('Internet exchanges', record?.ixs, (value) => ({ text: count(value) })),
+		...extra('Certifications', record?.certifications, list),
+		...extra('Connectivity', record?.connectivity, list),
+		...extra('Technical details', record?.technical, list),
+		...extra('Sustainability', record?.sustainability, list),
+		...extra('Conveniences', record?.conveniences, list),
 		row('Website', record?.website, (value) => ({ text: shortUrl(value), href: value })),
+		...extra('Datasheet', record?.datasheet, (value) => ({
+			text: shortUrl(value),
+			href: value
+		})),
 		...extra('Description', record?.description, text),
 		record
 			? { label: 'Last checked', text: record.checked, sources: [], others: [] }

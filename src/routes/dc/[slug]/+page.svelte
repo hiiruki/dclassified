@@ -23,6 +23,7 @@
 
 	const { page, context } = $derived(data);
 	const { facility, removed } = $derived(page);
+	const logo = $derived(context.logo);
 	const photos = $derived(facility?.photos ?? []);
 	const photoSources = $derived([...new Set(photos.map((photo) => photo.source))]);
 	const path = $derived(resolve('/dc/[slug]', { slug: page.slug }));
@@ -196,6 +197,20 @@
 				{/if}
 				<section>
 					<h2>{removed ? 'Last known record' : 'Public record'}</h2>
+					{#if logo}
+						<figure class="logo">
+							<img
+								src={logo.path}
+								alt="Logo of {facility.operator[0]?.value ?? 'the operator'}"
+								loading="lazy"
+								decoding="async"
+							>
+							<figcaption>
+								Operator logo from
+								<External href={logo.source}>{sourceLabel(logo.source)}</External>
+							</figcaption>
+						</figure>
+					{/if}
 					<Facts rows={facts(site, facility)} />
 				</section>
 				<section>
@@ -318,6 +333,30 @@
 		margin-top: 0.5rem;
 		color: var(--muted);
 		font-size: 0.875rem;
+	}
+
+	.logo {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin: 0 0 0.75rem;
+	}
+
+	.logo img {
+		display: block;
+		max-width: 8rem;
+		max-height: 2.5rem;
+		width: auto;
+		height: auto;
+		padding: 0.375rem;
+		border: 1px solid var(--line);
+		background: var(--text);
+		object-fit: contain;
+	}
+
+	.logo figcaption {
+		color: var(--muted);
+		font-size: 0.75rem;
 	}
 
 	li a {

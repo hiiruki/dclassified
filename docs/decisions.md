@@ -269,3 +269,20 @@ Cloudflare Pages Free holds 20,000 files and the directories take the site count
 ## 2026-12-28: a text never says that something is not public
 
 It says what is not on record or what the sources do not name. Some operators do name the buildings of a cloud region, some sites have a published address without a position, and a missing operator is often known elsewhere. `NO PUBLIC RECORD` stays the label of an empty field, and "Exact building not published" the notice of a city-level site without an address.
+
+## 2026-12-29: Data Centre Info and operator logos
+
+The owner asked for the Data Centre Info dataset because its records carry design power,
+technical space, tier, year opened, certifications, connectivity, technical details and
+sustainability that other directories leave out, and for Datacenters.com as the source of operator
+logos (its facility images are mostly not real photographs). Data Centre Info listings join the
+directory sources as `datacentreinfo:<slug>`, after PeeringDB and before Data Center Map for trust
+and positions. Its coordinates come from OpenStreetMap's Nominatim search: an address result is
+`address` precision, a city result `city` precision, and `location.source` names the OpenStreetMap
+element. Its extra facts are optional claims, like the other directories'; bullets that describe
+physical security are dropped. Operator logos are operator-level, so they live in `data/logos.json`
+and publish as `static/data/logos.json` keyed by operator name, never inside every facility
+record. Both are mirrored into the `dclassified-dc` R2 bucket (`/logos/...` served by the same
+Worker as `/photos/...`). The Data Centre Info snapshot in this release holds only the pages a free
+proxy crawl could reach after Cloudflare blocked the host IP; the committed snapshot and its
+cached crawl resume on the next run.

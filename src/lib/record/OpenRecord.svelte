@@ -15,11 +15,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { countryName, STATUS_LABEL } from '#lib/data/labels.ts';
+	import { type Logo, loadLogos } from '#lib/data/logos.ts';
 	import type { Facility } from '#lib/data/schema.ts';
 	import { type Site, siteTitle } from '#lib/data/sites.ts';
 	import { correctionUrl, osmEditUrl } from '#lib/facility/correct.ts';
 	import { REPO_URL, SITE_URL } from '$app/env/public';
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import External from './External.svelte';
 	import { coordinates, facts, osmLink, pointLabel, sourceLabel, vagueness } from './facts.ts';
 	import Sheet from './Sheet.svelte';
@@ -53,6 +54,28 @@
 
 	let record = $state.raw<Facility | null>(null);
 	let failed = $state(false);
+	const operatorName = $derived(record?.operator[0]?.value ?? site.operator);
+	let logo = $state<Logo | null>(null);
+	$effect(() => {
+		const name = operatorName;
+		if (!name) {
+			logo = null;
+			return;
+		}
+		let current = true;
+		const url = new URL(asset('data/logos.json'), location.href).href;
+		loadLogos(url).then(
+			(map) => {
+				if (current) logo = map[name] ?? null;
+			},
+			() => {
+				if (current) logo = null;
+			}
+		);
+		return () => {
+			current = false;
+		};
+	});
 	$effect(() => {
 		let current = true;
 		failed = false;
@@ -209,6 +232,19 @@
 					</div>
 				{/if}
 			</div>
+			{#if logo}
+				<figure class="operator-logo">
+					<img
+						src={logo.path}
+						alt="Logo of {operatorName ?? 'the operator'}"
+						loading="lazy"
+						decoding="async"
+					>
+					<figcaption>
+						Logo from <External href={logo.source}>{sourceLabel(logo.source)}</External>
+					</figcaption>
+				</figure>
+			{/if}
 			<dl aria-busy={!record && !failed}>
 				{#each rows as row, position (row.label)}
 					{#if !('missing' in row)}
@@ -365,6 +401,30 @@
 
 	.failure strong {
 		color: var(--fault);
+	}
+
+	.operator-logo {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin: 0 0 0.75rem;
+	}
+
+	.operator-logo img {
+		display: block;
+		max-width: 7rem;
+		max-height: 2.25rem;
+		width: auto;
+		height: auto;
+		padding: 0.25rem;
+		border: 1px solid var(--line);
+		background: var(--text);
+		object-fit: contain;
+	}
+
+	.operator-logo figcaption {
+		color: var(--muted);
+		font-size: 0.75rem;
 	}
 
 	dl > div {

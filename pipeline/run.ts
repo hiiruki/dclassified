@@ -7,6 +7,8 @@ import {
 	DetailsSchema,
 	DirectoryFileSchema,
 	IdMapSchema,
+	LogoFileSchema,
+	LogosSchema,
 	MetaSchema,
 	SearchIndexSchema,
 	SiteIndexSchema,
@@ -24,6 +26,7 @@ import {
 	sameButDates
 } from './export.ts';
 import { fetchCountries, fetchOsm, fetchWikidata } from './fetch.ts';
+import { matchLogos } from './logos.ts';
 import { diff, summarize } from './summary.ts';
 
 const ROOT = new URL('../', import.meta.url);
@@ -80,6 +83,8 @@ if (!withheld) {
 	throw new Error('data/withheld.json is missing. Withheld records would come back.');
 }
 
+const logoFile = await readData('data/logos.json', LogoFileSchema);
+
 const locate = createCountryLocator(await fetchCountries(offline));
 const osm = await fetchOsm(offline);
 const qids = osm.data.map(({ tags }) => tags['operator:wikidata'] ?? '');
@@ -93,10 +98,12 @@ const { active, all, reviews, matched, merged, campuses, skipped } = result;
 const meta = buildMeta(active, osm.fetched);
 const index = v.parse(SiteIndexSchema, buildIndex(active, result.ids, osm.fetched));
 const search = v.parse(SearchIndexSchema, buildSearch(active, index));
-const files = buildFiles(all, result.ids, reviews, index, search, meta);
+const logos = v.parse(LogosSchema, matchLogos(index.operators, logoFile));
+const files = buildFiles(all, result.ids, reviews, index, search, meta, logos);
 
 const summary = summarize(meta, metaBefore, diff(previous.details, all), result.ids, [
 	`${osm.data.length} OpenStreetMap elements, ${curated.size} curated files and ${[...directories.values()].reduce((sum, file) => sum + file.entries.length, 0)} directory listings read`,
+	`${Object.keys(logos).length} operator logos matched to ${logoFile?.entries.length ?? 0} provider logos`,
 	countOld(curated.values(), osm.fetched),
 	`${merged} records merged into another record of the same site`,
 	`listed sites found on the map: ${matched.code} by code or name, ${matched.street} by street address, ${matched.place} by place, ${matched.only} as the only one in the city`,

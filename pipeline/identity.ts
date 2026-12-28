@@ -22,6 +22,11 @@ export function words(text: string): string[] {
 	return plain.match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
+/** Words of a name without generic and legal words: what is left of the brand. */
+export function coreWords(name: string): string[] {
+	return words(name).filter((word) => !GENERIC.has(word) && !LEGAL.has(word));
+}
+
 export function nameWithoutLegalForm(name: string): string {
 	const all = words(name);
 	const specific = all.filter((word) => !LEGAL.has(word));

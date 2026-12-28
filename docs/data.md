@@ -12,6 +12,8 @@ How `static/data/` is made. The code is in `pipeline/`, the schemas in `src/lib/
 | `data/directories/peeringdb.json` | Interconnection facilities: position, operator, address, description, year built, counts of networks, carriers and exchanges | Public data from [PeeringDB](https://www.peeringdb.com/), each entry links to its page |
 | `data/directories/datacentermap.json` | Commercial sites: position, operator, address, description, a photograph | Public listings from [Data Center Map](https://www.datacentermap.com/), each entry links to its page |
 | `data/directories/baxtel.json` | Commercial sites: position, operator, city, status, year built, PUE, utility, lot size, photographs | Public listings from [Baxtel](https://baxtel.com/), each entry links to its page |
+| `data/directories/datacentreinfo.json` | Sites: address, city, capacity, tier, technical space, year opened, certifications, connectivity, technical details, sustainability, conveniences, description, datasheet. Position from OpenStreetMap's geocoder, at address or city precision | Public listings from [Data Centre Info](https://datacentreinfo.com/datacentres/), each entry links to its page |
+| `data/logos.json` | Operator logos, keyed by the provider pages of [Datacenters.com](https://www.datacenters.com/providers) | Public provider listing in `data/logos.json`; the published map is in `static/data/logos.json` |
 | [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 5.1.2, 10m map units | Country of a position | Public domain |
 
 **The files in `static/data/` and `data/ids.json` are a database derived from OpenStreetMap and are
@@ -63,11 +65,17 @@ Data Center Map and Baxtel need a browser, paging and billions of requests that 
 must not make. Their listings live in `data/directories/*.json`, committed with the date they were
 read, and every run — including `pnpm data` and `--offline` — reads those files. A refresh reads
 them as they are. To update one, run its script in `scripts/directories/` by hand
-(`node scripts/directories/peeringdb.mjs`, `datacentermap.mjs`, `baxtel.mjs`). Each resumes from
-`pipeline/.cache/directories/` and rewrites `data/directories/<name>.json`.
+(`node scripts/directories/peeringdb.mjs`, `datacentermap.mjs`, `baxtel.mjs`,
+`datacentreinfo.mjs`). Each resumes from `pipeline/.cache/directories/` and rewrites
+`data/directories/<name>.json`. Data Centre Info behind Cloudflare takes a slow crawl through free
+HTTP proxies (`DCI_PROXIES=<file>`); its positions come from OpenStreetMap's Nominatim search and
+are cached in `pipeline/.cache/directories/datacentreinfo-geocode.json`.
 
 A directory listing is a site like a curated one: its ref is `<file>:<key>`, every fact points to
-the listing's URL, and its precision is `address`. The fields a listing does not have stay empty.
+the listing's URL, and its precision is `address` unless the entry names an OpenStreetMap
+geocoder position and says otherwise (`precision`, `positionSource`). The fields a listing does
+not have stay empty. Directory facts that mention physical security details are dropped before
+they reach a snapshot.
 Listings that name the same operator and building are grouped before they are matched against
 mapped sites, so two directories that list one site become one, and each may add its own facts.
 
@@ -76,6 +84,12 @@ each one once, stores it in the R2 bucket and writes the path `/photos/...` unde
 serves it; a photo that cannot be taken is dropped from its snapshot. The record only keeps the
 path, with the listing page as its source. The pages therefore show photos from this site and load
 nothing from the directories.
+
+Operator logos work the same way. `scripts/directories/logos.mjs` crawls the Datacenters.com
+provider list, keeps each logo as a PNG at most 160px high under `/logos/datacenters/`, writes
+`data/logos.json` and uploads the copies to R2. The pipeline matches them to operator names and
+publishes `static/data/logos.json` (name to path and provider page); operators without a logo
+stay out of it. The pages load only `/logos/...`, never the provider site.
 
 ## What a record says
 
