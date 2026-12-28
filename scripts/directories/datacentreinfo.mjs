@@ -173,19 +173,30 @@ if (!buildOnly) {
 	let browser;
 	let page;
 	if (proxies.length === 0) {
-		browser = await chromium.launch({ channel: 'chromium', headless: false });
-		page = await browser.newPage({ userAgent: UA });
+		const brave = '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser';
+		browser = await chromium.launchPersistentContext(`${CACHE}datacentreinfo-profile`, {
+			executablePath: existsSync(brave) ? brave : undefined,
+			headless: false,
+			args: ['--disable-blink-features=AutomationControlled', '--no-first-run'],
+			viewport: { width: 1280, height: 900 }
+		});
+		await browser.addInitScript(() => {
+			Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
+		});
+		page = browser.pages()[0] ?? (await browser.newPage());
 	}
 	let proxyIndex = 0;
 	const failure = new Map();
 	let fetched = 0;
 	const fetchHtml = async (url) => {
 		if (proxies.length === 0) {
-			await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+			await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
 			for (let i = 0; i < 15; i++) {
-				await sleep(1000);
-				const title = await page.title();
-				if (!/Just a moment|Unusual activity/i.test(title)) return page.content();
+				const title = await page.title().catch(() => '');
+				if (!/Just a moment|Unusual activity|Attention Required|Error 1015/i.test(title)) {
+					return page.content().catch(() => null);
+				}
+				await sleep(1500);
 			}
 			return null;
 		}
@@ -224,7 +235,7 @@ if (!buildOnly) {
 		appendFileSync(CRAWL, `${JSON.stringify({ ...parsed, ok: true })}\n`);
 		fetched++;
 		if (fetched % 25 === 0) console.log('fetched', fetched, 'left', queue.length - fetched);
-		await sleep(proxies.length === 0 ? 1500 : 150);
+		await sleep(proxies.length === 0 ? 800 : 150);
 	}
 	await browser?.close();
 	if (proxies.length === 0 && fetched === 0) {
