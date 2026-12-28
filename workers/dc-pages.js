@@ -24,10 +24,16 @@ const HEADERS = {
 		'accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=()'
 };
 
+/** The deploy script stores every HTML file gzipped; Cloudflare's edge compresses again if sent as is. */
+const html = (object) =>
+	object.body
+		? object.body.pipeThrough(new DecompressionStream('gzip'))
+		: new ReadableStream({ start: (controller) => controller.close() });
+
 async function notFound(env) {
 	const object = await env.PAGES.get('404.html');
 	const headers = { ...HEADERS, 'content-type': 'text/html; charset=utf-8' };
-	return new Response(object ? object.body : 'Not found', { status: 404, headers });
+	return new Response(object ? html(object) : 'Not found', { status: 404, headers });
 }
 
 export default {
@@ -61,8 +67,8 @@ export default {
 		if (!object) return notFound(env);
 		const headers = new Headers(HEADERS);
 		headers.set('etag', object.httpEtag);
-		object.writeHttpMetadata(headers);
+		headers.set('content-type', 'text/html; charset=utf-8');
 		headers.set('cache-control', HEADERS['cache-control']);
-		return new Response(request.method === 'HEAD' ? null : object.body, { headers });
+		return new Response(request.method === 'HEAD' ? null : html(object), { headers });
 	}
 };
