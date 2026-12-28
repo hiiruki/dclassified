@@ -59,11 +59,17 @@ export function coordinates([lon, lat]: Site['position'], precision: Precision) 
 export const shortUrl = (url: string): string =>
 	url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
 
+const SOURCE_NAMES: Record<string, string> = {
+	'openstreetmap.org': 'OpenStreetMap',
+	'wikidata.org': 'Wikidata',
+	'peeringdb.com': 'PeeringDB',
+	'datacentermap.com': 'Data Center Map',
+	'baxtel.com': 'Baxtel'
+};
+
 export function sourceLabel(url: string): string {
 	const host = new URL(url).hostname.replace(/^www\./, '');
-	if (host === 'openstreetmap.org') return 'OpenStreetMap';
-	if (host === 'wikidata.org') return 'Wikidata';
-	return host;
+	return SOURCE_NAMES[host] ?? host;
 }
 
 const OSM = 'https://www.openstreetmap.org/';

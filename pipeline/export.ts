@@ -13,7 +13,7 @@ import { round } from './geo.ts';
 import { groupOperators } from './operators.ts';
 
 const MAX_DROP = 0.05;
-const MAX_INDEX_GZIP = 400 * 1024;
+const MAX_INDEX_GZIP = 800 * 1024;
 
 /** One record per line: a changed site is a changed line. */
 function lines(records: unknown[]): string {

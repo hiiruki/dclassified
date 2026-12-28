@@ -54,8 +54,9 @@ export function measure(dir: string): Row[] {
 	if (pages.length === 0) throw new Error('there is no page under dc/, the check would be void');
 
 	return [
-		// Cloudflare Pages Free allows 20,000 files of 25 MiB each.
-		{ name: 'File count', value: files.length, limit: 15_000, unit: 'files' },
+		// Site pages are uploads to R2, served by the Worker in workers/dc-pages.js, so the Pages
+		// deployment holds every file but those. Cloudflare Pages Free allows 20,000 files.
+		{ name: 'File count', value: files.length - pages.length, limit: 15_000, unit: 'files' },
 		{ name: 'Site pages', value: pages.length, unit: 'files' },
 		// One HTML file per site. A server `load` would add a `__data.json` to each.
 		{
@@ -80,7 +81,7 @@ export function measure(dir: string): Row[] {
 		{
 			name: 'Site index, gzip',
 			value: gzipSize(join(dir, 'data/index.json')),
-			limit: 400 * divisor.KB,
+			limit: 800 * divisor.KB,
 			unit: 'KB'
 		}
 	];

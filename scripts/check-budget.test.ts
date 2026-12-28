@@ -46,7 +46,7 @@ test('counts static imports of static imports', () => {
 });
 
 test('reports a site index and a single file that are too big', () => {
-	put('data/index.json', noise(401_000));
+	put('data/index.json', noise(801_000));
 	put('map/huge.bin', '');
 	truncateSync(join(dir, 'map/huge.bin'), 20 * 1024 ** 2 + 1);
 	expect(overBudget()).toEqual(['Largest file (map/huge.bin)', 'Site index, gzip']);

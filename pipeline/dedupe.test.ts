@@ -1,7 +1,8 @@
 import { expect, test } from 'vitest';
-import type { CuratedFile } from '../src/lib/data/schema.ts';
+import type { CuratedFile, DirectoryFile } from '../src/lib/data/schema.ts';
 import { readCurated } from './curated.ts';
-import { dedupe } from './dedupe.ts';
+import { dedupe, sameListing, sharesCode } from './dedupe.ts';
+import { readDirectory } from './directories.ts';
 import fixture from './fixtures/osm.json' with { type: 'json' };
 import { compareNames } from './identity.ts';
 import { normalize, type OsmElement } from './normalize.ts';
@@ -170,4 +171,57 @@ test('a cloud region never merges with a site', () => {
 	const region = curated({ kind: 'region', precision: 'city' });
 	const { sites, reviews } = dedupe([...pick('node/2745067310'), ...region]);
 	expect([sites.length, reviews.length]).toEqual([2, 0]);
+});
+
+function directory(
+	name: string,
+	entries: Partial<DirectoryFile['entries'][number]>[]
+): [string, DirectoryFile] {
+	return [
+		name,
+		{
+			source: 'https://example.com/list',
+			accessed: '2026-12-27',
+			entries: entries.map((entry, i) => ({
+				key: `entry-${i}`,
+				url: 'https://example.com/list/entry',
+				name: 'AMS6',
+				operator: 'Digital Realty',
+				country: 'NL',
+				position: pick('node/2745067310')[0]?.draft.location.position ?? [0, 0],
+				...entry
+			}))
+		}
+	];
+}
+
+test('two directories that list one site describe one site', () => {
+	const [pdb, dcm] = [
+		directory('peeringdb', [{ name: 'AMS6' }]),
+		directory('datacentermap', [{ name: 'Digital Realty AMS6' }])
+	];
+	const { sites } = dedupe([...readDirectory(...pdb), ...readDirectory(...dcm)]);
+	expect(sites).toHaveLength(1);
+	expect(sites[0]?.refs).toEqual(['peeringdb:entry-0', 'datacentermap:entry-0']);
+});
+
+test('a directory site joins the mapped building it names', () => {
+	const dcm = directory('datacentermap', [
+		{ name: 'Digital Realty AMS6', position: pick('way/269242742')[0]?.draft.location.position }
+	]);
+	const { sites } = dedupe([...pick('way/269242742'), ...readDirectory(...dcm)]);
+	expect(sites).toHaveLength(1);
+	expect(sites[0]?.refs).toEqual(['osm:way/269242742', 'datacentermap:entry-0']);
+});
+
+test('a code with a two-letter prefix is the same code, and one digit more is not', () => {
+	expect(sharesCode(['edcphx1'], ['phx1'])).toBe(true);
+	expect(sharesCode(['phx1'], ['phx10'])).toBe(false);
+	const a = readDirectory(...directory('peeringdb', [{ name: 'PHX01' }]))[0];
+	const b = readDirectory(...directory('datacentermap', [{ name: 'EDCPHX01' }]))[0];
+	const c = readDirectory(
+		...directory('datacentermap', [{ name: 'SV10', operator: 'Digital Realty' }])
+	)[0];
+	expect(a && b && sameListing(a, b)).toBe(true);
+	expect(a && c && sameListing(a, c)).toBe(false);
 });

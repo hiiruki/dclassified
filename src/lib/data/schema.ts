@@ -14,6 +14,16 @@ const Text = v.pipe(v.string(), v.trim(), v.nonEmpty());
 const IsoDate = v.pipe(v.string(), v.isoDate());
 /** Source text is untrusted: only http and https links ever reach the page. */
 const WebUrl = v.pipe(v.string(), v.url(), v.regex(/^https?:\/\//i));
+/** A photograph served from our own origin, under the prefix the Worker reads from R2. */
+const PhotoPath = v.pipe(v.string(), v.regex(/^\/photos\/[a-z0-9][a-z0-9/_-]*\.[a-z0-9]{2,5}$/));
+/** A photo URL as a directory publishes it. Only these hosts are taken. */
+const PhotoSource = v.pipe(
+	v.string(),
+	v.url(),
+	v.regex(
+		/^https:\/\/(static\.datacentermap\.com\/|cdn\.baxtel\.com\/data-center\/[a-z0-9-]+\/photos\/)[^\s"<>\x27]+$/
+	)
+);
 const Slug = v.pipe(v.string(), v.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/));
 const Id = v.pipe(v.number(), v.integer(), v.minValue(1));
 const CountryCode = v.pipe(v.string(), v.regex(/^[A-Z]{2}$/));
@@ -62,6 +72,8 @@ export const FacilitySchema = v.strictObject({
 	networks: v.optional(claims(Count)),
 	carriers: v.optional(claims(Count)),
 	ixs: v.optional(claims(Count)),
+	/** Photographs of the site, from the listings that link them. */
+	photos: v.optional(claims(PhotoPath)),
 	location: v.strictObject({
 		position: LonLat,
 		precision: v.picklist(PRECISIONS),
@@ -157,7 +169,7 @@ export type Withheld = v.InferOutput<typeof WithheldSchema>;
 
 /**
  * `data/directories/<file>.json`: one commercial directory's listings, pulled by
- * `pnpm directories`. Its name is the source of every `refs` entry there.
+ * scripts/directories. Its name is the source of every `refs` entry there.
  */
 export const DirectoryFileSchema = v.strictObject({
 	source: WebUrl,
@@ -182,7 +194,8 @@ export const DirectoryFileSchema = v.strictObject({
 			lotSize: v.optional(Text),
 			networks: v.optional(Count),
 			carriers: v.optional(Count),
-			ixs: v.optional(Count)
+			ixs: v.optional(Count),
+			photos: v.optional(v.array(PhotoSource))
 		})
 	)
 });

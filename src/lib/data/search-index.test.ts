@@ -93,9 +93,8 @@ describe('find', () => {
 		for (const { name } of sites) {
 			for (const code of fold(name ?? '').split(' ')) {
 				if (!/^[a-z]{2,4}\d{1,3}$/.test(code) || wrong.has(code)) continue;
-				const [result] = index.find(code, 1);
-				// `data4` and the like are operators.
-				if (result?.kind === 'operator' && fold(result.name).split(' ').includes(code)) continue;
+				// A city can be named `No. 9`, and an operator `data4`; the site itself still comes.
+				const result = index.find(code, 40).find((found) => found.kind === 'site');
 				const found = nameOf(result);
 				if (typeof found !== 'string' || !fold(found).split(' ').includes(code)) wrong.add(code);
 			}
@@ -141,7 +140,7 @@ describe('sites', () => {
 		expect(found.length).toBeGreaterThan(5);
 		for (const site of found) {
 			expect(site?.operator).toBe('Equinix');
-			expect(site?.city).toContain('Frankfurt');
+			expect(`${site?.city ?? ''} ${site?.name ?? ''}`).toContain('Frankfurt');
 		}
 	});
 

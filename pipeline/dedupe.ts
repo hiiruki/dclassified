@@ -450,6 +450,16 @@ export function dedupe(records: SourceRecord[], withheld = new Set<string>()): D
 		compareNames(a, b) !== 'different' &&
 		compareOperators(a, b) !== 'different';
 	apply(matchListed(joined, targets, { together }), membersOf);
+	// A group no mapped site took is still one site, not one per directory that listed it.
+	for (const members of groups) {
+		const [first, ...rest] = members;
+		if (!first) continue;
+		for (const member of rest) {
+			const [into, from] = [at(first), at(member)];
+			if (into === from || dropped.has(into) || dropped.has(from)) continue;
+			merge(into, from);
+		}
+	}
 
 	const published = [...new Set(clusterOf.values())].filter((cluster) => !dropped.has(cluster));
 	const publishedRefs = new Set(published.flatMap(({ members }) => members.map(refOf)));
@@ -516,6 +526,9 @@ function combine({ members, campus }: Cluster, area: (record: SourceRecord) => n
 			: {}),
 		...(byTrust.some((draft) => draft.ixs)
 			? { ixs: distinct(byTrust.flatMap((draft) => draft.ixs ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.photos)
+			? { photos: distinct(byTrust.flatMap((draft) => draft.photos ?? [])) }
 			: {})
 	};
 	// Records of different operators are never merged, so an item of one is the item of all.

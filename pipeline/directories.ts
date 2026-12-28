@@ -2,6 +2,7 @@ import type { DirectoryFile } from '../src/lib/data/schema.ts';
 import { round } from './geo.ts';
 import { operatorKeys } from './identity.ts';
 import type { SourceRecord } from './normalize.ts';
+import { photoPath } from './photos.ts';
 import { type Street, streetOf } from './street.ts';
 
 /** First line of an address as a street with its house number, when it plainly is one. */
@@ -23,6 +24,9 @@ export function readDirectory(name: string, { accessed, entries }: DirectoryFile
 		const { url, name: label, operator, address, city, website, status = 'operating' } = entry;
 		const claim = <T>(value: T | undefined) =>
 			value === undefined ? [] : [{ value, source: url, accessed }];
+		const photos = (entry.photos ?? [])
+			.map((source) => photoPath(source, entry.key))
+			.filter((path): path is string => path !== null);
 		const extra = {
 			...(entry.description === undefined ? {} : { description: claim(entry.description) }),
 			...(entry.yearBuilt === undefined ? {} : { yearBuilt: claim(entry.yearBuilt) }),
@@ -31,7 +35,10 @@ export function readDirectory(name: string, { accessed, entries }: DirectoryFile
 			...(entry.lotSize === undefined ? {} : { lotSize: claim(entry.lotSize) }),
 			...(entry.networks === undefined ? {} : { networks: claim(entry.networks) }),
 			...(entry.carriers === undefined ? {} : { carriers: claim(entry.carriers) }),
-			...(entry.ixs === undefined ? {} : { ixs: claim(entry.ixs) })
+			...(entry.ixs === undefined ? {} : { ixs: claim(entry.ixs) }),
+			...(photos.length === 0
+				? {}
+				: { photos: photos.map((value) => ({ value, source: url, accessed })) })
 		};
 		return {
 			draft: {
