@@ -1,5 +1,6 @@
 import {
 	type CuratedFile,
+	type DirectoryFile,
 	type Facility,
 	FacilitySchema,
 	type IdMap,
@@ -8,6 +9,7 @@ import {
 import type { LocateCountry } from './country.ts';
 import { readCurated } from './curated.ts';
 import { dedupe } from './dedupe.ts';
+import { readDirectory } from './directories.ts';
 import { enrich, nameOperators, type WikidataItem } from './enrich.ts';
 import { assignIds, keepRemoved } from './ids.ts';
 import { normalize, type OsmElement } from './normalize.ts';
@@ -19,6 +21,8 @@ export interface Sources {
 	wikidata: { fetched: string; data: Record<string, WikidataItem> };
 	/** File name without `.json` to content. */
 	curated: Map<string, CuratedFile>;
+	/** File name without `.json` to content: one file per commercial directory. */
+	directories?: Map<string, DirectoryFile>;
 	withheld: Withheld;
 	locate: LocateCountry;
 }
@@ -29,9 +33,13 @@ export interface Previous {
 }
 
 /** Every stage between fetch and export. Dates come from the sources, never from the clock. */
-export function build({ osm, wikidata, curated, withheld, locate }: Sources, previous: Previous) {
+export function build(
+	{ osm, wikidata, curated, directories = new Map(), withheld, locate }: Sources,
+	previous: Previous
+) {
 	const { records, skipped, qids } = normalize(osm.data, osm.fetched, locate);
 	for (const [name, file] of curated) records.push(...readCurated(name, file, qids));
+	for (const [name, file] of directories) records.push(...readDirectory(name, file));
 	validate(
 		DraftSchema,
 		records.map(({ draft }) => draft)

@@ -1,14 +1,26 @@
 import { PRECISIONS } from '../src/lib/data/schema.ts';
 import { areaM2, contains, distance, distanceToShape, nearBbox } from './geo.ts';
 import {
+	compareCodes,
 	compareNames,
 	compareOperators,
 	fitsCampus,
 	type Identity,
-	operatorKeys
+	operatorKeys,
+	siteCodes
 } from './identity.ts';
-import { type Evidence, matchListed } from './listed.ts';
+import {
+	ADDRESS_WITHIN_M,
+	BESIDE_M,
+	CITY_WITHIN_M,
+	CODE_WITHIN_CITY_M,
+	CODE_WITHIN_M,
+	type Evidence,
+	type ListedMatches,
+	matchListed
+} from './listed.ts';
 import type { Draft, SourceRecord } from './normalize.ts';
+import { isAtAddress } from './street.ts';
 
 /** A point with the same name and operator this close to one site is that site. */
 export const MERGE_WITHIN_M = 100;
@@ -40,9 +52,159 @@ interface Cluster {
 }
 
 const refOf = (record: SourceRecord) => record.draft.refs[0] as string;
+const isMapped = (draft: Draft) => draft.refs[0]?.startsWith('osm:') ?? false;
 const isCurated = (draft: Draft) => draft.refs[0]?.startsWith('curated:') ?? false;
+const isListed = (draft: Draft) => !isMapped(draft);
 const saysSomething = ({ labels, operatorKeys }: Identity) =>
 	labels.length + operatorKeys.length > 0;
+
+/** Whose position is used for a site found in several records. OpenStreetMap is measured. */
+const POSITION_RANK: Record<string, number> = {
+	osm: 0,
+	curated: 1,
+	peeringdb: 2,
+	datacentermap: 3,
+	baxtel: 4
+};
+/** Whose words are displayed. The operator's own first, then the map, then directories. */
+const TRUST_RANK: Record<string, number> = {
+	curated: 0,
+	osm: 1,
+	peeringdb: 2,
+	datacentermap: 3,
+	baxtel: 4
+};
+const sourceOf = (draft: Draft) => draft.refs[0]?.split(':')[0] ?? '';
+const positionRank = (draft: Draft) => POSITION_RANK[sourceOf(draft)] ?? 5;
+const trustRank = (draft: Draft) => TRUST_RANK[sourceOf(draft)] ?? 5;
+
+/** How far apart two listings of one site may be put by their sources. */
+const LISTING_WITHIN_M = 300;
+const LISTING_SIMILAR_M = 150;
+
+/** Whether two listings, from directories or from operators, describe the same site. */
+export function sameListing(a: SourceRecord, b: SourceRecord): boolean {
+	const { draft: da } = a;
+	const { draft: db } = b;
+	// An operator's own list has one entry per site: two entries there are two sites.
+	if (isCurated(da) && isCurated(db)) return false;
+	const operators = compareOperators(a, b);
+	if (operators === 'different') return false;
+	const codes = compareCodes(a, b);
+	// One directory writes a code its own way: `PHX01` and `EDCPHX01` name the same site. The extra
+	// part must be letters, so `SV1` and `SV10` stay two sites.
+	const linked = sharesCode(siteCodes(a.labels), siteCodes(b.labels));
+	if (codes === 'conflict' && !linked) return false;
+	const meters = distance(da.location.position, db.location.position);
+	const vague = (record: SourceRecord) => record.draft.location.precision === 'city';
+	if (codes === 'same' || linked) {
+		return meters <= (vague(a) || vague(b) ? CODE_WITHIN_CITY_M : CODE_WITHIN_M);
+	}
+	const names = compareNames(a, b);
+	const sameName = operators === 'same' && names === 'same';
+	if (vague(a) || vague(b)) {
+		return sameName && meters <= CITY_WITHIN_M;
+	}
+	if (sameName && meters <= LISTING_WITHIN_M) return true;
+	if (operators === 'same' && names === 'similar' && meters <= LISTING_SIMILAR_M) return true;
+	if (meters > ADDRESS_WITHIN_M) return false;
+	const atAddress = isAtAddress(da.address, b.street) || isAtAddress(db.address, a.street);
+	if (atAddress && operators === 'same') return true;
+	return operators === 'same' && names !== 'different' && meters <= BESIDE_M;
+}
+
+/** Whether one list of codes contains the other, with only letters on one side: `EDCPHX1` and `PHX1`. */
+export function sharesCode(a: string[], b: string[]): boolean {
+	const isCodeOf = (longer: string, shorter: string) =>
+		longer !== shorter &&
+		longer.endsWith(shorter) &&
+		/^[a-z]{2,}$/.test(longer.slice(0, longer.length - shorter.length));
+	return a.some((x) => b.some((y) => x === y || isCodeOf(x, y) || isCodeOf(y, x)));
+}
+
+/** Groups listings that name one site. */
+function groupListings(listed: SourceRecord[]): SourceRecord[][] {
+	const byCountry = Map.groupBy(listed, ({ draft }) => draft.country);
+	const groups: SourceRecord[][] = [];
+	for (const records of byCountry.values()) {
+		const parent = new Map<SourceRecord, SourceRecord>();
+		const find = (record: SourceRecord): SourceRecord => {
+			let root = record;
+			while (parent.get(root) !== root) root = parent.get(root) as SourceRecord;
+			let next = record;
+			while (parent.get(next) !== root) {
+				const step = parent.get(next) as SourceRecord;
+				parent.set(next, root);
+				next = step;
+			}
+			return root;
+		};
+		const unite = (a: SourceRecord, b: SourceRecord) => {
+			const [rootA, rootB] = [find(a), find(b)];
+			if (rootA !== rootB) parent.set(rootB, rootA);
+		};
+		for (const record of records) parent.set(record, record);
+		// A grid of 0.05 degrees, checked with its neighbours, finds pairs a few kilometres apart.
+		const SIZE = 0.05;
+		const grid = new Map<string, SourceRecord[]>();
+		for (const record of records) {
+			const [lon, lat] = record.draft.location.position;
+			const [cx, cy] = [Math.floor(lon / SIZE), Math.floor(lat / SIZE)];
+			for (let dx = -2; dx <= 2; dx++) {
+				for (let dy = -2; dy <= 2; dy++) {
+					for (const other of grid.get(`${cx + dx},${cy + dy}`) ?? []) {
+						if (find(other) !== find(record) && sameListing(record, other)) unite(record, other);
+					}
+				}
+			}
+			const key = `${cx},${cy}`;
+			const own = grid.get(key);
+			if (own) own.push(record);
+			else grid.set(key, [record]);
+		}
+		// City-level records name no building and may lie kilometres from the site they name.
+		const vague = records.filter(({ draft }) => draft.location.precision === 'city');
+		for (const one of vague) {
+			for (const other of records) {
+				if (find(one) !== find(other) && sameListing(one, other)) unite(one, other);
+			}
+		}
+		const byRoot = new Map<SourceRecord, SourceRecord[]>();
+		for (const record of records) {
+			const root = find(record);
+			const members = byRoot.get(root);
+			if (members) members.push(record);
+			else byRoot.set(root, [record]);
+		}
+		groups.push(...byRoot.values());
+	}
+	return groups;
+}
+
+/** One record that stands for a group of listings when they are compared with the mapped sites. */
+function joinedListing(members: SourceRecord[]): SourceRecord {
+	const [base] = members.toSorted(
+		(a, b) =>
+			PRECISIONS.indexOf(a.draft.location.precision) -
+				PRECISIONS.indexOf(b.draft.location.precision) ||
+			positionRank(a.draft) - positionRank(b.draft) ||
+			compareRefs(refOf(a), refOf(b))
+	);
+	if (!base || members.length === 1) return base as SourceRecord;
+	return {
+		...base,
+		labels: [...new Set(members.flatMap(({ labels }) => labels))],
+		operatorKeys: [...new Set(members.flatMap(({ operatorKeys: keys }) => keys))],
+		street: members.map(({ street }) => street).find((street) => street !== null) ?? null,
+		draft: {
+			...base.draft,
+			name: members.flatMap(({ draft }) => draft.name),
+			operator: members.flatMap(({ draft }) => draft.operator),
+			address: members.flatMap(({ draft }) => draft.address),
+			city: members.flatMap(({ draft }) => draft.city)
+		}
+	};
+}
 
 /** By source and type, then by number, so the order never depends on what a server returns. */
 export function compareRefs(a: string, b: string): number {
@@ -75,9 +237,9 @@ export function dedupe(records: SourceRecord[], withheld = new Set<string>()): D
 	for (const record of sorted) clusterOf.set(record, { members: [record], campus: null });
 	const at = (record: SourceRecord) => clusterOf.get(record) as Cluster;
 
-	// Mapped records settle among themselves first. What operators list comes in step 5: a point
-	// from an address is too coarse to decide what an outline contains.
-	const sites = sorted.filter(({ draft }) => !isCurated(draft));
+	// Mapped records settle among themselves first. What operators and directories list comes in
+	// step 5: a point from an address is too coarse to decide what an outline contains.
+	const sites = sorted.filter(({ draft }) => isMapped(draft));
 	const areas = new Map(sites.map((record) => [record, record.shape ? areaM2(record.shape) : 0]));
 	const area = (record: SourceRecord) => areas.get(record) as number;
 	// Two equal outlines still need an inner and an outer one.
@@ -231,7 +393,7 @@ export function dedupe(records: SourceRecord[], withheld = new Set<string>()): D
 		}
 	}
 
-	// 5. Sites operators list, each against the mapped sites settled above.
+	// 5. What operators and directories list is one site per group, then matched against the map.
 	const targets = [...new Set(sites.map(at))].map((cluster) => {
 		const { labels, operatorKeys: own } = identityOf(cluster);
 		const { operator = [], operatorQid } = cluster.campus ?? {};
@@ -248,21 +410,46 @@ export function dedupe(records: SourceRecord[], withheld = new Set<string>()): D
 			isCampus: dropped.has(cluster)
 		};
 	});
-	const listed = sorted.filter(
+	const matched = { code: 0, street: 0, place: 0, only: 0 };
+	const apply = (found: ListedMatches, membersOf: Map<SourceRecord, SourceRecord[]>) => {
+		for (const [record, { target, evidence }] of found.matches) {
+			matched[evidence]++;
+			const into = at(target.records[0] as SourceRecord);
+			for (const member of membersOf.get(record) ?? [record]) merge(into, at(member));
+		}
+		for (const record of found.campuses) {
+			for (const member of membersOf.get(record) ?? [record]) {
+				dropped.add(at(member));
+				campuses.push(refOf(member));
+			}
+		}
+		for (const { listed: one, record, reason } of found.reviews) {
+			review(membersOf.get(one)?.[0] ?? one, record, reason);
+		}
+	};
+	const curated = sorted.filter(
 		({ draft }) =>
 			isCurated(draft) && draft.kind === 'site' && draft.location.precision !== 'country'
 	);
-	const found = matchListed(listed, targets);
-	const matched = { code: 0, street: 0, place: 0, only: 0 };
-	for (const [record, { target, evidence }] of found.matches) {
-		matched[evidence]++;
-		merge(at(target.records[0] as SourceRecord), at(record));
-	}
-	for (const record of found.campuses) {
-		dropped.add(at(record));
-		campuses.push(refOf(record));
-	}
-	for (const { listed: one, record, reason } of found.reviews) review(one, record, reason);
+	apply(matchListed(curated, targets), new Map(curated.map((record) => [record, [record]])));
+
+	// 6. Directories: one site per group of listings, matched against the mapped sites too.
+	const directory = sorted.filter(
+		({ draft }) =>
+			isListed(draft) &&
+			!isCurated(draft) &&
+			draft.kind === 'site' &&
+			draft.location.precision !== 'country'
+	);
+	const groups = groupListings(directory);
+	const joined = groups.map(joinedListing);
+	const membersOf = new Map(joined.map((record, i) => [record, groups[i] as SourceRecord[]]));
+	/** Two directories in one building are one site unless their codes or names disagree. */
+	const together = (a: SourceRecord, b: SourceRecord) =>
+		compareCodes(a, b) !== 'conflict' &&
+		compareNames(a, b) !== 'different' &&
+		compareOperators(a, b) !== 'different';
+	apply(matchListed(joined, targets, { together }), membersOf);
 
 	const published = [...new Set(clusterOf.values())].filter((cluster) => !dropped.has(cluster));
 	const publishedRefs = new Set(published.flatMap(({ members }) => members.map(refOf)));
@@ -293,19 +480,44 @@ function combine({ members, campus }: Cluster, area: (record: SourceRecord) => n
 				PRECISIONS.indexOf(a.draft.location.precision) -
 					PRECISIONS.indexOf(b.draft.location.precision) ||
 				Number(b.shape !== null) - Number(a.shape !== null) ||
-				Number(isCurated(a.draft)) - Number(isCurated(b.draft)) ||
+				positionRank(a.draft) - positionRank(b.draft) ||
 				(b.shape && a.shape ? area(b) - area(a) : 0) ||
 				compareRefs(refOf(a), refOf(b))
 		)
 		.map(({ draft }) => draft);
-	// The operator's own publication first, then OpenStreetMap; the most recent first within one.
+	// The operator's own publication first, then OpenStreetMap, then directories.
 	const byTrust = byPosition.toSorted(
 		(a, b) =>
-			Number(isCurated(b)) - Number(isCurated(a)) ||
-			(a.checked < b.checked ? 1 : a.checked > b.checked ? -1 : 0)
+			trustRank(a) - trustRank(b) || (a.checked < b.checked ? 1 : a.checked > b.checked ? -1 : 0)
 	);
 	const primary = byPosition[0] as Draft;
 	const operator = distinct(byTrust.flatMap((draft) => draft.operator));
+	const extra = {
+		...(byTrust.some((draft) => draft.description)
+			? { description: distinct(byTrust.flatMap((draft) => draft.description ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.yearBuilt)
+			? { yearBuilt: distinct(byTrust.flatMap((draft) => draft.yearBuilt ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.pue)
+			? { pue: distinct(byTrust.flatMap((draft) => draft.pue ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.utility)
+			? { utility: distinct(byTrust.flatMap((draft) => draft.utility ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.lotSize)
+			? { lotSize: distinct(byTrust.flatMap((draft) => draft.lotSize ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.networks)
+			? { networks: distinct(byTrust.flatMap((draft) => draft.networks ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.carriers)
+			? { carriers: distinct(byTrust.flatMap((draft) => draft.carriers ?? [])) }
+			: {}),
+		...(byTrust.some((draft) => draft.ixs)
+			? { ixs: distinct(byTrust.flatMap((draft) => draft.ixs ?? [])) }
+			: {})
+	};
 	// Records of different operators are never merged, so an item of one is the item of all.
 	const operatorSource = byTrust.find((draft) => draft.operatorQid);
 	const inherits = operator.length === 0 && !operatorSource && campus;
@@ -325,6 +537,7 @@ function combine({ members, campus }: Cluster, area: (record: SourceRecord) => n
 		status: distinct(byTrust.flatMap((draft) => draft.status)),
 		capacityMw: isShared ? [] : distinct(byTrust.flatMap((draft) => draft.capacityMw)),
 		website: distinct(byTrust.flatMap((draft) => draft.website)),
+		...extra,
 		location: primary.location,
 		footprint: primary.footprint,
 		refs: byPosition.flatMap(({ refs }) => refs),

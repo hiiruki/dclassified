@@ -140,6 +140,13 @@ export function facts(site: Site, record: Facility | null): Row[] {
 		? (record?.city[0]?.source ?? record?.name[0]?.source)
 		: undefined;
 
+	/** Only the rows a record has something for. */
+	const extra = <T>(
+		label: string,
+		claims: { value: T; source: string }[] | undefined,
+		show: (value: T, source?: string) => Omit<Claim, 'sources'>
+	): Row[] => (claims?.length ? [row(label, claims, show)] : []);
+
 	return [
 		row('Name', record?.name, text, site.name),
 		row('Operator', record?.operator, text, site.operator),
@@ -153,7 +160,15 @@ export function facts(site: Site, record: Facility | null): Row[] {
 		),
 		located('Precision', PRECISION_TEXT[site.precision], placed),
 		row('Capacity', record?.capacityMw, (value) => ({ text: `${count(value)} MW` })),
+		...extra('Year built', record?.yearBuilt, (value) => ({ text: String(value) })),
+		...extra('PUE', record?.pue, (value) => ({ text: String(value) })),
+		...extra('Utility provider', record?.utility, text),
+		...extra('Lot size', record?.lotSize, text),
+		...extra('Networks', record?.networks, (value) => ({ text: count(value) })),
+		...extra('Carriers', record?.carriers, (value) => ({ text: count(value) })),
+		...extra('Internet exchanges', record?.ixs, (value) => ({ text: count(value) })),
 		row('Website', record?.website, (value) => ({ text: shortUrl(value), href: value })),
+		...extra('Description', record?.description, text),
 		record
 			? { label: 'Last checked', text: record.checked, sources: [], others: [] }
 			: { label: 'Last checked', missing: 'loading' }

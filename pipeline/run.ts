@@ -5,6 +5,7 @@ import * as v from 'valibot';
 import {
 	CuratedFileSchema,
 	DetailsSchema,
+	DirectoryFileSchema,
 	IdMapSchema,
 	MetaSchema,
 	SearchIndexSchema,
@@ -68,6 +69,12 @@ for (const name of await jsonFiles('data/curated/')) {
 	if (file) curated.set(basename(name, '.json'), file);
 }
 
+const directories = new Map<string, v.InferOutput<typeof DirectoryFileSchema>>();
+for (const name of await jsonFiles('data/directories/')) {
+	const file = await readData(`data/directories/${name}`, DirectoryFileSchema);
+	if (file) directories.set(basename(name, '.json'), file);
+}
+
 const withheld = await readData('data/withheld.json', WithheldSchema);
 if (!withheld) {
 	throw new Error('data/withheld.json is missing. Withheld records would come back.');
@@ -81,7 +88,7 @@ const wikidata = await fetchWikidata(
 	offline
 );
 
-const result = build({ osm, wikidata, curated, withheld, locate }, previous);
+const result = build({ osm, wikidata, curated, directories, withheld, locate }, previous);
 const { active, all, reviews, matched, merged, campuses, skipped } = result;
 const meta = buildMeta(active, osm.fetched);
 const index = v.parse(SiteIndexSchema, buildIndex(active, result.ids, osm.fetched));
@@ -89,7 +96,7 @@ const search = v.parse(SearchIndexSchema, buildSearch(active, index));
 const files = buildFiles(all, result.ids, reviews, index, search, meta);
 
 const summary = summarize(meta, metaBefore, diff(previous.details, all), result.ids, [
-	`${osm.data.length} OpenStreetMap elements and ${curated.size} curated files read`,
+	`${osm.data.length} OpenStreetMap elements, ${curated.size} curated files and ${[...directories.values()].reduce((sum, file) => sum + file.entries.length, 0)} directory listings read`,
 	countOld(curated.values(), osm.fetched),
 	`${merged} records merged into another record of the same site`,
 	`listed sites found on the map: ${matched.code} by code or name, ${matched.street} by street address, ${matched.place} by place, ${matched.only} as the only one in the city`,
