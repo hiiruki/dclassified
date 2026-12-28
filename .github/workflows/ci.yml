@@ -42,8 +42,9 @@ jobs:
       - run: pnpm test:e2e
       # Runners have no GPU and draw WebGL on the CPU, which inflates Total Blocking Time.
       # It only warns. Loading, layout shift, accessibility, best practices and SEO can fail the run.
+      # Without these flags there is no WebGL at all, and the map page leads to the list.
       - name: Lighthouse
-        run: pnpm lhci
+        run: pnpm lhci --collect.settings.chromeFlags="--use-angle=swiftshader --enable-unsafe-swiftshader"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: build
