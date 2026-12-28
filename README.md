@@ -90,9 +90,10 @@ src/lib/state/    address, filter, session log, preferences
 src/lib/data/     shared schema, data loaders, search
 src/routes/       pages
 pipeline/         build-time data scripts
-data/             curated facts, permanent ID map
+data/             curated facts, directory snapshots, permanent ID map
 static/data/      generated dataset
 static/map/       generated map glyphs and coastline
+workers/          Cloudflare Worker that serves the site pages from R2
 docs/             data notes, deployment, decisions
 ```
 
@@ -105,6 +106,9 @@ Built with SvelteKit, MapLibre GL JS, MiniSearch, Valibot and TypeScript.
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Positions, building outlines, names, operators | ODbL 1.0, © OpenStreetMap contributors |
 | [Wikidata](https://www.wikidata.org/) | Operator identity, official websites, city and country center points | CC0 |
 | Operators' own pages | Cloud regions and sites they publish, in `data/curated/` | Facts, each with its source URL and access date |
+| [PeeringDB](https://www.peeringdb.com/) | Interconnection facilities, in `data/directories/peeringdb.json` | Public data, each entry links to peeringdb.com |
+| [Data Center Map](https://www.datacentermap.com/datacenters/) | Commercial sites, in `data/directories/datacentermap.json` | Public listings, each entry links to datacentermap.com |
+| [Baxtel](https://baxtel.com/) | Commercial sites, in `data/directories/baxtel.json` | Public listings, each entry links to baxtel.com |
 | [Natural Earth](https://www.naturalearthdata.com/) | Coastlines, country lookup | Public domain |
 
 Map tiles are by [OpenFreeMap](https://openfreemap.org), in the [© OpenMapTiles](https://openmaptiles.org/) schema, with data from OpenStreetMap.
@@ -125,7 +129,7 @@ Code and data have different licenses.
 - **Wrong or missing site?** Fix it in [OpenStreetMap](https://www.openstreetmap.org/) if it is mapped there. The weekly refresh picks it up. For everything else there is a correction form, linked from every record.
 - **A record that should go?** Use the same form. `docs/data.md` says how a record is withheld and what stays.
 - **Facts an operator publishes** go in `data/curated/`, with the operator's own page as the source and the date you read it.
-- **Not accepted:** data from PeeringDB or commercial directories, private or leaked information, and physical security details.
+- **Not accepted:** private or leaked information, and physical security details.
 - **Code:** branch from `main`, use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and run `pnpm check`, `pnpm lint`, `pnpm test` and `pnpm build` before opening a pull request.
 
 `AGENTS.md` has the architecture rules, `DESIGN.md` the design system.

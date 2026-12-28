@@ -19,6 +19,14 @@ import {
 
 const total = count(sites.length);
 const planned = sites.filter(({ status }) => status === 'planned');
+const plannedByCountry = new Map<string, number>();
+for (const { country } of planned)
+	plannedByCountry.set(country, (plannedByCountry.get(country) ?? 0) + 1);
+const narrow = [...plannedByCountry]
+	.filter(([, n]) => n > 100 && n <= 200)
+	.sort((a, b) => a[1] - b[1])[0];
+if (!narrow) throw new Error('No country with over 100 and at most 200 planned sites');
+const [plannedCountry, plannedInCountry] = narrow;
 const bodyRows = (page: Page) => page.getByRole('row').filter({ has: page.getByRole('rowheader') });
 const shown = (page: Page) => page.getByRole('region', { name: 'Sites' }).locator('.shown');
 const { compare } = new Intl.Collator('en', { numeric: true });
@@ -50,8 +58,11 @@ test('the list sorts, finds and filters without the map', async ({ page, tileHos
 		.check();
 	await expect(shown(page)).toHaveText(`100 of ${count(planned.length)} sites`);
 	expect(linkOf(page).get('status')).toBe('planned');
-	await page.getByRole('button', { name: `Show ${planned.length - 100} more` }).click();
-	await expect(bodyRows(page)).toHaveCount(planned.length);
+	await filterOf(page).getByRole('combobox', { name: 'Country' }).selectOption(plannedCountry);
+	await expect(shown(page)).toHaveText(`100 of ${count(plannedInCountry)} sites`);
+	expect(linkOf(page).get('country')).toBe(plannedCountry);
+	await page.getByRole('button', { name: `Show ${count(plannedInCountry - 100)} more` }).click();
+	await expect(bodyRows(page)).toHaveCount(plannedInCountry);
 	await expect(bodyRows(page).nth(100).getByRole('button')).toBeFocused();
 	await expect(page.getByRole('button', { name: /^Show \d+ more$/ })).toHaveCount(0);
 

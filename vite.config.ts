@@ -19,6 +19,10 @@ export default defineConfig(({ mode }) => {
 					handleMissingId: ({ id, message }) => {
 						// `#lock=…` and `#operator=…` are state for the map and the list, not places on them.
 						if (!id.includes('=')) throw new Error(message);
+					},
+					// Photographs are served from R2 by the Worker, not from files in this build.
+					handleHttpError: ({ path, message }) => {
+						if (!path.startsWith('/photos/')) throw new Error(message);
 					}
 				},
 				csp: {

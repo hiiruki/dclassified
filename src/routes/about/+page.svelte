@@ -50,6 +50,9 @@
 		isBasedOn: [
 			'https://www.openstreetmap.org/copyright',
 			'https://www.wikidata.org/wiki/Wikidata:Licensing',
+			'https://www.peeringdb.com/',
+			'https://www.datacentermap.com/',
+			'https://baxtel.com/',
 			'https://www.naturalearthdata.com/about/terms-of-use/'
 		]
 	});
@@ -122,6 +125,24 @@
 				<dd>Facts, each with a link to the page and the date it was read</dd>
 			</div>
 			<div>
+				<dt><a href="https://www.peeringdb.com/">PeeringDB</a></dt>
+				<dd>
+					Interconnection facilities, their operators, addresses, notes, year built and counts of
+					networks, carriers and exchanges
+				</dd>
+				<dd>Public data, each entry links to its page</dd>
+			</div>
+			<div>
+				<dt><a href="https://www.datacentermap.com/datacenters/">Data Center Map</a></dt>
+				<dd>Commercial sites, their operators, addresses and descriptions</dd>
+				<dd>Public listings, each entry links to its page</dd>
+			</div>
+			<div>
+				<dt><a href="https://baxtel.com/">Baxtel</a></dt>
+				<dd>Sites, their operators, cities, status, year built, PUE, utility and lot size</dd>
+				<dd>Public listings, each entry links to its page</dd>
+			</div>
+			<div>
 				<dt><a href="https://www.wikidata.org/wiki/Wikidata:Licensing">Wikidata</a></dt>
 				<dd>Operators and their websites, center points of cities and countries</dd>
 				<dd>CC0</dd>
@@ -152,6 +173,9 @@
 				<li>what the operator publishes</li>
 				<li>OpenStreetMap</li>
 				<li>Wikidata</li>
+				<li>PeeringDB</li>
+				<li>Data Center Map</li>
+				<li>Baxtel</li>
 			</ol>
 			<p>
 				Within one source the most recent value comes first. Where no source says anything, the
@@ -187,6 +211,10 @@
 				their websites do not allow their own lists to be used.
 			</li>
 			<li>
+				Directories overlap each other and OpenStreetMap. Listings that name the same site are
+				joined, but sites a directory places wrongly can still stand twice.
+			</li>
+			<li>
 				The country follows from the position, and borders are drawn as they are controlled. Close
 				to a border it can be wrong.
 			</li>
@@ -196,8 +224,8 @@
 	<section>
 		<h2>What is left out on purpose</h2>
 		<ul class="prose bullets">
-			<li>Commercial directories and PeeringDB, whose terms do not allow this use.</li>
 			<li>Private knowledge and leaks.</li>
+			<li>Listings without a position or a country.</li>
 			<li>Security: no guards, access procedures, cameras or internal layouts.</li>
 		</ul>
 	</section>

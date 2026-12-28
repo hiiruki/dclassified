@@ -1,8 +1,8 @@
 # Deploying
 
-The site is at <https://dclassified.hiiruki.moe>. The same files are at <https://dclassified.pages.dev>, with canonical links to the first address.
+The site is at <https://dclassified.hiiruki.moe>. The other files are at <https://dclassified.pages.dev>, with canonical links to the first address. The pages of the sites (`/dc/<slug>`) exist only at the first address.
 
-GitHub Actions builds once, tests that build, and uploads the same `build/` folder to Cloudflare Pages. Do not connect the repository to Cloudflare's own Git integration, because that would build it a second time.
+GitHub Actions builds once, tests that build, uploads `build/dc` to Cloudflare R2, drops it from `build/`, and deploys the rest to Cloudflare Pages. Do not connect the repository to Cloudflare's own Git integration, because that would build it a second time.
 
 - Push to `main`: production.
 - Pull request from this repository: preview at `pr-<number>.dclassified.pages.dev`. The exact URL is in the run summary.
@@ -17,6 +17,9 @@ Set up once:
 - A Pages project `dclassified` without a Git connection, production branch `main`.
 - The custom domain `dclassified.hiiruki.moe` on that project, and a proxied `CNAME` record from it to `dclassified.pages.dev` in the zone `hiiruki.moe`.
 - A configuration rule in the zone that turns Web Analytics off for `dclassified.hiiruki.moe` only. The zone adds it to every other host, and the about page promises no tracking.
+- An R2 bucket `dclassified-dc`. The deploy job copies `build/dc` and `build/404.html` there with `scripts/upload-dc-pages.ts`.
+- A Worker `dc-pages`, from `workers/dc-pages.js`, with an R2 binding `PAGES` to that bucket and the routes `dclassified.hiiruki.moe/dc/*` and `dclassified.hiiruki.moe/photos/*`. It serves `/dc/<slug>` from the bucket, `404.html` for a slug that is not there, a 308 from a trailing slash, and the site photographs under `/photos/` that `scripts/directories/photos.mjs` puts in the bucket. Cloudflare Pages Free holds 20,000 files, which one HTML file per site outgrows.
+- An account API token named `dclassified site pages (R2)` with **Workers R2 Storage Bucket Item > Read and Write** for this account. Its access key id is the token id and its secret access key is the SHA-256 hex digest of the token value. Both go in the secrets below.
 - An account API token named `dclassified GitHub Actions` with one permission, **Cloudflare Pages > Edit**, for this account only. Cloudflare cannot limit it to one project, so it could also deploy to the other Pages projects of the account. To replace it, roll it under **Manage Account > Account API Tokens** and save the new value as the secret below.
 
 What the zone does to `dclassified.hiiruki.moe`, and not to `dclassified.pages.dev`:
@@ -27,7 +30,7 @@ What the zone does to `dclassified.hiiruki.moe`, and not to `dclassified.pages.d
 
 ## 2. GitHub secrets and variables
 
-Under **Settings > Secrets and variables > Actions** there are two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Never put them in a file, an issue or a chat. Without the token, CI still runs every check and skips the deploy with a notice.
+Under **Settings > Secrets and variables > Actions** there are four repository secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`. Never put them in a file, an issue or a chat. Without the token, CI still runs every check and skips the deploy with a notice.
 
 On the **Variables** tab next to it, both optional. They are read when the site is built, so a change needs a new build:
 
@@ -74,7 +77,7 @@ GitHub runners have no GPU, so WebGL runs in software. Lighthouse can fail a run
 
 ## Any other static host
 
-`pnpm build` writes a plain static site to `build/`. `static/_headers` works on Cloudflare Pages only, so set the same headers yourself. For Nginx:
+`pnpm build` writes a plain static site to `build/`, site pages under `dc/` included. `static/_headers` and the R2 Worker serve the same headers on Cloudflare; on another host set them yourself. For Nginx:
 
 ```nginx
 map $uri $cache_control {

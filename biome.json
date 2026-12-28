@@ -9,6 +9,7 @@
 			"!static",
 			"!data/ids.json",
 			"!data/review.json",
+			"!data/directories",
 			"!pipeline/fixtures",
 			"!pnpm-lock.yaml",
 			"!skills-lock.json",

@@ -1,0 +1,79 @@
+// Downloads the photos that the directory snapshots name and uploads them to R2, under /photos/...
+// The Worker in workers/dc-pages.js serves them from there. Run by hand, with R2 credentials:
+// node scripts/directories/photos.mjs
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { photoPath } from '../../pipeline/photos.ts';
+
+const CACHE = 'pipeline/.cache/directories/photos';
+const jobs = new Map();
+for (const name of readdirSync('data/directories').sort()) {
+	if (!name.endsWith('.json')) continue;
+	const file = JSON.parse(readFileSync(`data/directories/${name}`, 'utf8'));
+	for (const entry of file.entries) {
+		for (const source of entry.photos ?? []) {
+			const target = photoPath(source, entry.key);
+			if (target)
+				jobs.set(target, { source, file: join(CACHE, target.replace(/^\/photos\//, '')) });
+		}
+	}
+}
+const list = [...jobs.values()];
+const failedSources = new Set();
+let downloaded = 0;
+let cached = 0;
+let failed = 0;
+let i = 0;
+await Promise.all(
+	Array.from({ length: 12 }, async () => {
+		while (i < list.length) {
+			const { source, file } = list[i++];
+			if (existsSync(file) && statSync(file).size > 0) {
+				cached++;
+				continue;
+			}
+			try {
+				const res = await fetch(source, {
+					headers: { 'user-agent': 'dclassified/0.4 (+https://github.com/hiiruki/dclassified)' },
+					signal: AbortSignal.timeout(30000)
+				});
+				if (!res.ok) throw new Error(`HTTP ${res.status}`);
+				const body = Buffer.from(await res.arrayBuffer());
+				if (body.length === 0) throw new Error('empty');
+				mkdirSync(dirname(file), { recursive: true });
+				writeFileSync(file, body);
+				downloaded++;
+			} catch (error) {
+				failed++;
+				failedSources.add(source);
+				console.error('failed', source, String(error.message).slice(0, 80));
+			}
+		}
+	})
+);
+console.log('photos', list.length, 'downloaded', downloaded, 'cached', cached, 'failed', failed);
+// A photo that cannot be taken is dropped from its snapshot, so no page points at a missing file.
+if (failedSources.size > 0) {
+	for (const name of readdirSync('data/directories').sort()) {
+		if (!name.endsWith('.json')) continue;
+		const path = `data/directories/${name}`;
+		const file = JSON.parse(readFileSync(path, 'utf8'));
+		let changed = false;
+		for (const entry of file.entries) {
+			if (!entry.photos) continue;
+			const kept = entry.photos.filter((source) => !failedSources.has(source));
+			if (kept.length !== entry.photos.length) {
+				changed = true;
+				if (kept.length === 0) delete entry.photos;
+				else entry.photos = kept;
+			}
+		}
+		if (changed) writeFileSync(path, `${JSON.stringify(file)}\n`);
+	}
+}
+const upload = spawnSync(process.execPath, ['scripts/upload-dc-pages.ts', CACHE], {
+	stdio: 'inherit',
+	env: { ...process.env, R2_PREFIX: 'photos' }
+});
+process.exit(upload.status ?? 1);

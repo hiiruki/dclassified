@@ -12,7 +12,7 @@
 	import { jsonLd } from '#lib/read/json-ld.ts';
 	import Page from '#lib/read/Page.svelte';
 	import External from '#lib/record/External.svelte';
-	import { facts, osmLink } from '#lib/record/facts.ts';
+	import { facts, osmLink, sourceLabel } from '#lib/record/facts.ts';
 	import Head from '#lib/seo/Head.svelte';
 	import { NO_FILTER } from '#lib/state/filter.ts';
 	import { linkTo } from '#lib/state/link.ts';
@@ -23,6 +23,8 @@
 
 	const { page, context } = $derived(data);
 	const { facility, removed } = $derived(page);
+	const photos = $derived(facility?.photos ?? []);
+	const photoSources = $derived([...new Set(photos.map((photo) => photo.source))]);
 	const path = $derived(resolve('/dc/[slug]', { slug: page.slug }));
 	const url = $derived(new URL(path, SITE_URL).href);
 
@@ -172,6 +174,26 @@
 				</section>
 			{/if}
 			<div class="rest">
+				{#if photos.length > 0}
+					<figure class="photos">
+						<div class="shots">
+							{#each photos as photo, i (photo.value)}
+								<img
+									src={photo.value}
+									alt={i === 0 ? `Photograph of ${context.heading}` : ''}
+									loading="lazy"
+									decoding="async"
+								>
+							{/each}
+						</div>
+						<figcaption>
+							{photos.length === 1 ? 'Photo' : 'Photos'} from
+							{#each photoSources as source, i (source)}
+								{i ? ', ' : ' '}<External href={source}>{sourceLabel(source)}</External>
+							{/each}
+						</figcaption>
+					</figure>
+				{/if}
 				<section>
 					<h2>{removed ? 'Last known record' : 'Public record'}</h2>
 					<Facts rows={facts(site, facility)} />
@@ -275,6 +297,29 @@
 		margin-top: 2.5rem;
 	}
 
+	.photos {
+		margin: 0 0 2.5rem;
+	}
+
+	.photos .shots {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+		gap: 0.75rem;
+	}
+
+	.photos img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--line);
+	}
+
+	.photos figcaption {
+		margin-top: 0.5rem;
+		color: var(--muted);
+		font-size: 0.875rem;
+	}
+
 	li a {
 		display: inline-block;
 		padding-block: 0.375rem;
@@ -309,7 +354,8 @@
 
 	@media print {
 		.actions,
-		section + section {
+		section + section,
+		.photos figcaption {
 			display: none;
 		}
 	}

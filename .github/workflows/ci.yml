@@ -70,7 +70,7 @@ jobs:
     # Pull requests from forks have no secrets.
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions: {}
     steps:
       - name: Look for the Cloudflare token
@@ -83,6 +83,10 @@ jobs:
           else
             echo "::notice title=Deploy skipped::CLOUDFLARE_API_TOKEN is not set. See docs/deploy.md."
           fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.token.outputs.present
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: steps.token.outputs.present
         with:
@@ -93,6 +97,17 @@ jobs:
         with:
           node-version: 26
           package-manager-cache: false
+      # Site pages live in R2, served by the Worker in workers/dc-pages.js. Pages Free holds 20,000
+      # files, and one page per site outgrows that.
+      - name: Upload site pages to R2
+        if: steps.token.outputs.present
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          node scripts/upload-dc-pages.ts build/dc build/404.html
+          rm -rf build/dc
       # Separate from the deploy step so package code never runs next to the token during install.
       - name: Install wrangler
         if: steps.token.outputs.present

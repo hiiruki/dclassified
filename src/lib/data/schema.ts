@@ -14,6 +14,16 @@ const Text = v.pipe(v.string(), v.trim(), v.nonEmpty());
 const IsoDate = v.pipe(v.string(), v.isoDate());
 /** Source text is untrusted: only http and https links ever reach the page. */
 const WebUrl = v.pipe(v.string(), v.url(), v.regex(/^https?:\/\//i));
+/** A photograph served from our own origin, under the prefix the Worker reads from R2. */
+const PhotoPath = v.pipe(v.string(), v.regex(/^\/photos\/[a-z0-9][a-z0-9/_-]*\.[a-z0-9]{2,5}$/));
+/** A photo URL as a directory publishes it. Only these hosts are taken. */
+const PhotoSource = v.pipe(
+	v.string(),
+	v.url(),
+	v.regex(
+		/^https:\/\/(static\.datacentermap\.com\/|cdn\.baxtel\.com\/data-center\/[a-z0-9-]+\/photos\/)[^\s"<>\x27]+$/
+	)
+);
 const Slug = v.pipe(v.string(), v.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/));
 const Id = v.pipe(v.number(), v.integer(), v.minValue(1));
 const CountryCode = v.pipe(v.string(), v.regex(/^[A-Z]{2}$/));
@@ -22,8 +32,11 @@ const LonLat = v.tuple([
 	v.pipe(v.number(), v.minValue(-180), v.maxValue(180)),
 	v.pipe(v.number(), v.minValue(-90), v.maxValue(90))
 ]);
-/** `osm:way/123`, `curated:aws/ap-southeast-3`, `wikidata:Q42` */
-const Ref = v.pipe(v.string(), v.regex(/^(osm|curated|wikidata):\S+$/));
+/** `osm:way/123`, `curated:aws/ap-southeast-3`, `wikidata:Q42`, `peeringdb:fac/1`, `baxtel:slug` */
+const Ref = v.pipe(
+	v.string(),
+	v.regex(/^(osm|curated|wikidata|peeringdb|baxtel|datacentermap):\S+$/)
+);
 
 /**
  * Every published value with its source. The first claim is the one displayed;
@@ -47,6 +60,20 @@ export const FacilitySchema = v.strictObject({
 	status: v.pipe(claims(v.picklist(STATUSES)), v.minLength(1)),
 	capacityMw: claims(v.pipe(v.number(), v.gtValue(0))),
 	website: claims(WebUrl),
+	/** More about the site, where a directory or its operator publishes it. */
+	description: v.optional(claims(Text)),
+	yearBuilt: v.optional(
+		claims(v.pipe(v.number(), v.integer(), v.minValue(1800), v.maxValue(2100)))
+	),
+	pue: v.optional(claims(v.pipe(v.number(), v.gtValue(0), v.maxValue(10)))),
+	utility: v.optional(claims(Text)),
+	lotSize: v.optional(claims(Text)),
+	/** Networks, carriers and internet exchanges present, as PeeringDB counts them. */
+	networks: v.optional(claims(Count)),
+	carriers: v.optional(claims(Count)),
+	ixs: v.optional(claims(Count)),
+	/** Photographs of the site, from the listings that link them. */
+	photos: v.optional(claims(PhotoPath)),
 	location: v.strictObject({
 		position: LonLat,
 		precision: v.picklist(PRECISIONS),
@@ -130,13 +157,49 @@ export const WithheldSchema = v.array(
 	v.strictObject({
 		ref: v.pipe(
 			v.string(),
-			v.regex(/^(osm:(node|way|relation)\/\d+|curated:[a-z0-9-]+\/[a-z0-9-]+)$/)
+			v.regex(
+				/^(osm:(node|way|relation)\/\d+|curated:[a-z0-9-]+\/[a-z0-9-]+|peeringdb:fac\/\d+|baxtel:[a-z0-9-]+|datacentermap:\d+)$/
+			)
 		),
 		reason: Text,
 		date: IsoDate
 	})
 );
 export type Withheld = v.InferOutput<typeof WithheldSchema>;
+
+/**
+ * `data/directories/<file>.json`: one commercial directory's listings, pulled by
+ * scripts/directories. Its name is the source of every `refs` entry there.
+ */
+export const DirectoryFileSchema = v.strictObject({
+	source: WebUrl,
+	accessed: IsoDate,
+	entries: v.array(
+		v.strictObject({
+			key: v.pipe(v.string(), v.regex(/^[a-z0-9][a-z0-9/_-]*$/)),
+			/** Page of this listing in the directory. */
+			url: WebUrl,
+			name: Text,
+			operator: v.optional(Text),
+			address: v.optional(Text),
+			city: v.optional(Text),
+			country: CountryCode,
+			position: LonLat,
+			website: v.optional(WebUrl),
+			status: v.optional(v.picklist(STATUSES)),
+			description: v.optional(Text),
+			yearBuilt: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1800), v.maxValue(2100))),
+			pue: v.optional(v.pipe(v.number(), v.gtValue(0), v.maxValue(10))),
+			utility: v.optional(Text),
+			lotSize: v.optional(Text),
+			networks: v.optional(Count),
+			carriers: v.optional(Count),
+			ixs: v.optional(Count),
+			photos: v.optional(v.array(PhotoSource))
+		})
+	)
+});
+export type DirectoryFile = v.InferOutput<typeof DirectoryFileSchema>;
 
 /** `data/curated/<file>.json`: facts operators publish themselves. */
 export const CuratedFileSchema = v.strictObject({

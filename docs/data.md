@@ -9,6 +9,9 @@ How `static/data/` is made. The code is in `pipeline/`, the schemas in `src/lib/
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) through Overpass | Position, outline, name, operator, address, status, website | ODbL 1.0 |
 | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) | Label and official website of an operator | CC0 |
 | `data/curated/*.json` | Facts operators publish themselves, each with a source link and a date | Facts, see the link on each |
+| `data/directories/peeringdb.json` | Interconnection facilities: position, operator, address, description, year built, counts of networks, carriers and exchanges | Public data from [PeeringDB](https://www.peeringdb.com/), each entry links to its page |
+| `data/directories/datacentermap.json` | Commercial sites: position, operator, address, description, a photograph | Public listings from [Data Center Map](https://www.datacentermap.com/), each entry links to its page |
+| `data/directories/baxtel.json` | Commercial sites: position, operator, city, status, year built, PUE, utility, lot size, photographs | Public listings from [Baxtel](https://baxtel.com/), each entry links to its page |
 | [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 5.1.2, 10m map units | Country of a position | Public domain |
 
 **The files in `static/data/` and `data/ids.json` are a database derived from OpenStreetMap and are
@@ -36,7 +39,7 @@ The run stops and writes nothing to `data/` or `static/data/` when:
 - the number of active sites falls by more than 5% against `static/data/meta.json`
 - a value does not fit the schema
 - a site has no country
-- the site index passes 400 KB gzipped
+- the site index passes 800 KB gzipped
 - `data/withheld.json` is missing, because withheld records would come back
 - `data/ids.json` is missing while `static/data/details/` has files, because every URL would change
 
@@ -51,9 +54,28 @@ large; read the summary instead.
 The refresh runs weekly on a runner without a cache and opens a pull request with the summary. A run
 with everything to download took 18 seconds and 515 MB of memory.
 
-**Curated entries are not checked again by the refresh.** They keep the date a person read the
-operator's page. The summary counts those older than 180 days. To renew one, read its `source`
-again, correct the entry and set `accessed`.
+ **Curated entries are not checked again by the refresh.** They keep the date a person read the
+ operator's page. The summary counts those older than 180 days. To renew one, read its `source`
+ again, correct the entry and set `accessed`.
+
+**Directory snapshots come from slow crawls, not from the refresh.** PeeringDB answers one API call;
+Data Center Map and Baxtel need a browser, paging and billions of requests that the weekly refresh
+must not make. Their listings live in `data/directories/*.json`, committed with the date they were
+read, and every run — including `pnpm data` and `--offline` — reads those files. A refresh reads
+them as they are. To update one, run its script in `scripts/directories/` by hand
+(`node scripts/directories/peeringdb.mjs`, `datacentermap.mjs`, `baxtel.mjs`). Each resumes from
+`pipeline/.cache/directories/` and rewrites `data/directories/<name>.json`.
+
+A directory listing is a site like a curated one: its ref is `<file>:<key>`, every fact points to
+the listing's URL, and its precision is `address`. The fields a listing does not have stay empty.
+Listings that name the same operator and building are grouped before they are matched against
+mapped sites, so two directories that list one site become one, and each may add its own facts.
+
+Photographs in the snapshots are the directory's own URLs. `scripts/directories/photos.mjs` takes
+each one once, stores it in the R2 bucket and writes the path `/photos/...` under which the Worker
+serves it; a photo that cannot be taken is dropped from its snapshot. The record only keeps the
+path, with the listing page as its source. The pages therefore show photos from this site and load
+nothing from the directories.
 
 ## What a record says
 

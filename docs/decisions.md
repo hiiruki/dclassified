@@ -254,6 +254,18 @@ release-please can only read commits that are pushed, and the local history is s
 
 The local history before it contains an operator list that must not be republished, so `main` was squashed before the first push.
 
+## 2026-12-29: directories are listings like operators' own
+
+PeeringDB, Data Center Map and Baxtel list sites, so a listing is a source record with its own ref (`peeringdb:fac/123`, `datacentermap:123`, `baxtel:slug`), an `address` precision, and every fact linked to its page and the day it was read. They live as snapshots in `data/directories/`, because the crawls take long and depend on a browser. The weekly refresh reads the snapshots and does not run them. Extra facts (description, year built, PUE, utility, lot size, counts) are optional claims, shown only when a source gives them. Fields a listing does not have stay empty, and listings without a position or a country are left out.
+
+## 2026-12-29: listings join per site before they meet the map
+
+Directories repeat each other and OpenStreetMap. Phase one matches curated records to mapped sites as before. Phase two groups directory listings per site (same country, close, compatible codes, names and operators) into one joined listing, then matches that group against mapped sites; a mapped building accepts several directory claimants only when they describe that same site (`together`). A group no mapped site takes still collapses into one site. Preference order is curated, OpenStreetMap, PeeringDB, Data Center Map, Baxtel for positions and trust.
+
+## 2026-12-29: site pages are uploaded to R2
+
+Cloudflare Pages Free holds 20,000 files and the directories take the site count past that. `pnpm build` still writes one HTML file per site; the deploy job uploads `build/dc` to the R2 bucket `dclassified-dc` and deploys Pages without it. A Worker (`workers/dc-pages.js`) on the route `dclassified.hiiruki.moe/dc/*` serves those pages from R2 with the same headers. Pages keeps the map, list, about, assets and data files. The file budget counts Pages files only; `dclassified.pages.dev` has no site pages. The site index budget rose from 400 KB to 800 KB gzipped for the larger dataset.
+
 ## 2026-12-28: a text never says that something is not public
 
 It says what is not on record or what the sources do not name. Some operators do name the buildings of a cloud region, some sites have a published address without a position, and a missing operator is often known elsewhere. `NO PUBLIC RECORD` stays the label of an empty field, and "Exact building not published" the notice of a city-level site without an address.

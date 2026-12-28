@@ -248,7 +248,22 @@ function findDoubts(listed: SourceRecord, around: Found[]): ListedReview[] {
  * Finds the mapped site of each site an operator lists. One listed site gets one mapped site and
  * the other way round, unless the mapped one names several. Anything else is left for a person.
  */
-export function matchListed(listed: SourceRecord[], targets: Target[]) {
+export interface MatchOptions {
+	/** Whether several listings for one mapped site describe that same site, so all may join it. */
+	together?: (a: SourceRecord, b: SourceRecord) => boolean;
+}
+
+export interface ListedMatches {
+	matches: Map<SourceRecord, { target: Target; evidence: Evidence }>;
+	campuses: Set<SourceRecord>;
+	reviews: ListedReview[];
+}
+
+export function matchListed(
+	listed: SourceRecord[],
+	targets: Target[],
+	{ together }: MatchOptions = {}
+): ListedMatches {
 	const sites = targets.filter(({ isCampus }) => !isCampus);
 	const grounds = targets.filter(({ isCampus }) => isCampus);
 	const around = new Map(listed.map((record) => [record, findAround(record, sites)]));
@@ -289,8 +304,14 @@ export function matchListed(listed: SourceRecord[], targets: Target[]) {
 		}
 		for (const [target, claimants] of claims) {
 			const isShared = claimants.every(({ found }) => isCovered(found));
+			const isTogether =
+				claimants.length > 1 &&
+				together !== undefined &&
+				claimants.every((a, i) =>
+					claimants.every((b, j) => i <= j || together(a.record, b.record))
+				);
 			const isFree = !taken.has(target) || (isShared && taken.get(target) === true);
-			if (isFree && (claimants.length === 1 || isShared)) {
+			if (isFree && (claimants.length === 1 || isShared || isTogether)) {
 				for (const { record } of claimants) matches.set(record, { target, evidence });
 				taken.set(target, isShared);
 			} else {

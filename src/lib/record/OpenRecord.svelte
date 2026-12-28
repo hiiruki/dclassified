@@ -5,6 +5,8 @@
 	/** The last of the eleven rows is uncovered after 600 ms. */
 	const STEP = 40;
 	const WIPE = 200;
+	/** How late the last bar starts: the wipe ends 700 ms after the record opened. */
+	const MAX_WIPE = 500;
 
 	/** The record stands beside the map and is always open. The styles repeat this query. */
 	const WIDE = '(min-width: 60em), (min-width: 48em) and (max-height: 40em)';
@@ -104,7 +106,8 @@
 		value.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], {
 			pseudoElement: '::after',
 			duration: WIPE,
-			delay: Math.max(0, position * STEP - (performance.now() - started)),
+			// The last rows share a delay so the whole wipe still ends in MAX_WIPE.
+			delay: Math.max(0, Math.min(position * STEP, MAX_WIPE) - (performance.now() - started)),
 			easing: 'ease-out',
 			fill: 'backwards'
 		});
