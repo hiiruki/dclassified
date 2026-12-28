@@ -1,6 +1,6 @@
-# DCLASSIFIED
+[![DCLASSIFIED. The cloud has an address. A 3D map of Ashburn, Virginia: roads as glowing cyan lines, data centers as orange markers, one building locked in lime.](docs/banner.webp)](https://dclassified.hiiruki.moe)
 
-The cloud has an address.
+# DCLASSIFIED
 
 A full-screen 3D map of the world's data centers, built only on public data. It starts at the globe, drops into a city drawn as glowing road lines, and marks each data center with how precisely its location is known.
 
