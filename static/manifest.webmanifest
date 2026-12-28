@@ -1,0 +1,20 @@
+{
+	"name": "DCLASSIFIED",
+	"short_name": "DCLASSIFIED",
+	"start_url": "./",
+	"display": "standalone",
+	"background_color": "#0b1114",
+	"theme_color": "#0b1114",
+	"icons": [
+		{
+			"src": "favicon.svg",
+			"type": "image/svg+xml",
+			"sizes": "any"
+		},
+		{
+			"src": "apple-touch-icon.png",
+			"type": "image/png",
+			"sizes": "180x180"
+		}
+	]
+}

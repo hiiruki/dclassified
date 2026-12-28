@@ -1,0 +1,3 @@
+[
+{"id":3627,"slug":"isppro-al-3627","kind":"site","name":[{"value":"ISPPro.al","source":"https://www.openstreetmap.org/way/950023771","accessed":"2026-12-27"}],"operator":[],"operatorQid":null,"address":[],"city":[],"country":"AL","status":[{"value":"operating","source":"https://www.openstreetmap.org/way/950023771","accessed":"2026-12-27"}],"capacityMw":[],"website":[],"location":{"position":[19.561237,42.121369],"precision":"building","source":"https://www.openstreetmap.org/way/950023771","accessed":"2026-12-27"},"footprint":[[[19.561276,42.121312],[19.561149,42.121346],[19.561195,42.121427],[19.561326,42.12139],[19.561276,42.121312]]],"refs":["osm:way/950023771"],"checked":"2026-12-27","removed":null}
+]

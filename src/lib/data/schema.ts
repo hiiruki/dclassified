@@ -71,7 +71,11 @@ export const SiteIndexSchema = v.strictObject({
 	generated: IsoDate,
 	operators: v.array(Text),
 	countries: v.array(CountryCode),
-	/** id, name, operator index or -1, country index, status index, precision index, lon, lat */
+	cities: v.array(Text),
+	/**
+	 * id, name, operator index or -1, country index, status index, precision index, lon, lat,
+	 * city index or -1
+	 */
 	sites: v.array(
 		v.tuple([
 			Id,
@@ -81,11 +85,21 @@ export const SiteIndexSchema = v.strictObject({
 			v.pipe(Count, v.maxValue(STATUSES.length - 1)),
 			v.pipe(Count, v.maxValue(PRECISIONS.length - 1)),
 			LonLat.items[0],
-			LonLat.items[1]
+			LonLat.items[1],
+			v.pipe(v.number(), v.integer(), v.minValue(-1))
 		])
-	)
+	),
+	/** IDs no longer in use, for old links: id, the ID it was merged into, date it left. */
+	retired: v.array(v.tuple([Id, v.nullable(Id), IsoDate]))
 });
 export type SiteIndex = v.InferOutput<typeof SiteIndexSchema>;
+
+/**
+ * `static/data/search.json`: what a site can also be found by and the site index does not hold: id,
+ * address, then other names, operators, cities and addresses. Sites without any are left out.
+ */
+export const SearchIndexSchema = v.array(v.tupleWithRest([Id, v.nullable(Text)], Text));
+export type SearchIndex = v.InferOutput<typeof SearchIndexSchema>;
 
 /** `static/data/meta.json`, inlined into prerendered pages. */
 export const MetaSchema = v.strictObject({
@@ -104,10 +118,25 @@ export const IdMapSchema = v.array(
 		id: Id,
 		slug: Slug,
 		refs: v.pipe(v.array(Ref), v.minLength(1)),
-		removed: v.nullable(IsoDate)
+		removed: v.nullable(IsoDate),
+		/** The ID that stayed when two sites turned out to be one. */
+		mergedInto: v.nullable(Id)
 	})
 );
 export type IdMap = v.InferOutput<typeof IdMapSchema>;
+
+/** `data/withheld.json`: records left out on request. The reason is public, so it names no one. */
+export const WithheldSchema = v.array(
+	v.strictObject({
+		ref: v.pipe(
+			v.string(),
+			v.regex(/^(osm:(node|way|relation)\/\d+|curated:[a-z0-9-]+\/[a-z0-9-]+)$/)
+		),
+		reason: Text,
+		date: IsoDate
+	})
+);
+export type Withheld = v.InferOutput<typeof WithheldSchema>;
 
 /** `data/curated/<file>.json`: facts operators publish themselves. */
 export const CuratedFileSchema = v.strictObject({

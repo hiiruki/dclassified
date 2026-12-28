@@ -1,0 +1,64 @@
+.map-reticle {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	fill: none;
+	stroke: var(--lock);
+	stroke-width: 1.5;
+}
+
+.map-reticle .hidden,
+.map-reticle.hidden,
+.map-reticle.area :is(.brackets, .heading),
+[data-status='lost'] > :is(.map-reticle, .map-cross) {
+	display: none;
+}
+
+/* Outside the dashed ring of the marker, which stays readable. */
+.map-reticle.area circle {
+	r: 23px;
+	stroke-width: 2;
+	stroke-dasharray: 9.04 5.41;
+}
+
+.map-reticle .brackets {
+	stroke-width: 2.5;
+	scale: 1.7;
+	opacity: 0;
+}
+
+.map-reticle.closed .brackets {
+	scale: 1;
+	opacity: 1;
+	transition:
+		scale 240ms cubic-bezier(0.16, 1, 0.3, 1),
+		opacity 80ms linear;
+}
+
+.map-reticle.still .brackets {
+	transition: none;
+}
+
+.map-reticle .heading {
+	fill: var(--lock);
+	stroke: var(--ground);
+}
+
+/* Where Enter looks for a site. Only for visitors who move the map by keyboard. */
+.map-cross {
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	width: 24px;
+	height: 24px;
+	pointer-events: none;
+	stroke: var(--text);
+	stroke-width: 2;
+	display: none;
+}
+
+:has(> .maplibregl-canvas:focus-visible) ~ .map-cross {
+	display: block;
+}

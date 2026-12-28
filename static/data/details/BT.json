@@ -1,0 +1,3 @@
+[
+{"id":868,"slug":"community-information-center-868","kind":"site","name":[{"value":"Community Information Center","source":"https://www.openstreetmap.org/node/10182165798","accessed":"2026-12-27"}],"operator":[{"value":"Nima Om","source":"https://www.openstreetmap.org/node/10182165798","accessed":"2026-12-27"}],"operatorQid":null,"address":[],"city":[],"country":"BT","status":[{"value":"operating","source":"https://www.openstreetmap.org/node/10182165798","accessed":"2026-12-27"}],"capacityMw":[],"website":[],"location":{"position":[90.944897,27.245217],"precision":"address","source":"https://www.openstreetmap.org/node/10182165798","accessed":"2026-12-27"},"footprint":null,"refs":["osm:node/10182165798"],"checked":"2026-12-27","removed":null}
+]

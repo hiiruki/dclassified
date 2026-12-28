@@ -1,0 +1,173 @@
+import { expect, test } from 'vitest';
+import type { CuratedFile } from '../src/lib/data/schema.ts';
+import { readCurated } from './curated.ts';
+import { dedupe } from './dedupe.ts';
+import fixture from './fixtures/osm.json' with { type: 'json' };
+import { compareNames } from './identity.ts';
+import { normalize, type OsmElement } from './normalize.ts';
+
+const { records } = normalize(fixture as unknown as OsmElement[], '2026-12-27', () => 'NL');
+const pick = (...ids: string[]) =>
+	records.filter(({ draft }) => ids.includes(draft.refs[0]?.slice('osm:'.length) ?? ''));
+/** The same fixture elements with some tags replaced. */
+const retag = (tags: Record<string, OsmElement['tags']>) =>
+	normalize(
+		(fixture as unknown as OsmElement[])
+			.filter(({ type, id }) => `${type}/${id}` in tags)
+			.map((element) => ({
+				...element,
+				tags: { ...element.tags, ...tags[`${element.type}/${element.id}`] }
+			})),
+		'2026-12-27',
+		() => 'NL'
+	).records;
+const refs = (...ids: string[]) => dedupe(pick(...ids)).sites.map((site) => site.refs);
+
+function curated(changes: Partial<CuratedFile['entries'][number]>, operator = 'Digital Realty') {
+	const entry: CuratedFile['entries'][number] = {
+		key: 'ams6',
+		kind: 'site',
+		name: 'AMS6',
+		country: 'NL',
+		status: 'construction',
+		precision: 'address',
+		position: pick('node/2745067310')[0]?.draft.location.position ?? [0, 0],
+		positionSource: 'https://example.com/map',
+		source: 'https://example.com/ams6',
+		accessed: '2026-11-01',
+		...changes
+	};
+	return readCurated('digital-realty', { operator, entries: [entry] }, new Map());
+}
+
+test('a point inside a bare building becomes one site with the outline and the name', () => {
+	const { sites, merged, reviews } = dedupe(pick('way/269242742', 'node/2745067310'));
+	expect(sites).toHaveLength(1);
+	expect(sites[0]).toMatchObject({
+		refs: ['osm:way/269242742', 'osm:node/2745067310'],
+		location: { precision: 'building', source: 'https://www.openstreetmap.org/way/269242742' },
+		name: [{ value: 'Digital Realty AMS6' }],
+		operatorQid: 'Q5275969'
+	});
+	expect([merged, reviews]).toEqual([1, []]);
+});
+
+test('an area around one building is that site', () => {
+	expect(refs('relation/9474864', 'way/186515922')).toEqual([
+		['osm:way/186515922', 'osm:relation/9474864']
+	]);
+});
+
+test('a point next to an outline with the same name joins it, the neighbor stays apart', () => {
+	expect(refs('way/1465196735', 'way/1465196736', 'node/11721960464')).toEqual([
+		['osm:way/1465196735'],
+		['osm:way/1465196736', 'osm:node/11721960464']
+	]);
+});
+
+test('tenants of one building go to review and stay apart', () => {
+	const ids = ['way/156520409', 'node/10910879064', 'node/10910879065'];
+	const { sites, reviews } = dedupe(pick(...ids));
+	expect(sites).toHaveLength(3);
+	expect(reviews.map(({ a, b, distanceM }) => [a, b, distanceM])).toEqual([
+		['osm:node/10910879064', 'osm:way/156520409', 0],
+		['osm:node/10910879065', 'osm:way/156520409', 0]
+	]);
+});
+
+test('a different operator is never merged', () => {
+	const { sites, reviews } = dedupe(pick('way/68337029', 'node/12760190386'));
+	expect(sites).toHaveLength(2);
+	expect(reviews[0]?.reason).toContain('different operator');
+});
+
+test.each([
+	['Campus MIL01 - DC10', 'Campus MIL01 - DC05', 'different'],
+	['Teraco JB1 East', 'Teraco JB1 West', 'similar'],
+	['Equinix AM3', 'AM3', 'same'],
+	['QTS San Antonio 1', 'QTS San Antonio 2', 'different']
+])('%s and %s are %s', (a, b, expected) => {
+	const labels = (name: string) => ({ labels: [name], operatorKeys: ['teraco', 'equinix', 'qts'] });
+	expect(compareNames(labels(a), labels(b))).toBe(expected);
+});
+
+test('a shared campus code as reference does not make two buildings one', () => {
+	const site = (name: string) => ({ labels: [name, 'MIL01'], operatorKeys: [] });
+	expect(compareNames(site('Campus MIL01 - DC10'), site('Campus MIL01 - DC05'))).toBe('different');
+});
+
+test.each([
+	['status', { landuse: 'construction' }],
+	['name', { name: 'Google Stage 4' }]
+])('an area with another %s than its one building stays visible', (field, tags) => {
+	const name = field === 'name' ? 'Google LNR1' : 'Google Lenoir Data Center';
+	const { sites, reviews } = dedupe(retag({ 'relation/9474864': tags, 'way/186515922': { name } }));
+	expect(sites).toHaveLength(2);
+	expect(reviews).toMatchObject([{ reason: `inside the area, different ${field}` }]);
+});
+
+test('the same outline mapped twice is one site', () => {
+	const [way] = (fixture as unknown as OsmElement[]).filter(({ id }) => id === 68167898);
+	const twice = normalize([way, { ...way, id: 1 }] as OsmElement[], '2026-12-27', () => 'NL');
+	expect(dedupe(twice.records)).toMatchObject({ sites: [{}], merged: 1, reviews: [] });
+});
+
+test('a building part without a name belongs to the building around it', () => {
+	const [way] = (fixture as unknown as OsmElement[]).filter(({ id }) => id === 269242742);
+	const [lon, lat] = pick('way/269242742')[0]?.draft.location.position ?? [0, 0];
+	const part = (id: number): OsmElement => ({
+		type: 'way',
+		id,
+		geometry: (way?.geometry ?? []).map((point) => ({
+			lon: lon + (point.lon - lon) / (id + 1),
+			lat: lat + (point.lat - lat) / (id + 1)
+		})),
+		tags: { 'building:part': 'yes', telecom: 'data_center' }
+	});
+	const { records } = normalize([way as OsmElement, part(1), part(2)], '2026-12-27', () => 'NL');
+	const { sites } = dedupe(records);
+	expect(sites).toHaveLength(1);
+	expect(sites[0]?.location.precision).toBe('building');
+});
+
+test('a tenant does not take over the operator of the campus', () => {
+	const { sites } = dedupe(
+		retag({
+			'way/1333289545': {},
+			'way/1454573842': { name: 'CNRS' },
+			'way/1454573843': { name: 'Meta Rosemount 2' }
+		})
+	);
+	expect(sites.map(({ operator }) => operator[0]?.value)).toEqual([undefined, 'Meta']);
+});
+
+test('a campus is its buildings, which take over the operator it names', () => {
+	const { sites, campuses } = dedupe(pick('way/1333289545', 'way/1454573842', 'way/1454573843'));
+	expect(campuses).toEqual(['osm:way/1333289545']);
+	expect(sites.map((site) => site.refs)).toEqual([['osm:way/1454573842'], ['osm:way/1454573843']]);
+	expect(sites[0]?.name).toEqual([]);
+	expect(sites[0]?.operator).toMatchObject([
+		{ value: 'Meta', source: 'https://www.openstreetmap.org/way/1333289545' }
+	]);
+});
+
+test('the operator is displayed first, every other claim stays', () => {
+	const [site] = dedupe([
+		...pick('way/269242742', 'node/2745067310'),
+		...curated({ website: 'https://example.com/ams6', capacityMw: 12 })
+	]).sites;
+	expect(site?.status.map(({ value }) => value)).toEqual(['construction', 'operating']);
+	expect(site?.name.map(({ value }) => value)).toEqual(['AMS6', 'Digital Realty AMS6']);
+	expect(site?.operator).toMatchObject([
+		{ value: 'Digital Realty', source: 'https://example.com/ams6' }
+	]);
+	expect(site?.capacityMw).toMatchObject([{ value: 12 }]);
+	expect(site?.location.precision).toBe('building');
+	expect(site?.checked).toBe('2026-12-27');
+});
+
+test('a cloud region never merges with a site', () => {
+	const region = curated({ kind: 'region', precision: 'city' });
+	const { sites, reviews } = dedupe([...pick('node/2745067310'), ...region]);
+	expect([sites.length, reviews.length]).toEqual([2, 0]);
+});

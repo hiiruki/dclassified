@@ -1,0 +1,48 @@
+name: Correct a site
+description: Something on the page of a data center is wrong, or a site is missing.
+title: "Correction: "
+labels: [correction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Is the site from OpenStreetMap?** Then change it there: it is faster, and every other map gets it too. The page of the site links to the editor. The change arrives here with the next weekly refresh.
+
+        **What is accepted:** facts that anyone can check in a public source. No private knowledge, nothing from work or customers, no leaks.
+
+        **This report is public.** Do not write personal data into it, such as names, phone numbers or email addresses. Write nothing about security: no guards, access, cameras or internal layout.
+  - type: input
+    id: site
+    attributes:
+      label: Site
+      description: Address of its page here. For a missing site, its name and street address.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      options:
+        - Wrong fact
+        - Wrong place
+        - Closed or never built
+        - Missing site
+        - Same site twice
+        - Remove this record
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What does it say, and what should it say? For the same site twice, add the address of the other page. For a removal, say why.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Public source
+      description: A changed or new fact needs a link to a page that shows it, best from the operator or a public authority. A removal does not. For a site that is gone, add a link if there is one.
+      placeholder: https://
+    validations:
+      required: false

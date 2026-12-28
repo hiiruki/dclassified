@@ -1,0 +1,79 @@
+{
+	"operator": "Aruba s.p.a.",
+	"entries": [
+		{
+			"key": "cz2",
+			"kind": "site",
+			"name": "Aruba CZ2",
+			"address": "54, 384 03 Ktiš",
+			"city": "Ktiš",
+			"country": "CZ",
+			"status": "operating",
+			"website": "https://www.datacenter.it/repubblica-ceca-ktis-dc-cz2/",
+			"precision": "city",
+			"position": [14.1327, 48.9171],
+			"positionSource": "https://www.wikidata.org/wiki/Q1790800",
+			"source": "https://www.datacenter.it/repubblica-ceca-ktis-dc-cz2/",
+			"accessed": "2026-12-27"
+		},
+		{
+			"key": "it1",
+			"kind": "site",
+			"name": "Aruba IT1",
+			"address": "Via Piero Gobetti, 96, 52100 Arezzo",
+			"city": "Arezzo",
+			"country": "IT",
+			"status": "operating",
+			"website": "https://www.datacenter.it/italia-arezzo-dc-it1/",
+			"precision": "city",
+			"position": [11.8781, 43.4631],
+			"positionSource": "https://www.wikidata.org/wiki/Q13378",
+			"source": "https://www.datacenter.it/italia-arezzo-dc-it1/",
+			"accessed": "2026-12-27"
+		},
+		{
+			"key": "it2",
+			"kind": "site",
+			"name": "Aruba IT2",
+			"address": "Via Sergio Ramelli, 8, 52100 Arezzo",
+			"city": "Arezzo",
+			"country": "IT",
+			"status": "operating",
+			"website": "https://www.datacenter.it/italia-arezzo-dc-it2/",
+			"precision": "city",
+			"position": [11.8781, 43.4631],
+			"positionSource": "https://www.wikidata.org/wiki/Q13378",
+			"source": "https://www.datacenter.it/italia-arezzo-dc-it2/",
+			"accessed": "2026-12-27"
+		},
+		{
+			"key": "it3",
+			"kind": "site",
+			"name": "Aruba IT3",
+			"address": "Via San Clemente, 53, 24036 Ponte San Pietro",
+			"city": "Ponte San Pietro",
+			"country": "IT",
+			"status": "operating",
+			"website": "https://www.datacenter.it/italia-bergamo-dc-it3/",
+			"precision": "city",
+			"position": [9.5881, 45.6978],
+			"positionSource": "https://www.wikidata.org/wiki/Q101426",
+			"source": "https://www.datacenter.it/italia-bergamo-dc-it3/",
+			"accessed": "2026-12-27"
+		},
+		{
+			"key": "it4",
+			"kind": "site",
+			"name": "Aruba IT4",
+			"city": "Roma",
+			"country": "IT",
+			"status": "operating",
+			"website": "https://www.datacenter.it/italia-roma-dc-it4/",
+			"precision": "address",
+			"position": [12.6313611, 41.9305],
+			"positionSource": "https://www.datacenter.it/italia-roma-dc-it4/",
+			"source": "https://www.datacenter.it/italia-roma-dc-it4/",
+			"accessed": "2026-12-27"
+		}
+	]
+}

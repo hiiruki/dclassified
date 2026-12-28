@@ -1,5 +1,7 @@
 export default {
 	extends: ['@commitlint/config-conventional'],
+	// Locally "fixup!" and "Revert" commits are fine. In CI the title is what lands on main.
+	defaultIgnores: !process.env.CI,
 	rules: {
 		'type-enum': [
 			2,

@@ -8,15 +8,20 @@
 			"!.impeccable",
 			"!static",
 			"!data/ids.json",
+			"!data/review.json",
 			"!pipeline/fixtures",
 			"!pnpm-lock.yaml",
 			"!skills-lock.json",
-			"!CHANGELOG.md",
+			"!**/*.md",
 			"!.release-please-manifest.json"
 		]
 	},
 	"formatter": { "indentStyle": "tab", "lineWidth": 100 },
 	"javascript": { "formatter": { "quoteStyle": "single", "trailingCommas": "none" } },
-	"html": { "experimentalFullSupportEnabled": true, "formatter": { "enabled": true } },
+	"css": { "formatter": { "quoteStyle": "single" } },
+	"html": {
+		"experimentalFullSupportEnabled": true,
+		"formatter": { "enabled": true, "indentScriptAndStyle": true }
+	},
 	"linter": { "enabled": true }
 }

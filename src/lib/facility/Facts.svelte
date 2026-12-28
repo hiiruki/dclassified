@@ -1,0 +1,117 @@
+<script lang="ts">
+	import External from '#lib/record/External.svelte';
+	import { type Row, sourceLabel } from '#lib/record/facts.ts';
+
+	let { rows }: { rows: Row[] } = $props();
+</script>
+
+<dl>
+	{#each rows as row (row.label)}
+		<div>
+			<dt class="label">{row.label}</dt>
+			{#if 'missing' in row}
+				<dd class="label">No public record</dd>
+			{:else}
+				{#each [row, ...row.others] as claim, position (claim)}
+					<dd class="claim">
+						<bdi class="value">
+							{#if claim.href}
+								<External href={claim.href}>{claim.text}</External>
+							{:else}
+								{claim.text}
+							{/if}
+						</bdi>
+						<span class="sources">
+							{#if position}
+								<span class="other">Other claim</span>
+							{/if}
+							{#each claim.sources as source (source)}
+								<External href={source} about="{row.label}, source">{sourceLabel(source)}</External>
+							{/each}
+						</span>
+					</dd>
+				{/each}
+			{/if}
+		</div>
+	{/each}
+</dl>
+
+<style>
+	dl > div {
+		display: grid;
+		column-gap: 1rem;
+		padding-block: 0.625rem;
+		border-top: 1px solid color-mix(in srgb, var(--line) 50%, transparent);
+	}
+
+	dt,
+	dd.label,
+	.other {
+		color: var(--muted);
+	}
+
+	/* The source stands beside the value, or below it when both do not fit. */
+	.claim {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 1rem;
+	}
+
+	/* Names in any script start at the same edge. */
+	.value {
+		min-width: 0;
+		text-align: left;
+	}
+
+	.claim + .claim {
+		margin-top: 0.25rem;
+	}
+
+	.sources {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 1rem;
+		font-size: 0.75rem;
+		line-height: 1.5rem;
+	}
+
+	@media (pointer: coarse) {
+		.sources :global(a) {
+			line-height: 2.75rem;
+		}
+
+		.value :global(a) {
+			display: inline-block;
+			padding-block: 0.75rem;
+		}
+	}
+
+	@media (min-width: 40em) {
+		dl > div {
+			grid-template-columns: 7.5rem minmax(0, 1fr);
+			align-items: baseline;
+		}
+
+		dd {
+			grid-column: 2;
+		}
+
+		.claim {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 13rem;
+		}
+	}
+
+	/* On paper a source is its address. */
+	@media print {
+		dl > div {
+			break-inside: avoid;
+		}
+
+		.sources :global(a::after) {
+			content: ' (' attr(href) ')';
+		}
+	}
+</style>

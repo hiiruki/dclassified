@@ -1,0 +1,3 @@
+[
+{"id":1916,"slug":"telecom-hub-1916","kind":"site","name":[{"value":"Telecom HUB","source":"https://www.openstreetmap.org/way/136839517","accessed":"2026-12-27"}],"operator":[],"operatorQid":null,"address":[],"city":[],"country":"TV","status":[{"value":"operating","source":"https://www.openstreetmap.org/way/136839517","accessed":"2026-12-27"}],"capacityMw":[],"website":[],"location":{"position":[179.193425,-8.525601],"precision":"building","source":"https://www.openstreetmap.org/way/136839517","accessed":"2026-12-27"},"footprint":[[[179.19342,-8.52571],[179.193329,-8.525653],[179.193431,-8.525491],[179.193522,-8.525548],[179.19342,-8.52571]]],"refs":["osm:way/136839517"],"checked":"2026-12-27","removed":null}
+]

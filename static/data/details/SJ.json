@@ -1,0 +1,3 @@
+[
+{"id":804,"slug":"r74n-vault-804","kind":"site","name":[{"value":"R74n Vault","source":"https://www.openstreetmap.org/node/9108561392","accessed":"2026-12-27"}],"operator":[],"operatorQid":null,"address":[],"city":[],"country":"SJ","status":[{"value":"operating","source":"https://www.openstreetmap.org/node/9108561392","accessed":"2026-12-27"}],"capacityMw":[],"website":[],"location":{"position":[23.475382,77.475486],"precision":"address","source":"https://www.openstreetmap.org/node/9108561392","accessed":"2026-12-27"},"footprint":null,"refs":["osm:node/9108561392"],"checked":"2026-12-27","removed":null}
+]

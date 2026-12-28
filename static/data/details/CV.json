@@ -1,0 +1,3 @@
+[
+{"id":663,"slug":"data-center-do-estado-663","kind":"site","name":[{"value":"Data Center do Estado","source":"https://www.openstreetmap.org/node/7201149878","accessed":"2026-12-27"}],"operator":[],"operatorQid":null,"address":[],"city":[],"country":"CV","status":[{"value":"operating","source":"https://www.openstreetmap.org/node/7201149878","accessed":"2026-12-27"}],"capacityMw":[],"website":[],"location":{"position":[-23.495967,14.926322],"precision":"address","source":"https://www.openstreetmap.org/node/7201149878","accessed":"2026-12-27"},"footprint":null,"refs":["osm:node/7201149878"],"checked":"2026-12-27","removed":null}
+]

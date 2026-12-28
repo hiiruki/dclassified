@@ -1,0 +1,3 @@
+[
+{"id":3529,"slug":"laodc-3529","kind":"site","name":[{"value":"LaoDC","source":"https://www.openstreetmap.org/way/886450897","accessed":"2026-12-27"}],"operator":[],"operatorQid":null,"address":[],"city":[],"country":"LA","status":[{"value":"operating","source":"https://www.openstreetmap.org/way/886450897","accessed":"2026-12-27"}],"capacityMw":[],"website":[{"value":"https://laodc.com/","source":"https://www.openstreetmap.org/way/886450897","accessed":"2026-12-27"}],"location":{"position":[102.631186,17.924186],"precision":"address","source":"https://www.openstreetmap.org/way/886450897","accessed":"2026-12-27"},"footprint":null,"refs":["osm:way/886450897"],"checked":"2026-12-27","removed":null}
+]

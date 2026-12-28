@@ -1,0 +1,3 @@
+[
+{"id":1156,"slug":"dhiraagu-data-centre-1156","kind":"site","name":[{"value":"Dhiraagu Data Centre","source":"https://www.openstreetmap.org/node/13296692502","accessed":"2026-12-27"}],"operator":[{"value":"Dhiraagu","source":"https://www.openstreetmap.org/node/13296692502","accessed":"2026-12-27"}],"operatorQid":null,"address":[],"city":[],"country":"MV","status":[{"value":"operating","source":"https://www.openstreetmap.org/node/13296692502","accessed":"2026-12-27"}],"capacityMw":[],"website":[],"location":{"position":[73.272506,5.663411],"precision":"address","source":"https://www.openstreetmap.org/node/13296692502","accessed":"2026-12-27"},"footprint":null,"refs":["osm:node/13296692502"],"checked":"2026-12-27","removed":null}
+]

@@ -1,0 +1,281 @@
+# Data
+
+How `static/data/` is made. The code is in `pipeline/`, the schemas in `src/lib/data/schema.ts`.
+
+## Sources and terms
+
+| Source | Used for | Terms |
+|---|---|---|
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) through Overpass | Position, outline, name, operator, address, status, website | ODbL 1.0 |
+| [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) | Label and official website of an operator | CC0 |
+| `data/curated/*.json` | Facts operators publish themselves, each with a source link and a date | Facts, see the link on each |
+| [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 5.1.2, 10m map units | Country of a position | Public domain |
+
+**The files in `static/data/` and `data/ids.json` are a database derived from OpenStreetMap and are
+available under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). Attribution: © OpenStreetMap
+contributors.** The code is under its own license.
+
+OpenStreetMap elements read: `telecom=data_center`, `building=data_center`,
+`industrial=data_centre`, `construction:telecom=data_center`, `proposed:telecom=data_center`.
+
+## Running it
+
+```sh
+node pipeline/run.ts            # reads the live sources, refreshes pipeline/.cache/
+node pipeline/run.ts --offline  # never touches the network, same result from the cache
+SUMMARY_PATH=summary.md node pipeline/run.ts  # also writes the Markdown summary to a file
+```
+
+Requests go out one at a time with an identifying User-Agent. A busy or failing server is retried
+with doubling waits, six times at most, or later when it sends `Retry-After`. A refusal, or a server
+that asks for more than 15 minutes, ends the run with an error. A partial Overpass answer stops the run.
+Natural Earth is downloaded once: the file is 13 MB, so it stays in the cache and out of the repository.
+
+The run stops and writes nothing to `data/` or `static/data/` when:
+
+- the number of active sites falls by more than 5% against `static/data/meta.json`
+- a value does not fit the schema
+- a site has no country
+- the site index passes 400 KB gzipped
+- `data/withheld.json` is missing, because withheld records would come back
+- `data/ids.json` is missing while `static/data/details/` has files, because every URL would change
+
+Files are written elsewhere first and then moved into place, the ID map last. A run that was
+interrupted can be repeated. Only the very first run needs `static/data/details/` deleted for that.
+
+OpenStreetMap facts carry the date of the map data Overpass reports, Wikidata facts the day they
+were read. When a run finds nothing new but dates, the files
+stay as they are. When anything did change, every record gets the new date, so the raw diff is
+large; read the summary instead.
+
+The refresh runs weekly on a runner without a cache and opens a pull request with the summary. A run
+with everything to download took 18 seconds and 515 MB of memory.
+
+**Curated entries are not checked again by the refresh.** They keep the date a person read the
+operator's page. The summary counts those older than 180 days. To renew one, read its `source`
+again, correct the entry and set `accessed`.
+
+## What a record says
+
+Every value is a claim with a source link and the day it was read. An empty list means no source
+says anything. Nothing is filled in by guessing.
+
+**Status.** `proposed`, `proposed:*` and `planned:*` tags give `planned`. `construction`,
+`construction:*`, `building=construction` and `landuse=construction` give `construction`. When an
+element has both, `planned` wins. A `start_date` or `opening_date` still to come gives `construction`
+for a mapped building and `planned` for anything else. A year or month counts as to come only when
+all of it is. Everything else is `operating`. Free text is never read for the status. Elements tagged `abandoned=yes`,
+`disused=yes`, `demolished=yes` and the like, or with an `end_date` in the past, are left out and
+listed in the summary.
+
+**Precision.**
+
+| Value | Meaning |
+|---|---|
+| `building` | The element is an outline tagged `building=*`. The outline is the footprint |
+| `address` | Any other mapped point or area. No footprint |
+| `city` | A curated entry whose operator names no more than the city, or an element whose mapper wrote that the location is a guess. No footprint |
+| `country` | A curated entry whose operator names no more than the country |
+
+The second kind of `city` is read from `name`, `note`, `fixme` and `description`: "approximate
+location", "location unknown", or a `fixme` asking for the exact location. The mapped position
+stays. A note that only the outline or the boundary is approximate changes nothing: the building is
+the right one, and its outline is still the best public record of it. The same goes for a note that
+only the room or floor is unknown.
+
+The position of an outline is a point inside it: the center, or the middle of the widest part next
+to it when the center falls outside.
+
+**Name.** From `name`. When that is not in Latin script, `name:en` or `int_name` is displayed and
+the local name is kept as a second claim.
+
+**Capacity.** Only from curated files. The power tags in use on data centers (`it_power`,
+`input:electricity`, `data_center:power`) are not defined on the OpenStreetMap wiki.
+
+**Country.** From the position. A point off the coast takes the nearest country within 20 km. An
+`addr:country` tag wins within 2 km of the border of the country it names, because the drawn borders
+are not exact. Territories with an ISO code of their own keep it (`HK`, `GP`, `RE`, `SJ`). Kosovo is
+`XK`. Areas ISO has no code for take the code of the country ISO places them in: Northern Cyprus is
+`CY`, Somaliland is `SO`. Curated entries name their country themselves.
+
+**Operator from the campus.** A building that names no operator takes the one named on the mapped
+campus around it. The claim links to the campus. A building with a name takes it only when every
+word of the name is a number, a general word such as "building", or known from the campus. A tenant
+such as "CNRS" on a Data4 campus stays without an operator.
+
+**Wikidata item.** Used only when it is the one most elements give for that operator name. When an
+element gives the item and no operator name, the label of the item is displayed and the claim links
+to the element, which is what ties the company to the site. A website is taken only when the item
+has exactly one, or exactly one marked as preferred.
+
+**Operators in the totals and on the map.** One company is counted once and shown in its most common
+spelling. Spellings that differ in case, accents or legal form are one company. Names that also
+differ in words such as "data center" need the same Wikidata item or the same main country, because
+"Switch" and "Switch Datacenters" are two companies. Records keep the spelling of the source.
+
+## Which claim is displayed
+
+The first in the list:
+
+1. what the operator publishes (curated files)
+2. OpenStreetMap
+3. Wikidata
+
+Within one source the most recent comes first. At the same date, the element that gives the position
+comes first. Different values are all kept. A website from Wikidata is the operator's own site, not
+a page about the data center.
+
+## One site, several records
+
+The same site is often mapped more than once. Records are compared by where they are, by operator
+and by what is left of the name without the operator and words such as "data center". A shared code
+such as `AM3` makes two names the same. When each has a code the other lacks, they are different, also when
+they share one: `MIL01 DC05` and `MIL01 DC10`. Otherwise 80% of
+the words must match for "same" and 50% for "similar".
+
+| Situation | Result |
+|---|---|
+| Point or smaller outline inside a building, or the same outline twice | Merged, unless operators or names disagree or do not decide |
+| Point within 100 m of exactly one record with the same name, operators not in conflict | Merged |
+| Area with exactly one site inside | Merged, unless operators, names or status differ or nothing connects the two |
+| Area with several sites inside | A campus. The sites stay, the area is not published as a site |
+| Two outlines side by side | Never merged. Separate buildings are separate sites |
+| Cloud region | Never merged |
+
+Pairs that might be one site stay apart and go to `data/review.json`:
+
+- operators or names that conflict or do not decide, one inside the other
+- the same name within 100 m, with different operators or several candidates
+- the same operator within 100 m with a similar name, or within 50 m when a name says nothing
+- a listed site that finds no single match, see below
+
+### Sites from an operator's own list
+
+Curated sites are compared after the mapped records have settled among themselves, because a point
+from a street address is too coarse to say what an outline contains. The first rule that gives
+exactly one mapped site merges the two. The distance is to the listed address, or to the center of
+the city when the operator names only that.
+
+| Rule | Same operator and | Address | City |
+|---|---|---|---|
+| Code | the same codes: `SG3`, `LON-1` = `LON1`, `AMS01` = `AMS1`, `FRA7` = `FRA VII` | 2 km | 50 km |
+| Name | the same name, or city and number: `SAT3` = `San Antonio III` | 2 km | 50 km |
+| Street | the same street and house number, with abbreviations written out | 500 m | 50 km |
+| Place | inside its building or area, or next to its only site there | 100 m | never |
+| Only one | one site listed and one mapped in the city, same status, names say no more than the city | never | 10 km |
+
+- Where a mapped site names no operator, an address inside it is enough when it has no name either.
+  Otherwise the codes must agree, within 500 m.
+- Names that contradict each other never merge: other codes, `San Antonio III` and `IV`, `JB1 East`
+  and `JB1 West`. `SYD10` and `Erskine Park 1` are two ways of counting and may merge by street.
+- One listed site gets one mapped site and the other way round. The exception is a building mapped
+  as `NVA1/NVA2/NVA3`: it stands for all three, its own name is displayed, and the
+  capacity of a single one is left out.
+- When several buildings with the same name stand within 500 m, the largest takes the listed site.
+- A listed campus is not published when its buildings are mapped, like a mapped campus: its code is
+  part of theirs (`MAD1` and `MAD1-DC02`), it has the name of the mapped grounds, or it is the only
+  site listed in a city where all the operator has mapped stands within 2 km.
+- The mapped record gives position, precision and outline. The operator's name and address are
+  displayed first.
+
+The operator is compared by name without legal form and general words, by its short form in
+OpenStreetMap (`QTS`), and by Wikidata item. Digital Realty also answers to Interxion, Teraco,
+Ascenty and MCデジタル・リアルティ, because its own list has their sites.
+
+These go to `data/review.json` instead:
+
+- several mapped sites fit, or several listed sites fit one mapped site
+- the address is inside a building of another operator, or of the same one under another code
+- the street address is that of a site with another code
+- the same code within 2 km under another operator, which is often a site that was sold
+- a site of the same operator within 500 m, or a mapped site without any name within 100 m
+- a site listed by city, without a match, with a mapped site of that operator within 25 km
+
+## IDs and slugs
+
+`data/ids.json` holds every ID and slug ever given. They are public URLs, so entries are never
+deleted, renumbered or renamed, also when the site gets a new name.
+
+- A site is recognized by any source reference it shares with an entry.
+- A new site gets the highest ID plus one. The slug is its name or operator plus the ID.
+- A site that left every source gets a `removed` date. It leaves the map and the counts. Its last
+  record stays in `static/data/details/`, and it gets the same ID back if it returns.
+- When two sites turn out to be one, the lowest ID in use stays. The other gets a `removed` date and
+  `mergedInto` with the ID that stayed. If they are separated again, it gets its ID back.
+- A site that turns out to be a campus of published sites gets a `removed` date too.
+
+## Withheld records
+
+`data/withheld.json` lists records left out on request:
+
+```json
+[{ "ref": "osm:way/123", "reason": "Asked for by the owner", "date": "2027-01-02" }]
+```
+
+`ref` is a source reference of the site, as in `data/ids.json`. The file is public, so the reason
+must not name the site or a person.
+
+Then run `pnpm data` and commit its files in the same pull request. The entry alone changes nothing,
+and the build fails while a withheld record is still in `static/data/`.
+
+- The whole site is left out, whatever sources it has. The withheld element is still compared with
+  the others, because that is how its other sources are found. References found this way are added
+  to the entry in `data/ids.json`, so the site stays out when one source disappears.
+- The record leaves `static/data/` and `data/review.json`, also when the site had been removed before.
+  The summary gives the references only.
+- When another record may be the same site, but not surely, it stays published. The summary names it,
+  so that a person can decide to list it too.
+- The ID stays in `data/ids.json` with a `removed` date, and the page says that the record is
+  withheld.
+- A withheld campus gives its operator to no building. The buildings on it are sites of their own:
+  list each one that should go.
+- Taking the entry out brings the site back under its old ID and slug, as long as a source has it.
+
+What this cannot do:
+
+- **The slug is a permanent public address and usually contains the name.** It stays in
+  `data/ids.json` and in the address of the page.
+- A curated entry stays in `data/curated/` until someone deletes it there. Keep its reference in
+  `data/withheld.json` all the same.
+- Git keeps earlier versions of every file, and OpenStreetMap keeps its own record.
+- Cloudflare Pages keeps earlier deployments, previews too, each under its own address. Delete those
+  that still show the record with `wrangler pages deployment delete <id>`.
+- Someone can map the site anew. If nothing ties the new element to the old one, it is published
+  until it is listed too. The summary says when a withheld element has left its source.
+
+## Files
+
+| File | Content |
+|---|---|
+| `static/data/index.json` | What the map, the filter and the list need, active sites only, and the retired IDs for old links |
+| `static/data/search.json` | What else a site can be found by: address, other names and operators |
+| `static/data/meta.json` | Totals |
+| `static/data/details/<country>.json` | Full records, removed sites included |
+| `data/ids.json` | IDs, slugs and source references |
+| `data/review.json` | Uncertain pairs, for a person to look at |
+| `data/withheld.json` | References left out on request |
+
+## Known gaps
+
+- Fewer than half of the sites name their city. The others are not found by it, neither in search nor in
+  the list. The city is not derived from the position, because that would be a guess.
+- OpenStreetMap is uneven. A country with few sites here may just have few mappers. Wrongly tagged
+  elements come through as they are.
+- About one record in five has no name and about one in three no operator.
+- City and country records can repeat sites that are also mapped. They count in the totals.
+- Redrawing a point as a building gives it a new reference in OpenStreetMap. The site then gets a new
+  ID and the old one is marked removed. The same happens to an area once several buildings are mapped
+  inside it.
+- There is no way yet to record the answer to a pair in `data/review.json`.
+- Untagged sites within about 2 km of a land border can get the neighbor's code.
+- Natural Earth draws borders as they are controlled. Crimea resolves to `RU` (no site there now) and
+  part of Western Sahara to `MA`.
+- A mapped campus under construction or planned is not shown when several sites inside it are, even
+  if those are all operating.
+- An area and the building inside it are two records while their status differs. The pair is in
+  `data/review.json`.
+- Some operators list sites by city only while their mapped buildings carry no name or code. Both are
+  shown: Scala in São Paulo, CtrlS in Mumbai, EdgeConneX in Dublin, Google in Northern Virginia.
+- Tenants listed at a carrier hotel, such as Cologix in the Dallas Infomart, are sites beside the
+  building.
+- Whether a location is a guess is only known when the mapper wrote so in words the pipeline knows.

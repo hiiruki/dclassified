@@ -1,3 +1,4 @@
+import type { Facility } from '#lib/data/schema.ts';
 import type { Site } from '#lib/data/sites.ts';
 
 /**
@@ -10,15 +11,38 @@ import type { Site } from '#lib/data/sites.ts';
  */
 export type MapStatus = 'starting' | 'live' | 'no-tiles' | 'no-sites' | 'no-webgl' | 'lost';
 
+/** Where the camera is, in the terms of a shared link: with panels open, the place they leave free. */
+export interface MapView {
+	lat: number;
+	lon: number;
+	zoom: number;
+	/** Degrees from looking straight down */
+	pitch: number;
+	/** Compass direction the camera looks at, 0 to 360 */
+	heading: number;
+	/** Sites on this side of the globe and on the screen, of those shown. Null until they loaded. */
+	inView: number | null;
+}
+
 export interface SiteMapOptions {
 	container: HTMLElement;
 	/** TileJSON URL */
 	tilesUrl: string;
 	/** Directory of the glyph PBFs, coastline and other map assets, ending in `/`. */
 	assetsUrl: string;
+	/** The sites to begin with. `show` changes them. */
 	sites: Promise<Site[]>;
 	reducedMotion: boolean;
 	onStatus(status: MapStatus): void;
+	/**
+	 * A marker was chosen by click, tap or Enter. More than one site when a source publishes them
+	 * at the same city or country point; the map then goes there by itself.
+	 */
+	onChoose(sites: Site[]): void;
+	/** The orbit started or stopped, by command or because the visitor took over the camera. */
+	onOrbit(orbiting: boolean): void;
+	/** The view changed. At most 10 times a second, for text written straight to the page. */
+	onView(view: MapView): void;
 }
 
 /** The only handle components get. The MapLibre object never leaves `src/lib/map/`. */
@@ -27,5 +51,29 @@ export interface SiteMap {
 	zoomOut(): void;
 	/** Back to the whole globe. */
 	world(): void;
+	/** Draws these sites and no others. A selected site keeps its mark even when it is not among them. */
+	show(sites: Site[]): void;
+	/**
+	 * Goes where all of these sites are in view, as close as their locations are known. From 100 sites
+	 * on it leaves out up to 1% that lie far away, if that brings the others clearly closer.
+	 */
+	frame(sites: Site[]): void;
+	/** Writes the camera to the address right now, also in the middle of an orbit. */
+	saveLink(): void;
+	/**
+	 * Marks one site, in place of the one before. A `building` or `address` is locked: the camera
+	 * flies there, the reticle closes and the orbit starts. A `city` or `country` is only marked and
+	 * the camera stays as far out as the location is vague.
+	 * With `stay` the camera does not move, because a link already restored it.
+	 */
+	select(site: Site, options?: { stay?: boolean }): void;
+	/** Highlights the building of the selected site, once its record has arrived. */
+	outline(footprint: Facility['footprint']): void;
+	/** Pixels of the container that panels cover. The selected site is centered in what stays free. */
+	inset(area: { top: number; right: number; bottom: number; left: number }): void;
+	/** Removes every mark of the selection. The camera stays where it is. */
+	release(): void;
+	/** Starts or stops the orbit around a locked site. Starting returns to the site first. */
+	orbit(on: boolean): void;
 	destroy(): void;
 }

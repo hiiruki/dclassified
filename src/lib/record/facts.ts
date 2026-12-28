@@ -1,0 +1,161 @@
+import { countryName, STATUS_LABEL } from '#lib/data/labels.ts';
+import { type Facility, PRECISIONS, type Precision, type Status } from '#lib/data/schema.ts';
+import type { Site } from '#lib/data/sites.ts';
+import { count } from '#lib/hud/count.ts';
+
+const PRECISION_TEXT: Record<Precision, string> = {
+	building: 'Exact building',
+	address: 'Exact site, no building outline',
+	city: 'City only, exact position unknown',
+	country: 'Country only, city unknown'
+};
+
+/** Null for a place that is known exactly. */
+export function vagueness(precision: Precision): string | null {
+	if (precision === 'city') return 'City-level location. Exact building not published.';
+	if (precision === 'country') return 'Country-level location. City not published.';
+	return null;
+}
+
+/** How a list of sites at one point is introduced. The vaguest of them decides. */
+export function sharedPoint(sites: Site[]): { heading: string; vague: boolean } {
+	const has = (level: Precision) => sites.some(({ precision }) => precision === level);
+	const level = PRECISIONS.findLast(has) ?? 'country';
+	const where = {
+		building: 'in one building',
+		address: 'at one address',
+		city: 'at one city point',
+		country: 'at one country point'
+	}[level];
+	const country = sites[0] ? `, ${countryName(sites[0].country)}` : '';
+	return {
+		heading: `${sites.length} sites ${where}${country}`,
+		vague: vagueness(level) !== null
+	};
+}
+
+/** A vague location has a point on the map too, but it is not the site's. */
+export function pointLabel(precision: Precision, source?: string) {
+	if (!vagueness(precision)) return 'Coordinates';
+	// OpenStreetMap maps sites, not areas: a vague point from there is where a mapper guessed.
+	return source && sourceLabel(source) === 'OpenStreetMap' ? 'Rough point' : 'Area center';
+}
+
+/** Decimals shown: about 1 m for a known place, 1 km for a city, 10 km for a country. */
+const DECIMALS: Record<Precision, number> = { building: 5, address: 5, city: 2, country: 1 };
+
+export function coordinates([lon, lat]: Site['position'], precision: Precision) {
+	const round = (value: number) => Number(value.toFixed(DECIMALS[precision]));
+	const [y, x] = [round(lat), round(lon)];
+	return {
+		// Breaks between the two numbers only.
+		text: `${Math.abs(y)}°\u00a0${y < 0 ? 'S' : 'N'}, ${Math.abs(x)}°\u00a0${x < 0 ? 'W' : 'E'}`,
+		/** Latitude first, as map searches expect it. */
+		decimal: `${y}, ${x}`
+	};
+}
+
+/** A web address without the parts that every address has. */
+export const shortUrl = (url: string): string =>
+	url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+
+export function sourceLabel(url: string): string {
+	const host = new URL(url).hostname.replace(/^www\./, '');
+	if (host === 'openstreetmap.org') return 'OpenStreetMap';
+	if (host === 'wikidata.org') return 'Wikidata';
+	return host;
+}
+
+const OSM = 'https://www.openstreetmap.org/';
+
+/** The mapped element, else the exact position. Null when neither is known. */
+export function osmLink({ location, refs }: Pick<Facility, 'location' | 'refs'>): string | null {
+	const elements = refs
+		.filter((ref) => ref.startsWith('osm:'))
+		.map((ref) => OSM + ref.slice('osm:'.length));
+	// Of several elements, the one the position comes from. The position can also come from an
+	// element that is not the site, such as an address point.
+	const element = elements.find((url) => url === location.source) ?? elements[0];
+	if (element) return element;
+	if (vagueness(location.precision)) return null;
+	const [lon, lat] = location.position;
+	return `${OSM}?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}`;
+}
+
+interface Claim {
+	text: string;
+	/** Only a website is a link itself. */
+	href?: string;
+	sources: string[];
+}
+export interface Fact extends Claim {
+	label: string;
+	/** What other sources say instead. */
+	others: Claim[];
+}
+/** `loading`: only the record knows. `none`: no source publishes it. */
+export type Row = Fact | { label: string; missing: 'loading' | 'none' };
+
+/** Every row in reading order. Without the record, those the site index can fill. */
+export function facts(site: Site, record: Facility | null): Row[] {
+	function row<T>(
+		label: string,
+		claims: { value: T; source: string }[] | undefined,
+		show: (value: T, source?: string) => Omit<Claim, 'sources'>,
+		known?: T | null
+	): Row {
+		if (!claims) {
+			if (known === undefined) return { label, missing: 'loading' };
+			return known === null
+				? { label, missing: 'none' }
+				: { label, ...show(known), sources: [], others: [] };
+		}
+		// Claims that read the same are one claim with several sources.
+		const byText = new Map<string, Claim>();
+		for (const { value, source } of claims) {
+			const claim = { ...show(value, source), sources: [source] };
+			const same = byText.get(claim.text);
+			if (!same) byText.set(claim.text, claim);
+			else if (!same.sources.includes(source)) same.sources.push(source);
+		}
+		const [shown, ...others] = byText.values();
+		return shown ? { label, ...shown, others } : { label, missing: 'none' };
+	}
+	const text = (value: string) => ({ text: value });
+	// A mapper marks what is planned or being built. That a site operates is only the lack of that.
+	const status = (value: Status, source?: string) =>
+		value === 'operating' && source && sourceLabel(source) === 'OpenStreetMap'
+			? text('Operating, as far as mapped')
+			: text(STATUS_LABEL[value]);
+	/** Follows from the position, so it has the same source. */
+	const located = (label: string, value: string, source = record?.location.source): Row => ({
+		label,
+		text: value,
+		sources: source ? [source] : [],
+		others: []
+	});
+	// The page behind the point of an area describes the area. That the site is somewhere in it is
+	// what the source of its city or name says.
+	const placed = vagueness(site.precision)
+		? (record?.city[0]?.source ?? record?.name[0]?.source)
+		: undefined;
+
+	return [
+		row('Name', record?.name, text, site.name),
+		row('Operator', record?.operator, text, site.operator),
+		row('Address', record?.address, text),
+		row('City', record?.city, text),
+		located('Country', countryName(site.country)),
+		row('Status', record?.status, status, site.status),
+		located(
+			pointLabel(site.precision, record?.location.source),
+			coordinates(site.position, site.precision).text
+		),
+		located('Precision', PRECISION_TEXT[site.precision], placed),
+		row('Capacity', record?.capacityMw, (value) => ({ text: `${count(value)} MW` })),
+		row('Website', record?.website, (value) => ({ text: shortUrl(value), href: value })),
+		record
+			? { label: 'Last checked', text: record.checked, sources: [], others: [] }
+			: { label: 'Last checked', missing: 'loading' }
+	];
+}

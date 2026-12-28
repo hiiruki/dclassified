@@ -1,0 +1,116 @@
+name: Data refresh
+
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+# One reader of Overpass at a time, and a run that waits politely is never cut short by a second one.
+concurrency:
+  group: data-refresh
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # The pipeline waits and tries again by itself: up to 40 minutes for one source.
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - name: Read the sources
+        env:
+          SUMMARY_PATH: ${{ runner.temp }}/summary.md
+        run: pnpm data
+      # Also after a failure: when too many sites are gone, the summary says which.
+      - name: Show the summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/summary.md" ]; then
+            cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Look for changes
+        id: changes
+        run: |
+          git add --all -- static/data data/ids.json data/review.json
+          if git diff --cached --quiet; then
+            echo "::notice title=No pull request::Nothing but dates changed."
+          else
+            git diff --cached --binary > "$RUNNER_TEMP/data.patch"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.changes.outputs.changed
+        run: pnpm lint
+      - if: steps.changes.outputs.changed
+        run: pnpm check
+      - if: steps.changes.outputs.changed
+        run: pnpm test
+      # Not `pnpm build`, which also draws the social images and needs a browser for them.
+      - name: Build the pages and check the budget
+        if: steps.changes.outputs.changed
+        run: pnpm exec vite build && node scripts/check-budget.ts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.changes.outputs.changed
+        with:
+          name: data
+          path: |
+            ${{ runner.temp }}/data.patch
+            ${{ runner.temp }}/summary.md
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  # The only job that can write. It installs nothing and runs no code of the repository.
+  propose:
+    needs: collect
+    if: needs.collect.outputs.changed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      BRANCH: data-refresh
+      TITLE: "chore(data): refresh openstreetmap extract"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: data
+          path: ${{ runner.temp }}
+      - name: Push the data, and nothing else, to its own branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git apply --index --whitespace=nowarn --include='static/data/*.json' \
+            --include=data/ids.json --include=data/review.json "$RUNNER_TEMP/data.patch"
+          git commit --quiet --message "$TITLE"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+      - name: Open the pull request, or update the open one
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository \
+            --jq 'map(select(.isCrossRepository | not))[0].number // empty')
+          if [ -n "$number" ]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" \
+              -f title="$TITLE" -F body=@"$RUNNER_TEMP/summary.md" --jq .html_url
+          else
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" \
+              --body-file "$RUNNER_TEMP/summary.md"
+          fi

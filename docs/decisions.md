@@ -1,0 +1,259 @@
+# Decisions
+
+What was chosen and why, two or three lines each. Newest last.
+
+## 2026-12-27: camera in the URL uses MapLibre's own hash
+
+The camera is `#map=zoom/lat/lon/bearing/pitch`, written and restored by MapLibre, so there is no sync code to maintain. Filters and the locked target will be further hash parameters later.
+
+## 2026-12-27: a fact is a list of sourced claims
+
+Each fact holds claims of value, source URL and access date. The first is displayed and the rest are kept, because sources disagree. An empty list means no public record.
+
+## 2026-12-27: cloud regions are `kind: region`
+
+Operators publish cloud regions without naming the buildings. A separate kind keeps a region from being presented as one data center.
+
+## 2026-12-27: permanent numeric IDs with a slug suffix
+
+Every site gets a number that is never reused, and its slug ends in that number. Names and operators can change without breaking a public URL.
+
+## 2026-12-27: generated data is committed
+
+The pipeline output in `static/data/` is in Git, so a data refresh is a pull request with a reviewable diff. The build needs no network access to data sources.
+
+## 2026-12-27: attribution is static HTML in the HUD
+
+It replaces the MapLibre attribution control, so it is present before WebGL starts and when tiles fail. Changing the tile provider means checking that line by hand.
+
+## 2026-12-27: agent skills are not committed
+
+Only `skills-lock.json` is in Git; it pins source and commit for each skill. This keeps third-party instructions out of the repository and its diffs.
+
+## 2026-12-27: `--water` token added
+
+The map needs the sea to read as different from land. `--water` is one step below `--ground` and is used by the map only.
+
+## 2026-12-27: `@sveltejs/ts-content-mapper` for type checks
+
+TypeScript 7 needs this package for `svelte-check` to understand `.svelte` files. It is a development dependency only.
+
+## 2026-12-27: no Impeccable detector waivers
+
+The near-black theme, map glow and monospace type are allowed in `DESIGN.md`, but none of them produces a detector finding in 4.13.21. A waiver would silence nothing today and could hide a real problem later, so there is no `.impeccable/config.json`.
+
+## 2026-12-27: the total counts data centers and cloud regions
+
+The total counts every marker: mapped data centers and published cloud regions. Operators publish 493 entries by city or country only; some of them are certainly also mapped. Uncertain pairs stay in `data/review.json` instead of being merged.
+
+## 2026-12-27: state-only regions use `country` precision, counties use `city`
+
+Many regions are published as a state, such as "Virginia". Placing them in a city would be a guess, so they sit on the country's center point. A named county has its own point and counts as `city`.
+
+## 2026-12-27: a campus is its buildings
+
+A tagged area with several mapped sites inside is not published as a site of its own. Its buildings take the campus operator when they name none, and that claim links to the campus.
+
+## 2026-12-27: OpenStreetMap power tags are not read
+
+`it_power`, `input:electricity` and `data_center:power` have no definition on the OpenStreetMap wiki, so they cannot be shown as IT capacity. Capacity stays empty until an operator's own figure is curated.
+
+## 2026-12-27: country by point in polygon, Natural Earth map units
+
+Only the map units separate Guadeloupe, Réunion and similar territories. Borders are drawn as controlled. An `addr:country` tag wins within 2 km of a border, and curated entries name their own country.
+
+## 2026-12-27: glyphs built in plain Node
+
+`scripts/build-assets.ts` makes the glyph PBFs from the font outlines without a native toolchain. Noto Sans Mono fills what Sometype Mono lacks: Greek, Cyrillic and most Vietnamese letters. Other scripts use the style's `font-faces`, because a missing glyph range logs a failed request per label.
+
+## 2026-12-27: pitch follows zoom
+
+The map is flat up to zoom 4.5 and reaches 62° at zoom 10, on every way of zooming. A tilt by hand wins until the visitor returns to the world view.
+
+## 2026-12-27: failed tiles are retried by name
+
+MapLibre never asks again for a tile that failed. The map retries every 15 s and when the browser comes back online, so an outage ends without a reload. While the provider answers other requests, one tile is retried four times at most.
+
+## 2026-12-27: country names are English, other places are local
+
+The interface is English. Cities and towns keep the Latin form of the name on their signs, countries use the English name.
+
+## 2026-12-27: `404.html` from the static adapter
+
+Without one, Cloudflare Pages answers a missing file with the home page, status 200 and a year of caching for hashed paths.
+
+## 2026-12-27: one CSP exception by hash
+
+SvelteKit writes one inline style on its route announcer. Its exact hash is allowed in `style-src-attr`; `unsafe-inline` is not.
+
+## 2026-12-27: Total Blocking Time only warns in CI
+
+CI runners draw WebGL on the processor, which inflates the number. Layout shift, loading, accessibility and best practices fail the run.
+
+## 2026-12-27: Lighthouse CI and wrangler are not dependencies
+
+Both run at a pinned version when they are needed. That keeps the lockfile small. wrangler is installed in a step that cannot see the deploy token.
+
+## 2026-12-27: Data Center Map is not a source
+
+The owner asked for data from datacentermap.com. Its terms of use forbid scraping, copying by hand into another database, and getting around its bot protection, and its data could not be republished under the ODbL. Coverage comes from operators' own facility lists instead, each fact with a link to the operator's page. A written license from Data Center Map that allows open redistribution would change this.
+
+## 2026-12-27: clicks never fly outward
+
+A city or country marker stops being clickable once the camera is as close as its location is known. A click that throws the visitor back out reads as a fault.
+
+## 2026-12-28: which operator websites are used
+
+An operator's own facility list is used only when its website terms do not ban automated reading or links, do not claim the compilation, and do not limit the site to personal use. A 403 or a bot check also means no. Equinix, NTT, Vantage, STACK, ST Telemedia, AirTrunk, NEXTDC, QTS, DataBank, Iron Mountain and others are left out for that reason and appear only as far as OpenStreetMap has them. Written permission from an operator changes this for that operator.
+
+## 2026-12-28: owning a building is not operating it
+
+`operator` needs a page that says so, or an operator's own list that names no other company. Fifteen Keppel sites that are leased out or shown only as property were left out.
+
+## 2026-12-28: the tile host can turn visitors away
+
+OpenFreeMap sits behind Cloudflare, which sometimes answers an address with many requests with a bot challenge (403). A map cannot solve one. The page then shows `no-tiles` and retries every 15 s; in tests it came back after 31 and 46 s. If this reaches real visitors, point `TILES_URL` at another host or at our own copy of the tiles.
+
+## 2026-12-28: any input ends the orbit, only the button starts it again
+
+A camera that starts turning by itself while someone looks around is a fight for the controls. Pausing in the record also satisfies WCAG 2.2.2.
+
+## 2026-12-28: the selected site is `lock=<id>` in the address
+
+The ID never changes and is short; a slug would have to be looked up in the record first. A shared link restores the camera as it was and does not fly. The address holds the destination as soon as a flight starts, so a reload on the way opens on the site. An unknown ID is dropped.
+
+## 2026-12-28: panels never pad the map
+
+The camera turns so that the selected site appears in the free part of the screen. Gestures keep their meaning and closing a panel moves nothing. The map therefore writes `#map=` itself: the link stores where the site is, not how the panels of one screen pushed it aside.
+
+## 2026-12-28: how close a lock goes, and how high the building is
+
+The building fills about 55% of the shorter free side, between zoom 14.5 and 18. Without an outline the zoom is 16.5. The height comes from the map tiles when their building clearly is the same one, otherwise it is drawn 5 m high. No height is ever shown as a number.
+
+## 2026-12-28: coordinates are as exact as the location
+
+5 decimals for a building or address, 2 for a city, 1 for a country, also when copied.
+
+## 2026-12-28: "other claims", not "disagreements"
+
+Most differing claims are parts of one campus or another spelling. The record counts them and shows each with its source.
+
+## 2026-12-28: no Telehouse list
+
+`telehouse.net` forbids republishing and belongs to the same group as `telehouse.com`. The owner decided to leave both out. Telehouse sites mapped in OpenStreetMap stay.
+
+## 2026-12-28: every shared point is one marker
+
+Also for exact places: five Cologix sites stand in one building, and only one of them could be clicked. The marker is filled, with a ring and the count, and opens the list.
+
+## 2026-12-28: the locked building shows through others
+
+It is drawn before the other buildings, so a tower in front dims it but does not hide it.
+
+## 2026-12-28: the filter is part of the address, by name
+
+`operator=<name>&country=DE&status=construction,planned&precision=building`, next to `map` and `lock`. Operators have no permanent ID, so the displayed name stands in the link; a name nobody carries any more is dropped. One operator and one country at a time keeps the controls native.
+
+## 2026-12-28: the key is the filter
+
+The rows that explain shape and fill are also what one filters by, with the number of sites each would lead to. A panel of its own would have covered more of the map. Nothing checked means any, so one click isolates a status.
+
+## 2026-12-28: filtering moves nothing
+
+Neither the camera nor the selected site changes with the filter. Choosing an operator or a country in the search does move the camera, because that is a request to go and see. It shows exactly the number of sites its row named, so it replaces the filter.
+
+## 2026-12-28: cities can be found but not filtered
+
+Fewer than half of the sites name their city. A city filter would hide the others that stand right there. Search moves the camera to the city's sites and leaves everything around visible.
+
+## 2026-12-28: old links follow their site
+
+The site index lists retired IDs. A link to a merged site opens the one that stayed; for one that left every source the page says so, with the date.
+
+## 2026-12-28: `/` can be turned off
+
+WCAG 2.1.4 asks for it, because speech input can trigger single keys. The switch is in the search dialog and is kept in this browser only. `Ctrl/Cmd+K` always works.
+
+## 2026-12-28: no frame rate in the readout yet
+
+It belongs to the performance mode, which comes with adaptive quality in 1.0.0.
+
+## 2026-12-28: a country's view may leave out one site in a hundred
+
+One site in Hawaii put half the Pacific on the screen. From 100 sites on, up to 1% that lie beyond the widest gap are left out of the view, if the rest then appear at least one and a half times as large. The count and the markers still include them.
+
+## 2026-12-28: exact matches before typos in the search
+
+Typing errors are tried only when the words as typed find fewer than 10 matches, and never in words with digits: `IAD39` must not find `IAD38`. "Data center" is ignored beside other words. Initials find an operator, as in AWS.
+
+## 2026-12-28: MiniSearch in a worker, loaded on first use
+
+The words are indexed in the browser from `index.json` and `search.json`. A prebuilt index would be larger to download than the words, and a query takes a few milliseconds.
+
+## 2026-12-28: without WebGL2 the map page moves on to the list
+
+It replaces its place in the history, so the back button does not return to a page that cannot work. The list says why it is shown.
+
+## 2026-12-28: MapLibre's "Max vertices per segment" warning is harmless
+
+It counts ten vertices per point before drawing. A few ocean outlines exceed the limit on paper; measured segments held 25,920 of 65,535 at most, and nothing is cut.
+
+## 2026-12-28: a site is one HTML file without JavaScript
+
+SvelteKit writes a second file per page as soon as a server `load` exists, which would double 6,000 files. The pages use a universal `load` that reads the records only while building, and `csr = false`. The build check fails if a second file appears.
+
+## 2026-12-28: public address and repository are configuration
+
+`SITE_URL` defaults to `https://dclassified.hiiruki.moe`, `REPO_URL` to the repository the pipeline already names in its User-Agent. Both can be changed without touching code. `dclassified.pages.dev` serves the same files, and its canonical links lead to the first address, so search engines list one site.
+
+## 2026-12-28: pages that say nothing are not indexed
+
+A site without a name and an operator, a removed, a merged and a withheld one keep their page but carry `noindex` and are not in the sitemap. 672 of 6,014 active sites are left out for that reason.
+
+## 2026-12-28: link previews are drawn at build time
+
+They show today's number of sites and the sites themselves, so they would change with every refresh. Committed, that would be 128 changed binary files a week. The build draws them with the Chromium the tests already need.
+
+## 2026-12-28: "© OpenStreetMap" is enough
+
+The attribution guideline of the OpenStreetMap Foundation accepts it by name when it links to openstreetmap.org/copyright. The short form keeps all credits and "About" on one line at 390px. Images that cannot carry a link print the address.
+
+## 2026-12-28: corrections stand at the end of the record
+
+One reads a fact before correcting it, and on a phone nothing may push the facts down. Sites from OpenStreetMap are corrected there first, because the refresh reads it anyway. Everything else goes through a form that asks for a public source.
+
+## 2026-12-28: "Copy link" is the view, the page is the site
+
+The first keeps camera and lock, the second is the permanent address. The message after copying says which one it is.
+
+## 2026-12-28: a withheld record is matched first, then dropped
+
+Its elements are read and matched like all others, and then the whole site is left out. Not reading them would publish the site again from its other source. A missing `data/withheld.json` is an error, because an empty default would undo every request. The build fails while a withheld record is still in the published data, because the entry alone changes nothing.
+
+## 2026-12-28: structured data claims no more than the page
+
+A site is a schema.org `Place`. It has a position only when the exact place is known, because the center of a city is not where the site is. The `Dataset` on the about page names no creator, since nobody has said who that is.
+
+## 2026-12-28: link previews count what they name
+
+The number includes 418 cloud regions, so the text says "data centers and cloud regions" where a country has any. The picture is framed on the large parts of a country; one site each in Hawaii, the Canaries and Okinawa is counted but outside.
+
+## 2026-12-28: the weekly refresh runs in two jobs
+
+The first reads the sources and runs the checks without any right to write. The second may write, but installs nothing and runs no code of the repository, and only data files pass its filter. A person starts the checks of the pull request and reads the summary. A personal token would save that click and be a secret to keep.
+
+## 2026-12-28: "Operating, as far as mapped"
+
+OpenStreetMap marks what is planned or being built, not what operates. For 4,625 sites "operating" is only the lack of such a mark, so the record says so instead of crediting the source with a fact it does not state. Markers and filters keep the plain word.
+
+## 2026-12-28: the changelog up to 0.4.0 is written by hand
+
+release-please can only read commits that are pushed, and the local history is squashed before the first push. So the four milestones are written down once, in its format, and it adds every later release above them.
+
+## 2026-12-28: the published history starts with 0.4.0
+
+The local history before it contains an operator list that must not be republished, so `main` was squashed before the first push.
+
+## 2026-12-28: a text never says that something is not public
+
+It says what is not on record or what the sources do not name. Some operators do name the buildings of a cloud region, some sites have a published address without a position, and a missing operator is often known elsewhere. `NO PUBLIC RECORD` stays the label of an empty field, and "Exact building not published" the notice of a city-level site without an address.

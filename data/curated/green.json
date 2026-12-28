@@ -1,0 +1,77 @@
+{
+	"operator": "Green Datacenter AG",
+	"entries": [
+		{
+			"key": "campus-grossacher-und-grandel",
+			"kind": "site",
+			"name": "Green Campus Grossacher und Grändel",
+			"city": "Birr",
+			"country": "CH",
+			"status": "planned",
+			"website": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/campus-grossacher-graendel",
+			"precision": "city",
+			"position": [8.2028, 47.4358],
+			"positionSource": "https://www.wikidata.org/wiki/Q64411",
+			"source": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/campus-grossacher-graendel",
+			"accessed": "2026-12-27"
+		},
+		{
+			"key": "zrh1",
+			"kind": "site",
+			"name": "Green ZRH1",
+			"address": "Industriestrasse 31, 5242 Lupfig",
+			"city": "Lupfig",
+			"country": "CH",
+			"status": "operating",
+			"website": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/campus-zrh1-lupfig",
+			"precision": "city",
+			"position": [8.2, 47.4414],
+			"positionSource": "https://www.wikidata.org/wiki/Q65336",
+			"source": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/campus-zrh1-lupfig",
+			"accessed": "2026-12-27"
+		},
+		{
+			"key": "zrh2",
+			"kind": "site",
+			"name": "Green ZRH2",
+			"address": "Niederhaslistrasse 4, 8157 Dielsdorf",
+			"city": "Dielsdorf",
+			"country": "CH",
+			"status": "operating",
+			"website": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/campus-zrh2-dielsdorf",
+			"precision": "city",
+			"position": [8.4542, 47.4836],
+			"positionSource": "https://www.wikidata.org/wiki/Q67951",
+			"source": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/campus-zrh2-dielsdorf",
+			"accessed": "2026-12-27"
+		},
+		{
+			"key": "zrh3",
+			"kind": "site",
+			"name": "Green ZRH3",
+			"city": "Schlieren",
+			"country": "CH",
+			"status": "operating",
+			"website": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/zrh3-schlieren",
+			"precision": "city",
+			"position": [8.4497, 47.3989],
+			"positionSource": "https://www.wikidata.org/wiki/Q69148",
+			"source": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/zrh3-schlieren",
+			"accessed": "2026-12-27"
+		},
+		{
+			"key": "zrh4",
+			"kind": "site",
+			"name": "Green ZRH4",
+			"city": "Glattbrugg",
+			"country": "CH",
+			"status": "operating",
+			"website": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/zrh4-glattbrugg",
+			"precision": "city",
+			"position": [8.56, 47.4327],
+			"positionSource": "https://www.wikidata.org/wiki/Q141709332",
+			"source": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/zrh4-glattbrugg",
+			"accessed": "2026-12-27"
+		}
+	]
+}

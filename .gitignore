@@ -6,6 +6,7 @@ PROMPT.md
 node_modules/
 # Agent skills are installed from skills-lock.json.
 .claude/
+.agents/
 .svelte-kit/
 build/
 pipeline/.cache/

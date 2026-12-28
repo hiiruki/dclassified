@@ -1,0 +1,50 @@
+{
+	"operator": "Yotta",
+	"entries": [
+		{
+			"key": "d1",
+			"kind": "site",
+			"name": "Yotta D1",
+			"city": "Greater Noida",
+			"country": "IN",
+			"status": "operating",
+			"capacityMw": 30,
+			"website": "https://colocation.yotta.com/data-center/d1-data-center-in-delhi-ncr-greater-noida/",
+			"precision": "city",
+			"position": [77.536, 28.4962],
+			"positionSource": "https://www.wikidata.org/wiki/Q2711899",
+			"source": "https://colocation.yotta.com/data-center/d1-data-center-in-delhi-ncr-greater-noida/",
+			"accessed": "2026-12-28"
+		},
+		{
+			"key": "g1",
+			"kind": "site",
+			"name": "Yotta G1",
+			"city": "GIFT City",
+			"country": "IN",
+			"status": "operating",
+			"capacityMw": 1,
+			"website": "https://colocation.yotta.com/data-center/yotta-g1-gujarat-data-center/",
+			"precision": "city",
+			"position": [72.6845, 23.1596],
+			"positionSource": "https://www.wikidata.org/wiki/Q2732118",
+			"source": "https://colocation.yotta.com/data-center/yotta-g1-gujarat-data-center/",
+			"accessed": "2026-12-28"
+		},
+		{
+			"key": "nm1",
+			"kind": "site",
+			"name": "Yotta NM1",
+			"city": "Navi Mumbai",
+			"country": "IN",
+			"status": "operating",
+			"capacityMw": 52,
+			"website": "https://colocation.yotta.com/data-center/nm1-data-center-in-mumbai-maharashtra/",
+			"precision": "city",
+			"position": [73.01, 19.03],
+			"positionSource": "https://www.wikidata.org/wiki/Q61445",
+			"source": "https://colocation.yotta.com/data-center/nm1-data-center-in-mumbai-maharashtra/",
+			"accessed": "2026-12-28"
+		}
+	]
+}

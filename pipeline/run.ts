@@ -1,0 +1,123 @@
+import { existsSync } from 'node:fs';
+import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { basename } from 'node:path';
+import * as v from 'valibot';
+import {
+	CuratedFileSchema,
+	DetailsSchema,
+	IdMapSchema,
+	MetaSchema,
+	SearchIndexSchema,
+	SiteIndexSchema,
+	WithheldSchema
+} from '../src/lib/data/schema.ts';
+import { build } from './build.ts';
+import { createCountryLocator } from './country.ts';
+import { countOld } from './curated.ts';
+import {
+	buildFiles,
+	buildIndex,
+	buildMeta,
+	buildSearch,
+	findDrop,
+	sameButDates
+} from './export.ts';
+import { fetchCountries, fetchOsm, fetchWikidata } from './fetch.ts';
+import { diff, summarize } from './summary.ts';
+
+const ROOT = new URL('../', import.meta.url);
+const DETAILS = 'static/data/details/';
+/** Git-ignored and on the same disk, so a finished file moves into place in one step. */
+const PENDING = 'pipeline/.cache/pending/';
+const offline = process.argv.includes('--offline');
+
+async function readData<T extends v.GenericSchema>(path: string, schema: T) {
+	const file = new URL(path, ROOT);
+	if (!existsSync(file)) return null;
+	const result = v.safeParse(schema, JSON.parse(await readFile(file, 'utf8')));
+	if (result.success) return result.output;
+	const problems = result.issues.map((issue) => `${v.getDotPath(issue)}: ${issue.message}`);
+	throw new Error(`${path} is invalid:\n${problems.join('\n')}`);
+}
+
+async function jsonFiles(folder: string): Promise<string[]> {
+	const url = new URL(folder, ROOT);
+	if (!existsSync(url)) return [];
+	return (await readdir(url)).filter((name) => name.endsWith('.json')).sort();
+}
+
+const metaBefore = await readData('static/data/meta.json', MetaSchema);
+const detailFiles = await jsonFiles(DETAILS);
+const ids = await readData('data/ids.json', IdMapSchema);
+if (!ids && detailFiles.length > 0) {
+	throw new Error(
+		`data/ids.json is missing but ${DETAILS} is not empty. Every public URL would change. Restore it from git.`
+	);
+}
+const details = await Promise.all(
+	detailFiles.map((name) => readData(`${DETAILS}${name}`, DetailsSchema))
+);
+const previous = {
+	ids: ids ?? [],
+	details: new Map(details.flatMap((list) => (list ?? []).map((site) => [site.id, site])))
+};
+
+const curated = new Map<string, v.InferOutput<typeof CuratedFileSchema>>();
+for (const name of await jsonFiles('data/curated/')) {
+	const file = await readData(`data/curated/${name}`, CuratedFileSchema);
+	if (file) curated.set(basename(name, '.json'), file);
+}
+
+const withheld = await readData('data/withheld.json', WithheldSchema);
+if (!withheld) {
+	throw new Error('data/withheld.json is missing. Withheld records would come back.');
+}
+
+const locate = createCountryLocator(await fetchCountries(offline));
+const osm = await fetchOsm(offline);
+const qids = osm.data.map(({ tags }) => tags['operator:wikidata'] ?? '');
+const wikidata = await fetchWikidata(
+	[...new Set(qids)].filter((qid) => /^Q\d+$/.test(qid)).sort(),
+	offline
+);
+
+const result = build({ osm, wikidata, curated, withheld, locate }, previous);
+const { active, all, reviews, matched, merged, campuses, skipped } = result;
+const meta = buildMeta(active, osm.fetched);
+const index = v.parse(SiteIndexSchema, buildIndex(active, result.ids, osm.fetched));
+const search = v.parse(SearchIndexSchema, buildSearch(active, index));
+const files = buildFiles(all, result.ids, reviews, index, search, meta);
+
+const summary = summarize(meta, metaBefore, diff(previous.details, all), result.ids, [
+	`${osm.data.length} OpenStreetMap elements and ${curated.size} curated files read`,
+	countOld(curated.values(), osm.fetched),
+	`${merged} records merged into another record of the same site`,
+	`listed sites found on the map: ${matched.code} by code or name, ${matched.street} by street address, ${matched.place} by place, ${matched.only} as the only one in the city`,
+	`${campuses.length} campuses represented by the sites inside them`,
+	`${reviews.length} uncertain pairs in \`data/review.json\``,
+	...skipped.map(({ ref, reason }) => `skipped \`${ref}\`: ${reason}`)
+]);
+// Not into the log of a workflow too: its runner obeys commands there, and a mapped name can hold one.
+if (process.env.SUMMARY_PATH) await writeFile(process.env.SUMMARY_PATH, summary);
+else console.log(summary);
+
+const drop = findDrop(metaBefore, meta.total);
+if (drop) throw new Error(`${drop}. Nothing was written.`);
+
+const stale = detailFiles.filter((name) => !files.has(`${DETAILS}${name}`));
+const unchanged = await Promise.all(
+	[...files].map(async ([path, text]) => {
+		const file = new URL(path, ROOT);
+		return existsSync(file) && sameButDates(await readFile(file, 'utf8'), text);
+	})
+);
+if (stale.length === 0 && unchanged.every(Boolean)) {
+	console.log('Nothing but dates changed, files left as they are.');
+} else {
+	await mkdir(new URL(DETAILS, ROOT), { recursive: true });
+	await mkdir(new URL(PENDING, ROOT), { recursive: true });
+	const pending = (path: string) => new URL(`${PENDING}${basename(path)}`, ROOT);
+	for (const [path, text] of files) await writeFile(pending(path), text);
+	for (const name of stale) await rm(new URL(`${DETAILS}${name}`, ROOT));
+	for (const path of files.keys()) await rename(pending(path), new URL(path, ROOT));
+}

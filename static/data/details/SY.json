@@ -1,0 +1,3 @@
+[
+{"id":861,"slug":"data-center-861","kind":"site","name":[{"value":"مركز خدمات لشركة ارامكس","source":"https://www.openstreetmap.org/node/10020456958","accessed":"2026-12-27"}],"operator":[],"operatorQid":null,"address":[],"city":[],"country":"SY","status":[{"value":"operating","source":"https://www.openstreetmap.org/node/10020456958","accessed":"2026-12-27"}],"capacityMw":[],"website":[],"location":{"position":[36.322808,33.546331],"precision":"address","source":"https://www.openstreetmap.org/node/10020456958","accessed":"2026-12-27"},"footprint":null,"refs":["osm:node/10020456958"],"checked":"2026-12-27","removed":null}
+]

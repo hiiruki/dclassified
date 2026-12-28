@@ -1,0 +1,19 @@
+{
+	"operator": "Switch",
+	"entries": [
+		{
+			"key": "grand-rapids",
+			"kind": "site",
+			"name": "Switch Grand Rapids",
+			"city": "Grand Rapids",
+			"country": "US",
+			"status": "operating",
+			"website": "https://www.switch.com/grand-rapids/",
+			"precision": "city",
+			"position": [-85.6678, 42.9633],
+			"positionSource": "https://www.wikidata.org/wiki/Q184587",
+			"source": "https://www.switch.com/grand-rapids/",
+			"accessed": "2026-12-27"
+		}
+	]
+}

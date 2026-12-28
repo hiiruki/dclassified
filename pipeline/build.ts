@@ -1,0 +1,82 @@
+import {
+	type CuratedFile,
+	type Facility,
+	FacilitySchema,
+	type IdMap,
+	type Withheld
+} from '../src/lib/data/schema.ts';
+import type { LocateCountry } from './country.ts';
+import { readCurated } from './curated.ts';
+import { dedupe } from './dedupe.ts';
+import { enrich, nameOperators, type WikidataItem } from './enrich.ts';
+import { assignIds, keepRemoved } from './ids.ts';
+import { normalize, type OsmElement } from './normalize.ts';
+import { DraftSchema, validate } from './validate.ts';
+import { withhold } from './withheld.ts';
+
+export interface Sources {
+	osm: { fetched: string; data: OsmElement[] };
+	wikidata: { fetched: string; data: Record<string, WikidataItem> };
+	/** File name without `.json` to content. */
+	curated: Map<string, CuratedFile>;
+	withheld: Withheld;
+	locate: LocateCountry;
+}
+
+export interface Previous {
+	ids: IdMap;
+	details: Map<number, Facility>;
+}
+
+/** Every stage between fetch and export. Dates come from the sources, never from the clock. */
+export function build({ osm, wikidata, curated, withheld, locate }: Sources, previous: Previous) {
+	const { records, skipped, qids } = normalize(osm.data, osm.fetched, locate);
+	for (const [name, file] of curated) records.push(...readCurated(name, file, qids));
+	validate(
+		DraftSchema,
+		records.map(({ draft }) => draft)
+	);
+
+	const deduped = dedupe(
+		nameOperators(records, wikidata.data),
+		new Set(withheld.map(({ ref }) => ref))
+	);
+	const { matched, merged, campuses } = deduped;
+	const open = withhold(withheld, deduped, previous.ids);
+	const enriched = enrich(open.sites, wikidata.data, wikidata.fetched);
+	const { facilities, ids, gone } = assignIds(enriched, open.ids, osm.fetched);
+	const left = gone.filter(({ id }) => !open.heldIds.has(id));
+	const all = [...facilities, ...keepRemoved(left, previous)].sort((a, b) => a.id - b.id);
+	validate(FacilitySchema, all);
+
+	const present = new Set([
+		...records.flatMap(({ draft }) => draft.refs),
+		...skipped.map(({ ref }) => ref)
+	]);
+	const earlier = new Set(previous.ids.flatMap(({ refs }) => refs));
+	const whyHeld = (ref: string) => {
+		if (present.has(ref)) return 'withheld on request';
+		// A redrawn building is a new element, and nothing ties it to the withheld one.
+		return earlier.has(ref)
+			? 'withheld on request, no longer in its source: look for a new element at the same place'
+			: 'withheld on request, but found nowhere';
+	};
+	const skippedOrHeld = [
+		...skipped.filter(({ ref }) => !open.refs.includes(ref)),
+		...open.refs.map((ref) => ({ ref, reason: whyHeld(ref) })),
+		...open.twins.map(({ ref, twin }) => ({
+			ref,
+			reason: `withheld on request, but \`${twin}\` may be the same site and stays published`
+		}))
+	];
+	return {
+		active: facilities,
+		all,
+		ids,
+		reviews: open.reviews,
+		matched,
+		merged,
+		campuses,
+		skipped: skippedOrHeld
+	};
+}

@@ -1,0 +1,90 @@
+{
+	"operator": "Bridge Data Centres",
+	"entries": [
+		{
+			"key": "bby01",
+			"kind": "site",
+			"name": "Bridge Data Centres BBY01",
+			"city": "Navi Mumbai",
+			"country": "IN",
+			"status": "operating",
+			"capacityMw": 20,
+			"website": "https://www.bridgedatacentres.com/locations/india/",
+			"precision": "city",
+			"position": [73.01, 19.03],
+			"positionSource": "https://www.wikidata.org/wiki/Q61445",
+			"source": "https://www.bridgedatacentres.com/locations/india/",
+			"accessed": "2026-12-28"
+		},
+		{
+			"key": "my01",
+			"kind": "site",
+			"name": "Bridge Data Centres MY01",
+			"city": "Cyberjaya",
+			"country": "MY",
+			"status": "operating",
+			"website": "https://www.bridgedatacentres.com/locations/malaysia/",
+			"precision": "city",
+			"position": [101.655, 2.9225],
+			"positionSource": "https://www.wikidata.org/wiki/Q1147163",
+			"source": "https://www.bridgedatacentres.com/bridge-data-centres-expands-footprint-in-malaysia-with-greenfield-data-center/",
+			"accessed": "2026-12-28"
+		},
+		{
+			"key": "my02",
+			"kind": "site",
+			"name": "Bridge Data Centres MY02",
+			"city": "Cyberjaya",
+			"country": "MY",
+			"status": "operating",
+			"website": "https://www.bridgedatacentres.com/locations/malaysia/",
+			"precision": "city",
+			"position": [101.655, 2.9225],
+			"positionSource": "https://www.wikidata.org/wiki/Q1147163",
+			"source": "https://www.bridgedatacentres.com/bridge-data-centres-expands-footprint-in-malaysia-with-greenfield-data-center/",
+			"accessed": "2026-12-28"
+		},
+		{
+			"key": "my03",
+			"kind": "site",
+			"name": "Bridge Data Centres MY03",
+			"city": "Kuala Lumpur",
+			"country": "MY",
+			"status": "operating",
+			"website": "https://www.bridgedatacentres.com/locations/malaysia/",
+			"precision": "city",
+			"position": [101.6953, 3.1478],
+			"positionSource": "https://www.wikidata.org/wiki/Q1865",
+			"source": "https://www.bridgedatacentres.com/bridge-data-centres-expands-footprint-in-malaysia-with-greenfield-data-center/",
+			"accessed": "2026-12-28"
+		},
+		{
+			"key": "my06",
+			"kind": "site",
+			"name": "Bridge Data Centres MY06",
+			"city": "Sedenak",
+			"country": "MY",
+			"status": "operating",
+			"website": "https://www.bridgedatacentres.com/locations/malaysia/",
+			"precision": "city",
+			"position": [103.5283, 1.712],
+			"positionSource": "https://www.wikidata.org/wiki/Q10931490",
+			"source": "https://www.bridgedatacentres.com/bridge-data-centes-and-bytedance-celebrate-grand-opening-of-the-first-phase-hyperscale-data-centre-my06-in-johor-malaysia-2/",
+			"accessed": "2026-12-28"
+		},
+		{
+			"key": "my07",
+			"kind": "site",
+			"name": "Bridge Data Centres MY07",
+			"city": "Ulu Tiram",
+			"country": "MY",
+			"status": "operating",
+			"website": "https://www.bridgedatacentres.com/locations/malaysia/",
+			"precision": "city",
+			"position": [103.82, 1.6],
+			"positionSource": "https://www.wikidata.org/wiki/Q1905342",
+			"source": "https://www.bridgedatacentres.com/bridge-data-centres-malaysias-first-data-centre-to-apply-effluent-water-and-cooling-technologies-at-johors-first-water-reclamation-plant/",
+			"accessed": "2026-12-28"
+		}
+	]
+}

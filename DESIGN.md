@@ -1,0 +1,265 @@
+---
+name: DCLASSIFIED
+description: The cloud has an address.
+colors:
+  ground: "#0b1114"
+  panel: "#141c20"
+  text: "#dce8e8"
+  muted: "#8fa6a8"
+  line: "#5f7678"
+  signal: "#6fe3e6"
+  road-minor: "#3e8c93"
+  mass: "#2f6f78"
+  lock: "#b4f85a"
+  site: "#ff9a4d"
+  notice: "#ffd91f"
+  fault: "#ff6b5e"
+  water: "#070c0f"
+typography:
+  hud:
+    fontFamily: "Sometype Mono, Sometype Mono Fallback, monospace"
+    fontSize: "13px"
+    fontWeight: 500
+  wordmark:
+    fontFamily: "Sometype Mono, Sometype Mono Fallback, monospace"
+    fontSize: "22px"
+    fontWeight: 700
+    letterSpacing: "0.08em"
+  wordmark-phone:
+    fontFamily: "Sometype Mono, Sometype Mono Fallback, monospace"
+    fontSize: "18px"
+    fontWeight: 700
+    letterSpacing: "0.08em"
+  target:
+    fontFamily: "Sometype Mono, Sometype Mono Fallback, monospace"
+    fontSize: "16px"
+    fontWeight: 700
+    letterSpacing: "0.04em"
+  hud-strong:
+    fontFamily: "Sometype Mono, Sometype Mono Fallback, monospace"
+    fontSize: "13px"
+    fontWeight: 700
+  label:
+    fontFamily: "Sometype Mono, Sometype Mono Fallback, monospace"
+    fontSize: "12px"
+    fontWeight: 500
+    letterSpacing: "0.06em"
+  body:
+    fontFamily: "B612, B612 Fallback, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.65
+  title:
+    fontFamily: "Sometype Mono, Sometype Mono Fallback, monospace"
+    fontSize: "32px"
+    fontWeight: 700
+  title-phone:
+    fontFamily: "Sometype Mono, Sometype Mono Fallback, monospace"
+    fontSize: "24px"
+    fontWeight: 700
+  section:
+    fontFamily: "Sometype Mono, Sometype Mono Fallback, monospace"
+    fontSize: "18px"
+    fontWeight: 700
+rounded:
+  none: "0px"
+---
+
+# Design System: DCLASSIFIED
+
+<!-- seed: none (pinned) -->
+
+## Overview
+
+**Creative North Star: "The Map Instrument"**
+
+Seed: `none (pinned)`. The owner set the visual direction in full; no direction was rolled or generated.
+
+The map fills the screen: dark ground, luminous roads, orange sites. Panels are small, square and quiet, and exist to help read it. Design for a visitor alone with a bright screen at night, following a road toward a building.
+
+Surfaces and their modes:
+
+- **Map (`/`)**: Operate. The visitor is doing something; panels stay dense, familiar and out of the way.
+- **List (`/list`)**: Operate. The same sites as a table on the plain ground, for reading, comparing and for browsers that cannot draw the map.
+- **Site pages (`/dc/<slug>`) and about page (`/about`)**: Read. Paragraphs, a real measure, comprehension first. No JavaScript, so nothing here may depend on it.
+
+The authored moment is **declassification**. When a record opens, solid bars over its values wipe away left to right and reveal each public fact with its source. It takes 700 ms at most and never blocks reading. The text is in the DOM from the start. A field without public data says `NO PUBLIC RECORD` and never gets a bar, because a bar would imply that something is hidden. With reduced motion, values simply appear.
+
+**Key Characteristics:**
+
+- Near-black ground with a blue-green tint, never pure black
+- Cyan world, orange data centers
+- Square corners, one-pixel borders, no shadows
+- Glow only inside the map
+- Real numbers only
+
+### Exceptions to Impeccable defaults
+
+Three, and only these. Each is a decision by the owner, because the subject is a map instrument that shows coordinates and records.
+
+| Exception | Where | Why |
+|---|---|---|
+| Near-black theme | Every surface | Thin road lines and site markers need a dark ground to carry the map. |
+| Glowing lines | Map canvas only | Glow encodes road rank and marks the network. In CSS it would be decoration. |
+| Monospace type | HUD, map labels, records, wordmark | Coordinates, counts and codes align, and the slashed zero stays distinct from O. |
+
+Every other Impeccable rule stays enforced, including no small label above a heading and no one-sided accent bar. No detector waiver is configured: in Impeccable 4.13.21 none of the three produces a finding when used as described here. A CSS glow does raise `dark-glow`, and that finding is correct.
+
+## Colors
+
+One cool family for the world, one warm color for its subject. Values live in `src/lib/styles/tokens.css` and nowhere else; CSS and the map style both read that file. Contrast is measured against `--ground` / `--panel`.
+
+### Primary
+
+- **`--signal`** (12.5 / 11.4): major roads, links, focus ring.
+- **`--site`** (9.0 / 8.2): data center markers.
+
+### Secondary
+
+- **`--road-minor`** (4.9 / 4.4): secondary roads.
+- **`--mass`** (3.3 / 3.0): building volumes.
+- **`--water`**: map only. Sea and lakes, one step below the ground.
+
+### Tertiary
+
+- **`--lock`** (14.9 / 13.6): the one selected target: its reticle, its building and the banner of its record.
+- **`--notice`** (13.8 / 12.5): under construction, planned, warnings.
+- **`--fault`** (6.8 / 6.2): errors only.
+
+### Neutral
+
+- **`--ground`**: page and map background, and text on `--site` or `--lock`.
+- **`--panel`**: panels, 88 to 94% opaque over the map.
+- **`--text`** (15.2 / 13.8): primary text.
+- **`--muted`** (7.4 / 6.7): secondary text and units.
+- **`--line`** (3.9 / 3.6): borders and icons. Too weak for body text.
+
+### Named Rules
+
+**The Color Has a Job Rule.** Cyan draws the world, orange marks data centers, lime marks the single selected target. Two lime things on one screen is a bug.
+
+**The Second Signal Rule.** Color never carries meaning alone. Pair it with a shape or a word.
+
+## Typography
+
+**HUD and map font:** Sometype Mono, 500 and 700.
+**Reading font:** B612, 400 and 700. Reserved for paragraphs on the Read surfaces; the map and the list do not use it.
+
+Both are open-licensed and self-hosted. Only the HUD face is preloaded.
+
+### Hierarchy
+
+- **Wordmark** (700, 22px, 18px on phones, 0.08em): the page's one heading above HUD size.
+- **Target** (700, 16px, 0.04em, uppercase): only the banner of the selected site.
+- **HUD** (500, 13px): default for values and sentences, in normal case.
+- **HUD strong** (700, 13px): emphasis inside the HUD.
+- **Label** (500, 12px, 0.04 to 0.08em): short labels, uppercase.
+- **Title** (700, 32px, 24px on phones): the heading of a Read surface.
+- **Section** (700, 18px): headings below it.
+- **Body** (B612 400, 16px, line height 1.65): paragraphs on Read surfaces, at most 36rem wide, which is 65 to 70 characters.
+
+Map labels use the same family through generated glyphs, in the fontstacks `Sometype Mono Medium` and `Sometype Mono Bold`. Place names are uppercase and widely tracked; site names stay in normal case. Place names use a Latin form where the tiles have one.
+
+### Named Rules
+
+**The Twelve Pixel Rule.** No text is set smaller than 12px, on the map or in the HUD. The tilted map shrinks what is far away: site names disappear before they get too small, place names and marker counts shrink with the distance.
+
+**The Labels Only Rule.** Uppercase and tracking belong to labels. Values and sentences stay in normal case.
+
+## Layout
+
+The map is full screen at every size and panels cover as little of it as they can. Instruments sit at the corners and the center stays clear.
+
+- **From 40em wide:** masthead top left with search and the status line under it, filter bottom left, controls and attribution bottom right, 16px from the edges.
+- **Readout:** one line of camera values between filter and attribution from 90em wide, above the attribution below that. Under 64em it is a button that opens values and log together.
+- **Filter:** starts open only from 64em wide and 50em high. Elsewhere it is one line with the number of sites.
+- **A selected site:** its record stands on the right from 60em wide, or from 48em on screens up to 40em high. Otherwise it is a sheet of at most 60% of the height that starts as the banner and one line. The target is centered in what the panels leave free.
+- **Below 40em:** masthead and search are bars flush with the top edge, the attribution one flush with the bottom edge. The closed filter and the closed readout share one row above it; an open one covers the controls. Search fills the screen. While a site is selected, its sheet takes the place of search, filter and readout.
+
+Touch targets are at least 44px. Content works at 320px width and 200% zoom. Attribution is visible at every size.
+
+## Elevation & Depth
+
+No shadows. A panel separates from the map by its opaque `--panel` surface and a one-pixel `--line` border.
+
+**The Network Glows Rule.** Glow exists only inside the map canvas, on roads and the locked building. It always means "this is the network". A road's glow is a wide, blurred, low-opacity line under a crisp thin one, not a bloom pass.
+
+## Shapes
+
+Square corners (`0px`) and one-pixel borders everywhere in the HUD.
+
+Marker shape states precision. A filled marker is a known place; a hollow one is an area:
+
+| Precision | Marker |
+|---|---|
+| `building` | Solid square with a thin ring |
+| `address` | Solid circle with a thin ring |
+| `city` | Hollow dashed circle |
+| `country` | Larger hollow dashed circle |
+
+Operating sites use `--site` and are filled. Construction and planned sites use `--notice`: construction is half filled, planned is an empty outline.
+
+**The Hollow Rule.** Filled means the place is known, hollow and dashed means only its area is. Markers, the ring around a selected site and the banner of its record all follow it: `LOCKED:` in solid lime, `MARKED:` in a dashed lime outline.
+
+A locked site has four corner brackets, a ring, and a dashed circle on the ground whose dot is the camera's heading. Its building is a lime volume with the same two-layer glow as the roads. A marked site has only a dashed ring.
+
+A numbered orange disc is a cluster of sites, at world zooms only. A number inside a dashed circle counts sites published at the same city or country point; inside a filled marker with a ring, sites at one address or in one building.
+
+## Instruments
+
+**The key is the filter.** The rows that explain shape and fill are checkboxes with the number of sites each leads to. Nothing checked means any. When a filter is on, the label turns into a filled `FILTERED` in `--signal` and the count reads "182 of 6,014 sites".
+
+**Search** looks like a field and opens a dialog in its own place. Every row says what it is and, for an operator, a place or a country, how many sites it stands for. Picking it shows exactly those.
+
+**Readout.** Labels in `--muted`, values in `--text`, in fixed widths so nothing jumps. Decimals follow the zoom, about one pixel and never finer than a meter. No frame rate outside a performance mode.
+
+**Log.** Time, action, object. Only what happened, 50 lines at most, closed until asked for.
+
+**Table.** Rows on the ground, divided by `--line` at reduced strength, headings as labels with their sort direction. A missing value says "No public record" in `--muted` and sorts last. On narrow screens a row becomes a block and keeps its table roles.
+
+## Read surfaces
+
+A site page says in one or two sentences what is known and how exactly, then shows every fact with its source. No bars: declassification belongs to the map.
+
+**The outline** is what no other map of data centers shows: the mapped building, north up, filling its frame at any size. A scale bar and a grid of the same step carry the size. It takes the color of its marker, not `--lock`, because nothing is selected here. Without an outline there is no such section: the sentence on the location already says what is not known.
+
+**Link previews** (1200x630) show the country, the real number of sites and the sites themselves, hollow where only the area is known. They are seen at a third of their size, so they carry four texts at most.
+
+## Motion
+
+- Camera flight: 1.8 to 2.6 s depending on distance, ease-out, interruptible at any moment.
+- UI state change: 120 to 180 ms.
+- `prefers-reduced-motion`: the camera cuts instead of flying.
+- Nothing animates to look alive. When nothing moves, the map stops rendering.
+
+- Orbit around a locked site: 8° per second clockwise. Any input stops it, only the button starts it again. Hidden tabs pause it. Not automatic with reduced motion.
+- Reticle brackets: contract once onto the target, 240 ms.
+- Camera after a panel opens or closes: 200 ms.
+
+**Declassification.** On the first open of a record, solid `--line` bars over the values wipe away left to right, 200 ms each and 40 ms apart, 700 ms at most for all. A value that is missing, still loading or already seen never gets a bar: a bar must never look like something is hidden. No bars with reduced motion.
+
+## Voice
+
+Terse, dry, factual. Short verbs. Controls say what they do. An error names what failed and what still works.
+
+- Good: `CITY-LEVEL LOCATION. EXACT BUILDING NOT PUBLISHED.`
+- Bad: `Oops! Something went wrong`
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** let the map dominate every viewport.
+- **Do** take every color from `src/lib/styles/tokens.css`.
+- **Do** set text on `--site` or `--lock` in `--ground`.
+- **Do** say `NO PUBLIC RECORD` in `--muted` where a fact has no public source.
+- **Do** state a location's precision in words as well as in its marker.
+
+### Don't:
+
+- **Don't** use shadows or CSS glow on panels, buttons or text.
+- **Don't** round corners.
+- **Don't** put a small label above a heading or an accent bar on one side of a box.
+- **Don't** use `--lock` for anything but the selected target.
+- **Don't** use code rain, glitch text, scanlines, CRT curvature, skulls or staged access screens.
+- **Don't** show invented numbers, signals, threat levels or log lines.

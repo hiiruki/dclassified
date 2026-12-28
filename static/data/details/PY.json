@@ -1,0 +1,3 @@
+[
+{"id":851,"slug":"tvmax-dpto-tecnico-851","kind":"site","name":[{"value":"TvMax Dpto.Tecnico","source":"https://www.openstreetmap.org/node/9855969151","accessed":"2026-12-27"}],"operator":[],"operatorQid":null,"address":[],"city":[],"country":"PY","status":[{"value":"operating","source":"https://www.openstreetmap.org/node/9855969151","accessed":"2026-12-27"}],"capacityMw":[],"website":[],"location":{"position":[-56.441936,-25.442851],"precision":"address","source":"https://www.openstreetmap.org/node/9855969151","accessed":"2026-12-27"},"footprint":null,"refs":["osm:node/9855969151"],"checked":"2026-12-27","removed":null}
+]

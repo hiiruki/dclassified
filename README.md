@@ -1,0 +1,131 @@
+# DCLASSIFIED
+
+The cloud has an address.
+
+A full-screen 3D map of the world's data centers, built only on public data. It starts at the globe, drops into a city drawn as glowing road lines, and marks each data center with how precisely its location is known.
+
+## Status
+
+Live at **[dclassified.hiiruki.moe](https://dclassified.hiiruki.moe)**. [`CHANGELOG.md`](CHANGELOG.md) lists what each version added.
+
+What works: the map from the globe to the building, site markers with precision, locking onto a site with an orbit and its record, search, filters, a list view that needs no WebGL, links that open the same view, a page for every site that needs no JavaScript, an about page, and the data pipeline with a weekly refresh.
+
+Planned for 1.0.0, not built: adaptive quality for slow graphics cards, and a full accessibility audit.
+
+## How precision works
+
+Public sources do not know every location equally well. Each site carries one of four levels, and the map draws them differently:
+
+| Precision | Meaning | Marker |
+|---|---|---|
+| `building` | The source maps the building itself | Solid square |
+| `address` | The site is mapped, but not as one building outline | Solid circle |
+| `city` | Only the city is published | Hollow dashed circle |
+| `country` | Only the country is published | Larger hollow dashed circle |
+
+A `city` or `country` marker sits at the center of an area. It does not mean that a data center stands at that point.
+
+Cloud regions are kept apart from data centers. Operators publish a region's city, but usually not its buildings, so a region is never shown as one building.
+
+Unknown facts stay unknown. Nothing is filled in with a guess.
+
+## Find a site
+
+- **Search** with `/` or `Ctrl/Cmd+K`: sites, operators, cities, countries and addresses. Typing errors are fine.
+- **Filter** by operator, country, status and precision in the key of the map.
+- **List** at `/list`: the same sites as a sortable table. Browsers without WebGL2 get it instead of the map.
+- **Keyboard on the map**: arrow keys move, `+` and `-` zoom, `Enter` opens the site nearest to the center, `Esc` releases it.
+
+The address holds the view, so a copied link opens the same one:
+
+```
+/#map=16/39.0077/-77.4676/30/62&lock=1381&operator=Equinix&country=DE&status=construction,planned&precision=building
+```
+
+`map` is zoom, latitude, longitude, heading and pitch. `lock` is the ID of a site. Every part is optional.
+
+Every site also has a page of its own at `/dc/<slug>`, with every fact, its source and the outline of the building. That address never changes, also when the site is renamed or leaves the map.
+
+## Run it locally
+
+You need Node 22.17 or newer, pnpm 12 and a browser with WebGL2.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+`pnpm build` also draws the link previews with Chromium. Install it once with `pnpm exec playwright install chromium`.
+
+The dataset is in the repository, so the site runs without fetching it. Detailed map tiles come from OpenFreeMap over the network. To use another provider with the OpenMapTiles schema, set `TILES_URL` as shown in `.env.example`, and update the attribution on the map to match.
+
+Production build:
+
+```bash
+pnpm build
+pnpm preview
+```
+
+The result in `build/` is static files. `docs/deploy.md` covers hosting.
+
+Rebuild the dataset from its sources:
+
+```bash
+pnpm data
+```
+
+This queries public services, so run it only when you need fresh data. `pnpm data:offline` uses the local cache from an earlier run.
+
+## Project layout
+
+```
+src/lib/map/      map lifecycle, style, markers, camera, lock and orbit
+src/lib/record/   the record of a selected site
+src/lib/hud/      panels on top of the map: search, filters, readout and log
+src/lib/list/     the list view
+src/lib/facility/ the pages of the sites: text, outline, structured data, corrections
+src/lib/read/     the frame of the pages to read: sites and about
+src/lib/seo/      title, description and link preview of every page
+src/lib/state/    address, filter, session log, preferences
+src/lib/data/     shared schema, data loaders, search
+src/routes/       pages
+pipeline/         build-time data scripts
+data/             curated facts, permanent ID map
+static/data/      generated dataset
+static/map/       generated map glyphs and coastline
+docs/             data notes, deployment, decisions
+```
+
+Built with SvelteKit, MapLibre GL JS, MiniSearch, Valibot and TypeScript.
+
+## Data sources
+
+| Source | Used for | Terms |
+|---|---|---|
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Positions, building outlines, names, operators | ODbL 1.0, © OpenStreetMap contributors |
+| [Wikidata](https://www.wikidata.org/) | Operator identity, official websites, city and country center points | CC0 |
+| Operators' own pages | Cloud regions and sites they publish, in `data/curated/` | Facts, each with its source URL and access date |
+| [Natural Earth](https://www.naturalearthdata.com/) | Coastlines, country lookup | Public domain |
+
+Map tiles are by [OpenFreeMap](https://openfreemap.org), in the [© OpenMapTiles](https://openmaptiles.org/) schema, with data from OpenStreetMap.
+
+Precision rules, merging rules and known gaps are in `docs/data.md`. The current totals are in `static/data/meta.json`.
+
+## Licenses
+
+Code and data have different licenses.
+
+- **Code: MIT**, in `LICENSE`. Use it, change it and sell it, as long as you keep the copyright notice.
+- **Dataset: Open Database License (ODbL) 1.0**, in `LICENSE-DATA`. It contains OpenStreetMap data, so the same license applies. You may use and share it if you credit OpenStreetMap contributors. If you publicly use a database derived from it, you must offer that database under the ODbL too.
+
+`LICENSE-DATA` lists the files it covers. The fonts Sometype Mono and B612 are under the SIL Open Font License 1.1.
+
+## Contributing
+
+- **Wrong or missing site?** Fix it in [OpenStreetMap](https://www.openstreetmap.org/) if it is mapped there. The weekly refresh picks it up. For everything else there is a correction form, linked from every record.
+- **A record that should go?** Use the same form. `docs/data.md` says how a record is withheld and what stays.
+- **Facts an operator publishes** go in `data/curated/`, with the operator's own page as the source and the date you read it.
+- **Not accepted:** data from PeeringDB or commercial directories, private or leaked information, and physical security details.
+- **Code:** branch from `main`, use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and run `pnpm check`, `pnpm lint`, `pnpm test` and `pnpm build` before opening a pull request.
+
+`AGENTS.md` has the architecture rules, `DESIGN.md` the design system.

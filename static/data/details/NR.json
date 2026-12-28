@@ -1,0 +1,3 @@
+[
+{"id":935,"slug":"nauru-data-center-935","kind":"site","name":[{"value":"Nauru Data Center","source":"https://www.openstreetmap.org/node/11374310203","accessed":"2026-12-27"}],"operator":[],"operatorQid":null,"address":[],"city":[],"country":"NR","status":[{"value":"operating","source":"https://www.openstreetmap.org/node/11374310203","accessed":"2026-12-27"}],"capacityMw":[],"website":[],"location":{"position":[166.916248,-0.54749],"precision":"address","source":"https://www.openstreetmap.org/node/11374310203","accessed":"2026-12-27"},"footprint":null,"refs":["osm:node/11374310203"],"checked":"2026-12-27","removed":null}
+]

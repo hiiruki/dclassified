@@ -13,13 +13,25 @@ export default defineConfig(({ mode }) => {
 		plugins: [
 			sveltekit({
 				compilerOptions: { runes: true },
-				adapter: adapter(),
+				// Without a 404.html Cloudflare Pages answers every missing file with the home page and status 200.
+				adapter: adapter({ fallback: '404.html' }),
+				prerender: {
+					handleMissingId: ({ id, message }) => {
+						// `#lock=…` and `#operator=…` are state for the map and the list, not places on them.
+						if (!id.includes('=')) throw new Error(message);
+					}
+				},
 				csp: {
 					mode: 'hash',
 					directives: {
 						'default-src': ['none'],
 						'script-src': ['self'],
 						'style-src': ['self'],
+						// The one inline style SvelteKit writes itself, on its route announcer.
+						'style-src-attr': [
+							'unsafe-hashes',
+							'sha256-S8qMpvofolR8Mpjy4kQvEm7m1q8clzU4dfDH0AmvZjo='
+						],
 						'img-src': ['self', 'data:', 'blob:'],
 						'font-src': ['self'],
 						'connect-src': ['self', tilesOrigin],
@@ -32,6 +44,8 @@ export default defineConfig(({ mode }) => {
 			})
 		],
 		test: {
+			// Vitest blanks CSS imports by default; the map reads its colors from this file.
+			css: { include: [/tokens\.css/] },
 			include: ['src/**/*.test.ts', 'pipeline/**/*.test.ts', 'scripts/**/*.test.ts']
 		}
 	};

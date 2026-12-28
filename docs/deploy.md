@@ -1,0 +1,101 @@
+# Deploying
+
+The site is at <https://dclassified.hiiruki.moe>. The same files are at <https://dclassified.pages.dev>, with canonical links to the first address.
+
+GitHub Actions builds once, tests that build, and uploads the same `build/` folder to Cloudflare Pages. Do not connect the repository to Cloudflare's own Git integration, because that would build it a second time.
+
+- Push to `main`: production.
+- Pull request from this repository: preview at `pr-<number>.dclassified.pages.dev`. The exact URL is in the run summary.
+- Pull request from a fork: checks only, no preview.
+
+The repository uses SHA-256 object IDs, which GitHub offers as a preview. Git 2.30 or later is enough to clone it, but a tool that expects commit IDs of 40 characters can fail. The format cannot be changed later.
+
+## 1. Cloudflare
+
+Set up once:
+
+- A Pages project `dclassified` without a Git connection, production branch `main`.
+- The custom domain `dclassified.hiiruki.moe` on that project, and a proxied `CNAME` record from it to `dclassified.pages.dev` in the zone `hiiruki.moe`.
+- An account API token named `dclassified GitHub Actions` with one permission, **Cloudflare Pages > Edit**, for this account only. Cloudflare cannot limit it to one project, so it could also deploy to the other Pages projects of the account. To replace it, roll it under **Manage Account > Account API Tokens** and save the new value as the secret below.
+
+## 2. GitHub secrets and variables
+
+Under **Settings > Secrets and variables > Actions** there are two repository secrets, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Never put them in a file, an issue or a chat. Without the token, CI still runs every check and skips the deploy with a notice.
+
+On the **Variables** tab next to it, both optional. They are read when the site is built, so a change needs a new build:
+
+| Variable | Used for | Without it |
+|---|---|---|
+| `SITE_URL` | Address of the site in the sitemap, canonical links and social images | `https://dclassified.hiiruki.moe` |
+| `REPO_URL` | Where the pages send corrections | The repository the workflow runs in |
+
+A build on your own machine reads the same names from `.env`. See `.env.example`.
+
+## 3. GitHub settings
+
+- **General > Pull Requests:** allow squash merging only, with the default message **Pull request title and description**. release-please reads the title, and any `BREAKING CHANGE:` footer in the description.
+- **Actions > General > Workflow permissions:** keep read-only, and turn on **Allow GitHub Actions to create and approve pull requests**. release-please and the data refresh need it.
+- **Label** `correction`, set by the correction form. GitHub drops a label from the form when it does not exist.
+- **Optional, Rules > Rulesets > New branch ruleset**, targeting `main`: restrict deletions, block force pushes, require a pull request, and require the status checks `verify` and `pr-title`. The checks can be selected after they have run once.
+
+## Releases
+
+`CHANGELOG.md` and the version in `package.json` were written by hand up to 0.4.0, before anything was published. From then on release-please owns both. The map, the list and the about page show the version and link to the changelog.
+
+The first release is published by hand, so that the next one has something to compare with: `gh release create v0.4.0 --target main --title v0.4.0 --notes "See CHANGELOG.md"`.
+
+release-please keeps a pull request open with the next version and changelog. Merging it creates the tag and the GitHub release. Its checks wait until someone with write access clicks **Approve workflows to run** on the pull request.
+
+Before 1.0.0, a breaking change bumps the minor version. Version 1.0.0 only happens on purpose, through a commit with the footer `Release-As: 1.0.0`.
+
+## Weekly data refresh
+
+`data-refresh.yml` runs every Monday at 04:23 UTC, or by hand from the Actions tab. It reads the sources, runs the checks that need no browser, and opens the pull request `chore(data): refresh openstreetmap extract` with the summary as its text. If last week's is still open, it is replaced.
+
+- **Your click:** the checks of that pull request wait for **Approve workflows to run**, as for a release. Read the summary, approve, then squash-merge. The merge publishes the data.
+- **No pull request** when nothing but dates changed.
+- **The run fails, without a pull request,** when a source does not answer, more than 5% of the sites are gone, or a check fails. The summary on the run page lists the removed sites. Do not start it again and again: the pipeline already waits and retries, and Overpass is a free service.
+- GitHub turns scheduled workflows off after 60 days without activity in the repository. Turn it on again in the Actions tab.
+
+## Corrections
+
+Site pages link to OpenStreetMap or to the form in `.github/ISSUE_TEMPLATE/correction.yml`. The field IDs `site`, `kind`, `details` and `source` are used in those links, so do not rename them.
+
+## What the checks cannot tell you
+
+GitHub runners have no GPU, so WebGL runs in software. Lighthouse can fail a run on loading, layout shift, accessibility, best practices and SEO. Total Blocking Time above 200 ms, the stand-in for Interaction to Next Paint, only gives a warning, because software WebGL inflates it. Interaction delay and frame rates have to be measured on real devices.
+
+## Any other static host
+
+`pnpm build` writes a plain static site to `build/`. `static/_headers` works on Cloudflare Pages only, so set the same headers yourself. For Nginx:
+
+```nginx
+map $uri $cache_control {
+	default              "public, max-age=0, must-revalidate";
+	~^/_app/immutable/   "public, max-age=31536000, immutable";
+	~^/(map|social)/     "public, max-age=86400";
+}
+
+server {
+	listen 80;
+	root /srv/dclassified/build;
+
+	gzip on;
+	gzip_types text/css application/javascript text/javascript application/json application/xml text/xml image/svg+xml;
+
+	error_page 404 /404.html;
+
+	add_header Cache-Control $cache_control;
+	add_header Content-Security-Policy "frame-ancestors 'none'";
+	add_header Cross-Origin-Opener-Policy same-origin;
+	add_header Referrer-Policy strict-origin-when-cross-origin;
+	add_header X-Content-Type-Options nosniff;
+	add_header X-Frame-Options DENY;
+
+	location / {
+		try_files $uri $uri.html $uri/index.html =404;
+	}
+}
+```
+
+Serve it over HTTPS, and then add the `Strict-Transport-Security` and `Permissions-Policy` lines from `static/_headers`.

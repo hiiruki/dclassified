@@ -1,0 +1,316 @@
+<script lang="ts">
+	import { PRECISION_LABEL, STATUS_LABEL } from '#lib/data/labels.ts';
+	import type { Facility } from '#lib/data/schema.ts';
+	import type { Site } from '#lib/data/sites.ts';
+	import { correctionUrl, osmEditUrl } from '#lib/facility/correct.ts';
+	import Facts from '#lib/facility/Facts.svelte';
+	import Outline from '#lib/facility/Outline.svelte';
+	import { placeData } from '#lib/facility/place.ts';
+	import { inCountry, whatItIs, whereItIs } from '#lib/facility/words.ts';
+	import { count } from '#lib/hud/count.ts';
+	import Glyph from '#lib/hud/Glyph.svelte';
+	import { jsonLd } from '#lib/read/json-ld.ts';
+	import Page from '#lib/read/Page.svelte';
+	import External from '#lib/record/External.svelte';
+	import { facts, osmLink } from '#lib/record/facts.ts';
+	import Head from '#lib/seo/Head.svelte';
+	import { NO_FILTER } from '#lib/state/filter.ts';
+	import { linkTo } from '#lib/state/link.ts';
+	import { REPO_URL, SITE_URL } from '$app/env/public';
+	import { resolve } from '$app/paths';
+
+	let { data } = $props();
+
+	const { page, context } = $derived(data);
+	const { facility, removed } = $derived(page);
+	const path = $derived(resolve('/dc/[slug]', { slug: page.slug }));
+	const url = $derived(new URL(path, SITE_URL).href);
+
+	const siteOf = (record: Facility): Site => ({
+		id: record.id,
+		name: record.name[0]?.value ?? null,
+		operator: record.operator[0]?.value ?? null,
+		city: record.city[0]?.value ?? null,
+		country: record.country,
+		// The schema asks for at least one.
+		status: (record.status[0] as Facility['status'][number]).value,
+		precision: record.location.precision,
+		position: record.location.position
+	});
+
+	const description = $derived.by(() => {
+		if (context.merged) return `Merged on ${removed} into the record of ${context.merged.heading}.`;
+		if (!facility) return 'The record of this site was withheld on request.';
+		return removed
+			? `${whatItIs(facility, true)} It left the list on ${removed}.`
+			: `${whatItIs(facility, true)} ${whereItIs(facility)}`;
+	});
+</script>
+
+<!-- Only a country that still has a site has a picture. -->
+<Head
+	title="{context.title} · DCLASSIFIED"
+	{description}
+	{path}
+	country={removed ? undefined : facility?.country}
+	hidden={!context.indexed}
+/>
+
+<svelte:head>
+	{#if facility && context.indexed}
+		{@html jsonLd(placeData(facility, url))}
+	{/if}
+</svelte:head>
+
+{#snippet heading()}
+	<h1>
+		<bdi>
+			{#each context.heading.split(' ') as word, i (i)}
+				{i ? ' ' : ''}{#if word.includes('-')}
+					<span class="whole">{word}</span>
+				{:else}
+					{word}
+				{/if}
+			{/each}
+		</bdi>
+	</h1>
+{/snippet}
+
+{#snippet more()}
+	{#if context.operator || context.country}
+		<section>
+			<h2>More sites</h2>
+			<ul>
+				{#if context.operator}
+					{const { name, sites } = $derived(context.operator)}
+					<li>
+						<a href={linkTo(resolve('/list'), { filter: { ...NO_FILTER, operator: name } })}>
+							{count(sites)}
+							{sites === 1 ? 'site' : 'sites'} of <bdi>{name}</bdi>
+						</a>
+					</li>
+				{/if}
+				{#if context.country}
+					{const { code, sites } = $derived(context.country)}
+					<li>
+						<a href={linkTo(resolve('/list'), { filter: { ...NO_FILTER, country: code } })}>
+							{count(sites)}
+							{sites === 1 ? 'site' : 'sites'} in {inCountry(code)}
+						</a>
+					</li>
+				{/if}
+			</ul>
+		</section>
+	{/if}
+{/snippet}
+
+<Page>
+	{#if context.merged}
+		{@render heading()}
+		<div class="notice prose">
+			<p><strong>Merged with another record.</strong></p>
+			<p>
+				Two records turned out to be one site. Since <time datetime={removed}>{removed}</time> it is
+				listed as
+				<a href={resolve('/dc/[slug]', { slug: context.merged.slug })}
+					><bdi>{context.merged.heading}</bdi></a
+				>.
+			</p>
+		</div>
+	{:else if !facility}
+		<h1>{context.heading}</h1>
+		<div class="notice prose">
+			<p>
+				The record of this site was withheld on request. It is no longer on the map, in the list or
+				in the published data.
+			</p>
+			<p><a href="{resolve('/about')}#corrections">How records are corrected and removed</a></p>
+		</div>
+	{:else}
+		{const site = $derived(siteOf(facility))}
+		{const osm = $derived(osmLink(facility))}
+		{const osmEdit = $derived(removed ? null : osmEditUrl(facility))}
+		<div class="layout">
+			<div class="intro">
+				{@render heading()}
+				{#if removed}
+					<div class="notice prose">
+						<p><strong>No longer listed.</strong></p>
+						<p>
+							This site left the map and the list on
+							<time datetime={removed}>{removed}</time>. Either no source has it anymore, or it is
+							now listed in another way, such as by its separate buildings. What follows is the last
+							known record, not the present state.
+						</p>
+					</div>
+				{:else}
+					<p class="state">
+						<Glyph precision={site.precision} status={site.status} />
+						{STATUS_LABEL[site.status]}. {PRECISION_LABEL[site.precision]} precision. Site
+						{page.id}.
+					</p>
+				{/if}
+				<div class="prose">
+					<p>{whatItIs(facility)}</p>
+					{#if !removed}
+						<p>{whereItIs(facility)}</p>
+					{/if}
+				</div>
+				{#if !removed}
+					<p class="actions">
+						<a href={linkTo(resolve('/'), { lock: page.id })}>Open on the map</a>
+						{#if osm}
+							<External href={osm}>OpenStreetMap</External>
+						{/if}
+					</p>
+				{/if}
+			</div>
+			{#if facility.footprint}
+				<section class="outline">
+					<h2>{removed ? 'Last known outline' : 'Building outline'}</h2>
+					<Outline footprint={facility.footprint} status={site.status} />
+				</section>
+			{/if}
+			<div class="rest">
+				<section>
+					<h2>{removed ? 'Last known record' : 'Public record'}</h2>
+					<Facts rows={facts(site, facility)} />
+				</section>
+				<section>
+					<h2>Something wrong or missing?</h2>
+					<p class="actions">
+						{#if osmEdit}
+							<External href={osmEdit}>Edit OpenStreetMap</External>
+						{/if}
+						<External href={correctionUrl(REPO_URL, context.heading, url)}
+							>Report a correction</External
+						>
+					</p>
+				</section>
+				{@render more()}
+			</div>
+		</div>
+	{/if}
+</Page>
+
+<style>
+	.layout {
+		display: grid;
+		gap: 2.5rem;
+	}
+
+	h1 + :global(*) {
+		margin-top: 1rem;
+	}
+
+	/* A code such as "ap-southeast-3" breaks at a hyphen only when a line cannot hold it. */
+	.whole {
+		display: inline-block;
+	}
+
+	.state {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.prose {
+		margin-top: 1.5rem;
+	}
+
+	.prose p + p {
+		margin-top: 0.75rem;
+	}
+
+	.notice {
+		padding: 1rem;
+		border: 1px solid var(--line);
+	}
+
+	.notice strong {
+		color: var(--notice);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 1.5rem;
+	}
+
+	h2 + .actions {
+		margin-top: 0;
+	}
+
+	.actions :global(a) {
+		display: grid;
+		place-items: center;
+		min-height: 2.75rem;
+		padding: 0.25rem 1rem;
+		border: 1px solid var(--line);
+		text-decoration: none;
+		transition:
+			background-color 150ms,
+			color 150ms;
+	}
+
+	/* A tapped link would stay lit. */
+	@media (hover: hover) {
+		.actions :global(a:hover) {
+			background: var(--signal);
+			color: var(--ground);
+		}
+	}
+
+	.actions :global(a:active) {
+		background: var(--text);
+		color: var(--ground);
+	}
+
+	h2 {
+		margin-bottom: 0.75rem;
+	}
+
+	section + section {
+		margin-top: 2.5rem;
+	}
+
+	li a {
+		display: inline-block;
+		padding-block: 0.375rem;
+	}
+
+	@media (pointer: coarse) {
+		li a {
+			padding-block: 0.75rem;
+		}
+	}
+
+	@media (min-width: 60em) {
+		.layout {
+			grid-template:
+				'intro outline' auto
+				'rest outline' 1fr / minmax(0, 1fr) 22rem;
+			column-gap: 4rem;
+		}
+
+		.intro {
+			grid-area: intro;
+		}
+
+		.outline {
+			grid-area: outline;
+		}
+
+		.rest {
+			grid-area: rest;
+		}
+	}
+
+	@media print {
+		.actions,
+		section + section {
+			display: none;
+		}
+	}
+</style>

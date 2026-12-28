@@ -1,0 +1,48 @@
+{
+	"operator": "Verne Global",
+	"entries": [
+		{
+			"key": "iceland",
+			"kind": "site",
+			"name": "Verne Iceland",
+			"address": "Valhallarbraut 868, 262 Reykjanesbaer",
+			"city": "Reykjanesbær",
+			"country": "IS",
+			"status": "operating",
+			"website": "https://www.verne.co/iceland",
+			"precision": "address",
+			"position": [-22.576057, 63.9778133],
+			"positionSource": "https://www.verne.co/iceland",
+			"source": "https://www.verne.co/iceland",
+			"accessed": "2026-12-28"
+		},
+		{
+			"key": "mantsala",
+			"kind": "site",
+			"name": "Verne Mäntsälä",
+			"city": "Mäntsälä",
+			"country": "FI",
+			"status": "construction",
+			"precision": "city",
+			"position": [25.3194, 60.6361],
+			"positionSource": "https://www.wikidata.org/wiki/Q986318",
+			"source": "https://www.verne.co/news/news-verne-begins-construction-of-the-first-70-mw-on-its-data-center-campus-in-m%C3%A4nts%C3%A4l%C3%A4",
+			"accessed": "2026-12-28"
+		},
+		{
+			"key": "vantaa",
+			"kind": "site",
+			"name": "Verne Vantaa",
+			"address": "Mittalinja 1, 01260 Vantaa",
+			"city": "Vantaa",
+			"country": "FI",
+			"status": "operating",
+			"website": "https://www.verne.co/finland",
+			"precision": "address",
+			"position": [25.1010576, 60.3034507],
+			"positionSource": "https://www.verne.co/finland",
+			"source": "https://www.verne.co/finland",
+			"accessed": "2026-12-28"
+		}
+	]
+}

@@ -1,0 +1,57 @@
+{
+	"operator": "Scaleway",
+	"entries": [
+		{
+			"key": "amsterdam",
+			"kind": "region",
+			"name": "Scaleway Amsterdam",
+			"city": "Amsterdam",
+			"country": "NL",
+			"status": "operating",
+			"precision": "city",
+			"position": [4.8833, 52.3667],
+			"positionSource": "https://www.wikidata.org/wiki/Q727",
+			"source": "https://www.scaleway.com/en/product-availability-by-region/",
+			"accessed": "2026-12-27"
+		},
+		{
+			"key": "milan",
+			"kind": "region",
+			"name": "Scaleway Milan",
+			"city": "Milan",
+			"country": "IT",
+			"status": "operating",
+			"precision": "city",
+			"position": [9.19, 45.4669],
+			"positionSource": "https://www.wikidata.org/wiki/Q490",
+			"source": "https://www.scaleway.com/en/product-availability-by-region/",
+			"accessed": "2026-12-27"
+		},
+		{
+			"key": "paris",
+			"kind": "region",
+			"name": "Scaleway Paris",
+			"city": "Paris",
+			"country": "FR",
+			"status": "operating",
+			"precision": "city",
+			"position": [2.3522, 48.8567],
+			"positionSource": "https://www.wikidata.org/wiki/Q90",
+			"source": "https://www.scaleway.com/en/product-availability-by-region/",
+			"accessed": "2026-12-27"
+		},
+		{
+			"key": "warsaw",
+			"kind": "region",
+			"name": "Scaleway Warsaw",
+			"city": "Warsaw",
+			"country": "PL",
+			"status": "operating",
+			"precision": "city",
+			"position": [21.0111, 52.23],
+			"positionSource": "https://www.wikidata.org/wiki/Q270",
+			"source": "https://www.scaleway.com/en/product-availability-by-region/",
+			"accessed": "2026-12-27"
+		}
+	]
+}

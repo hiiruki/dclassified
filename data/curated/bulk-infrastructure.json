@@ -1,0 +1,50 @@
+{
+	"operator": "Bulk Infrastructure",
+	"entries": [
+		{
+			"key": "dk01",
+			"kind": "site",
+			"name": "Bulk DK01",
+			"address": "Guldborgsundvej 14, 6705 Esbjerg",
+			"city": "Esbjerg",
+			"country": "DK",
+			"status": "operating",
+			"website": "https://bulkinfrastructure.com/data-centers/locations/dk01",
+			"precision": "address",
+			"position": [8.4955427, 55.5092486],
+			"positionSource": "https://bulkinfrastructure.com/data-centers/locations/dk01",
+			"source": "https://bulkinfrastructure.com/data-centers/locations/dk01",
+			"accessed": "2026-12-27"
+		},
+		{
+			"key": "n01",
+			"kind": "site",
+			"name": "Bulk N01",
+			"address": "Stølevegen 39, 4715 Øvrebø",
+			"city": "Øvrebø",
+			"country": "NO",
+			"status": "operating",
+			"website": "https://bulkinfrastructure.com/data-centers/locations/n01",
+			"precision": "address",
+			"position": [7.8920501, 58.2575732],
+			"positionSource": "https://bulkinfrastructure.com/data-centers/locations/n01",
+			"source": "https://bulkinfrastructure.com/data-centers/locations/n01",
+			"accessed": "2026-12-27"
+		},
+		{
+			"key": "os-ix",
+			"kind": "site",
+			"name": "Bulk OS-IX",
+			"address": "Hans Møller Gasmanns vei 9, 0598 Oslo",
+			"city": "Oslo",
+			"country": "NO",
+			"status": "operating",
+			"website": "https://bulkinfrastructure.com/data-centers/locations/os-ix",
+			"precision": "address",
+			"position": [10.8357513, 59.9386533],
+			"positionSource": "https://bulkinfrastructure.com/data-centers/locations/os-ix",
+			"source": "https://bulkinfrastructure.com/data-centers/locations/os-ix",
+			"accessed": "2026-12-27"
+		}
+	]
+}

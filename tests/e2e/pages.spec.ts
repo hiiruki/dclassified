@@ -1,0 +1,229 @@
+import { readFileSync } from 'node:fs';
+import type { Page } from '@playwright/test';
+import { STATUS_LABEL } from '#lib/data/labels.ts';
+import { type Facility, PRECISIONS, STATUSES } from '#lib/data/schema.ts';
+import { count } from '#lib/hud/count.ts';
+import {
+	building,
+	expandRecord,
+	expect,
+	facilityOf,
+	filterResult,
+	linkOf,
+	live,
+	lockId,
+	meta,
+	pathOf,
+	recordOf,
+	retired,
+	sites,
+	test
+} from './fixtures.ts';
+
+const ids: { id: number; slug: string }[] = JSON.parse(readFileSync('data/ids.json', 'utf8'));
+const slugOf = (id: number) => ids.find((entry) => entry.id === id)?.slug;
+const total = count(sites.length);
+const ofOperator = sites.filter(({ operator }) => operator === building.operator).length;
+/** A mapper marks what is planned or being built. That a site operates is only the lack of that. */
+const statusText = ({ value, source }: Facility['status'][number]) => ({
+	source,
+	value:
+		value === 'operating' && new URL(source).hostname.endsWith('openstreetmap.org')
+			? 'Operating, as far as mapped'
+			: STATUS_LABEL[value]
+});
+const heading = (page: Page) => page.getByRole('heading', { level: 1 });
+const robots = (page: Page) => page.locator('meta[name="robots"]');
+
+test.describe('without JavaScript', () => {
+	test.use({ javaScriptEnabled: false });
+
+	test('the page of a building has its record, outline and links', async ({ page }) => {
+		const facility = facilityOf(building);
+		await page.goto(pathOf(building));
+		await expect(heading(page)).toHaveText(building.name as string);
+		await expect(page.getByRole('img', { name: 'Outline of the building' })).toBeVisible();
+
+		for (const [label, claims] of [
+			['Name', facility.name],
+			['Operator', facility.operator],
+			['Address', facility.address],
+			['City', facility.city],
+			['Status', facility.status.map(statusText)]
+		] as const) {
+			const row = page.locator('dl > div').filter({
+				has: page.getByText(label, { exact: true })
+			});
+			await expect(row.locator('.value').first()).toHaveText(claims[0]?.value as string);
+			const links = await row
+				.getByRole('link', { name: `${label}, source` })
+				.evaluateAll((all) => all.map((link) => link.getAttribute('href')));
+			// Claims that read the same share a line, each with its source.
+			expect(new Set(links)).toEqual(new Set(claims.map(({ source }) => source)));
+		}
+
+		const link = (name: string | RegExp) => page.getByRole('main').getByRole('link', { name });
+		const ref = facility.refs.find((known) => known.startsWith('osm:'))?.slice(4) as string;
+		await expect(link(/^OpenStreetMap\s*, external/).first()).toHaveAttribute(
+			'href',
+			`https://www.openstreetmap.org/${ref}`
+		);
+		await expect(link(/^Edit OpenStreetMap/)).toHaveAttribute(
+			'href',
+			`https://www.openstreetmap.org/edit?${ref.replace('/', '=')}`
+		);
+		const form = new URL((await link(/^Report a correction/).getAttribute('href')) as string);
+		expect(form.pathname).toMatch(/\/issues\/new$/);
+		expect(Object.fromEntries(form.searchParams)).toEqual({
+			template: 'correction.yml',
+			title: `Correction: ${building.name}`,
+			site: await page.locator('link[rel="canonical"]').getAttribute('href')
+		});
+	});
+
+	test('incomplete, vague, removed and merged sites say what they are', async ({ page }) => {
+		const bare = sites.find(({ name, operator }) => name === null && operator === null);
+		const region = sites.find(
+			(site) => site.precision === 'city' && facilityOf(site).kind === 'region'
+		);
+		const unplaced = sites.find((site) => {
+			if (site.precision !== 'city') return false;
+			const { kind, address, refs } = facilityOf(site);
+			return kind === 'site' && address.length > 0 && !refs.some((ref) => ref.startsWith('osm:'));
+		});
+		const removed = retired.find(([, into]) => into === null);
+		const merged = retired.find(([, into]) => into !== null);
+		if (!bare || !region || !unplaced || !removed || !merged)
+			throw new Error('No site of each kind');
+		const main = page.getByRole('main');
+		const toMap = main.getByRole('link', { name: 'Open on the map' });
+
+		await page.goto(pathOf(bare));
+		await expect(heading(page)).toHaveText(/^Unnamed data center (at|in) /);
+		await expect(main).toContainText('The sources give neither its name nor its operator.');
+		await expect(robots(page)).toHaveAttribute('content', 'noindex');
+		await expect(toMap).toBeVisible();
+
+		await page.goto(pathOf(region));
+		await expect(main).toContainText('A cloud region is not one data center.');
+		await expect(main).toContainText('Its buildings are not on record here.');
+		await expect(main.getByRole('heading', { name: 'Building outline' })).toHaveCount(0);
+		await expect(robots(page)).toHaveCount(0);
+
+		await page.goto(pathOf(unplaced));
+		await expect(main).toContainText(
+			'The address is published, but its position is not on record.'
+		);
+		await page.getByRole('contentinfo').getByRole('link', { name: 'How it works' }).click();
+		await expect(heading(page)).toHaveText('About DCLASSIFIED');
+
+		await page.goto(`/dc/${slugOf(removed[0])}`);
+		await expect(main).toContainText('No longer listed.');
+		await expect(main.locator('time').first()).toHaveText(removed[2]);
+		await expect(main.getByRole('heading', { name: 'Last known record' })).toBeVisible();
+		await expect(robots(page)).toHaveAttribute('content', 'noindex');
+		await expect(toMap).toHaveCount(0);
+
+		await page.goto(`/dc/${slugOf(merged[0])}`);
+		await expect(main).toContainText('Merged with another record.');
+		await expect(robots(page)).toHaveAttribute('content', 'noindex');
+		await main.getByRole('link').click();
+		await expect(page).toHaveURL(new RegExp(`/dc/${slugOf(merged[1] as number)}$`));
+		await expect(toMap).toHaveAttribute('href', new RegExp(`#lock=${merged[1]}$`));
+	});
+
+	test('the about page has the numbers of the dataset, version and links', async ({
+		page,
+		request
+	}) => {
+		await page.goto('/about');
+		await expect(heading(page)).toHaveText('About DCLASSIFIED');
+		const main = page.getByRole('main');
+		await expect(main).toContainText(
+			`${count(meta.total)} data centers and cloud regions in ${count(meta.countries)} countries, with ${count(meta.operators)} operators`
+		);
+		await expect(main.locator('.key .number')).toHaveText(
+			[
+				...PRECISIONS.map((precision) => meta.precision[precision]),
+				...STATUSES.map((status) => meta.status[status])
+			].map((value) => `${count(value)} sites`)
+		);
+		const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
+		const entry = (term: string) =>
+			main.locator('dl > div').filter({ has: page.getByText(term, { exact: true }) });
+		await expect(entry('Version').locator('dd')).toHaveText([version, 'Changelog']);
+		await expect(entry('Version').getByRole('link')).toHaveAttribute('href', /\/CHANGELOG\.md$/);
+		await expect(entry('Data').locator('time')).toHaveText(meta.generated);
+		const download = entry('Data').getByRole('link', { name: 'site index as JSON' });
+		const file = new URL((await download.getAttribute('href')) as string, page.url()).href;
+		expect((await (await request.get(file)).json()).sites).toHaveLength(sites.length);
+		await expect(main.getByRole('link', { name: 'correction form' })).toHaveAttribute(
+			'href',
+			/\/issues\/new\?template=correction\.yml$/
+		);
+	});
+});
+
+test('the page of a site leads to the map and the list, and loads no script', async ({ page }) => {
+	const scripts: string[] = [];
+	page.on('request', (request) => {
+		if (request.resourceType() === 'script') scripts.push(request.url());
+	});
+	await page.goto(pathOf(building), { waitUntil: 'networkidle' });
+	expect(scripts).toEqual([]);
+
+	await page.getByRole('link', { name: 'Open on the map' }).click();
+	await live(page);
+	await expect(recordOf(page, building)).toBeVisible();
+	expect(lockId(page)).toBe(String(building.id));
+
+	await page.goBack();
+	await expect(heading(page)).toHaveText(building.name as string);
+	await page
+		.getByRole('link', { name: `${count(ofOperator)} sites of ${building.operator}` })
+		.click();
+	await expect(page).toHaveURL(/\/list#/);
+	expect(linkOf(page).get('operator')).toBe(building.operator);
+	await expect(filterResult(page)).toHaveText(`${count(ofOperator)} of ${total} sites`);
+});
+
+test('the map leads to the page of a site and to the about page, and back', async ({ page }) => {
+	const [lon, lat] = building.position;
+	await page.goto(`/#map=16/${lat}/${lon}/30/55&lock=${building.id}`);
+	await live(page);
+	const record = recordOf(page, building);
+	await expandRecord(record);
+	const toPage = record.getByRole('link', { name: 'Page of this site' });
+	await expect(toPage).toBeVisible();
+	const view = Object.fromEntries(linkOf(page));
+	await toPage.click();
+	await expect(page).toHaveURL(new RegExp(`${pathOf(building)}$`));
+	await expect(heading(page)).toHaveText(building.name as string);
+
+	await page.goBack();
+	await live(page);
+	await expect(record).toBeVisible();
+	expect(Object.fromEntries(linkOf(page))).toEqual(view);
+
+	await page.getByRole('contentinfo').getByRole('link', { name: 'About' }).click();
+	await expect(heading(page)).toHaveText('About DCLASSIFIED');
+});
+
+test.describe('an address without a page', () => {
+	test.use({ expectedErrors: /^Failed to load resource.*404/ });
+
+	test('says so, whatever status the server gives it', async ({ page }) => {
+		await page.goto('/dc/no-such-site-0');
+		await expect(heading(page)).toHaveText('No page at this address');
+
+		// As Cloudflare Pages does.
+		await page.route('**/dc/no-such-site-1', (route) =>
+			route.fulfill({ status: 404, contentType: 'text/html', path: 'build/404.html' })
+		);
+		const response = await page.goto('/dc/no-such-site-1');
+		expect(response?.status()).toBe(404);
+		await expect(heading(page)).toHaveText('No page at this address');
+		await page.getByRole('link', { name: 'Open the map' }).click();
+		await live(page);
+	});
+});

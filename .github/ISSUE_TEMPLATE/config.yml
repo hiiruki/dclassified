@@ -1,0 +1,6 @@
+# Problems with the website itself have no form.
+blank_issues_enabled: true
+contact_links:
+  - name: Edit OpenStreetMap
+    url: https://www.openstreetmap.org/
+    about: Most sites come from there. A correction made there arrives here with the next weekly refresh.

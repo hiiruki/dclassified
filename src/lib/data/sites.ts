@@ -4,6 +4,7 @@ export interface Site {
 	id: number;
 	name: string | null;
 	operator: string | null;
+	city: string | null;
 	/** ISO 3166-1 alpha-2 */
 	country: string;
 	status: Status;
@@ -11,11 +12,16 @@ export interface Site {
 	position: [lon: number, lat: number];
 }
 
+/** What to call a site: 1 in 9 has neither a name nor an operator on public record. */
+export const siteTitle = ({ name, operator }: Pick<Site, 'name' | 'operator'>): string =>
+	name ?? operator ?? 'Unnamed site';
+
 export function decodeSites(index: SiteIndex): Site[] {
-	return index.sites.map(([id, name, operator, country, status, precision, lon, lat]) => ({
+	return index.sites.map(([id, name, operator, country, status, precision, lon, lat, city]) => ({
 		id,
 		name,
 		operator: index.operators[operator] ?? null,
+		city: index.cities[city] ?? null,
 		country: index.countries[country] as string,
 		status: STATUSES[status] as Status,
 		precision: PRECISIONS[precision] as Precision,
@@ -23,8 +29,18 @@ export function decodeSites(index: SiteIndex): Site[] {
 	}));
 }
 
-export async function loadSites(url: string): Promise<Site[]> {
+export interface Dataset {
+	sites: Site[];
+	/** IDs of old links: where the site went, or null when it left every source. */
+	retired: Map<number, { mergedInto: number | null; date: string }>;
+}
+
+export async function loadDataset(url: string): Promise<Dataset> {
 	const response = await fetch(url);
 	if (!response.ok) throw new Error(`Site index: HTTP ${response.status}`);
-	return decodeSites(await response.json());
+	const index: SiteIndex = await response.json();
+	return {
+		sites: decodeSites(index),
+		retired: new Map(index.retired.map(([id, mergedInto, date]) => [id, { mergedInto, date }]))
+	};
 }

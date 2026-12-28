@@ -1,0 +1,3 @@
+[
+{"id":912,"slug":"data-center-912","kind":"site","name":[{"value":"الهيكل الخاص الهدى لتقديم الدروس الخصوصية","source":"https://www.openstreetmap.org/node/11114729904","accessed":"2026-12-27"}],"operator":[],"operatorQid":null,"address":[],"city":[],"country":"TN","status":[{"value":"operating","source":"https://www.openstreetmap.org/node/11114729904","accessed":"2026-12-27"}],"capacityMw":[],"website":[],"location":{"position":[10.160728,36.69821],"precision":"address","source":"https://www.openstreetmap.org/node/11114729904","accessed":"2026-12-27"},"footprint":null,"refs":["osm:node/11114729904"],"checked":"2026-12-27","removed":null}
+]

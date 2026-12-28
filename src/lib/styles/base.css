@@ -1,8 +1,114 @@
 @layer reset, base;
 
+@layer reset {
+	*,
+	::before,
+	::after {
+		box-sizing: border-box;
+	}
+
+	* {
+		margin: 0;
+		padding: 0;
+	}
+
+	ul {
+		list-style: none;
+	}
+
+	button {
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+	}
+
+	svg,
+	canvas {
+		display: block;
+	}
+}
+
 @layer base {
+	:root {
+		color-scheme: dark;
+		accent-color: var(--signal);
+		scrollbar-color: var(--line) transparent;
+		-webkit-text-size-adjust: 100%;
+		text-size-adjust: 100%;
+	}
+
 	body {
 		background: var(--ground);
 		color: var(--text);
+		font-family: 'Sometype Mono', 'Sometype Mono Fallback', monospace;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		line-height: 1.5;
+	}
+
+	.root {
+		min-height: 100dvh;
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-size: inherit;
+		text-wrap: balance;
+	}
+
+	p {
+		text-wrap: pretty;
+	}
+
+	a {
+		color: var(--signal);
+		text-underline-offset: 0.2em;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--signal);
+		outline-offset: 2px;
+	}
+
+	::selection {
+		background: var(--signal);
+		color: var(--ground);
+	}
+
+	/* The surface every instrument on the map sits on. */
+	.panel {
+		border: 1px solid var(--line);
+		background: color-mix(in srgb, var(--panel) 92%, transparent);
+	}
+
+	.label {
+		font-size: 0.75rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	/* Read by screen readers only. */
+	.unseen {
+		position: absolute;
+		overflow: hidden;
+		width: 1px;
+		height: 1px;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		::before,
+		::after {
+			/* biome-ignore-start lint/complexity/noImportantStyles: has to win over every component */
+			animation-duration: 1ms !important;
+			animation-iteration-count: 1 !important;
+			transition: none !important;
+			/* biome-ignore-end lint/complexity/noImportantStyles: end */
+		}
 	}
 }

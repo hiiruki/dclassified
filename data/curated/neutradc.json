@@ -1,0 +1,47 @@
+{
+	"operator": "NeutraDC",
+	"entries": [
+		{
+			"key": "sng-1",
+			"kind": "site",
+			"name": "NeutraDC SNG-1",
+			"city": "Singapore",
+			"country": "SG",
+			"status": "operating",
+			"capacityMw": 0.42,
+			"precision": "city",
+			"position": [103.8, 1.3],
+			"positionSource": "https://www.wikidata.org/wiki/Q334",
+			"source": "https://sg.neutradc.com/data-centre-services/",
+			"accessed": "2026-12-28"
+		},
+		{
+			"key": "sng-2",
+			"kind": "site",
+			"name": "NeutraDC SNG-2",
+			"city": "Singapore",
+			"country": "SG",
+			"status": "operating",
+			"capacityMw": 0.142,
+			"precision": "city",
+			"position": [103.8, 1.3],
+			"positionSource": "https://www.wikidata.org/wiki/Q334",
+			"source": "https://sg.neutradc.com/data-centre-services/",
+			"accessed": "2026-12-28"
+		},
+		{
+			"key": "sng-3",
+			"kind": "site",
+			"name": "NeutraDC SNG-3",
+			"city": "Singapore",
+			"country": "SG",
+			"status": "operating",
+			"capacityMw": 16.8,
+			"precision": "city",
+			"position": [103.8, 1.3],
+			"positionSource": "https://www.wikidata.org/wiki/Q334",
+			"source": "https://sg.neutradc.com/data-centre-services/",
+			"accessed": "2026-12-28"
+		}
+	]
+}
