@@ -195,7 +195,9 @@
 							{#each photos as photo, i (photo.value)}
 								<img
 									src={photo.value}
-									alt={i === 0 ? `Photograph of ${context.heading}` : ''}
+									width={context.photoSizes[photo.value]?.[0]}
+									height={context.photoSizes[photo.value]?.[1]}
+									alt={`Photograph of ${context.heading}${photos.length > 1 ? `, image ${i + 1} of ${photos.length}` : ''}`}
 									loading="lazy"
 									decoding="async"
 								>
@@ -218,6 +220,8 @@
 						<figure class="logo">
 							<img
 								src={logo.path}
+								width={logo.width}
+								height={logo.height}
 								alt="Logo of {facility.operator[0]?.value ?? 'the operator'}"
 								loading="lazy"
 								decoding="async"
@@ -439,13 +443,13 @@
 		font-size: 0.75rem;
 	}
 
-	li a {
+	li :global(a) {
 		display: inline-block;
 		padding-block: 0.375rem;
 	}
 
 	@media (pointer: coarse) {
-		li a {
+		li :global(a) {
 			padding-block: 0.75rem;
 		}
 	}

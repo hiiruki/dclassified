@@ -36,7 +36,14 @@
 
 	{#if page.logo}
 		<figure class="logo">
-			<img src={page.logo.path} alt="Logo of {operator}" loading="lazy" decoding="async">
+			<img
+				src={page.logo.path}
+				width={page.logo.width}
+				height={page.logo.height}
+				alt="Logo of {operator}"
+				loading="lazy"
+				decoding="async"
+			>
 			<figcaption>
 				Operator logo from
 				<External href={page.logo.source}>{sourceLabel(page.logo.source)}</External>
@@ -185,6 +192,20 @@
 	.years span {
 		color: var(--muted);
 		font-size: 0.75rem;
+	}
+
+	@media (pointer: coarse) {
+		.years li {
+			min-height: 2.75rem;
+		}
+
+		.years a,
+		.sites a,
+		.note a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
+		}
 	}
 
 	.sites li {

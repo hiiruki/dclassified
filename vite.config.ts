@@ -13,6 +13,8 @@ export default defineConfig(({ mode }) => {
 		plugins: [
 			sveltekit({
 				compilerOptions: { runes: true },
+				// Small component styles are cheaper in the document than in blocking requests.
+				inlineStyleThreshold: 12_000,
 				// Without a 404.html Cloudflare Pages answers every missing file with the home page and status 200.
 				adapter: adapter({ fallback: '404.html' }),
 				prerender: {

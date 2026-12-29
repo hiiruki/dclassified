@@ -66,6 +66,21 @@
 		gap: 0.5rem 0.75rem;
 		padding-block: 0.5rem;
 		border-top: 1px solid color-mix(in srgb, var(--line) 50%, transparent);
+		content-visibility: auto;
+		contain-intrinsic-size: auto 48px;
+	}
+
+	@media (pointer: coarse) {
+		.changes li {
+			min-height: 2.75rem;
+			align-items: center;
+		}
+
+		.changes a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
+		}
 	}
 
 	time,

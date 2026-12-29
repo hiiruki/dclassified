@@ -9,6 +9,7 @@ import {
 	SiteIndexSchema
 } from '#lib/data/schema.ts';
 import { decodeSites } from '#lib/data/sites.ts';
+import { type ImageSize, imageSizes } from './image-sizes.ts';
 import { type Neighbor, nearbyMap } from './nearby.ts';
 import { type FacilityPage, facilityPages, isIndexed } from './records.ts';
 import { heading, title } from './words.ts';
@@ -23,7 +24,9 @@ export interface PageContext {
 	/** As the filter knows it. Null where it would find no other site. */
 	operator: { name: string; sites: number; slug: string } | null;
 	/** The operator's logo, when a directory has one. */
-	logo: Logos[string] | null;
+	logo: (Logos[string] & { width?: number; height?: number }) | null;
+	/** Dimensions of the photos on this page, by path. */
+	photoSizes: Record<string, ImageSize>;
 	country: { code: string; sites: number } | null;
 	/** The site this one was merged into. */
 	merged: { slug: string; heading: string } | null;
@@ -69,6 +72,7 @@ async function read() {
 		operators: tally(sites.map(({ operator }) => operator)),
 		countries: tally(sites.map(({ country }) => country)),
 		logos,
+		imageSizes: await imageSizes(),
 		nearby: nearbyMap(
 			[...pages.values()].flatMap(({ removed, facility }) =>
 				removed === null && facility ? [facility] : []
@@ -83,7 +87,8 @@ let known: ReturnType<typeof read> | undefined;
 /** Build time only, like the pages themselves. */
 export async function pageContext(page: FacilityPage): Promise<PageContext> {
 	known ??= read();
-	const { pages, titles, operatorOf, operators, countries, logos, nearby, changes } = await known;
+	const { pages, titles, operatorOf, operators, countries, logos, imageSizes, nearby, changes } =
+		await known;
 	const { id, removed, facility, mergedInto } = page;
 	/** A removed site is not in the list itself, so one other is enough. */
 	const others = removed ? 1 : 2;
@@ -94,6 +99,15 @@ export async function pageContext(page: FacilityPage): Promise<PageContext> {
 	const ofOperator = (operator && operators.get(operator)) || 0;
 	const inCountry = (facility && countries.get(facility.country)) || 0;
 	const target = mergedInto && pages.get(mergedInto);
+	const baseLogo = operator && facility ? (logos[operator] ?? null) : null;
+	const logoSize = baseLogo ? imageSizes[baseLogo.path] : undefined;
+	const logo =
+		baseLogo && logoSize ? { ...baseLogo, width: logoSize[0], height: logoSize[1] } : baseLogo;
+	const photoSizes: Record<string, ImageSize> = {};
+	for (const { value } of facility?.photos ?? []) {
+		const size = imageSizes[value];
+		if (size) photoSizes[value] = size;
+	}
 	return {
 		heading: pageHeading(page),
 		indexed: isIndexed(page),
@@ -102,7 +116,8 @@ export async function pageContext(page: FacilityPage): Promise<PageContext> {
 			operator && ofOperator >= 2
 				? { name: operator, sites: ofOperator, slug: operatorSlug(operator) }
 				: null,
-		logo: operator && facility ? (logos[operator] ?? null) : null,
+		logo,
+		photoSizes,
 		country: facility && inCountry >= others ? { code: facility.country, sites: inCountry } : null,
 		merged: target ? { slug: target.slug, heading: pageHeading(target) } : null,
 		nearby: nearby.get(id) ?? [],

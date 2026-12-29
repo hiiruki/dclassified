@@ -265,7 +265,7 @@
 
 <svelte:window onkeydown={onKey} />
 
-<div class={['page', target && 'selected']}>
+<div class={['page', target && 'selected', (dataset || failed) && 'ready']}>
 	<header>
 		<p class="wordmark">
 			<!-- Without WebGL2 the map page leads right back here. -->
@@ -461,6 +461,12 @@
 	/* Its children are placed on the grid of the page. */
 	main {
 		display: contents;
+	}
+
+	@media (scripting: enabled) {
+		.page:not(.ready) > :global(footer) {
+			visibility: hidden;
+		}
 	}
 
 	header,
