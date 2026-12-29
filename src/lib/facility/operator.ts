@@ -4,6 +4,7 @@ import { type OperatorSummary, operatorSummaries } from '#lib/data/operator.ts';
 import type { Facility } from '#lib/data/schema.ts';
 import { type Logos, LogosSchema, SiteIndexSchema } from '#lib/data/schema.ts';
 import { decodeSites } from '#lib/data/sites.ts';
+import { imageSizes } from './image-sizes.ts';
 import { facilityPages } from './records.ts';
 
 export interface OperatorPage {
@@ -14,15 +15,23 @@ export interface OperatorPage {
 	capacityMw: number;
 	capacitySites: number;
 	years: [number, number][];
-	logo: Logos[string] | null;
+	logo: (Logos[string] & { width?: number; height?: number }) | null;
 }
 
-function plain(summary: OperatorSummary, logos: Logos): OperatorPage {
+function plain(
+	summary: OperatorSummary,
+	logos: Logos,
+	sizes: Record<string, [number, number]>
+): OperatorPage {
+	const baseLogo = logos[summary.name] ?? null;
+	const logoSize = baseLogo ? sizes[baseLogo.path] : undefined;
+	const logo =
+		baseLogo && logoSize ? { ...baseLogo, width: logoSize[0], height: logoSize[1] } : baseLogo;
 	return {
 		...summary,
 		countries: [...summary.countries].toSorted(([a], [b]) => a.localeCompare(b)),
 		years: [...summary.years].toSorted(([a], [b]) => a - b),
-		logo: logos[summary.name] ?? null
+		logo
 	};
 }
 
@@ -46,7 +55,8 @@ export function operatorPages(): Promise<Map<string, OperatorPage>> {
 			decodeSites(index).flatMap(({ id, operator }) => (operator ? [[id, operator]] : []))
 		);
 		const summaries = operatorSummaries(facilities, displayed);
-		return new Map([...summaries].map(([slug, summary]) => [slug, plain(summary, logos)]));
+		const sizes = await imageSizes();
+		return new Map([...summaries].map(([slug, summary]) => [slug, plain(summary, logos, sizes)]));
 	})();
 	return pages;
 }

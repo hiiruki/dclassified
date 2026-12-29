@@ -213,7 +213,9 @@
 		</button>
 	</div>
 
-	<div bind:this={list} class="found" tabindex="-1">
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<!-- biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable results need focus to scroll by keyboard -->
+	<section bind:this={list} class="found" aria-label="Search results" tabindex="0">
 		{#if failed}
 			<p class="fault">Search did not load.</p>
 			<p>The map still works.</p>
@@ -292,7 +294,7 @@
 				<p class="hint">The best {LIMIT} matches. Add a word to narrow them.</p>
 			{/if}
 		{/if}
-	</div>
+	</section>
 
 	<div class="keys">
 		<span><kbd>↑</kbd> <kbd>↓</kbd> choose</span>
@@ -412,7 +414,10 @@
 		min-height: 0;
 		overflow-y: auto;
 		overscroll-behavior: contain;
-		outline: 0;
+	}
+
+	.found:focus-visible {
+		outline-offset: -2px;
 	}
 
 	p {

@@ -125,6 +125,13 @@
 		margin-top: 0.5rem;
 	}
 
+	@media (pointer: coarse) {
+		footer a {
+			display: inline-block;
+			line-height: 2.75rem;
+		}
+	}
+
 	@media (min-width: 40em) {
 		.wordmark {
 			font-size: 1.375rem;
