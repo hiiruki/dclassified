@@ -1,0 +1,4 @@
+[
+{"id":23260,"slug":"hits-datacenter-23260","name":"HITS DataCenter","operator":"HITS DataCenter","city":null,"country":"FR","status":"operating","precision":"address","position":[-1.630998,47.231462],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":23884,"slug":"neocenter-vendee-23884","name":"Neocenter Vendée","operator":"HITS DataCenter","city":null,"country":"FR","status":"operating","precision":"address","position":[-1.35452,46.666818],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

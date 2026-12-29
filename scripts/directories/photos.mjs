@@ -7,6 +7,9 @@ import { dirname, join } from 'node:path';
 import { photoPath } from '../../pipeline/photos.ts';
 
 const CACHE = 'pipeline/.cache/directories/photos';
+const noUpload = process.argv.includes('--no-upload');
+const CONCURRENCY = Number(process.env.PHOTO_CONCURRENCY) || 16;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const jobs = new Map();
 for (const name of readdirSync('data/directories').sort()) {
 	if (!name.endsWith('.json')) continue;
@@ -26,28 +29,34 @@ let cached = 0;
 let failed = 0;
 let i = 0;
 await Promise.all(
-	Array.from({ length: 12 }, async () => {
+	Array.from({ length: CONCURRENCY }, async () => {
 		while (i < list.length) {
 			const { source, file } = list[i++];
 			if (existsSync(file) && statSync(file).size > 0) {
 				cached++;
 				continue;
 			}
-			try {
-				const res = await fetch(source, {
-					headers: { 'user-agent': 'dclassified/0.4 (+https://github.com/hiiruki/dclassified)' },
-					signal: AbortSignal.timeout(30000)
-				});
-				if (!res.ok) throw new Error(`HTTP ${res.status}`);
-				const body = Buffer.from(await res.arrayBuffer());
-				if (body.length === 0) throw new Error('empty');
-				mkdirSync(dirname(file), { recursive: true });
-				writeFileSync(file, body);
-				downloaded++;
-			} catch (error) {
-				failed++;
-				failedSources.add(source);
-				console.error('failed', source, String(error.message).slice(0, 80));
+			let ok = false;
+			for (let attempt = 0; attempt < 3 && !ok; attempt++) {
+				try {
+					const res = await fetch(source, {
+						headers: { 'user-agent': 'dclassified/0.4 (+https://github.com/hiiruki/dclassified)' },
+						signal: AbortSignal.timeout(30000)
+					});
+					if (!res.ok) throw new Error(`HTTP ${res.status}`);
+					const body = Buffer.from(await res.arrayBuffer());
+					if (body.length === 0) throw new Error('empty');
+					mkdirSync(dirname(file), { recursive: true });
+					writeFileSync(file, body);
+					downloaded++;
+					ok = true;
+				} catch (error) {
+					if (attempt === 2) {
+						failed++;
+						failedSources.add(source);
+						console.error('failed', source, String(error.message).slice(0, 80));
+					} else await sleep(500 + attempt * 1000);
+				}
 			}
 		}
 	})
@@ -71,6 +80,10 @@ if (failedSources.size > 0) {
 		}
 		if (changed) writeFileSync(path, `${JSON.stringify(file)}\n`);
 	}
+}
+if (noUpload) {
+	console.log('Skipping the R2 upload (--no-upload).');
+	process.exit(0);
 }
 const upload = spawnSync(process.execPath, ['scripts/upload-dc-pages.ts', CACHE], {
 	stdio: 'inherit',

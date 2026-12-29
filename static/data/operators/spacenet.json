@@ -1,0 +1,4 @@
+[
+{"id":6420,"slug":"spacenet-la-6420","name":"SpaceNet (LA)","operator":"SpaceNet","city":"Munich","country":"DE","status":"operating","precision":"address","position":[11.526173,48.139859],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.spacenet.de/"},
+{"id":9791,"slug":"spacenet-limited-9791","name":"SpaceNet Limited","operator":"SpaceNet","city":"Dhaka","country":"BD","status":"operating","precision":"address","position":[90.401441,23.746942],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.spacenet.com.bd"}
+]

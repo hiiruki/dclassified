@@ -1,0 +1,4 @@
+[
+{"id":1855,"slug":"datacenter-banque-de-france-1855","name":"Datacenter Banque de France","operator":"Banque de France","city":null,"country":"FR","status":"operating","precision":"building","position":[2.624576,48.841392],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":1856,"slug":"datacenter-banque-de-france-1856","name":"Datacenter Banque de France","operator":"Banque de France","city":null,"country":"FR","status":"operating","precision":"building","position":[2.787846,48.839042],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

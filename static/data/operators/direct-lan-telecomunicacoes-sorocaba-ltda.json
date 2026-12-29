@@ -1,0 +1,4 @@
+[
+{"id":9034,"slug":"direct-lan-sor1-9034","name":"Direct Lan SOR1","operator":"DIRECT LAN TELECOMUNICAÇÕES SOROCABA LTDA","city":"Sorocaba","country":"BR","status":"operating","precision":"address","position":[-47.451306,-23.484762],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.directlan.com.br"},
+{"id":9035,"slug":"direct-lan-sor2-piramide-9035","name":"Direct Lan SOR2 (PIRAMIDE)","operator":"DIRECT LAN TELECOMUNICAÇÕES SOROCABA LTDA","city":"Sorocaba","country":"BR","status":"operating","precision":"address","position":[-47.458521,-23.502609],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Direct Lan-PIRAMIDE-SOR2 Co-Location Ponto de troca de trafego de operadoras e provedores locais.","website":"http://www.directlan.com.br"}
+]

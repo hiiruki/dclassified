@@ -1,0 +1,4 @@
+[
+{"id":7250,"slug":"mtw-ru-7250","name":"MTW.RU","operator":"JSC MTW.RU","city":"Moscow","country":"RU","status":"operating","precision":"address","position":[37.834194,55.806139],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://mtw.ru"},
+{"id":8698,"slug":"dc-bunker-korolev-8698","name":"DC Bunker Korolev","operator":"JSC MTW.RU","city":"Korolev","country":"RU","status":"operating","precision":"address","position":[37.799953,55.91386],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://mtw.ru"}
+]

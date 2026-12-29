@@ -1,0 +1,4 @@
+[
+{"id":7231,"slug":"nex-datacenter-nex-jk1-jakarta-7231","name":"NEX Datacenter (NEX-JK1) Jakarta","operator":"PT. CBN Nusantara (NEX Datacenter)","city":"Jakarta Selatan","country":"ID","status":"operating","precision":"address","position":[106.832439,-6.22642],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.nexdatacenter.com"},
+{"id":8836,"slug":"nex-datacenter-nex-jk2-jakarta-8836","name":"NEX Datacenter (NEX-JK2) Jakarta","operator":"PT. CBN Nusantara (NEX Datacenter)","city":"Jakarta Selatan","country":"ID","status":"operating","precision":"address","position":[106.824436,-6.239711],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.nexdatacenter.com"}
+]

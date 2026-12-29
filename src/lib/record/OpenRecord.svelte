@@ -252,13 +252,21 @@
 							<dt class="label">{row.label}</dt>
 							<dd>
 								<div class="claim">
-									<span class={['value', row.href && 'web']} {@attach bar(position)}>
-										{#if row.href}
-											<External href={row.href}>{row.text}</External>
-										{:else}
-											{row.text}
-										{/if}
-									</span>
+									{#if row.items?.length}
+										<ul class="value items" {@attach bar(position)}>
+											{#each row.items as item (item)}
+												<li>{item}</li>
+											{/each}
+										</ul>
+									{:else}
+										<span class={['value', row.href && 'web']} {@attach bar(position)}>
+											{#if row.href}
+												<External href={row.href}>{row.text}</External>
+											{:else}
+												{row.text}
+											{/if}
+										</span>
+									{/if}
 									{#each row.sources as source (source)}
 										{@render cited(row.label, source)}
 									{:else}

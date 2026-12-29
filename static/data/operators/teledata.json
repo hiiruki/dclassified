@@ -1,0 +1,4 @@
+[
+{"id":3202,"slug":"delta-house-3202","name":"Delta House","operator":"TeleData","city":"Manchester","country":"GB","status":"operating","precision":"building","position":[-2.258588,53.37916],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.teledata.co.uk/"},
+{"id":10328,"slug":"teledata-umspannwerk-jettenhausen-10328","name":"TeleData - Umspannwerk Jettenhausen","operator":"TeleData","city":"Friedrichshafen","country":"DE","status":"operating","precision":"address","position":[9.466844,47.674591],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.teledata.de/"}
+]

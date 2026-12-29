@@ -1,0 +1,4 @@
+[
+{"id":10431,"slug":"alpsix-technologiepark-villach-10431","name":"ALPSiX Technologiepark Villach","operator":"BIK Breitbandinitiative Kärnten GmbH","city":"Villach","country":"AT","status":"operating","precision":"address","position":[13.885281,46.609188],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://breitbandinfrastruktur.at/alpsix/"},
+{"id":10432,"slug":"alpsix-lakesidepark-klagenfurt-10432","name":"ALPSiX Lakesidepark Klagenfurt","operator":"BIK Breitbandinitiative Kärnten GmbH","city":"Klagenfurt","country":"AT","status":"operating","precision":"address","position":[14.262515,46.615071],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://breitbandinfrastruktur.at/alpsix/"}
+]

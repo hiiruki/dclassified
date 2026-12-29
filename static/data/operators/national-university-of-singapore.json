@@ -1,0 +1,4 @@
+[
+{"id":24014,"slug":"nus-computer-centre-24014","name":"NUS Computer Centre","operator":"National University of Singapore","city":null,"country":"SG","status":"operating","precision":"address","position":[103.772187,1.297916],"capacityMw":null,"pue":null,"yearBuilt":2004,"tier":null,"security":[],"description":null,"website":null},
+{"id":24015,"slug":"nus-prince-george-s-park-24015","name":"NUS Prince George's Park","operator":"National University of Singapore","city":null,"country":"SG","status":"operating","precision":"address","position":[103.780836,1.290853],"capacityMw":null,"pue":null,"yearBuilt":2007,"tier":null,"security":[],"description":"The NUS Prince George's Park site hosts core node of the the SOX (Singapore Open eXchange).","website":null}
+]

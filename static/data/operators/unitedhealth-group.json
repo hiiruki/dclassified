@@ -1,0 +1,4 @@
+[
+{"id":24821,"slug":"unitedhealth-chaska-24821","name":"UnitedHealth Chaska","operator":"UnitedHealth Group","city":null,"country":"US","status":"operating","precision":"address","position":[-93.634147,44.808321],"capacityMw":null,"pue":null,"yearBuilt":2012,"tier":null,"security":[],"description":null,"website":null},
+{"id":24822,"slug":"unitedhealth-elk-river-24822","name":"UnitedHealth Elk River","operator":"UnitedHealth Group","city":null,"country":"US","status":"operating","precision":"address","position":[-93.626,45.3033],"capacityMw":null,"pue":null,"yearBuilt":2007,"tier":null,"security":[],"description":null,"website":null}
+]

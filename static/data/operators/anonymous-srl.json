@@ -1,0 +1,5 @@
+[
+{"id":8670,"slug":"whitehat-8670","name":"WhiteHat","operator":"Anonymous SRL","city":"Rotunda","country":"RO","status":"operating","precision":"address","position":[25.986021,44.442196],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"WhiteHat provides dedicated access and residential using FWA, FTTH and GPON.","website":"https://whitehat.ro"},
+{"id":8975,"slug":"whitehat-2-8975","name":"WhiteHat 2","operator":"Anonymous SRL","city":"Brăila","country":"RO","status":"operating","precision":"address","position":[27.981643,45.276552],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://whitehat.ro/colocation"},
+{"id":9163,"slug":"whitehat-3-9163","name":"WhiteHat 3","operator":"Anonymous SRL","city":"Rotunda","country":"RO","status":"operating","precision":"address","position":[26.799279,46.291668],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"WhiteHat provides dedicated access and residential using FWA, FTTH and GPON.","website":"https://whitehat.ro"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":7944,"slug":"it-e-saipan-7944","name":"IT&E Saipan","operator":"IT&E","city":"Susupe","country":"MP","status":"operating","precision":"address","position":[145.707882,15.158238],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.ite.net"},
+{"id":22854,"slug":"docomo-saipan-22854","name":"DoCoMo Saipan","operator":"DoCoMo Pacific","city":null,"country":"MP","status":"operating","precision":"address","position":[145.710614,15.156081],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

@@ -1,0 +1,4 @@
+[
+{"id":9989,"slug":"wind-net-cde1-9989","name":"WIND NET CDE1","operator":"WIND NET S.A.","city":"Ciudad del Este","country":"PY","status":"operating","precision":"address","position":[-54.628016,-25.500688],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"WIND NET CDE1 - Pablo Rojas Datacenter In this Facility you can connect to PIT Paraguay - a national internet exchange. Colocation and other services as IP Transit is also available.","website":"http://www.wind.net.py"},
+{"id":10272,"slug":"wind-net-hdr1-10272","name":"WIND NET HDR1","operator":"WIND NET S.A.","city":"Hernandarias","country":"PY","status":"operating","precision":"address","position":[-54.63157,-25.407054],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.wind.net.py"}
+]

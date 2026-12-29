@@ -1,0 +1,4 @@
+[
+{"id":3358,"slug":"alienor-net-3358","name":"Aliénor.net","operator":"ALIENOR.NET","city":null,"country":"FR","status":"operating","precision":"building","position":[-0.597917,44.87398],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.groupe-aquitem.fr/"},
+{"id":11705,"slug":"aquitem-alienor-net-data-center-bordeaux-11705","name":"Aquitem & Aliénor.net Data Center Bordeaux","operator":"ALIENOR.NET","city":"Le Bouscat","country":"FR","status":"operating","precision":"address","position":[-0.599766,44.872925],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":["CCTV","Keycard access","Fire suppression"],"description":"Please see the profile for further details.","website":null}
+]

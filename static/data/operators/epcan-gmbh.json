@@ -1,0 +1,4 @@
+[
+{"id":8285,"slug":"epnox-vreden-8285","name":"epnox Vreden","operator":"epcan GmbH","city":"Vreden","country":"DE","status":"operating","precision":"address","position":[6.823103,52.028778],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://epnox.de/"},
+{"id":8286,"slug":"epnox-stadtlohn-8286","name":"epnox Stadtlohn","operator":"epcan GmbH","city":"Stadtlohn","country":"DE","status":"operating","precision":"address","position":[6.89973,51.98577],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://epnox.de"}
+]

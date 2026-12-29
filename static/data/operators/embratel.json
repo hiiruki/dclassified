@@ -1,0 +1,4 @@
+[
+{"id":9142,"slug":"pix-embratel-rj-9142","name":"PIX Embratel RJ","operator":"Embratel","city":"Rio de Janeiro","country":"BR","status":"operating","precision":"address","position":[-43.188142,-22.900642],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.embratel.com.br"},
+{"id":9152,"slug":"pix-embratel-sp-9152","name":"PIX Embratel SP","operator":"Embratel","city":"São Paulo","country":"BR","status":"operating","precision":"address","position":[-46.646687,-23.563686],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.embratel.com.br"}
+]

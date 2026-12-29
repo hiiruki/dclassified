@@ -1,0 +1,4 @@
+[
+{"id":9627,"slug":"suc-datacenter-1-9627","name":"SÜC Datacenter 1","operator":"suec//dacor GmbH","city":"Coburg","country":"DE","status":"operating","precision":"address","position":[10.961871,50.252852],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://dacor.de"},
+{"id":9628,"slug":"suc-datacenter-2-9628","name":"SÜC Datacenter 2","operator":"suec//dacor GmbH","city":"Coburg","country":"DE","status":"operating","precision":"address","position":[10.961871,50.252852],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://dacor.de"}
+]

@@ -1,0 +1,5 @@
+[
+{"id":7103,"slug":"serinix-kiev-kv02-7103","name":"SerinIX Kiev (KV02)","operator":"SerinIX","city":"Kyiv","country":"UA","status":"operating","precision":"address","position":[30.425221,50.447913],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.serinix.com"},
+{"id":7104,"slug":"serinix-lvov-lv01-7104","name":"SerinIX Lvov (LV01)","operator":"SerinIX","city":"Lvov","country":"UA","status":"operating","precision":"address","position":[24.02408,49.859853],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.serinix.com"},
+{"id":7105,"slug":"serinix-dnepropetrovsk-dk01-7105","name":"SerinIX Dnepropetrovsk (DK01)","operator":"SerinIX","city":"Dnepropetrovsk","country":"UA","status":"operating","precision":"address","position":[35.043855,48.464385],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.serinix.com"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":1659,"slug":"datacenter-vega-1659","name":"Datacenter Vega","operator":"Natixis","city":null,"country":"FR","status":"operating","precision":"building","position":[2.804056,48.844703],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":1840,"slug":"datacenter-sirius-1840","name":"Datacenter Sirius","operator":"Natixis","city":null,"country":"FR","status":"operating","precision":"building","position":[2.553436,48.621331],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

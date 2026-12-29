@@ -6,13 +6,14 @@
 	import Facts from '#lib/facility/Facts.svelte';
 	import Outline from '#lib/facility/Outline.svelte';
 	import { placeData } from '#lib/facility/place.ts';
+	import { groupSecurity } from '#lib/facility/security.ts';
 	import { inCountry, whatItIs, whereItIs } from '#lib/facility/words.ts';
 	import { count } from '#lib/hud/count.ts';
 	import Glyph from '#lib/hud/Glyph.svelte';
 	import { jsonLd } from '#lib/read/json-ld.ts';
 	import Page from '#lib/read/Page.svelte';
 	import External from '#lib/record/External.svelte';
-	import { facts, osmLink, sourceLabel } from '#lib/record/facts.ts';
+	import { facts, osmLink, recordSources, sourceLabel } from '#lib/record/facts.ts';
 	import Head from '#lib/seo/Head.svelte';
 	import { NO_FILTER } from '#lib/state/filter.ts';
 	import { linkTo } from '#lib/state/link.ts';
@@ -26,6 +27,12 @@
 	const logo = $derived(context.logo);
 	const photos = $derived(facility?.photos ?? []);
 	const photoSources = $derived([...new Set(photos.map((photo) => photo.source))]);
+	const photoListing = $derived(
+		photoSources.some((source) => new URL(source).hostname.includes('datacentermap.com'))
+	);
+	const securityGroups = $derived(groupSecurity(facility?.security?.[0]?.value ?? []));
+	const sources = $derived(facility ? recordSources(facility) : []);
+	const nearby = $derived(context.nearby);
 	const path = $derived(resolve('/dc/[slug]', { slug: page.slug }));
 	const url = $derived(new URL(path, SITE_URL).href);
 
@@ -92,6 +99,13 @@
 							{sites === 1 ? 'site' : 'sites'} of <bdi>{name}</bdi>
 						</a>
 					</li>
+					{#if context.operator?.slug}
+						<li>
+							<a href={resolve('/operator/[slug]', { slug: context.operator.slug })}>
+								Operator page for <bdi>{name}</bdi>
+							</a>
+						</li>
+					{/if}
 				{/if}
 				{#if context.country}
 					{const { code, sites } = $derived(context.country)}
@@ -192,6 +206,9 @@
 							{#each photoSources as source, i (source)}
 								{i ? ', ' : ' '}<External href={source}>{sourceLabel(source)}</External>
 							{/each}
+							{#if photoListing}
+								. A listing image may not show this building.
+							{/if}
 						</figcaption>
 					</figure>
 				{/if}
@@ -213,6 +230,69 @@
 					{/if}
 					<Facts rows={facts(site, facility)} />
 				</section>
+				{#if securityGroups.length > 0}
+					<section>
+						<h2>Security details</h2>
+						<div class="security">
+							{#each securityGroups as { group, items } (group)}
+								<div>
+									<h3 class="label">{group}</h3>
+									<ul>
+										{#each items as item (item)}
+											<li>{item}</li>
+										{/each}
+									</ul>
+								</div>
+							{/each}
+						</div>
+					</section>
+				{/if}
+				{#if context.changes.length > 0}
+					<section>
+						<h2>Changes</h2>
+						<ol class="changes">
+							{#each context.changes as change (change)}
+								<li>
+									<time datetime={change.date}>{change.date}</time>
+									<span
+										>{change.kind === 'changed'
+											? `Changed: ${(change.fields ?? []).join(', ')}`
+											: change.kind}</span
+									>
+								</li>
+							{/each}
+						</ol>
+					</section>
+				{/if}
+				{#if sources.length > 0}
+					<section>
+						<h2>Sources</h2>
+						<ul class="sources">
+							{#each sources as source (source)}
+								<li><External href={source}>{sourceLabel(source)}</External></li>
+							{/each}
+						</ul>
+					</section>
+				{/if}
+				{#if nearby.length > 0}
+					<section>
+						<h2>Nearby sites</h2>
+						<ul class="nearby">
+							{#each nearby as { facility: other, meters, relation } (other.id)}
+								<li>
+									<a href={resolve('/dc/[slug]', { slug: other.slug })} data-sveltekit-reload>
+										{other.name[0]?.value ?? other.operator[0]?.value ?? 'Unnamed site'}
+									</a>
+									<span class="muted">
+										{relation}{meters > 0
+											? ` · ${meters < 1000 ? `${Math.round(meters)} m` : `${(meters / 1000).toFixed(1)} km`}`
+											: ''}
+									</span>
+								</li>
+							{/each}
+						</ul>
+					</section>
+				{/if}
 				<section>
 					<h2>Something wrong or missing?</h2>
 					<p class="actions">
@@ -389,6 +469,66 @@
 		.rest {
 			grid-area: rest;
 		}
+	}
+
+	.muted {
+		color: var(--muted);
+		font-size: 0.75rem;
+	}
+
+	.security {
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.security h3 {
+		margin-bottom: 0.25rem;
+		color: var(--muted);
+	}
+
+	.security ul,
+	.sources,
+	.nearby {
+		padding-left: 1.25rem;
+	}
+
+	.security li,
+	.sources li,
+	.nearby li {
+		padding-block: 0.2rem;
+	}
+
+	.sources,
+	.nearby {
+		list-style: square;
+	}
+
+	.nearby li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.5rem 0.75rem;
+	}
+
+	.nearby a {
+		overflow-wrap: anywhere;
+	}
+
+	.changes {
+		list-style: none;
+	}
+
+	.changes li {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 0.75rem;
+		padding-block: 0.25rem;
+		border-top: 1px solid color-mix(in srgb, var(--line) 50%, transparent);
+	}
+
+	.changes time {
+		color: var(--muted);
+		font-size: 0.75rem;
 	}
 
 	@media print {

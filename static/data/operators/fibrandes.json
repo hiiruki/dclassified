@@ -1,0 +1,4 @@
+[
+{"id":1201,"slug":"fibrandes-nodo-aqp-1201","name":"Fibrandes Nodo AQP","operator":"Fibrandes","city":null,"country":"PE","status":"operating","precision":"address","position":[-71.58186,-16.402366],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://fibrandes.com.pe/"},
+{"id":1202,"slug":"nodo-moquegua-1202","name":"Nodo Moquegua","operator":"Fibrandes","city":null,"country":"PE","status":"operating","precision":"address","position":[-70.917884,-17.205268],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://fibrandes.com.pe/"}
+]

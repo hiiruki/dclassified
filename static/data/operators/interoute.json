@@ -1,0 +1,5 @@
+[
+{"id":1563,"slug":"interoute-strasbourg-1563","name":"Interoute Strasbourg","operator":"Interoute","city":null,"country":"FR","status":"operating","precision":"building","position":[7.795109,48.593284],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":1804,"slug":"interoute-marseille-1804","name":"Interoute Marseille","operator":"Interoute","city":null,"country":"FR","status":"operating","precision":"building","position":[5.367847,43.342791],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":1928,"slug":"interoute-bordeaux-1928","name":"Interoute Bordeaux","operator":"Interoute","city":null,"country":"FR","status":"operating","precision":"building","position":[-0.537404,44.780985],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

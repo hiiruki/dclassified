@@ -1,0 +1,4 @@
+[
+{"id":6471,"slug":"quadranet-dtla-6471","name":"QuadraNet DTLA","operator":"QuadraNet Enterprises LLC","city":"Los Angeles","country":"US","status":"operating","precision":"address","position":[-118.255186,34.048428],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.quadranet.com"},
+{"id":7483,"slug":"quadranet-lax-7483","name":"QuadraNet LAX","operator":"QuadraNet Enterprises LLC","city":"Los Angeles","country":"US","status":"operating","precision":"address","position":[-118.393553,33.945894],"capacityMw":null,"pue":null,"yearBuilt":2012,"tier":null,"security":[],"description":"QuadraNet's LAX data center sits in the basement of an office building on West Century Boulevard, near Los Angeles International Airport. Alchemy ran its LAX data center in the building before QuadraNet arrived. Site History 2017: QuadraNet opened its LAX facility in the building.","website":"https://www.quadranet.com"}
+]

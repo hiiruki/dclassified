@@ -1,0 +1,5 @@
+[
+{"id":1135,"slug":"euro-information-eip-data-center-1135","name":"Euro-Information EIP (Data Center)","operator":"Euro Information","city":null,"country":"FR","status":"operating","precision":"address","position":[5.105566,47.332934],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":1880,"slug":"sm4-1880","name":"SM4","operator":"Euro Information","city":null,"country":"FR","status":"operating","precision":"building","position":[3.01713,50.677599],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":1881,"slug":"sm3-1881","name":"SM3","operator":"Euro Information","city":null,"country":"FR","status":"operating","precision":"building","position":[3.016788,50.678411],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

@@ -1,0 +1,4 @@
+[
+{"id":6526,"slug":"hasselt-dc2-6526","name":"Hasselt DC2","operator":"Connect4 BV","city":"Hasselt","country":"BE","status":"operating","precision":"address","position":[5.363598,50.938288],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://hasseltdc.be/"},
+{"id":8063,"slug":"hasselt-dc1-8063","name":"Hasselt DC1","operator":"Connect4 BV","city":"Hasselt","country":"BE","status":"operating","precision":"address","position":[5.30465,50.931579],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://hasseltdc.be/"}
+]

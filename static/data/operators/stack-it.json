@@ -1,0 +1,4 @@
+[
+{"id":2152,"slug":"rechenzentrum-ellhofen-2152","name":"Rechenzentrum Ellhofen","operator":"Stack IT","city":"Ellhofen","country":"DE","status":"operating","precision":"building","position":[9.308037,49.145857],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.stackit.de/de/colocation/dc-08/"},
+{"id":3154,"slug":"rechenzentrum-ostermiething-3154","name":"Rechenzentrum Ostermiething","operator":"Stack IT","city":"Ostermiething","country":"AT","status":"operating","precision":"building","position":[12.837251,48.032259],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.stackit.de/de/colocation/dc-10/"}
+]

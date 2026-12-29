@@ -1,0 +1,6 @@
+[
+{"id":754,"slug":"datacenter-rte-754","name":"Datacenter RTE","operator":"RTE","city":null,"country":"FR","status":"operating","precision":"address","position":[2.339939,48.919623],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":767,"slug":"datacenter-rte-767","name":"Datacenter RTE","operator":"RTE","city":null,"country":"FR","status":"operating","precision":"address","position":[2.050016,48.791999],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":768,"slug":"datacenter-rte-768","name":"Datacenter RTE","operator":"RTE","city":null,"country":"FR","status":"operating","precision":"address","position":[4.832222,45.740481],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":6998,"slug":"230-congress-6998","name":"230 Congress","operator":"RTE","city":"Boston","country":"US","status":"operating","precision":"address","position":[-71.054087,42.354552],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.rtegroup.com"}
+]

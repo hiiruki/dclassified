@@ -1,0 +1,4 @@
+[
+{"id":23886,"slug":"net4-chennai-23886","name":"Net4 Chennai","operator":"Net4","city":null,"country":"IN","status":"operating","precision":"address","position":[80.248943,13.060399],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":23887,"slug":"net4-pune-23887","name":"Net4 Pune","operator":"Net4","city":null,"country":"IN","status":"operating","precision":"address","position":[73.8417,18.524999],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

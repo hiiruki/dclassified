@@ -1,4 +1,11 @@
-import { PRECISIONS, type Precision, type SiteIndex, STATUSES, type Status } from './schema.ts';
+import {
+	PRECISIONS,
+	type Precision,
+	type SiteIndex,
+	type SiteProfile,
+	STATUSES,
+	type Status
+} from './schema.ts';
 
 export interface Site {
 	id: number;
@@ -10,13 +17,25 @@ export interface Site {
 	status: Status;
 	precision: Precision;
 	position: [lon: number, lat: number];
+	/** Filterable facts, when the profile file was loaded. */
+	capacityMw?: number | null;
+	pue?: number | null;
+	yearBuilt?: number | null;
+	tier?: string | null;
+	securityCount?: number | null;
 }
 
 /** What to call a site: 1 in 9 has neither a name nor an operator on public record. */
 export const siteTitle = ({ name, operator }: Pick<Site, 'name' | 'operator'>): string =>
 	name ?? operator ?? 'Unnamed site';
 
-export function decodeSites(index: SiteIndex): Site[] {
+export function decodeSites(index: SiteIndex, profile?: SiteProfile): Site[] {
+	const extra = new Map(
+		profile?.map(([id, capacityMw, pue, yearBuilt, tier, securityCount]) => [
+			id,
+			{ capacityMw, pue, yearBuilt, tier, securityCount }
+		]) ?? []
+	);
 	return index.sites.map(([id, name, operator, country, status, precision, lon, lat, city]) => ({
 		id,
 		name,
@@ -25,7 +44,8 @@ export function decodeSites(index: SiteIndex): Site[] {
 		country: index.countries[country] as string,
 		status: STATUSES[status] as Status,
 		precision: PRECISIONS[precision] as Precision,
-		position: [lon, lat]
+		position: [lon, lat],
+		...extra.get(id)
 	}));
 }
 
@@ -36,11 +56,15 @@ export interface Dataset {
 }
 
 export async function loadDataset(url: string): Promise<Dataset> {
-	const response = await fetch(url);
+	const base = new URL(url, typeof location === 'undefined' ? 'http://localhost/' : location.href);
+	const [response, profile] = await Promise.all([
+		fetch(base),
+		fetch(new URL('profile.json', base)).then((reply) => (reply.ok ? reply.json() : null))
+	]);
 	if (!response.ok) throw new Error(`Site index: HTTP ${response.status}`);
 	const index: SiteIndex = await response.json();
 	return {
-		sites: decodeSites(index),
+		sites: decodeSites(index, (profile as SiteProfile | null) ?? undefined),
 		retired: new Map(index.retired.map(([id, mergedInto, date]) => [id, { mergedInto, date }]))
 	};
 }

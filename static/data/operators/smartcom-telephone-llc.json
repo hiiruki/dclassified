@@ -1,0 +1,4 @@
+[
+{"id":7615,"slug":"smartcom-telephone-mcal2-7615","name":"Smartcom Telephone (MCAL2)","operator":"Smartcom Telephone, LLC","city":"McAllen","country":"US","status":"operating","precision":"address","position":[-98.225848,26.203611],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://smartcomtelephone.com"},
+{"id":7616,"slug":"smartcom-telephone-mcal1-7616","name":"Smartcom Telephone (MCAL1)","operator":"Smartcom Telephone, LLC","city":"McAllen","country":"US","status":"operating","precision":"address","position":[-98.225835,26.203638],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://smartcomtelephone.com"}
+]

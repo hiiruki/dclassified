@@ -1,0 +1,5 @@
+[
+{"id":4674,"slug":"xai-colossus-4674","name":"xAI Colossus","operator":"xAI","city":"Memphis","country":"US","status":"operating","precision":"building","position":[-90.156426,35.059949],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://x.ai/colossus"},
+{"id":5126,"slug":"colossus-2-5126","name":"Colossus 2","operator":"xAI","city":null,"country":"US","status":"operating","precision":"address","position":[-90.037283,34.998066],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":5127,"slug":"macrohardrr-5127","name":"MACROHARDRR","operator":"xAI","city":null,"country":"US","status":"operating","precision":"address","position":[-90.034243,34.993452],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

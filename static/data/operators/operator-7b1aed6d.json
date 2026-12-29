@@ -1,0 +1,5 @@
+[
+{"id":2467,"slug":"china-telecommunications-corporation-2467","name":null,"operator":"中国电信","city":null,"country":"CN","status":"operating","precision":"building","position":[120.663925,31.307747],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":3259,"slug":"data-center-3259","name":"4","operator":"中国电信","city":null,"country":"CN","status":"operating","precision":"building","position":[109.919404,39.718731],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":4468,"slug":"data-center-4468","name":"中国电信 深圳亚森数据中心","operator":"中国电信","city":null,"country":"CN","status":"operating","precision":"building","position":[114.273764,22.686713],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

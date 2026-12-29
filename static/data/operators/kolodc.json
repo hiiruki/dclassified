@@ -1,0 +1,5 @@
+[
+{"id":6419,"slug":"kolodc-nl1-6419","name":"KoloDC NL1","operator":"KoloDC","city":"Dronten","country":"NL","status":"operating","precision":"address","position":[5.705215,52.543666],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://kolodc.com"},
+{"id":6809,"slug":"kolodc-nl2-6809","name":"KoloDC NL2","operator":"KoloDC","city":"Meppel","country":"NL","status":"operating","precision":"address","position":[6.19872,52.717249],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://kolodc.com"},
+{"id":8464,"slug":"kolodc-nl3-8464","name":"KoloDC NL3","operator":"KoloDC","city":"Apeldoorn","country":"NL","status":"operating","precision":"address","position":[6.001603,52.24703],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://kolodc.com"}
+]

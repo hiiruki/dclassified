@@ -1,0 +1,4 @@
+[
+{"id":7788,"slug":"wowrack-7788","name":"WowRack","operator":"Serverhosh Internet Service","city":"Tukwila","country":"US","status":"operating","precision":"address","position":[-122.293712,47.49312],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.wowrack.com"},
+{"id":8503,"slug":"3w-dc01-8503","name":"3W-DC01","operator":"Serverhosh Internet Service","city":"Amsterdam","country":"NL","status":"operating","precision":"address","position":[4.939254,52.303794],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.3winfra.com/"}
+]

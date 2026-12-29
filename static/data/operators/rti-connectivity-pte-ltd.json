@@ -1,0 +1,4 @@
+[
+{"id":8678,"slug":"rti-guam-gnc-8678","name":"RTI Guam GNC","operator":"RTI Connectivity Pte. Ltd","city":"Piti","country":"GU","status":"operating","precision":"address","position":[144.834149,13.51582],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.rticable.com/projects/#gnc"},
+{"id":8893,"slug":"rti-sunshine-coast-cls-8893","name":"RTI Sunshine Coast CLS","operator":"RTI Connectivity Pte. Ltd","city":"Maroochydore","country":"AU","status":"operating","precision":"address","position":[153.092978,-26.659642],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.rticables.com/projects/#jga-s-s"}
+]

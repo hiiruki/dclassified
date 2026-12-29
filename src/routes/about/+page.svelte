@@ -14,6 +14,8 @@
 	const { meta, version } = $derived(data);
 	const path = resolve('/about');
 	const index = asset('data/index.json');
+	const profile = asset('data/profile.json');
+	const quality = asset('data/quality.json');
 	const form = `${REPO_URL}/issues/new?template=correction.yml`;
 	const ODBL = 'https://opendatacommons.org/licenses/odbl/1-0/';
 
@@ -53,6 +55,8 @@
 			'https://www.peeringdb.com/',
 			'https://www.datacentermap.com/',
 			'https://baxtel.com/',
+			'https://datacentreinfo.com/datacentres/',
+			'https://www.datacenters.com/',
 			'https://www.naturalearthdata.com/about/terms-of-use/'
 		]
 	});
@@ -240,8 +244,14 @@
 		<ul class="prose bullets">
 			<li>Private knowledge and leaks.</li>
 			<li>Listings without a position or a country.</li>
-			<li>Security: no guards, access procedures, cameras or internal layouts.</li>
 		</ul>
+		<div class="prose">
+			<p>
+				Security details that a public source publishes are kept, including access control,
+				surveillance, staffing, perimeter, fire suppression and resilience facts. Private or leaked
+				security information is never accepted.
+			</p>
+		</div>
 	</section>
 
 	<section id="corrections">
@@ -293,11 +303,27 @@
 				<dd><a href="{REPO_URL}/blob/main/CHANGELOG.md">Changelog</a></dd>
 			</div>
 			<div>
+				<dt>Views</dt>
+				<dd><a href={resolve('/quality')}>Data quality</a></dd>
+				<dd>
+					<a href={resolve('/changes')}>Dataset changes</a> ·
+					<a href={resolve('/timeline')}>Year built</a>
+				</dd>
+			</div>
+			<div>
 				<dt>Data</dt>
 				<dd>Last changed <time datetime={meta.generated}>{meta.generated}</time></dd>
 				<dd>
 					<a href={ODBL}>ODbL 1.0</a>, <a href={index}>site index as JSON</a>,
+					<a href={profile}>filter profile</a>, <a href={quality}>data quality</a>,
+					<a href={resolve('/changes')}>changes</a>,
 					<a href="{REPO_URL}/tree/main/static/data">full records on GitHub</a>
+				</dd>
+				<dd>
+					Light JSON per <a href={asset('data/countries/US.json')}>country</a> and operator lives
+					under
+					<code>/data/countries/</code> and <code>/data/operators/</code>; the list page exports the
+					current view as CSV and GeoJSON.
 				</dd>
 			</div>
 			<div>

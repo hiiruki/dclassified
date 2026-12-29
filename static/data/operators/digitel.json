@@ -1,0 +1,4 @@
+[
+{"id":567,"slug":"central-de-digitel-567","name":"Central de Digitel","operator":"Digitel","city":null,"country":"VE","status":"operating","precision":"address","position":[-68.008869,10.220046],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":5032,"slug":"digitel-5032","name":null,"operator":"Digitel","city":null,"country":"VE","status":"operating","precision":"address","position":[-66.838145,10.43598],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

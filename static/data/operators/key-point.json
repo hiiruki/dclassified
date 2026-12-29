@@ -1,0 +1,5 @@
+[
+{"id":4100,"slug":"key-point-4100","name":"KeyPoint Vladivostok","operator":"Key Point","city":"Vladivostok","country":"RU","status":"operating","precision":"building","position":[131.971848,43.327468],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://dc-keypoint.ru/"},
+{"id":10081,"slug":"keypoint-novosibirsk-10081","name":"KeyPoint Novosibirsk","operator":"Key Point","city":"Novosibirsk","country":"RU","status":"operating","precision":"address","position":[82.517679,55.019362],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://dc-keypoint.ru"},
+{"id":10356,"slug":"keypoint-ekateriburg-10356","name":"KeyPoint Ekateriburg","operator":"Key Point","city":"Ekaterinburg","country":"RU","status":"operating","precision":"address","position":[60.797298,56.869747],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://dc-keypoint.ru"}
+]

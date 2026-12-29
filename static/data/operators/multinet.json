@@ -1,0 +1,4 @@
+[
+{"id":12715,"slug":"multinet-kdc02-12715","name":"Multinet KDC02","operator":"Multinet","city":"Karachi","country":"PK","status":"operating","precision":"address","position":[67.097669,24.829877],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":"Tier III (built to)","security":[],"description":"Multinet KDC02 is a data center in Karachi, Pakistan, operated by Multinet. The building provides Tier III (built to) certification.","website":"https://multinet.com.pk/data-center/"},
+{"id":12716,"slug":"multinet-kdc01-12716","name":"Multinet KDC01","operator":"Multinet","city":"Karachi","country":"PK","status":"operating","precision":"address","position":[67.09975,24.830247],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":"Tier III (built to)","security":[],"description":"Multinet KDC01 is a data center in Karachi, Pakistan, operated by Multinet. The building provides Tier III (built to) certification.","website":"https://multinet.com.pk/data-center/"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":6327,"slug":"itd-network-sa-core-colocation-center-6327","name":"ITD Network SA Core Colocation center","operator":"ITD Network","city":"Sofia","country":"BG","status":"operating","precision":"address","position":[23.366812,42.679361],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.itdnet.net/"},
+{"id":6328,"slug":"itd-network-sa-access-colocation-center-6328","name":"ITD Network SA Access Colocation Center","operator":"ITD Network","city":"Sofia","country":"BG","status":"operating","precision":"address","position":[23.316748,42.694699],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.itdnet.net/"}
+]

@@ -1,0 +1,6 @@
+[
+{"id":2592,"slug":"centurylink-2592","name":null,"operator":"CenturyLink","city":"El Segundo","country":"US","status":"operating","precision":"building","position":[-118.386313,33.917729],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":2717,"slug":"centurylink-2717","name":null,"operator":"CenturyLink","city":null,"country":"US","status":"operating","precision":"building","position":[-118.343789,34.199869],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":3647,"slug":"centurylink-3647","name":"CenturyLink","operator":"CenturyLink","city":null,"country":"US","status":"operating","precision":"building","position":[-123.033685,44.93803],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":4280,"slug":"centurylink-4280","name":null,"operator":"CenturyLink","city":null,"country":"US","status":"operating","precision":"building","position":[-106.729171,32.309655],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

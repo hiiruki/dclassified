@@ -1,0 +1,4 @@
+[
+{"id":7234,"slug":"fccn-lisbon-se06-7234","name":"FCCN Lisbon - SE06","operator":"Fundacao para a Ciencia e a Tecnologia, I.P.","city":"Lisbon","country":"PT","status":"operating","precision":"address","position":[-9.146581,38.756444],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.lnec.pt"},
+{"id":7636,"slug":"fccn-itconic-7636","name":"FCCN itconic","operator":"Fundacao para a Ciencia e a Tecnologia, I.P.","city":"Prior Velho","country":"PT","status":"operating","precision":"address","position":[-9.12364,38.787923],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.gigapix.pt"}
+]

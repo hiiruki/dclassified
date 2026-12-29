@@ -1,0 +1,4 @@
+[
+{"id":7904,"slug":"omadata-e1-sub-7904","name":"OMADATA - E1 - SUB","operator":"PT Omadata Padma Indonesia","city":"Surabaya","country":"ID","status":"operating","precision":"address","position":[112.74282,-7.273023],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.omadata.com"},
+{"id":10362,"slug":"omadata-e3-upg-10362","name":"OMADATA - E3 - UPG","operator":"PT Omadata Padma Indonesia","city":"Makassar","country":"ID","status":"operating","precision":"address","position":[119.440365,-5.155957],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.omadata.com"}
+]

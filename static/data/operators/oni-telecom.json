@@ -1,0 +1,4 @@
+[
+{"id":27454,"slug":"oni-matinha-lisbon-27454","name":"Oni: Matinha, Lisbon","operator":"Oni Telecom","city":null,"country":"PT","status":"operating","precision":"address","position":[-9.098613,38.747343],"capacityMw":null,"pue":null,"yearBuilt":2019,"tier":null,"security":[],"description":"When Gigas acquired ONI in November 2020, the 2,000 m² data center hall was already operational. Immediately, Gigas allocated an initial €3 million (later increased to €5 million) in 2023 to double the number of data rooms within the existing building.","website":null},
+{"id":27455,"slug":"oni-porto-maia-27455","name":"Oni: Porto, Maia","operator":"Oni Telecom","city":null,"country":"PT","status":"operating","precision":"address","position":[-8.562986,41.249563],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

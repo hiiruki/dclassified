@@ -1,0 +1,5 @@
+[
+{"id":8407,"slug":"meeza-data-center-mv2-8407","name":"Meeza Data Center - MV2","operator":"MEEZA QSTP LLC","city":"Doha","country":"QA","status":"operating","precision":"address","position":[51.437444,25.325315],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://meeza.net/"},
+{"id":9523,"slug":"meeza-data-center-mv3-9523","name":"Meeza Data Center - MV3","operator":"MEEZA QSTP LLC","city":"Doha","country":"QA","status":"operating","precision":"address","position":[51.437444,25.325315],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.meeza.net/"},
+{"id":9524,"slug":"meeza-data-center-mv1-9524","name":"Meeza Data Center - MV1","operator":"MEEZA QSTP LLC","city":"Doha","country":"QA","status":"operating","precision":"address","position":[51.453699,25.238965],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.meeza.net"}
+]

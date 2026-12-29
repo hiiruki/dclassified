@@ -47,8 +47,24 @@ describe('siteMarkers', () => {
 			name: null,
 			precision: 'country',
 			status: 'construction',
-			count: 2
+			count: 2,
+			capacity: 0,
+			knownCapacity: 0
 		});
+	});
+
+	it('adds known capacity to a marker and its group', () => {
+		const { features } = siteMarkers([
+			site(1, { capacityMw: 12.5 }),
+			site(2, { capacityMw: 7.5 }),
+			site(3, { capacityMw: null, position: [0, 0] })
+		]).collection;
+		expect(features[0]?.properties).toMatchObject({
+			count: 2,
+			capacity: 20,
+			knownCapacity: 2
+		});
+		expect(features[1]?.properties).toMatchObject({ capacity: 0, knownCapacity: 0 });
 	});
 
 	it('shortens long names and keeps missing ones missing', () => {

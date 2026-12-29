@@ -1,0 +1,4 @@
+[
+{"id":948,"slug":"idc-948","name":"하남IDC","operator":"이지스자산운용","city":null,"country":"KR","status":"operating","precision":"address","position":[127.194957,37.551324],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":4283,"slug":"data-center-4283","name":"하남데이터센터","operator":"이지스자산운용","city":null,"country":"KR","status":"operating","precision":"building","position":[127.195225,37.551267],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

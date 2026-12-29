@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { test as base, expect, type Locator, type Page, type Route } from '@playwright/test';
-import type { Facility, Meta } from '#lib/data/schema.ts';
+import type { Facility, Meta, SiteProfile } from '#lib/data/schema.ts';
 import { decodeSites, type Site, siteTitle } from '#lib/data/sites.ts';
 import { DEFAULT_TILES_URL } from '#lib/map/tiles-url.ts';
 
@@ -14,14 +14,17 @@ function read(file: string) {
 }
 
 export const meta: Meta = read('meta.json');
-export const sites: Site[] = decodeSites(read('index.json'));
+export const sites: Site[] = decodeSites(read('index.json'), read('profile.json') as SiteProfile);
 /** Old IDs: the site each was merged into, or null when it left every source. */
 export const retired: [id: number, mergedInto: number | null, date: string][] =
 	read('index.json').retired;
 
 /** The published record of a site. */
-export const facilityOf = ({ id, country }: Site): Facility =>
-	read(`details/${country}.json`).find((facility: Facility) => facility.id === id);
+export const facilityOf = ({ id, country }: Site): Facility => {
+	const index = read('details-index.json') as Record<string, string> | null;
+	const file = index?.[String(id)] ?? `${country}.json`;
+	return read(`details/${file}`).find((facility: Facility) => facility.id === id);
+};
 
 /** The address of its own page. */
 export const pathOf = (site: Site) => `/dc/${facilityOf(site).slug}`;

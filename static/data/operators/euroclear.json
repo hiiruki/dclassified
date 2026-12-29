@@ -1,0 +1,4 @@
+[
+{"id":1839,"slug":"euroclear-1839","name":"Euroclear","operator":"Euroclear","city":null,"country":"FR","status":"operating","precision":"building","position":[2.729716,48.832046],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":1864,"slug":"euroclear-1864","name":null,"operator":"Euroclear","city":null,"country":"FR","status":"operating","precision":"building","position":[2.536739,48.838913],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

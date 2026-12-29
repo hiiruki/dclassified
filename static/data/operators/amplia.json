@@ -1,0 +1,5 @@
+[
+{"id":7417,"slug":"amplia-dc0-7417","name":"Amplia DC0","operator":"Amplia","city":"San Juan","country":"TT","status":"operating","precision":"address","position":[-61.451179,10.628629],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.amplia.co.tt"},
+{"id":7418,"slug":"amplia-dc2-7418","name":"Amplia DC2","operator":"Amplia","city":"San Fernando","country":"TT","status":"operating","precision":"address","position":[-61.460903,10.273615],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.amplia.co.tt"},
+{"id":7419,"slug":"amplia-dc1-7419","name":"Amplia DC1","operator":"Amplia","city":"Port of Spain","country":"TT","status":"operating","precision":"address","position":[-61.514165,10.658189],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.amplia.co.tt"}
+]

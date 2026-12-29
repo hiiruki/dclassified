@@ -1,0 +1,4 @@
+[
+{"id":23533,"slug":"lcl-aalst-23533","name":"LCL Aalst","operator":"LCL Belgium n.v.","city":null,"country":"BE","status":"operating","precision":"address","position":[4.038039,50.913149],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":23534,"slug":"lcl-antwerpen-23534","name":"LCL Antwerpen","operator":"LCL Belgium n.v.","city":null,"country":"BE","status":"operating","precision":"address","position":[4.403264,51.264055],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

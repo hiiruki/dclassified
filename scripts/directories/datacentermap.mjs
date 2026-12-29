@@ -8,6 +8,7 @@ import { fetchCountries } from '../../pipeline/fetch.ts';
 
 const CACHE = 'pipeline/.cache/directories/';
 const OUT = `${CACHE}datacentermap.jsonl`;
+const DETAILS = `${CACHE}datacentermap-details.jsonl`;
 const base = 'https://www.datacentermap.com';
 mkdirSync(CACHE, { recursive: true });
 const known = new Map();
@@ -154,6 +155,21 @@ const clean = (s) =>
 				.replace(/[\p{Cc}\s]+/gu, ' ')
 				.trim()
 		: '';
+const num = (v) => {
+	if (v === null || v === undefined || v === '') return undefined;
+	const n = Number(String(v).replace(/,/g, ''));
+	return Number.isFinite(n) && n > 0 ? n : undefined;
+};
+const details = new Map();
+if (existsSync(DETAILS)) {
+	for (const line of readFileSync(DETAILS, 'utf8').split('\n')) {
+		if (!line) continue;
+		try {
+			const dc = JSON.parse(line).props?.dc;
+			if (dc?.id !== undefined) details.set(String(dc.id), dc);
+		} catch {}
+	}
+}
 const entries = [];
 for (const f of feats.values()) {
 	const p = f.properties;
@@ -167,11 +183,59 @@ for (const f of feats.values()) {
 	const operator = clean(p.companyname) || undefined;
 	const city = clean(p.city) || undefined;
 	const address = [clean(p.address), city, clean(p.postal)].filter(Boolean).join(', ') || undefined;
-	const description = clean(p.oneliner) || undefined;
+	const detail = details.get(String(p.id));
+	const detailDescription = clean(detail?.description);
+	const description =
+		detailDescription && detailDescription.length > (clean(p.oneliner)?.length ?? 0)
+			? detailDescription
+			: clean(p.oneliner) || undefined;
 	const photo =
 		p.thumbnail && /^[a-z0-9-]+$/.test(p.companylink ?? '')
 			? `https://static.datacentermap.com/company/${p.companylink}/datacenter${p.id}/${encodeURIComponent(p.thumbnail)}`
 			: undefined;
+	const capacity =
+		num(detail?.meta_capacity?.mw_builtout) ??
+		num(detail?.meta_capacity?.mw_live) ??
+		num(detail?.meta_power?.totalmw) ??
+		num(detail?.meta_capacity?.mw_underconstruction) ??
+		num(detail?.meta_capacity?.mw_pipeline) ??
+		num(detail?.meta_capacity?.mw_planned);
+	const pue = num(detail?.meta_power?.pue);
+	const yearText = String(detail?.meta_building?.year_operational ?? '');
+	const yearBuilt = /^(19|20)\d{2}$/.test(yearText) ? Number(yearText) : undefined;
+	const sec = detail?.meta_security;
+	const security = [];
+	if (sec && typeof sec === 'object') {
+		const has = (v) =>
+			v === true ||
+			v === 1 ||
+			v === '1' ||
+			(typeof v === 'string' && v.trim() && !/^(no|false|none|n\/a)$/i.test(v.trim()));
+		if (has(sec.cctv)) security.push('CCTV');
+		if (has(sec.staff))
+			security.push(
+				typeof sec.staff === 'string' && sec.staff.length > 1
+					? `Staff: ${clean(sec.staff)}`
+					: 'On-site staff'
+			);
+		if (has(sec.guards))
+			security.push(
+				typeof sec.guards === 'string' && sec.guards.length > 1
+					? `Guards: ${clean(sec.guards)}`
+					: 'Guards'
+			);
+		if (has(sec.keycard)) security.push('Keycard access');
+		if (has(sec.biometric)) security.push('Biometric access');
+		if (has(sec.mantrap)) security.push('Mantrap');
+		if (has(sec.controlled_perimeter)) security.push('Controlled perimeter');
+		if (has(sec.firesupression) || clean(sec.firesupression_text)) {
+			security.push(
+				clean(sec.firesupression_text)
+					? `Fire suppression: ${clean(sec.firesupression_text)}`
+					: 'Fire suppression'
+			);
+		}
+	}
 	entries.push({
 		key: String(p.id),
 		url: `https://www.datacentermap.com${p.url}`,
@@ -182,6 +246,10 @@ for (const f of feats.values()) {
 		country,
 		position: [Number(lon.toFixed(6)), Number(lat.toFixed(6))],
 		...(description && { description }),
+		...(capacity && { capacityMw: Number(capacity.toFixed(2)) }),
+		...(pue && pue <= 10 && { pue }),
+		...(yearBuilt && { yearBuilt }),
+		...(security.length > 0 && { security }),
 		...(photo && { photos: [photo] })
 	});
 }

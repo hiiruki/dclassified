@@ -1,0 +1,4 @@
+[
+{"id":9315,"slug":"armazem-datacenter-joinville-9315","name":"Armazém Datacenter - Joinville","operator":"Centro de Tecnologia Armazem Datacenter Ltda.","city":"Joinville","country":"BR","status":"operating","precision":"address","position":[-48.882035,-26.240561],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.armazem.cloud"},
+{"id":9316,"slug":"armazem-datacenter-brusque-9316","name":"Armazém Datacenter - Brusque","operator":"Centro de Tecnologia Armazem Datacenter Ltda.","city":"Brusque","country":"BR","status":"operating","precision":"address","position":[-48.918689,-27.107696],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.armazem.cloud"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":1255,"slug":"custodiandc-maidstone-1255","name":"CustodianDC Maidstone","operator":"CustodianDC","city":"Maidstone","country":"GB","status":"operating","precision":"address","position":[0.549357,51.279906],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.CustodianDC.com"},
+{"id":28540,"slug":"custodian-cdc-dartford-da2-28540","name":"Custodian CDC Dartford DA2","operator":"CustodianDC","city":"Dartford","country":"GB","status":"operating","precision":"address","position":[0.257853,51.453326],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.CustodianDC.com/dartford-london/"}
+]

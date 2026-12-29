@@ -1,0 +1,4 @@
+[
+{"id":4896,"slug":"centro-de-datos-ecr8-leon-4896","name":"Centro de datos ECR8 León","operator":"MTP","city":"León","country":"MX","status":"operating","precision":"building","position":[-101.678144,21.126488],"capacityMw":null,"pue":1.5,"yearBuilt":null,"tier":"Tier III","security":["CCTV","Fire suppression: Novec 1230"],"description":"Please visit the website of MTP for further details about MTP Edge León.","website":"https://www.mtpsites.com/en.html"},
+{"id":5151,"slug":"centro-de-datos-mtp-tijuana-5151","name":"Centro de datos MTP Tijuana","operator":"MTP","city":"Tijuana","country":"MX","status":"operating","precision":"address","position":[-117.037913,32.493334],"capacityMw":null,"pue":1.5,"yearBuilt":null,"tier":"Tier III","security":["CCTV","Fire suppression: Novec 1230"],"description":"Please visit the website of MTP for further details about MTP Edge Tijuana.","website":"https://www.mtpsites.com/en.html"}
+]

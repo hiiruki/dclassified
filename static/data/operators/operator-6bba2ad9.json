@@ -1,0 +1,4 @@
+[
+{"id":3193,"slug":"kagoya-a-3193","name":"KAGOYA データセンター A棟","operator":"カゴヤ・ジャパン株式会社","city":null,"country":"JP","status":"operating","precision":"building","position":[135.784731,34.748499],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":3194,"slug":"kagoya-b-3194","name":"KAGOYA データセンター B棟","operator":"カゴヤ・ジャパン株式会社","city":null,"country":"JP","status":"operating","precision":"building","position":[135.784651,34.748216],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

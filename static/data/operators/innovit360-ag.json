@@ -1,0 +1,4 @@
+[
+{"id":4207,"slug":"noris-network-ag-ing1-itb-4207","name":"noris network AG ING1 ITB","operator":"innovIT360 AG","city":"Ingolstadt","country":"DE","status":"operating","precision":"building","position":[11.478596,48.753346],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.noris.de/rechenzentren/ingolstadt/"},
+{"id":4208,"slug":"noris-network-ag-ing1-ita-4208","name":"noris network AG ING1 ITA","operator":"innovIT360 AG","city":"Ingolstadt","country":"DE","status":"operating","precision":"building","position":[11.478715,48.753117],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.noris.de/rechenzentren/ingolstadt/"}
+]

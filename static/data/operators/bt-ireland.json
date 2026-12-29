@@ -1,0 +1,4 @@
+[
+{"id":1352,"slug":"bt-ireland-site-3-data-centre-1352","name":"BT Ireland Site 3 Data Centre","operator":"BT Ireland","city":null,"country":"GB","status":"operating","precision":"address","position":[-5.864927,54.59459],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":3135,"slug":"bt-application-hosting-3135","name":"BT Application Hosting","operator":"BT Ireland","city":"Citywest","country":"IE","status":"operating","precision":"building","position":[-6.415499,53.292041],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.btireland.com/products-and-services/hosting-and-cloud/data-centres"}
+]

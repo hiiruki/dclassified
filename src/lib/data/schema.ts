@@ -84,6 +84,7 @@ export const FacilitySchema = v.strictObject({
 	technical: v.optional(claims(v.array(Text))),
 	sustainability: v.optional(claims(v.array(Text))),
 	conveniences: v.optional(claims(v.array(Text))),
+	security: v.optional(claims(v.array(Text))),
 	datasheet: v.optional(claims(WebUrl)),
 	location: v.strictObject({
 		position: LonLat,
@@ -131,6 +132,44 @@ export const SiteIndexSchema = v.strictObject({
 	retired: v.array(v.tuple([Id, v.nullable(Id), IsoDate]))
 });
 export type SiteIndex = v.InferOutput<typeof SiteIndexSchema>;
+
+/** `static/data/profile.json`: the filterable facts of every active site, id first. */
+export const SiteProfileSchema = v.array(
+	v.tuple([
+		Id,
+		v.nullable(v.pipe(v.number(), v.gtValue(0))),
+		v.nullable(v.pipe(v.number(), v.gtValue(0), v.maxValue(10))),
+		v.nullable(v.pipe(v.number(), v.integer(), v.minValue(1800), v.maxValue(2100))),
+		v.nullable(Text),
+		v.nullable(Count)
+	])
+);
+export type SiteProfile = v.InferOutput<typeof SiteProfileSchema>;
+
+/** `static/data/quality.json`: how complete the published dataset is. */
+export const QualitySchema = v.strictObject({
+	generated: IsoDate,
+	total: Count,
+	fields: v.record(v.string(), Count),
+	sources: v.record(v.string(), Count),
+	reviews: Count
+});
+export type Quality = v.InferOutput<typeof QualitySchema>;
+
+/** `data/changes.json` and `static/data/changes.json`: changes between dataset runs. */
+export const ChangeLogSchema = v.array(
+	v.strictObject({
+		date: IsoDate,
+		kind: v.picklist(['baseline', 'added', 'removed', 'changed']),
+		id: v.optional(Id),
+		slug: v.optional(Slug),
+		name: v.optional(Text),
+		fields: v.optional(v.array(Text)),
+		count: v.optional(Count)
+	})
+);
+export type ChangeEntry = v.InferOutput<typeof ChangeLogSchema>[number];
+export type ChangeLog = v.InferOutput<typeof ChangeLogSchema>;
 
 /**
  * `static/data/search.json`: what a site can also be found by and the site index does not hold: id,
@@ -215,6 +254,7 @@ export const DirectoryFileSchema = v.strictObject({
 			technical: v.optional(v.array(Text)),
 			sustainability: v.optional(v.array(Text)),
 			conveniences: v.optional(v.array(Text)),
+			security: v.optional(v.array(Text)),
 			datasheet: v.optional(WebUrl),
 			/** Position quality, where the directory itself does not give coordinates. */
 			precision: v.optional(v.picklist(PRECISIONS)),

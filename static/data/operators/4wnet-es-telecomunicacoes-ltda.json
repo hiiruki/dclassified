@@ -1,0 +1,5 @@
+[
+{"id":8619,"slug":"4wnet-telecomunicacoes-roraima-8619","name":"4wnet Telecomunicações - Roraima","operator":"4WNET ES TELECOMUNICAÇÕES LTDA","city":"Boa Vista","country":"BR","status":"operating","precision":"address","position":[-60.705592,2.819289],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.4wnet.com.br"},
+{"id":9414,"slug":"4wnet-telecomunicacoes-amazonas-9414","name":"4wnet Telecomunicações - Amazonas","operator":"4WNET ES TELECOMUNICAÇÕES LTDA","city":"Manaus","country":"BR","status":"operating","precision":"address","position":[-60.012623,-3.106199],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.4wnet.com.br/colocation"},
+{"id":9588,"slug":"pix-k3g-manaus-9588","name":"PIX K3G Manaus","operator":"4WNET ES TELECOMUNICAÇÕES LTDA","city":"Manaus","country":"BR","status":"operating","precision":"address","position":[-59.976028,-3.004277],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.k3gsolutions.com.br/"}
+]

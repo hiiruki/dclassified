@@ -1,0 +1,4 @@
+[
+{"id":8750,"slug":"lotte-yongin-8750","name":"Lotte Yongin","operator":"LOTTE DATA COMMUNICATION COMPANY","city":"Yongin","country":"KR","status":"operating","precision":"address","position":[127.109995,37.302621],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.ldcc.co.kr/"},
+{"id":8751,"slug":"kt-guro-8751","name":"KT Guro","operator":"LOTTE DATA COMMUNICATION COMPANY","city":"Seoul","country":"KR","status":"operating","precision":"address","position":[126.903083,37.481141],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.kt-idc.com/"}
+]

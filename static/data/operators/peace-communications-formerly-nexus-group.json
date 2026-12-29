@@ -1,0 +1,4 @@
+[
+{"id":6129,"slug":"peace-communications-knx1-6129","name":"Peace Communications KNX1","operator":"Peace Communications (Formerly Nexus Group)","city":"Knoxville","country":"US","status":"operating","precision":"address","position":[-83.921438,35.965586],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Formerly known as Digital Crossing. Peace Communications KNX1 Facility has On Site access to multiple Tier1 and Tier2 Carriers.","website":"http://www.peacecom.net"},
+{"id":7870,"slug":"peace-communications-nsh2-7870","name":"Peace Communications NSH2","operator":"Peace Communications (Formerly Nexus Group)","city":"Nashville","country":"US","status":"operating","precision":"address","position":[-86.668932,36.103326],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://nxs.net/nashville-data-center/"}
+]

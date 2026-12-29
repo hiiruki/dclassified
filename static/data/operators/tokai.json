@@ -1,0 +1,5 @@
+[
+{"id":1064,"slug":"tokai-1064","name":null,"operator":"TOKAIコミュニケーションズ","city":"岡山市","country":"JP","status":"operating","precision":"address","position":[133.878168,34.726202],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.tokai-com.co.jp/index.php"},
+{"id":1085,"slug":"tokai-1085","name":null,"operator":"TOKAIコミュニケーションズ","city":null,"country":"JP","status":"operating","precision":"address","position":[138.382063,34.97018],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":4942,"slug":"tokai-4942","name":null,"operator":"TOKAIコミュニケーションズ","city":null,"country":"JP","status":"operating","precision":"building","position":[133.87811,34.725987],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

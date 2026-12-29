@@ -1,0 +1,4 @@
+[
+{"id":7581,"slug":"omega-telecom-kyiv-7581","name":"Omega Telecom Kyiv","operator":"Omega Telecom LLC","city":"Kyiv","country":"UA","status":"operating","precision":"address","position":[30.425221,50.447913],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://omegatelecom.ua/"},
+{"id":9995,"slug":"omega-telecom-lviv-9995","name":"Omega Telecom Lviv","operator":"Omega Telecom LLC","city":"Lviv","country":"UA","status":"operating","precision":"address","position":[24.024308,49.859642],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://omegatelecom.ua/"}
+]

@@ -1,0 +1,5 @@
+[
+{"id":8427,"slug":"dtp-c2-data-center-8427","name":"DTP C2 Data Center","operator":"DTP","city":"Jakarta","country":"ID","status":"operating","precision":"address","position":[106.824488,-6.238475],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.dtp.net.id"},
+{"id":8911,"slug":"dtp-gsd-alpha-8911","name":"DTP GSD Alpha","operator":"DTP","city":"Jakarta Selatan","country":"ID","status":"operating","precision":"address","position":[106.824227,-6.238456],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.dtp.net.id/data-center/locations/gsd-alpha/"},
+{"id":9683,"slug":"area31-data-center-9683","name":"Area31 Data Center","operator":"DTP","city":"Depok","country":"ID","status":"operating","precision":"address","position":[106.877179,-6.441178],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://area31.id"}
+]

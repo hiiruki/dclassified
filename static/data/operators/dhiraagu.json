@@ -1,0 +1,4 @@
+[
+{"id":1156,"slug":"dhiraagu-data-centre-1156","name":"Dhiraagu Data Centre","operator":"Dhiraagu","city":null,"country":"MV","status":"operating","precision":"address","position":[73.272506,5.663411],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":17783,"slug":"dhiraagu-hulhumale-17783","name":"Dhiraagu Hulhumalé Data Centre","operator":"Dhiraagu","city":"Hulhumalé","country":"MV","status":"operating","precision":"address","position":[73.545257,4.22277],"capacityMw":null,"pue":null,"yearBuilt":2025,"tier":"Tier IV","security":["CCTV","Staff: Yes, 24/7","Guards: Yes, 24/7","Keycard access","Biometric access","Fire suppression: NOVEC 1230"],"description":"Dhiraagu Hulhumalé Data Centre is a data center in Hulhumalé, Maldives, operated by Dhiraagu. The building provides Tier IV certification.","website":"https://www.dhiraagu.com.mv/business/products-solutions/data-center-cloud-solution"}
+]

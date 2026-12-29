@@ -1,0 +1,4 @@
+[
+{"id":8401,"slug":"bluebird-underground-data-center-8401","name":"Bluebird Underground Data Center","operator":"Bluebird Fiber","city":"Springfield","country":"US","status":"operating","precision":"address","position":[-93.212181,37.231398],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"This facility is a core PoP on Bluebird’s carrier-grade backbone.","website":"https://bluebirdnetwork.com/data-center-services/"},
+{"id":8859,"slug":"bluebird-quad-cities-data-center-8859","name":"Bluebird Quad Cities Data Center","operator":"Bluebird Fiber","city":"Bettendorf","country":"US","status":"operating","precision":"address","position":[-90.482459,41.550323],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"East and West fiber entrances and diverse HH splice points available.","website":"https://bluebirdnetwork.com/quad-cities-data-center/"}
+]

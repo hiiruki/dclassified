@@ -1,0 +1,6 @@
+[
+{"id":9168,"slug":"triara-mexico-city-9168","name":"Triara Mexico City","operator":"Triara Mty","city":"Azcapotzalco","country":"MX","status":"operating","precision":"address","position":[-99.19103,19.471652],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://triara.com/"},
+{"id":9169,"slug":"triara-cancun-9169","name":"Triara Cancun","operator":"Triara Mty","city":"Benito Juárez","country":"MX","status":"operating","precision":"address","position":[-86.829525,21.161462],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://triara.com/"},
+{"id":21410,"slug":"triara-queretaro-21410","name":"Triara Queretaro","operator":"Triara Mty","city":"Santiago de Querétaro","country":"MX","status":"operating","precision":"address","position":[-100.393176,20.611308],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://triara.com/"},
+{"id":21411,"slug":"triara-monterey-21411","name":"Triara Monterey","operator":"Triara Mty","city":"Apodaca","country":"MX","status":"operating","precision":"address","position":[-100.180309,25.78403],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://triara.com/"}
+]

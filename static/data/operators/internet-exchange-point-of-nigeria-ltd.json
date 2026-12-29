@@ -1,0 +1,5 @@
+[
+{"id":7617,"slug":"ncr-marina-7617","name":"NCR-Marina","operator":"Internet eXchange Point of Nigeria Ltd.","city":"Lagos","country":"NG","status":"operating","precision":"address","position":[3.397881,6.447573],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.ixp.net.ng"},
+{"id":8432,"slug":"interconnect-nigeria-8432","name":"Interconnect Nigeria","operator":"Internet eXchange Point of Nigeria Ltd.","city":"Lagos","country":"NG","status":"operating","precision":"address","position":[3.397458,6.446072],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://interconnectnigeria.com/"},
+{"id":8790,"slug":"interconnectnigeria-data-centre-8790","name":"interconnectnigeria Data Centre","operator":"Internet eXchange Point of Nigeria Ltd.","city":"Port Harcourt","country":"NG","status":"operating","precision":"address","position":[7.005946,4.80593],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://interconnectnigeria.com/"}
+]

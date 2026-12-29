@@ -1,0 +1,4 @@
+[
+{"id":8384,"slug":"infocom-8384","name":"Infocom","operator":"Infocom Trusted Security","city":"Kyiv","country":"UA","status":"operating","precision":"address","position":[30.517389,50.456678],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.infocom.ua/"},
+{"id":9070,"slug":"galinfocom-lviv-9070","name":"Galinfocom Lviv","operator":"Infocom Trusted Security","city":"Lviv","country":"UA","status":"operating","precision":"address","position":[24.0128,49.829184],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://infocom.ua/services-for-business/colocation/"}
+]

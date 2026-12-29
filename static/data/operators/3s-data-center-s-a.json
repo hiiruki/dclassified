@@ -1,0 +1,5 @@
+[
+{"id":531,"slug":"play-centrum-danych-dc1-531","name":"PLAY Centrum Danych DC1","operator":"3S Data Center S.A.","city":"Katowice","country":"PL","status":"operating","precision":"address","position":[19.063166,50.245476],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":2739,"slug":"play-centrum-danych-dc2-2739","name":"PLAY Centrum Danych DC2","operator":"3S Data Center S.A.","city":"Katowice","country":"PL","status":"operating","precision":"building","position":[19.064042,50.245681],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":8809,"slug":"3s-data-center-warsaw-8809","name":"3S Data Center Warsaw","operator":"3S Data Center S.A.","city":"Warsaw","country":"PL","status":"operating","precision":"address","position":[21.020709,52.301215],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.3s.pl"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":8408,"slug":"marj-al-hammam-dc-8408","name":"Marj Al Hammam DC","operator":"Jordan Telecommunications Company","city":"Amman","country":"JO","status":"operating","precision":"address","position":[35.845441,31.890622],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.orange.jo/sites/Wholesale/EN/international-data-services/Pages/data-centers.aspx"},
+{"id":8409,"slug":"hashim-dc-8409","name":"Hashim DC","operator":"Jordan Telecommunications Company","city":"Amman","country":"JO","status":"operating","precision":"address","position":[35.831126,31.979298],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.orange.jo/sites/Wholesale/EN/international-data-services/Pages/data-centers.aspx"}
+]

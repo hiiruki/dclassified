@@ -1,0 +1,4 @@
+[
+{"id":15204,"slug":"rzv-dc2-15204","name":"RZV DC2","operator":"RZV Rechenzentrum Volmarstein GmbH","city":"Wetter","country":"DE","status":"operating","precision":"address","position":[7.361145,51.35906],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":"Tier II","security":[],"description":"Please visit the website of RZV Rechenzentrum Volmarstein GmbH for further details about RZV DC2.","website":null},
+{"id":15205,"slug":"rzv-dc1-15205","name":"RZV DC1","operator":"RZV Rechenzentrum Volmarstein GmbH","city":"Wetter","country":"DE","status":"operating","precision":"address","position":[7.364225,51.366137],"capacityMw":null,"pue":null,"yearBuilt":1968,"tier":"Tier III","security":[],"description":"Please visit the website of RZV Rechenzentrum Volmarstein GmbH for further details about RZV DC1.","website":null}
+]

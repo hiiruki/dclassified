@@ -1,0 +1,4 @@
+[
+{"id":7016,"slug":"network-access-point-del-caribe-pcsd-7016","name":"NETWORK ACCESS POINT DEL CARIBE (PCSD)","operator":"NAP del Caribe","city":"La Caleta","country":"DO","status":"operating","precision":"address","position":[-69.662709,18.451241],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.napdelcaribe.net.do"},
+{"id":28859,"slug":"nap-del-caribe-data-center-28859","name":"NAP del Caribe Data Center","operator":"NAP del Caribe","city":"Santo Domingo Este","country":"DO","status":"operating","precision":"city","position":[-69.83837,18.493651],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":"Tier III (design)","security":[],"description":"NAP del Caribe Data Center is a data center in Santo Domingo Este, Dominican Republic, operated by NAP del Caribe. The building provides Tier III (design) certification.","website":"https://napcaribe.com.do/es/service/datacenter/"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":9750,"slug":"readyidc-dc1-9750","name":"ReadyIDC DC1","operator":"ReadyIDC","city":"Pakkret","country":"TH","status":"operating","precision":"address","position":[100.538005,13.921715],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://readyidc.com"},
+{"id":10326,"slug":"readyidc-edge-dc2-srisaman-10326","name":"ReadyIDC Edge DC2 - Srisaman","operator":"ReadyIDC","city":"Pakkret","country":"TH","status":"operating","precision":"address","position":[100.545089,13.937804],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.readyidc.com"}
+]

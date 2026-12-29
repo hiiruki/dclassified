@@ -1,0 +1,4 @@
+[
+{"id":7943,"slug":"it-e-guam-7943","name":"IT&E Guam","operator":"IT&E","city":"Tamuning","country":"GU","status":"operating","precision":"address","position":[144.809254,13.501686],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.ite.net"},
+{"id":7944,"slug":"it-e-saipan-7944","name":"IT&E Saipan","operator":"IT&E","city":"Susupe","country":"MP","status":"operating","precision":"address","position":[145.707882,15.158238],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.ite.net"}
+]

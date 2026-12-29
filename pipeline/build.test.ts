@@ -242,6 +242,16 @@ test('the ID map is written last', () => {
 	expect([...exported(first, 'x').keys()].at(-1)).toBe('data/ids.json');
 });
 
+test('the export includes profiles, quality totals and light country APIs', () => {
+	const files = exported(first, 'x');
+	const profile = JSON.parse(files.get('static/data/profile.json') ?? '[]');
+	expect(profile).toHaveLength(first.active.length);
+	const quality = JSON.parse(files.get('static/data/quality.json') ?? '{}');
+	expect(quality.total).toBe(first.active.length);
+	const country = first.active[0]?.country as string;
+	expect(files.has(`static/data/countries/${country}.json`)).toBe(true);
+});
+
 test('a retired ID stays in the site index, and other spellings go to the search index', () => {
 	const { id, refs = [] } = first.site(AMS6) ?? {};
 	const gone = elements.filter(({ type, id }) => !refs.includes(`osm:${type}/${id}`));

@@ -1,0 +1,5 @@
+[
+{"id":8597,"slug":"herza-dc-cyber1-8597","name":"Herza DC - Cyber1","operator":"PT. Herza Digital Indonesia","city":"Jakarta Selatan","country":"ID","status":"operating","precision":"address","position":[106.824227,-6.238456],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.herza.id/colocation/"},
+{"id":8831,"slug":"herza-dc-tifa-8831","name":"Herza DC - Tifa","operator":"PT. Herza Digital Indonesia","city":"South Jakarta","country":"ID","status":"operating","precision":"address","position":[106.823395,-6.236649],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.herza.id/colocation"},
+{"id":9444,"slug":"datahall-datacenter-9444","name":"Datahall Datacenter","operator":"PT. Herza Digital Indonesia","city":"Jakarta Timur","country":"ID","status":"operating","precision":"address","position":[106.864,-6.25159],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://datahall.id"}
+]

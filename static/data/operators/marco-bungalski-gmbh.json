@@ -1,0 +1,4 @@
+[
+{"id":8694,"slug":"t-m-net-verden-8694","name":"T-M-Net Verden","operator":"Marco Bungalski GmbH","city":"Verden","country":"DE","status":"operating","precision":"address","position":[9.244393,52.954029],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.t-m-net.de"},
+{"id":9093,"slug":"rechenzentrum-luttum-9093","name":"Rechenzentrum Luttum","operator":"Marco Bungalski GmbH","city":"Kirchlinteln","country":"DE","status":"operating","precision":"address","position":[9.306143,52.909553],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.t-m-net.de"}
+]

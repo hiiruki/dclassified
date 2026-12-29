@@ -1,0 +1,4 @@
+[
+{"id":9773,"slug":"mountain-west-technologies-casper-9773","name":"Mountain West Technologies - Casper","operator":"Mountain West Technologies Corporation","city":"Casper","country":"US","status":"operating","precision":"address","position":[-106.326238,42.849554],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.mwtn.net/data-centers"},
+{"id":9774,"slug":"mountain-west-technologies-cheyenne-9774","name":"Mountain West Technologies - Cheyenne","operator":"Mountain West Technologies Corporation","city":"Cheyenne","country":"US","status":"operating","precision":"address","position":[-104.82786,41.175834],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.mwtn.net/data-centers"}
+]

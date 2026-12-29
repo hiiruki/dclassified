@@ -10,6 +10,7 @@
 			"!data/ids.json",
 			"!data/review.json",
 			"!data/logos.json",
+			"!data/changes.json",
 			"!data/directories",
 			"!pipeline/fixtures",
 			"!pnpm-lock.yaml",

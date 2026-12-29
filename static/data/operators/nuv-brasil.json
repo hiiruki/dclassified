@@ -1,0 +1,4 @@
+[
+{"id":9449,"slug":"nuv-brasil-dc01-9449","name":"NUV BRASIL DC01","operator":"NUV BRASIL","city":"Serra","country":"BR","status":"operating","precision":"address","position":[-40.270879,-20.221521],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://nuvdatacenter.com.br/"},
+{"id":9450,"slug":"nuv-brasil-dc02-9450","name":"NUV BRASIL DC02","operator":"NUV BRASIL","city":"Vitória","country":"BR","status":"operating","precision":"address","position":[-40.294357,-20.314127],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://nuvdatacenter.com.br/"}
+]

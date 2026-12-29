@@ -1,0 +1,4 @@
+[
+{"id":8940,"slug":"adista-groupe-8940","name":"ADISTA Groupe","operator":"WEBINDUSTRIE","city":"Tours","country":"FR","status":"operating","precision":"address","position":[0.695114,47.386744],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://datacenter.cyres.fr/"},
+{"id":8941,"slug":"datacenter-cyres-8941","name":"Datacenter Cyrès","operator":"WEBINDUSTRIE","city":"Tours","country":"FR","status":"operating","precision":"address","position":[0.695409,47.436009],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.cyres.fr"}
+]

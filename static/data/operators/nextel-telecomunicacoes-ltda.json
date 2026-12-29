@@ -1,0 +1,4 @@
+[
+{"id":6792,"slug":"nextel-mso-spo-6792","name":"Nextel MSO SPO","operator":"Nextel Telecomunicacoes Ltda.","city":"São Paulo","country":"BR","status":"operating","precision":"address","position":[-46.598948,-23.542416],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.nextel.com.br"},
+{"id":6793,"slug":"nextel-mso-rjo-6793","name":"Nextel MSO RJO","operator":"Nextel Telecomunicacoes Ltda.","city":"Rio de Janeiro","country":"BR","status":"operating","precision":"address","position":[-43.352306,-22.877352],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.nextel.com.br"}
+]

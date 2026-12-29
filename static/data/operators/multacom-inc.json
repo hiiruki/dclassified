@@ -1,0 +1,5 @@
+[
+{"id":7213,"slug":"multacom-main-7213","name":"MultaCom Main","operator":"MultaCom Inc","city":"Los Angeles","country":"US","status":"operating","precision":"address","position":[-118.257002,34.049219],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.multacom.com"},
+{"id":7214,"slug":"multacom-telecom-center-7214","name":"Multacom Telecom Center","operator":"MultaCom Inc","city":"Los Angeles","country":"US","status":"operating","precision":"address","position":[-118.255186,34.048428],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.multacom.com"},
+{"id":21383,"slug":"multacom-one-wilshire-21383","name":"Multacom One Wilshire","operator":"MultaCom Inc","city":"Los Angeles","country":"US","status":"operating","precision":"address","position":[-118.255564,34.047942],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.multacom.com"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":1234,"slug":"trung-tam-du-lieu-fpt-duy-tan-1234","name":"Trung tâm dữ liệu FPT Duy Tân","operator":"FPT","city":null,"country":"VN","status":"operating","precision":"address","position":[105.78259,21.030751],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":3562,"slug":"trung-tam-du-lieu-fpt-fornix-3562","name":"Trung tâm dữ liệu FPT Fornix","operator":"FPT","city":null,"country":"VN","status":"operating","precision":"building","position":[105.78937,21.027149],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

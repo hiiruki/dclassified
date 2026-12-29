@@ -1,0 +1,4 @@
+[
+{"id":7123,"slug":"syncom-s4-7123","name":"Syncom S4","operator":"Syncom","city":"St Leonards","country":"AU","status":"operating","precision":"address","position":[151.192317,-33.81615],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.syn.com.au"},
+{"id":7124,"slug":"syncom-b1-7124","name":"Syncom B1","operator":"Syncom","city":"Milton","country":"AU","status":"operating","precision":"address","position":[153.006034,-27.465728],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.syn.com.au"}
+]

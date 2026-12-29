@@ -1,0 +1,4 @@
+[
+{"id":6906,"slug":"qonnected-i-hdb01-aka-ecostora-6906","name":"Qonnected I (HDB01) - aka Ecostora","operator":"Qonnected B.V.","city":"Hardenberg","country":"NL","status":"operating","precision":"address","position":[6.621991,52.567834],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.qonnected.nl"},
+{"id":9917,"slug":"qonnected-ii-markelo-cellnex-9917","name":"Qonnected II Markelo (Cellnex)","operator":"Qonnected B.V.","city":"Markelo","country":"NL","status":"operating","precision":"address","position":[6.44128,52.237003],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.qonnected.nl"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":8625,"slug":"pit-peru-manuel-olguin-pix-8625","name":"PIT Peru Manuel Olguin PIX","operator":"PIT","city":"Lima","country":"PE","status":"operating","precision":"address","position":[-76.973399,-12.089142],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.pitperu.net"},
+{"id":8799,"slug":"pit-peru-arequipa-aqp1-8799","name":"PIT Peru Arequipa - AQP1","operator":"PIT","city":"Arequipa","country":"PE","status":"operating","precision":"address","position":[-71.526944,-16.38768],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.pit.net"}
+]

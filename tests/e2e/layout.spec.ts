@@ -32,9 +32,19 @@ test('everything works by keyboard', async ({ page, isMobile }) => {
 		canvas,
 		filter.locator('summary'),
 		link('Open as list'),
-		...(await filter.getByRole('checkbox').all()),
+		...(await filter
+			.getByRole('group', { name: 'Shape: location precision' })
+			.getByRole('checkbox')
+			.all()),
+		...(await filter.getByRole('group', { name: 'Fill: status' }).getByRole('checkbox').all()),
 		filter.getByRole('combobox', { name: 'Operator' }),
 		filter.getByRole('combobox', { name: 'Country' }),
+		filter.getByRole('combobox', { name: 'Capacity' }),
+		filter.getByRole('combobox', { name: 'PUE up to' }),
+		filter.getByRole('combobox', { name: 'Year built' }),
+		filter.getByRole('combobox', { name: 'Tier' }),
+		filter.getByRole('checkbox', { name: 'Has security details' }),
+		filter.getByRole('checkbox', { name: 'Known capacity (MW)' }),
 		button('Log'),
 		button('Zoom in'),
 		button('Zoom out'),
@@ -45,7 +55,7 @@ test('everything works by keyboard', async ({ page, isMobile }) => {
 		link('About'),
 		link('changelog')
 	];
-	expect(stops).toHaveLength(22);
+	expect(stops).toHaveLength(28);
 	for (const stop of stops) {
 		await page.keyboard.press('Tab');
 		await expect(stop).toBeFocused();

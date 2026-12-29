@@ -94,6 +94,8 @@ interface Claim {
 	text: string;
 	/** Only a website is a link itself. */
 	href?: string;
+	/** The values when a fact is a list, so a page can show one line each. */
+	items?: string[];
 	sources: string[];
 }
 export interface Fact extends Claim {
@@ -130,7 +132,7 @@ export function facts(site: Site, record: Facility | null): Row[] {
 		return shown ? { label, ...shown, others } : { label, missing: 'none' };
 	}
 	const text = (value: string) => ({ text: value });
-	const list = (value: string[]) => ({ text: value.join('; ') });
+	const list = (value: string[]) => ({ text: value.join('; '), items: value });
 	// A mapper marks what is planned or being built. That a site operates is only the lack of that.
 	const status = (value: Status, source?: string) =>
 		value === 'operating' && source && sourceLabel(source) === 'OpenStreetMap'
@@ -183,6 +185,7 @@ export function facts(site: Site, record: Facility | null): Row[] {
 		...extra('Technical details', record?.technical, list),
 		...extra('Sustainability', record?.sustainability, list),
 		...extra('Conveniences', record?.conveniences, list),
+		...extra('Security', record?.security, list),
 		row('Website', record?.website, (value) => ({ text: shortUrl(value), href: value })),
 		...extra('Datasheet', record?.datasheet, (value) => ({
 			text: shortUrl(value),
@@ -193,4 +196,39 @@ export function facts(site: Site, record: Facility | null): Row[] {
 			? { label: 'Last checked', text: record.checked, sources: [], others: [] }
 			: { label: 'Last checked', missing: 'loading' }
 	];
+}
+
+/** Every distinct source a record cites, for the source list of its page. */
+export function recordSources(record: Facility): string[] {
+	const sources = new Set<string>();
+	const add = (claims?: { source: string }[]) => {
+		for (const claim of claims ?? []) sources.add(claim.source);
+	};
+	add(record.name);
+	add(record.operator);
+	add(record.address);
+	add(record.city);
+	add(record.status);
+	add(record.capacityMw);
+	add(record.website);
+	add(record.description);
+	add(record.yearBuilt);
+	add(record.pue);
+	add(record.utility);
+	add(record.lotSize);
+	add(record.networks);
+	add(record.carriers);
+	add(record.ixs);
+	add(record.photos);
+	add(record.tier);
+	add(record.technicalSpace);
+	add(record.certifications);
+	add(record.connectivity);
+	add(record.technical);
+	add(record.sustainability);
+	add(record.conveniences);
+	add(record.security);
+	add(record.datasheet);
+	sources.add(record.location.source);
+	return [...sources].sort();
 }

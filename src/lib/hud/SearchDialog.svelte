@@ -1,8 +1,11 @@
 <script lang="ts">
 	import { countryName, PRECISION_LABEL, STATUS_LABEL } from '#lib/data/labels.ts';
+	import { type Logo, loadLogos } from '#lib/data/logos.ts';
+	import type { Logos } from '#lib/data/schema.ts';
 	import type { SearchResult, SiteSearch } from '#lib/data/search.ts';
 	import { type Site, siteTitle } from '#lib/data/sites.ts';
 	import { useSingleKeys } from '#lib/state/preferences.ts';
+	import { asset } from '$app/paths';
 	import { sitesText } from './count.ts';
 	import Glyph from './Glyph.svelte';
 
@@ -30,6 +33,23 @@
 	/** The last answer. It stays while the next one is on its way. */
 	let answer = $state.raw<{ query: string; results: SearchResult[] } | null>(null);
 	let failed = $state(false);
+	let logos = $state.raw<Logos | null>(null);
+	const logoOf = (operator: string | null | undefined): Logo | null =>
+		operator && logos ? (logos[operator] ?? null) : null;
+	function resultLogo(result: SearchResult, site: Site | undefined): Logo | null {
+		const operator =
+			result.kind === 'operator' ? result.name : result.kind === 'site' ? site?.operator : null;
+		return logoOf(operator);
+	}
+	function loadLogoSafely() {
+		if (logos) return;
+		loadLogos(new URL(asset('data/logos.json'), location.href).href).then(
+			(map) => {
+				logos = map;
+			},
+			() => {}
+		);
+	}
 	/** Position of the row that Enter picks, or -1. */
 	let active = $state(-1);
 	let announcement = $state('');
@@ -71,6 +91,7 @@
 		}
 		if (text) query = text;
 		if (text || !answer) ask();
+		loadLogoSafely();
 		dialog.showModal();
 		if (text) input.setSelectionRange(text.length, text.length);
 		else input.select();
@@ -228,7 +249,15 @@
 							if (pointerType === 'mouse') active = i;
 						}}
 					>
-						{#if site}
+						{#if resultLogo(result, site)}
+							<img
+								class="result-logo"
+								src={resultLogo(result, site)?.path}
+								alt=""
+								loading="lazy"
+								decoding="async"
+							>
+						{:else if site}
 							<Glyph precision={site.precision} status={site.status} />
 						{:else}
 							<svg viewBox="-13 -13 26 26" class="kind" aria-hidden="true">
@@ -317,6 +346,14 @@
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 1.5;
+	}
+
+	.result-logo {
+		flex: none;
+		width: 1.625rem;
+		height: 1.625rem;
+		object-fit: contain;
+		background: var(--text);
 	}
 
 	.field > svg {

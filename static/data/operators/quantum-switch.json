@@ -1,0 +1,6 @@
+[
+{"id":9645,"slug":"quantum-switch-doa-a-9645","name":"Quantum Switch DOA A","operator":"Quantum Switch","city":"Doha","country":"QA","status":"operating","precision":"address","position":[51.594,25.2211],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.quantumswitch.com"},
+{"id":9646,"slug":"quantum-switch-dmm-a-9646","name":"Quantum Switch DMM A","operator":"Quantum Switch","city":"Dammam","country":"SA","status":"operating","precision":"address","position":[49.5224,29.5746],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.qstdc.com"},
+{"id":9647,"slug":"quantum-switch-doa-b-9647","name":"Quantum Switch DOA B","operator":"Quantum Switch","city":"Doha","country":"QA","status":"operating","precision":"address","position":[51.5961,25.0905],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.quantumswitch.com"},
+{"id":9875,"slug":"quantum-switch-dmm-b-9875","name":"Quantum Switch DMM B","operator":"Quantum Switch","city":"Dammam","country":"SA","status":"operating","precision":"address","position":[49.9892,26.2536],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.qstdc.com/"}
+]

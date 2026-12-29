@@ -1,0 +1,4 @@
+[
+{"id":6211,"slug":"190-park-center-plaza-san-jose-6211","name":"190 Park Center Plaza San Jose","operator":"TelePacific Communications","city":"San Jose","country":"US","status":"operating","precision":"address","position":[-121.892948,37.332218],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.telepacific.com"},
+{"id":6379,"slug":"telepacific-6379","name":"TelePacific","operator":"TelePacific Communications","city":"San Francisco","country":"US","status":"operating","precision":"address","position":[-122.394082,37.77942],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.telepacific.com/products/colocation.asp"}
+]

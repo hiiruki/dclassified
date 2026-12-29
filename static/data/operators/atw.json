@@ -1,0 +1,4 @@
+[
+{"id":498,"slug":"atw-498","name":null,"operator":"ATW","city":"Budapest","country":"HU","status":"operating","precision":"address","position":[19.055096,47.517995],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://atw.hu/adatkozpont"},
+{"id":841,"slug":"atw-841","name":null,"operator":"ATW","city":"Budapest","country":"HU","status":"operating","precision":"address","position":[19.058396,47.517759],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://atw.hu/adatkozpont"}
+]

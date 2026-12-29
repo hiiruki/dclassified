@@ -8,7 +8,7 @@ A full-screen 3D map of the world's data centers, built only on public data. It 
 
 Live at **[dclassified.hiiruki.moe](https://dclassified.hiiruki.moe)**. [`CHANGELOG.md`](CHANGELOG.md) lists what each version added.
 
-What works: the map from the globe to the building, site markers with precision, locking onto a site with an orbit and its record, search, filters, a list view that needs no WebGL, links that open the same view, a page for every site that needs no JavaScript, an about page, and the data pipeline with a weekly refresh.
+What works: the map from the globe to the building, site markers with precision, locking onto a site with an orbit and its record, search with operator logos, filters for capacity, PUE, year built, tier and security, a list view that needs no WebGL with CSV/GeoJSON export, links that open the same view, a page for every site and operator that needs no JavaScript, a year-built timeline, change and data-quality dashboards, and the data pipeline with a weekly refresh.
 
 Planned for 1.0.0, not built: adaptive quality for slow graphics cards, and a full accessibility audit.
 
@@ -32,7 +32,7 @@ Unknown facts stay unknown. Nothing is filled in with a guess.
 ## Find a site
 
 - **Search** with `/` or `Ctrl/Cmd+K`: sites, operators, cities, countries and addresses. Typing errors are fine.
-- **Filter** by operator, country, status and precision in the key of the map.
+- **Filter** by operator, country, status, precision, capacity, PUE, year built, tier and security in the key of the map.
 - **List** at `/list`: the same sites as a sortable table. Browsers without WebGL2 get it instead of the map.
 - **Keyboard on the map**: arrow keys move, `+` and `-` zoom, `Enter` opens the site nearest to the center, `Esc` releases it.
 
@@ -57,7 +57,7 @@ pnpm dev
 
 `pnpm build` also draws the link previews with Chromium. Install it once with `pnpm exec playwright install chromium`.
 
-The dataset is in the repository, so the site runs without fetching it. Detailed map tiles come from OpenFreeMap over the network. To use another provider with the OpenMapTiles schema, set `TILES_URL` as shown in `.env.example`, and update the attribution on the map to match.
+The dataset is in the repository, so the site runs without fetching it. For local preview with photographs and logos, copy the cached assets with `pnpm assets:local` (git keeps local copies under `static/logos` and `static/photos` out of the tree). Detailed map tiles come from OpenFreeMap over the network. To use another provider with the OpenMapTiles schema, set `TILES_URL` as shown in `.env.example`, and update the attribution on the map to match.
 
 Production build:
 
@@ -131,7 +131,8 @@ Code and data have different licenses.
 - **Wrong or missing site?** Fix it in [OpenStreetMap](https://www.openstreetmap.org/) if it is mapped there. The weekly refresh picks it up. For everything else there is a correction form, linked from every record.
 - **A record that should go?** Use the same form. `docs/data.md` says how a record is withheld and what stays.
 - **Facts an operator publishes** go in `data/curated/`, with the operator's own page as the source and the date you read it.
-- **Not accepted:** private or leaked information, and physical security details.
+- **Not accepted:** private or leaked information.
+- **Security details** from public sources are allowed and kept, because this project is also used by law enforcement.
 - **Code:** branch from `main`, use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and run `pnpm check`, `pnpm lint`, `pnpm test` and `pnpm build` before opening a pull request.
 
 `AGENTS.md` has the architecture rules, `DESIGN.md` the design system.

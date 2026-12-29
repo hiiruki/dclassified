@@ -1,0 +1,5 @@
+[
+{"id":8708,"slug":"hkbn-edwick-industrial-centre-8708","name":"HKBN Edwick Industrial Centre","operator":"HKBN Enterprise Solutions Limited","city":"Kwai Chung","country":"HK","status":"operating","precision":"address","position":[114.135528,22.368466],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.hkbnes.net"},
+{"id":9343,"slug":"hkbn-world-peace-centre-9343","name":"HKBN World Peace Centre","operator":"HKBN Enterprise Solutions Limited","city":"Kwai Chung","country":"HK","status":"operating","precision":"address","position":[114.13152,22.36925],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Data Centre","website":"https://www.hkbnes.net/"},
+{"id":9344,"slug":"hkbn-cable-tv-tower-data-centre-9344","name":"HKBN Cable TV Tower Data Centre","operator":"HKBN Enterprise Solutions Limited","city":"Tsuen Wan","country":"HK","status":"operating","precision":"address","position":[114.107419,22.372911],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Date Centre","website":"https://www.hkbnes.net/"}
+]

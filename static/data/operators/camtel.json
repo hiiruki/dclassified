@@ -1,0 +1,5 @@
+[
+{"id":8888,"slug":"camtel-bepanda-8888","name":"Camtel Bepanda","operator":"CAMTEL","city":"Douala","country":"CM","status":"operating","precision":"address","position":[9.726006,4.059685],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.camtel.cm"},
+{"id":8959,"slug":"camtel-datacenter-zamengoe-yaounde-8959","name":"Camtel Datacenter Zamengoe-Yaounde","operator":"CAMTEL","city":"Yaounde","country":"CM","status":"operating","precision":"address","position":[11.457222,3.881339],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.camtel.cm/infrastructures/"},
+{"id":9644,"slug":"camtel-kribi-cls-9644","name":"Camtel Kribi CLS","operator":"CAMTEL","city":"Kribi","country":"CM","status":"operating","precision":"address","position":[9.90925,2.94261],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://camtel.cm"}
+]

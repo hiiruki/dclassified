@@ -1,0 +1,4 @@
+[
+{"id":7466,"slug":"anexio-nj1-7466","name":"Anexio NJ1","operator":"Anexio Datacenters, LLC","city":"Piscataway","country":"US","status":"operating","precision":"address","position":[-74.484434,40.557342],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.anexio.com/"},
+{"id":7467,"slug":"anexio-acc5-7467","name":"Anexio ACC5","operator":"Anexio Datacenters, LLC","city":"Ashburn","country":"US","status":"operating","precision":"address","position":[-77.463206,39.020131],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.anexio.com/"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":6690,"slug":"energie-ag-data-powertower-provider-room-6690","name":"Energie AG Data PowerTower Provider Room","operator":"Energie AG Oberösterreich Services und Digital Solutions GmbH","city":"Linz","country":"AT","status":"operating","precision":"address","position":[14.291336,48.293367],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.energieagdata.at"},
+{"id":6691,"slug":"energie-ag-data-powercube-6691","name":"Energie AG Data PowerCube","operator":"Energie AG Oberösterreich Services und Digital Solutions GmbH","city":"Linz","country":"AT","status":"operating","precision":"address","position":[14.272284,48.247557],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.energieagdata.at"}
+]

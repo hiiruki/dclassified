@@ -1,0 +1,4 @@
+[
+{"id":1601,"slug":"eir-hosting-services-1601","name":"Eir Hosting Services","operator":"Eir","city":"Citywest","country":"IE","status":"operating","precision":"building","position":[-6.415998,53.295354],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.eir.ie/"},
+{"id":1671,"slug":"eir-data-centre-1671","name":"Eir Data Centre","operator":"Eir","city":null,"country":"IE","status":"operating","precision":"building","position":[-6.216814,53.400106],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.eirbusiness.ie/"}
+]

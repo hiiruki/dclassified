@@ -1,0 +1,4 @@
+[
+{"id":8794,"slug":"connect-des-moines-8794","name":"Connect Des Moines","operator":"Connect Des Moines, LLC","city":"Des Moines","country":"US","status":"operating","precision":"address","position":[-93.625422,41.585529],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.connectdsm.com"},
+{"id":9558,"slug":"connect-cedar-valley-9558","name":"Connect Cedar Valley","operator":"Connect Des Moines, LLC","city":"Cedar Falls","country":"US","status":"operating","precision":"address","position":[-92.458792,42.474167],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://connectdsm.com"}
+]

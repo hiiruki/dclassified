@@ -1,0 +1,4 @@
+[
+{"id":6539,"slug":"microlink-nri-1-6539","name":"MICROLINK-NRI-1","operator":"Microlink","city":"Niteroi","country":"BR","status":"operating","precision":"address","position":[-43.101272,-22.908531],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.microlink.com.br/"},
+{"id":6540,"slug":"microlink-nri-2-6540","name":"MICROLINK-NRI-2","operator":"Microlink","city":"Niteroi","country":"BR","status":"operating","precision":"address","position":[-43.118911,-22.89454],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.microlink.com.br/"}
+]
