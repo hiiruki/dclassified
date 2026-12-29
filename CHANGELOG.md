@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.0.0](https://github.com/hiiruki/dclassified/compare/v0.4.0...v1.0.0) (2026-12-29)
+
+
+### Features
+
+* add anti-scraping policy and bot headers ([#10](https://github.com/hiiruki/dclassified/issues/10)) ([238396a](https://github.com/hiiruki/dclassified/commit/238396a4c2561b7f6d303642e0d425e13a281ac0a28621f437cf0345519e2bdf))
+* **data:** add data centre info listings and operator logos ([#6](https://github.com/hiiruki/dclassified/issues/6)) ([ebe937c](https://github.com/hiiruki/dclassified/commit/ebe937c7ce6fbc1ba54bb0264b693337a19753158d30dbf716e63bccdb20df1d))
+* **data:** complete Data Centre Info and enrich directories ([#9](https://github.com/hiiruki/dclassified/issues/9)) ([a2db1b4](https://github.com/hiiruki/dclassified/commit/a2db1b4211ea8ed1a8e931b16054761197cd990d3a7b6cbbac1c97cb197a5e11))
+* **data:** extend the data centre info snapshot ([#8](https://github.com/hiiruki/dclassified/issues/8)) ([1edbc45](https://github.com/hiiruki/dclassified/commit/1edbc459f4d9d512f41f2d127aae056a490dddb69d06dd1154bbedd58f368751))
+* **data:** pull directory listings and serve pages from r2 ([#4](https://github.com/hiiruki/dclassified/issues/4)) ([93a1e45](https://github.com/hiiruki/dclassified/commit/93a1e4564d8095df22ddc63d619e6478358bee594fa41d489a2f525f561ba689))
+* **map:** add cluster inspector, timeline, relations and 1.0 quality ([#12](https://github.com/hiiruki/dclassified/issues/12)) ([18a87e7](https://github.com/hiiruki/dclassified/commit/18a87e7f994ef22d00a90961c439263f97b953fde98366b8dd2cfc551fdd92ba))
+
+
+### Bug fixes
+
+* decompress r2 pages in the worker before the edge encodes them ([#7](https://github.com/hiiruki/dclassified/issues/7)) ([152154d](https://github.com/hiiruki/dclassified/commit/152154ddeaf0387c7162503bc20d2f0a6646957e4b8ce8e932fe90381c4a35e3))
+* improve accessibility and page performance ([#11](https://github.com/hiiruki/dclassified/issues/11)) ([22112fc](https://github.com/hiiruki/dclassified/commit/22112fca31d707656150b099178ca69fad710e414dc5e691017cbeaca470094a))
+
 ## 0.4.0 (2026-12-28)
 
 ### Features
