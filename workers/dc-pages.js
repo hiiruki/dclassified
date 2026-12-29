@@ -18,6 +18,7 @@ const HEADERS = {
 	'strict-transport-security': 'max-age=31536000',
 	'x-content-type-options': 'nosniff',
 	'x-frame-options': 'DENY',
+	'x-robots-tag': 'noai, noimageai',
 	'content-security-policy': "frame-ancestors 'none'",
 	'cross-origin-opener-policy': 'same-origin',
 	'permissions-policy':

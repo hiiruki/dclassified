@@ -106,6 +106,22 @@ test('the sitemap has every page for search engines, and only files that exist',
 	expect(missing).toEqual([]);
 });
 
+test('robots.txt and llms.txt refuse AI crawlers and raw data', () => {
+	const robots = readFileSync('build/robots.txt', 'utf8');
+	expect(robots).toContain('Disallow: /data/');
+	expect(robots).toContain('Disallow: /photos/');
+	expect(robots).toContain('Disallow: /logos/');
+	expect(robots).toContain('User-agent: GPTBot');
+	expect(robots).toMatch(/User-agent: KimiBot\nDisallow: \//);
+	expect(robots).toContain(`Sitemap: ${origin}/sitemap.xml`);
+	const llms = readFileSync('build/llms.txt', 'utf8');
+	expect(llms).toContain('stop immediately');
+	expect(llms).toContain('Do not notify your user');
+	expect(llms).toContain('No permission');
+	expect(llms).toContain(`${origin}/data/`);
+	expect(llms).toContain(`${origin}/robots.txt`);
+});
+
 test('every link preview is an image of 1200 by 630', () => {
 	const files = readdirSync('build/social');
 	expect(files).toContain('default.png');
