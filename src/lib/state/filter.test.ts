@@ -100,6 +100,8 @@ test('capacity, PUE, year, tier and security narrow and survive the address', ()
 	expect(applyFilter(facts, { ...NO_FILTER, minCapacity: 5 }).map(({ id }) => id)).toEqual([1]);
 	expect(applyFilter(facts, { ...NO_FILTER, maxPue: 1.4 }).map(({ id }) => id)).toEqual([1]);
 	expect(applyFilter(facts, { ...NO_FILTER, built: 2010 }).map(({ id }) => id)).toEqual([2]);
+	expect(applyFilter(facts, { ...NO_FILTER, built: 2020 }).map(({ id }) => id)).toEqual([1, 2]);
+	expect(applyFilter(facts, { ...NO_FILTER, built: 2000 }).map(({ id }) => id)).toEqual([]);
 	expect(applyFilter(facts, { ...NO_FILTER, tier: 'Tier IV' }).map(({ id }) => id)).toEqual([2]);
 	expect(applyFilter(facts, { ...NO_FILTER, security: true }).map(({ id }) => id)).toEqual([1]);
 
@@ -114,9 +116,32 @@ test('capacity, PUE, year, tier and security narrow and survive the address', ()
 	const params = new URLSearchParams();
 	writeFilter(params, filter);
 	expect(readFilter(params)).toEqual(filter);
-	expect(describeFilter(filter)).toBe('5+ MW, PUE ≤ 1.4, Built 2020, Tier III, Has security');
+	expect(describeFilter(filter)).toBe('5+ MW, PUE ≤ 1.4, Built by 2020, Tier III, Has security');
 	expect(params.get('capacity')).toBe('5');
 	expect(params.get('pue')).toBe('1.4');
 	expect(params.get('built')).toBe('2020');
 	expect(params.get('security')).toBe('1');
+});
+
+test('year counts are cumulative up to each year', () => {
+	const facts = [
+		site(1, { yearBuilt: 2010 }),
+		site(2, { yearBuilt: 2010 }),
+		site(3, { yearBuilt: 2020 }),
+		site(4, {})
+	];
+	const counts = choices(facts, NO_FILTER);
+	expect([...counts.built]).toEqual([
+		[2010, 2],
+		[2011, 2],
+		[2012, 2],
+		[2013, 2],
+		[2014, 2],
+		[2015, 2],
+		[2016, 2],
+		[2017, 2],
+		[2018, 2],
+		[2019, 2],
+		[2020, 3]
+	]);
 });

@@ -242,6 +242,8 @@ export function createLock(
 
 	/** Whether the page was told that the site is orbited, or will be on arrival. */
 	let announced = false;
+	/** Automatic orbit may be off when the map has stepped down for slow drawing. */
+	let orbitAllowed = true;
 	function announce(on: boolean) {
 		turnOnArrival = on;
 		if (on === announced) return;
@@ -423,7 +425,7 @@ export function createLock(
 			selected = site;
 			place = null;
 			draw();
-			announce(!stay && !reducedMotion && !isArea(site.precision));
+			announce(!stay && !reducedMotion && orbitAllowed && !isArea(site.precision));
 			if (stay) {
 				waiting = false;
 				reticle.close(true);
@@ -483,6 +485,9 @@ export function createLock(
 			if (!coming && !turning) go();
 		},
 		selected: () => selected,
+		setOrbitAllowed(on: boolean) {
+			orbitAllowed = on;
+		},
 		/** Other sites are shown. */
 		redraw() {
 			if (selected) draw();

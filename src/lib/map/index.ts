@@ -13,6 +13,7 @@ import {
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import type { Site } from '#lib/data/sites.ts';
 import { clusterZoom, countInView, directions, MAX_PITCH, worldZoom } from './camera.ts';
+import { summarizeCluster } from './clusters.ts';
 import { frameView } from './frame.ts';
 import { linkedCamera } from './link.ts';
 import { createLock, lockLabelLayers, lockLayers, lockSource } from './lock.ts';
@@ -28,8 +29,17 @@ import {
 	sitesSource
 } from './markers.ts';
 import { createMotion } from './motion.ts';
+import { createFrameGovernor, isSoftwareRenderer, MAX_QUALITY } from './quality.ts';
+import {
+	RELATION_LINE_LAYER,
+	RELATION_POINT_LAYER,
+	RELATIONS_SOURCE,
+	relationData,
+	relationLayers,
+	relationsSource
+} from './relations.ts';
 import { createReport } from './report.ts';
-import { buildStyle, COASTLINE_LAYER } from './style.ts';
+import { buildStyle, COASTLINE_LAYER, GLOW_LAYERS } from './style.ts';
 import type { MapStatus, SiteMap, SiteMapOptions } from './types.ts';
 
 setWorkerUrl(workerUrl);
@@ -61,9 +71,10 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 	const coastline = style.layers.find((layer) => layer.id === COASTLINE_LAYER);
 	style.sources[SITES_SOURCE] = sitesSource;
 	style.sources.lock = lockSource;
+	style.sources[RELATIONS_SOURCE] = relationsSource;
 	const buildings = style.layers.findIndex(({ type }) => type === 'fill-extrusion');
 	style.layers.splice(buildings, 0, ...lockLayers);
-	style.layers.push(...siteLayers, ...lockLabelLayers);
+	style.layers.push(...relationLayers, ...siteLayers, ...lockLabelLayers);
 
 	let destroyed = false;
 	let status: MapStatus | null = null;
@@ -105,6 +116,8 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			world: nothing,
 			show: nothing,
 			weight: nothing,
+			zoomCluster: nothing,
+			performance: nothing,
 			frame: nothing,
 			saveLink: nothing,
 			select: nothing,
@@ -133,6 +146,53 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 
 	const lock = createLock(map, motion, options, (site) => data?.at(site)?.properties);
 	map.on('resize', lock.refit);
+
+	// --- Quality ------------------------------------------------------------------------------
+
+	let manualPerformance = options.performance ?? false;
+	let autoLevel = 0;
+	const context = map.getCanvas().getContext('webgl2');
+	const software = context ? isSoftwareRenderer(context as WebGL2RenderingContext) : false;
+
+	const applyQuality = () => {
+		const level = manualPerformance ? MAX_QUALITY : autoLevel;
+		for (const id of GLOW_LAYERS) {
+			if (map.getLayer(id))
+				map.setLayoutProperty(id, 'visibility', level >= 2 ? 'none' : 'visible');
+		}
+		for (const id of ['building', 'building-edge']) {
+			if (!map.getLayer(id)) continue;
+			map.setLayerZoomRange(id, level >= 3 ? 15.5 : 14, 24);
+		}
+		const ratio =
+			level >= 2
+				? 1
+				: level >= 1
+					? Math.min(window.devicePixelRatio || 1, 1.5)
+					: Math.min(window.devicePixelRatio || 1, 2);
+		if (Math.abs(map.getPixelRatio() - ratio) > 0.001) map.setPixelRatio(ratio);
+		lock.setOrbitAllowed(level < MAX_QUALITY);
+		if (level >= MAX_QUALITY && lock.isTurning()) lock.orbit(false);
+		container.dataset.quality = String(level);
+		container.dataset.performance = manualPerformance ? 'true' : 'false';
+		options.onQuality?.({ level, performance: manualPerformance });
+	};
+
+	const governor = createFrameGovernor({
+		auto: !software && !manualPerformance,
+		onLevel(level) {
+			autoLevel = level;
+			applyQuality();
+		},
+		onFps(fps) {
+			options.onFps?.(fps);
+		}
+	});
+	applyQuality();
+	map.on('render', () => {
+		if (!destroyed) governor.sample();
+	});
+	map.on('idle', () => governor.idle());
 
 	/** The sites that are drawn, and where they are. */
 	let shown: Site[] | null = null;
@@ -182,9 +242,16 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 	});
 
 	let sites: boolean | null = null;
+	let relationSites = new Map<number, Site>();
 	const showSites = () => {
 		if (data) map.getSource<GeoJSONSource>(SITES_SOURCE)?.setData(data.collection);
 		markSelected();
+	};
+	const updateRelations = () => {
+		const { collection, byId } = relationData(lock.selected(), shown ?? []);
+		relationSites = byId;
+		container.dataset.relations = String(byId.size);
+		map.getSource<GeoJSONSource>(RELATIONS_SOURCE)?.setData(collection);
 	};
 	function setShown(next: Site[]) {
 		if (next.length === shown?.length && next.every((site, i) => site === shown?.[i])) return;
@@ -193,6 +260,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		data = siteMarkers(next);
 		showSites();
 		lock.redraw();
+		updateRelations();
 		reportView();
 	}
 	map.on('sourcedata', (event) => {
@@ -218,6 +286,8 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		map.setSourceTileLodParams(1, 8, SITES_SOURCE);
 		showSites();
 		lock.styled();
+		updateRelations();
+		applyQuality();
 		ready = true;
 		if (framing && motion.moves() === framing.moves) frame(framing.sites);
 	});
@@ -256,19 +326,49 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			.sort((a, b) => a.distance - b.distance)[0];
 	}
 
+	function relationAt(point: { x: number; y: number }, reach: number): Site | undefined {
+		if (!map.getLayer(RELATION_POINT_LAYER) || !map.getLayer(RELATION_LINE_LAYER)) return;
+		const box: [PointLike, PointLike] = [
+			[point.x - reach, point.y - reach],
+			[point.x + reach, point.y + reach]
+		];
+		const layer = map.queryRenderedFeatures(box, { layers: [RELATION_POINT_LAYER] }).length
+			? RELATION_POINT_LAYER
+			: RELATION_LINE_LAYER;
+		const feature = map.queryRenderedFeatures(box, { layers: [layer] })[0];
+		const id = feature?.properties?.id;
+		return typeof id === 'number' ? relationSites.get(id) : undefined;
+	}
+
 	async function choose({ feature, position }: NonNullable<ReturnType<typeof markerAt>>) {
 		if (feature.layer.id === CLUSTER_LAYER) {
 			const moves = motion.moves();
 			const chosen = lock.selected();
-			const zoom = await map
-				.getSource<GeoJSONSource>(SITES_SOURCE)
-				?.getClusterExpansionZoom(feature.properties.cluster_id)
-				.catch(() => undefined);
-			// Something else was chosen or moved while the cluster worked out its zoom.
+			const source = map.getSource<GeoJSONSource>(SITES_SOURCE);
+			const clusterId = feature.properties.cluster_id;
+			const leavesCount = Math.max(1, Number(feature.properties.point_count) || 1);
+			const [zoom, leaves] = await Promise.all([
+				source?.getClusterExpansionZoom(clusterId).catch(() => undefined),
+				source?.getClusterLeaves(clusterId, leavesCount, 0).catch(() => [])
+			]);
+			// Something else was chosen or moved while the cluster was being read.
 			const late = motion.moves() !== moves || lock.selected() !== chosen;
-			if (zoom !== undefined && !late && !destroyed) {
-				motion.fly({ center: position, zoom: clusterZoom(zoom, map.getZoom()) });
-			}
+			if (late || destroyed) return;
+			const clusterSites = (leaves ?? []).flatMap(
+				(leaf) => data?.points.get(leaf.id as number)?.sites ?? []
+			);
+			options.onCluster(
+				summarizeCluster(
+					clusterSites,
+					{
+						count: Number(feature.properties.count) || 0,
+						capacityMw: Number(feature.properties.capacity) || 0,
+						knownCapacity: Number(feature.properties.knownCapacity) || 0
+					},
+					position,
+					zoom ?? map.getZoom()
+				)
+			);
 			return;
 		}
 		const id = feature.id as number;
@@ -286,10 +386,17 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 
 	map.on('click', ({ point, originalEvent }) => {
 		const touch = (originalEvent as PointerEvent).pointerType !== 'mouse';
-		const hit = markerAt(point, touch ? TOUCH_REACH : MOUSE_REACH);
-		if (!hit) return;
+		const reach = touch ? TOUCH_REACH : MOUSE_REACH;
+		const hit = markerAt(point, reach);
+		if (hit) {
+			motion.pressed(originalEvent);
+			choose(hit);
+			return;
+		}
+		const neighbor = relationAt(point, touch ? TOUCH_REACH : 10);
+		if (!neighbor) return;
 		motion.pressed(originalEvent);
-		choose(hit);
+		options.onChoose([neighbor]);
 	});
 
 	const canvas = map.getCanvas();
@@ -311,12 +418,16 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		const { clientWidth: width, clientHeight: height } = container;
 		const hit = markerAt({ x: width / 2, y: height / 2 }, Math.max(width, height) / 2);
 		if (hit) choose(hit);
+		else {
+			const neighbor = relationAt({ x: width / 2, y: height / 2 }, TOUCH_REACH);
+			if (neighbor) options.onChoose([neighbor]);
+		}
 	});
 
 	let mouse: { x: number; y: number } | null = null;
 	const updateCursor = () => {
 		if (!mouse || (map.isMoving() && !lock.isTurning())) return;
-		canvas.style.cursor = markerAt(mouse, MOUSE_REACH) ? 'pointer' : '';
+		canvas.style.cursor = markerAt(mouse, MOUSE_REACH) || relationAt(mouse, 10) ? 'pointer' : '';
 	};
 	map.on('mousemove', ({ point }) => {
 		mouse = point;
@@ -463,6 +574,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 	map.on('webglcontextlost', () => {
 		lost = true;
 		drawn = false;
+		governor.idle();
 		// The rebuilt style loads its tiles again.
 		if (tiles) tiles = null;
 		failed.clear();
@@ -490,12 +602,23 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 				map.setLayoutProperty(CLUSTER_LAYER, 'text-field', clusterLabel(byCapacity));
 			}
 		},
+		zoomCluster(cluster) {
+			motion.fly({ center: cluster.center, zoom: clusterZoom(cluster.zoom, map.getZoom()) });
+		},
+		performance(on) {
+			if (manualPerformance === on) return;
+			manualPerformance = on;
+			governor.setAuto(!software && !on);
+			governor.reset();
+			applyQuality();
+		},
 		frame,
 		saveLink: motion.saveLink,
 		select(site, { stay = false } = {}) {
 			framing = null;
 			lock.select(site, stay);
 			markSelected();
+			updateRelations();
 			reportView();
 		},
 		outline: lock.outline,
@@ -508,6 +631,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		release() {
 			lock.release();
 			markSelected();
+			updateRelations();
 			reportView();
 		},
 		orbit: lock.orbit,
@@ -521,8 +645,12 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			stopWatching();
 			clearTimeout(retry);
 			removeEventListener('online', onOnline);
+			governor.idle();
 			map.remove();
 			delete container.dataset.status;
+			delete container.dataset.quality;
+			delete container.dataset.performance;
+			delete container.dataset.relations;
 		}
 	};
 }

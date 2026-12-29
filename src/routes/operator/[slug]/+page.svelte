@@ -58,7 +58,7 @@
 
 	{#if page.years.length > 0}
 		<section>
-			<h2>Timeline of first published years</h2>
+			<h2>Timeline by year built</h2>
 			<ul class="years">
 				{#each page.years as [year, amount] (year)}
 					<li>

@@ -3,7 +3,11 @@
 	import type { Entry } from '#lib/state/log.svelte.ts';
 	import { viewText } from './view.ts';
 
-	let { entries }: { entries: Entry[] } = $props();
+	let {
+		entries,
+		performance = false,
+		fps = null
+	}: { entries: Entry[]; performance?: boolean; fps?: number | null } = $props();
 
 	const VALUES = [
 		['lat', 'Lat', 'Latitude'],
@@ -41,7 +45,10 @@
 	const time = new Intl.DateTimeFormat('en-GB', { timeStyle: 'medium' });
 </script>
 
-<section class={['readout panel', open && 'open']} aria-label="Readout">
+<section
+	class={['readout panel', open && 'open', performance && 'performance']}
+	aria-label="Readout"
+>
 	<button type="button" aria-expanded={open} aria-controls={id} onclick={toggle}>
 		<span class="label narrow">Readout</span>
 		<span class="label wide">Log</span>
@@ -61,6 +68,12 @@
 					<dd>–</dd>
 				</div>
 			{/each}
+			{#if performance}
+				<div class="fps">
+					<dt class="label">FPS</dt>
+					<dd>{fps === null ? '–' : fps}</dd>
+				</div>
+			{/if}
 		</dl>
 		{#if open}
 			<section
@@ -276,6 +289,10 @@
 
 		.inView dd {
 			min-width: 5ch;
+		}
+
+		.fps dd {
+			min-width: 3ch;
 		}
 
 		.log {

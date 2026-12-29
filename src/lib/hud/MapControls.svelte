@@ -2,7 +2,15 @@
 	import type { SiteMap } from '#lib/map/types.ts';
 
 	/** Without a map the buttons hold their place but do nothing. */
-	let { map }: { map: SiteMap | undefined } = $props();
+	let {
+		map,
+		performance = false,
+		onperformance
+	}: {
+		map: SiteMap | undefined;
+		performance?: boolean;
+		onperformance?: (on: boolean) => void;
+	} = $props();
 </script>
 
 <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset is for form fields -->
@@ -38,6 +46,19 @@
 			<path d="M2.5 10h15" />
 		</svg>
 	</button>
+	<button
+		type="button"
+		aria-label="Performance mode"
+		title="Performance mode"
+		aria-pressed={performance}
+		disabled={!map}
+		onclick={() => onperformance?.(!performance)}
+	>
+		<svg viewBox="0 0 20 20" aria-hidden="true">
+			<path d="M3.5 14a6.5 6.5 0 1 1 13 0" />
+			<path d="m10 10 3-3" />
+		</svg>
+	</button>
 </div>
 
 <style>
@@ -69,7 +90,8 @@
 		color: var(--signal);
 	}
 
-	button:active {
+	button:active,
+	button[aria-pressed='true'] {
 		background: var(--signal);
 		color: var(--ground);
 	}

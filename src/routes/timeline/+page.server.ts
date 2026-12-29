@@ -6,14 +6,22 @@ export async function load() {
 	const facilities = [...(await facilityPages()).values()].flatMap(({ removed, facility }) =>
 		removed === null && facility ? [facility] : []
 	);
-	const years = new Map<number, number>();
+	const exact = new Map<number, number>();
 	for (const facility of facilities) {
 		const year = facility.yearBuilt?.[0]?.value;
-		if (year !== undefined) years.set(year, (years.get(year) ?? 0) + 1);
+		if (year !== undefined) exact.set(year, (exact.get(year) ?? 0) + 1);
 	}
+	let running = 0;
+	const years = [...exact]
+		.toSorted(([a], [b]) => a - b)
+		.map(([year, count]) => {
+			running += count;
+			return { year, count: running };
+		})
+		.toReversed();
 	return {
 		total: facilities.length,
-		dated: [...years.values()].reduce((sum, value) => sum + value, 0),
-		years: [...years].toSorted(([a], [b]) => b - a).map(([year, count]) => ({ year, count }))
+		dated: running,
+		years
 	};
 }

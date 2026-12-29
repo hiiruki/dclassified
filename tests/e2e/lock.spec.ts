@@ -435,25 +435,33 @@ test('a site is found, read and released by keyboard', async ({ page, isMobile }
 	expect(lockId(page)).toBeNull();
 });
 
-/** Measured in the page, from the next click until the hash has another zoom. */
+/** Measured in the page, from the next click until the address has another zoom. */
 const millisecondsToNewZoom = (page: Page) =>
-	page.evaluate(
-		() =>
-			new Promise<number>((resolve) => {
-				const zoom = () => location.hash.match(/map=([\d.]+)/)?.[1];
-				const onClick = () => {
-					const start = performance.now();
-					const before = zoom();
-					const look = setInterval(() => {
-						if (zoom() === before) return;
-						clearInterval(look);
-						resolve(performance.now() - start);
-					}, 10);
-				};
-				// Before the map sees the click.
-				addEventListener('click', onClick, { once: true, capture: true });
-			})
-	);
+	page.evaluate(() => {
+		const { promise, resolve } = Promise.withResolvers<number>();
+		const zoom = () => location.hash.match(/map=([\d.]+)/)?.[1];
+		const before = zoom();
+		let start = 0;
+		let clicked = false;
+		const replace = history.replaceState.bind(history);
+		// Before the map sees the click. Reading the clock inside the address write also
+		// measures the cut rather than a throttled browser timer.
+		addEventListener(
+			'click',
+			() => {
+				clicked = true;
+				start = performance.now();
+			},
+			{ once: true, capture: true }
+		);
+		history.replaceState = (...args) => {
+			replace(...args);
+			if (!clicked || zoom() === before) return;
+			history.replaceState = replace;
+			resolve(performance.now() - start);
+		};
+		return promise;
+	});
 
 test.describe('with reduced motion', () => {
 	test.use({ contextOptions: { reducedMotion: 'reduce' } });
