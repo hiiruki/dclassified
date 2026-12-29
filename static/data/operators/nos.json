@@ -1,0 +1,4 @@
+[
+{"id":2059,"slug":"nos-imopolis-ii-2059","name":"NOS Imopolis II","operator":"NOS","city":null,"country":"PT","status":"operating","precision":"building","position":[-9.230545,38.725119],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":2060,"slug":"nos-imopolis-i-2060","name":"NOS Imopolis I","operator":"NOS","city":null,"country":"PT","status":"operating","precision":"building","position":[-9.230748,38.725999],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

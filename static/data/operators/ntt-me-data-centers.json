@@ -1,0 +1,5 @@
+[
+{"id":10268,"slug":"ntt-me-ikebukuro-dc-10268","name":"NTT ME Ikebukuro DC","operator":"NTT ME (Data Centers)","city":"Tokyo","country":"JP","status":"operating","precision":"address","position":[139.719479,35.731173],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://jp-dc.com/en/housing.html"},
+{"id":10269,"slug":"ntt-me-kayabakabuto-dc-10269","name":"NTT ME Kayabakabuto DC","operator":"NTT ME (Data Centers)","city":"Tokyo","country":"JP","status":"operating","precision":"address","position":[139.78398,35.687775],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://jp-dc.com/en/housing.html"},
+{"id":10270,"slug":"ntt-me-kuramae-dc-10270","name":"NTT ME Kuramae DC","operator":"NTT ME (Data Centers)","city":"Tokyo","country":"JP","status":"operating","precision":"address","position":[139.791786,35.700946],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://jp-dc.com/en/housing.html"}
+]

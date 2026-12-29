@@ -1,0 +1,4 @@
+[
+{"id":7458,"slug":"powergrid-new-delhi-7458","name":"Powergrid New Delhi","operator":"Powergrid Teleservices Limited","city":"New Delhi","country":"IN","status":"operating","precision":"address","position":[77.235725,28.541476],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.powergridindia.com"},
+{"id":7459,"slug":"powergrid-mumbai-7459","name":"Powergrid Mumbai","operator":"Powergrid Teleservices Limited","city":"Mumbai","country":"IN","status":"operating","precision":"address","position":[72.886058,19.123921],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.powergridindia.com"}
+]

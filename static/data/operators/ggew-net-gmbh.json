@@ -1,0 +1,4 @@
+[
+{"id":8780,"slug":"ggew-pop-shs-bensheim-8780","name":"GGEW-POP-SHS Bensheim","operator":"GGEW net GmbH","city":"Bensheim","country":"DE","status":"operating","precision":"address","position":[8.602558,49.671976],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.ggew-net.de"},
+{"id":8781,"slug":"ggew-pop-shm-bensheim-8781","name":"GGEW-POP-SHM Bensheim","operator":"GGEW net GmbH","city":"Bensheim","country":"DE","status":"operating","precision":"address","position":[8.605489,49.688727],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.ggew-net.de"}
+]

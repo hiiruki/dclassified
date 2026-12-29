@@ -1,0 +1,5 @@
+[
+{"id":6102,"slug":"versatel-gent-handelsdok-center-6102","name":"Versatel Gent (Handelsdok Center)","operator":"Versatel","city":"Ghent","country":"BE","status":"operating","precision":"address","position":[3.734616,51.063866],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.versatel.be/"},
+{"id":6105,"slug":"versatel-antwerp-6105","name":"Versatel Antwerp","operator":"Versatel","city":"Antwerp","country":"BE","status":"operating","precision":"address","position":[4.41733,51.262686],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.versatel.be"},
+{"id":6183,"slug":"versatel-berlin-6183","name":"Versatel Berlin","operator":"Versatel","city":"Berlin","country":"DE","status":"operating","precision":"address","position":[13.430493,52.452542],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.versatel.de/"}
+]

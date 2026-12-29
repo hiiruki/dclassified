@@ -1,0 +1,4 @@
+[
+{"id":2169,"slug":"centro-de-procesamiento-de-datos-norte-2169","name":"Centro de Procesamiento de Datos Norte","operator":"Banco Santander","city":null,"country":"ES","status":"operating","precision":"building","position":[-3.753249,43.392824],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":2170,"slug":"centro-de-procesamiento-de-datos-sur-2170","name":"Centro de Procesamiento de Datos Sur","operator":"Banco Santander","city":null,"country":"ES","status":"operating","precision":"building","position":[-3.753636,43.390251],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

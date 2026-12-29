@@ -1,0 +1,4 @@
+[
+{"id":712,"slug":"datacenter-thales-nungesser-712","name":"Datacenter Thales Nungesser","operator":"THALES","city":null,"country":"FR","status":"operating","precision":"address","position":[1.975291,48.79094],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":2266,"slug":"thales-2266","name":"Thales","operator":"THALES","city":"Doncaster","country":"GB","status":"operating","precision":"building","position":[-1.112026,53.504262],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

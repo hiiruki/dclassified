@@ -1,0 +1,4 @@
+[
+{"id":6118,"slug":"gts-telehouse-prague-6118","name":"GTS Telehouse Prague","operator":"GTS Novera, a.s.","city":"Prague","country":"CZ","status":"operating","precision":"address","position":[14.475889,50.078094],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.gtsnovera.cz/"},
+{"id":6708,"slug":"gts-nagano-prague-6708","name":"GTS Nagano Prague","operator":"GTS Novera, a.s.","city":"Prague","country":"CZ","status":"operating","precision":"address","position":[14.478692,50.083412],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.gtsnovera.cz/"}
+]

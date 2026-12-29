@@ -41,7 +41,7 @@ Constraints:
 
 - Global scope. No country is favored in the name, copy or data model. The interface is in English.
 - Public information only. Nothing from private knowledge, employment, customers or leaks.
-- No physical security details: guards, access procedures, cameras, internal layouts.
+- Physical security details from public sources are kept, including guards, access, cameras, perimeters and fire suppression. Private or leaked information stays out.
 - Unknown stays unknown. The product never fills a gap with a guess.
 - No accounts, cookies, tracking or location request on load.
 - No backend. Everything ships as static files at zero hosting cost.

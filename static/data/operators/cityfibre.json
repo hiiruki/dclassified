@@ -1,0 +1,4 @@
+[
+{"id":820,"slug":"cityfibre-cabinets-820","name":"CityFibre Cabinets","operator":"CityFibre","city":null,"country":"GB","status":"operating","precision":"address","position":[0.644776,51.570187],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":7015,"slug":"entanet-telford-dc3-7015","name":"Entanet Telford DC3","operator":"CityFibre","city":"Telford, Shropshire","country":"GB","status":"operating","precision":"address","position":[-2.415104,52.679153],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"This facility is now closed.","website":"http://www.enta.net"}
+]

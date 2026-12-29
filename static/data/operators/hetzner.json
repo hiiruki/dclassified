@@ -1,0 +1,5 @@
+[
+{"id":251,"slug":"hetzner-ash-ashburn-va-251","name":"Hetzner ash Ashburn, VA","operator":"Hetzner","city":"Ashburn","country":"US","status":"operating","precision":"city","position":[-77.4875,39.0436],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":254,"slug":"hetzner-hil-hillsboro-or-254","name":"Hetzner hil Hillsboro, OR","operator":"Hetzner","city":"Hillsboro","country":"US","status":"operating","precision":"city","position":[-122.9897,45.5228],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":256,"slug":"hetzner-sin-singapore-256","name":"Hetzner sin Singapore","operator":"Hetzner","city":"Singapore","country":"SG","status":"operating","precision":"city","position":[103.8,1.3],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

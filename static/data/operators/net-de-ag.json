@@ -1,0 +1,4 @@
+[
+{"id":1927,"slug":"net-de-ag-1927","name":"net.DE AG","operator":"net.DE AG","city":"Hannover","country":"DE","status":"operating","precision":"building","position":[9.727835,52.408797],"capacityMw":null,"pue":null,"yearBuilt":2025,"tier":null,"security":[],"description":"net.DE AG owns and runs two data centres in Hannover. DC-H2 sits on Büttnerstraße in Vahrenwald.","website":"https://www.net.de/colocation/"},
+{"id":10398,"slug":"net-de-dc-h3-10398","name":"net.DE DC-H3","operator":"net.DE AG","city":"Hannover","country":"DE","status":"operating","precision":"address","position":[9.821669,52.316775],"capacityMw":null,"pue":null,"yearBuilt":2025,"tier":null,"security":[],"description":"net.DE AG owns and runs two data centres in Hannover. DC-H3 sits on Boulevard der EU at the Expo Park.","website":"https://www.net.de/colocation/"}
+]

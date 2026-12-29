@@ -1,0 +1,5 @@
+[
+{"id":9916,"slug":"hut-8-gta2-9916","name":"Hut 8 GTA2","operator":"Hut 8 HPC","city":"Vaughan","country":"CA","status":"operating","precision":"address","position":[-79.529694,43.798468],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://hut8.io/"},
+{"id":9925,"slug":"hut-8-gta1-9925","name":"Hut 8 GTA1","operator":"Hut 8 HPC","city":"Mississauga","country":"CA","status":"operating","precision":"address","position":[-79.608894,43.638787],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://hut8.io/high-performance-computing/colocation/"},
+{"id":9926,"slug":"hut-8-kel1-9926","name":"Hut 8 KEL1","operator":"Hut 8 HPC","city":"Kelowna","country":"CA","status":"operating","precision":"address","position":[-119.441661,49.8856],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://hut8.io/high-performance-computing/colocation/"}
+]

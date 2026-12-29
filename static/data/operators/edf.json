@@ -1,0 +1,8 @@
+[
+{"id":755,"slug":"datacenter-edf-755","name":"Datacenter EDF","operator":"EDF","city":"Saint-Denis","country":"FR","status":"operating","precision":"address","position":[2.34085,48.920354],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Please visit the website of EDF (Électricité de France) for further details about EDF Saint-Denis.","website":null},
+{"id":2176,"slug":"edf-2176","name":null,"operator":"EDF","city":null,"country":"FR","status":"operating","precision":"building","position":[1.398226,49.011515],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":2177,"slug":"edf-2177","name":null,"operator":"EDF","city":null,"country":"FR","status":"operating","precision":"building","position":[1.397375,49.01177],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":2178,"slug":"edf-2178","name":null,"operator":"EDF","city":null,"country":"FR","status":"operating","precision":"building","position":[1.397819,49.011636],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":2179,"slug":"datacenter-edf-2179","name":"Datacenter EDF","operator":"EDF","city":null,"country":"FR","status":"operating","precision":"building","position":[1.39826,49.012033],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":3629,"slug":"edf-3629","name":null,"operator":"EDF","city":null,"country":"FR","status":"operating","precision":"address","position":[1.185237,49.263313],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

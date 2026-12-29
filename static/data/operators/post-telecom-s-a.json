@@ -1,0 +1,5 @@
+[
+{"id":6513,"slug":"deep-resilience-centre-luxembourg-west-6513","name":"DEEP Resilience Centre Luxembourg West","operator":"POST Telecom S.A.","city":"Windhof","country":"LU","status":"operating","precision":"address","position":[5.95776,49.648448],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.deep.eu"},
+{"id":6518,"slug":"deep-resilience-centre-luxembourg-south-6518","name":"DEEP Resilience Centre Luxembourg South","operator":"POST Telecom S.A.","city":"Kayl","country":"LU","status":"operating","precision":"address","position":[6.051976,49.49842],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.deep.eu"},
+{"id":8087,"slug":"deep-resilience-center-luxembourg-east-8087","name":"DEEP Resilience Center Luxembourg East","operator":"POST Telecom S.A.","city":"Betzdorf","country":"LU","status":"operating","precision":"address","position":[6.327622,49.693556],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.deep.eu"}
+]

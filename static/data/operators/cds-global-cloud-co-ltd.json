@@ -1,0 +1,5 @@
+[
+{"id":7222,"slug":"capital-online-zhao-wei-datacenter-7222","name":"Capital Online Zhao Wei Datacenter","operator":"CDS Global Cloud Co., LTD","city":"Beijing","country":"CN","status":"operating","precision":"address","position":[116.492874,39.973926],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":7223,"slug":"capital-online-yang-qiao-datacenter-7223","name":"Capital Online Yang Qiao Datacenter","operator":"CDS Global Cloud Co., LTD","city":"Beijing","country":"CN","status":"operating","precision":"address","position":[116.388092,39.841501],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":7224,"slug":"capital-online-shang-di-datacenter-7224","name":"Capital Online Shang Di Datacenter","operator":"CDS Global Cloud Co., LTD","city":"Beijing","country":"CN","status":"operating","precision":"address","position":[116.300977,40.055244],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

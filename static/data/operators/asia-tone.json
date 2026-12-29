@@ -1,0 +1,5 @@
+[
+{"id":6449,"slug":"asia-tone-hongkong-dc2-6449","name":"Asia Tone Hongkong (DC2)","operator":"Asia Tone","city":"Hong Kong","country":"HK","status":"operating","precision":"address","position":[114.118574,22.367868],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.asia-tone.com"},
+{"id":6452,"slug":"asia-tone-hongkong-dc1-6452","name":"Asia Tone Hongkong (DC1)","operator":"Asia Tone","city":"Hong Kong","country":"HK","status":"operating","precision":"address","position":[114.206078,22.389451],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.asia-tone.com"},
+{"id":6453,"slug":"asia-tone-singapore-6453","name":"Asia Tone Singapore","operator":"Asia Tone","city":"Singapore","country":"SG","status":"operating","precision":"address","position":[103.789842,1.295229],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.asia-tone.com/"}
+]

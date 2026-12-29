@@ -1,0 +1,5 @@
+[
+{"id":7723,"slug":"softdados-idc-7723","name":"Softdados IDC","operator":"Softdados Telecomunicações","city":"Salvador","country":"BR","status":"operating","precision":"address","position":[-38.466893,-12.987901],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.softdados.net"},
+{"id":7725,"slug":"softdados-idc-at-telxius-cls-7725","name":"Softdados IDC at Telxius CLS","operator":"Softdados Telecomunicações","city":"Salvador","country":"BR","status":"operating","precision":"address","position":[-38.326678,-12.931111],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.softdados.net"},
+{"id":8980,"slug":"softdados-aracaju-pop-8980","name":"Softdados Aracaju POP","operator":"Softdados Telecomunicações","city":"Aracaju","country":"BR","status":"operating","precision":"address","position":[-37.049269,-10.916278],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://softdados.com"}
+]

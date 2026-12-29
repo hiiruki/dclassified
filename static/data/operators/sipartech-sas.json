@@ -1,0 +1,4 @@
+[
+{"id":9613,"slug":"sipartech-paris-9613","name":"Sipartech Paris","operator":"Sipartech SAS","city":"Paris","country":"FR","status":"operating","precision":"address","position":[2.329879,48.871919],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.sipartech.com/sipartech-services-other-services/"},
+{"id":10121,"slug":"bb1-10121","name":"BB1","operator":"Sipartech SAS","city":"Boulogne-Billancourt","country":"FR","status":"operating","precision":"address","position":[2.235044,48.836333],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.sipartech.com/"}
+]

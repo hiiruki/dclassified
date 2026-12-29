@@ -1,0 +1,4 @@
+[
+{"id":23029,"slug":"fccn-lisbon-23029","name":"FCCN Lisbon","operator":"FCCN","city":null,"country":"PT","status":"operating","precision":"address","position":[-9.141376,38.758636],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"SE03: Manuel Rocha Building, 1st Floor SE06: Sala GRID Building, Ground Floor","website":null},
+{"id":23030,"slug":"fccn-oporto-23030","name":"FCCN Oporto","operator":"FCCN","city":null,"country":"PT","status":"operating","precision":"address","position":[-8.598723,41.178901],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

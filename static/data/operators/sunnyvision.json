@@ -1,0 +1,4 @@
+[
+{"id":6469,"slug":"sunnyvision-data-center-svdc-6469","name":"SunnyVision Data Center(SVDC)","operator":"SunnyVision","city":"Hong Kong","country":"HK","status":"operating","precision":"address","position":[114.19888,22.336668],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.sunnyvision.com"},
+{"id":24587,"slug":"sunnyvision-hong-kong-24587","name":"SunnyVision Hong Kong","operator":"SunnyVision","city":null,"country":"HK","status":"operating","precision":"address","position":[114.198845,22.336713],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

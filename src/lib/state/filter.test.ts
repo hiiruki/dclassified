@@ -47,6 +47,7 @@ test.each(['AT&T', 'Deutsche Telekom', 'A1 / Telekom Austria', '50% + #1, Ltd.',
 	'%s survives the address',
 	(operator) => {
 		const filter: Filter = {
+			...NO_FILTER,
 			operator,
 			country: 'JP',
 			status: ['construction', 'planned'],
@@ -81,10 +82,41 @@ test('a filter reads as a sentence', () => {
 	expect(describeFilter(NO_FILTER)).toBe('None');
 	expect(
 		describeFilter({
+			...NO_FILTER,
 			operator: 'Equinix',
 			country: 'SG',
 			status: ['construction', 'planned'],
 			precision: ['city']
 		})
 	).toBe('Equinix, Singapore, Under construction or Planned, City precision');
+});
+
+test('capacity, PUE, year, tier and security narrow and survive the address', () => {
+	const facts = [
+		site(1, { capacityMw: 12, pue: 1.3, yearBuilt: 2020, tier: 'Tier III', securityCount: 2 }),
+		site(2, { capacityMw: 2, pue: 1.5, yearBuilt: 2010, tier: 'Tier IV', securityCount: null }),
+		site(3, {})
+	];
+	expect(applyFilter(facts, { ...NO_FILTER, minCapacity: 5 }).map(({ id }) => id)).toEqual([1]);
+	expect(applyFilter(facts, { ...NO_FILTER, maxPue: 1.4 }).map(({ id }) => id)).toEqual([1]);
+	expect(applyFilter(facts, { ...NO_FILTER, built: 2010 }).map(({ id }) => id)).toEqual([2]);
+	expect(applyFilter(facts, { ...NO_FILTER, tier: 'Tier IV' }).map(({ id }) => id)).toEqual([2]);
+	expect(applyFilter(facts, { ...NO_FILTER, security: true }).map(({ id }) => id)).toEqual([1]);
+
+	const filter: Filter = {
+		...NO_FILTER,
+		minCapacity: 5,
+		maxPue: 1.4,
+		built: 2020,
+		tier: 'Tier III',
+		security: true
+	};
+	const params = new URLSearchParams();
+	writeFilter(params, filter);
+	expect(readFilter(params)).toEqual(filter);
+	expect(describeFilter(filter)).toBe('5+ MW, PUE ≤ 1.4, Built 2020, Tier III, Has security');
+	expect(params.get('capacity')).toBe('5');
+	expect(params.get('pue')).toBe('1.4');
+	expect(params.get('built')).toBe('2020');
+	expect(params.get('security')).toBe('1');
 });

@@ -1,0 +1,4 @@
+[
+{"id":6414,"slug":"fuzion-skanderborg-6414","name":"Fuzion Skanderborg","operator":"Fuzion A/S","city":"Skanderborg","country":"DK","status":"operating","precision":"address","position":[9.992591,56.070062],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.fuzion.dk/"},
+{"id":6415,"slug":"fuzion-aarhus-6415","name":"Fuzion Aarhus","operator":"Fuzion A/S","city":"Aarhus","country":"DK","status":"operating","precision":"address","position":[10.177281,56.155695],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.fuzion.dk/"}
+]

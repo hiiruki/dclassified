@@ -1,0 +1,4 @@
+[
+{"id":6505,"slug":"cornelia-rome-6505","name":"Cornelia (Rome)","operator":"Unidata S.p.A.","city":"Rome","country":"IT","status":"operating","precision":"address","position":[12.382053,41.891194],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.unidata.it"},
+{"id":7598,"slug":"unidata-idc-galeria-7598","name":"Unidata IDC-GALERIA","operator":"Unidata S.p.A.","city":"Rome","country":"IT","status":"operating","precision":"address","position":[12.336104,41.806939],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.unidata.it"}
+]

@@ -1,6 +1,6 @@
 // Pictures for link previews, made after `vite build`: `build/social/<CC>.png` for every country
 // with sites, and `default.png`.
-import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { countryName } from '#lib/data/labels.ts';
 import type { Facility } from '#lib/data/schema.ts';
@@ -203,10 +203,12 @@ const land = readLand();
 const sites = decodeSites(JSON.parse(read('../static/data/index.json').toString()));
 const byCountry = Map.groupBy(sites, ({ country }) => country);
 const regions = new Set(
-	[...byCountry.keys()].flatMap((code) => {
-		const details: Facility[] = JSON.parse(read(`../static/data/details/${code}.json`).toString());
-		return details.filter(({ kind }) => kind === 'region').map(({ id }) => id);
-	})
+	readdirSync(new URL('../static/data/details', import.meta.url))
+		.filter((name) => name.endsWith('.json'))
+		.flatMap((file) => {
+			const details: Facility[] = JSON.parse(read(`../static/data/details/${file}`).toString());
+			return details.filter(({ kind }) => kind === 'region').map(({ id }) => id);
+		})
 );
 const describe = (some: Site[]) =>
 	unit(some.length, some.filter(({ id }) => regions.has(id)).length);

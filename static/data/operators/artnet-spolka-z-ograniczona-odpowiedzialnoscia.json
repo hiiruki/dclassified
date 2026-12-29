@@ -1,0 +1,4 @@
+[
+{"id":9576,"slug":"artnet-dc-gdansk-mp100-9576","name":"Artnet DC Gdansk MP100","operator":"Artnet Spolka z ograniczona odpowiedzialnoscia","city":"Gdansk","country":"PL","status":"operating","precision":"address","position":[18.638972,54.383947],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.artnet.pl"},
+{"id":9577,"slug":"artnet-dc-gdynia-gac133-9577","name":"Artnet DC Gdynia GAC133","operator":"Artnet Spolka z ograniczona odpowiedzialnoscia","city":"Gdynia","country":"PL","status":"operating","precision":"address","position":[18.459429,54.459223],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.artnet.pl"}
+]

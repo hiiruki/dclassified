@@ -1,0 +1,4 @@
+[
+{"id":6735,"slug":"datacenter-arnhem-klw-6735","name":"Datacenter Arnhem KLW","operator":"Data Center Arnhem","city":"Arnhem","country":"NL","status":"operating","precision":"address","position":[5.941177,51.970159],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.tdca.nl"},
+{"id":22729,"slug":"data-center-arnhem-kleefsewaard-22729","name":"Data Center Arnhem Kleefsewaard","operator":"Data Center Arnhem","city":null,"country":"NL","status":"operating","precision":"address","position":[5.940945,51.970119],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

@@ -1,0 +1,5 @@
+[
+{"id":9732,"slug":"nchc-tainan-9732","name":"NCHC Tainan","operator":"National Center for High-performance Computing","city":"Tainan City","country":"TW","status":"operating","precision":"address","position":[120.281508,23.100567],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.fox.net.tw/en/"},
+{"id":9733,"slug":"nchc-taichung-9733","name":"NCHC Taichung","operator":"National Center for High-performance Computing","city":"Taichung City","country":"TW","status":"operating","precision":"address","position":[120.607922,24.204613],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.fox.net.tw/en/"},
+{"id":9734,"slug":"nchc-hsinchu-9734","name":"NCHC Hsinchu","operator":"National Center for High-performance Computing","city":"Hsinchu","country":"TW","status":"operating","precision":"address","position":[120.995793,24.782524],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.fox.net.tw/en/"}
+]

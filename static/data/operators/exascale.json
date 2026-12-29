@@ -1,0 +1,4 @@
+[
+{"id":8154,"slug":"exascale-telford-tel0-8154","name":"Exascale - Telford (TEL0)","operator":"Exascale","city":"Telford","country":"GB","status":"operating","precision":"address","position":[-2.46746,52.707425],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.exascale.co.uk"},
+{"id":10181,"slug":"exascale-wolverhampton-wlv0-10181","name":"Exascale - Wolverhampton (WLV0)","operator":"Exascale","city":"Wolverhampton","country":"GB","status":"operating","precision":"address","position":[-2.468688,52.720818],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.exascale.co.uk"}
+]

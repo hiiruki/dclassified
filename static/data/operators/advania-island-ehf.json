@@ -1,0 +1,5 @@
+[
+{"id":7446,"slug":"ice01-7446","name":"ICE01","operator":"Advania Ísland ehf.","city":"Hafnarfjörður","country":"IS","status":"operating","precision":"address","position":[-21.994882,64.048923],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.atnorth.com/"},
+{"id":10258,"slug":"ice02-10258","name":"ICE02","operator":"Advania Ísland ehf.","city":"Reykjanesbæ","country":"IS","status":"operating","precision":"address","position":[-22.538465,63.964568],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.atnorth.com/"},
+{"id":10259,"slug":"ice03-10259","name":"ICE03","operator":"Advania Ísland ehf.","city":"Akureyri","country":"IS","status":"operating","precision":"address","position":[-18.141725,65.676323],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.atnorth.com/"}
+]

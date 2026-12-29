@@ -1,0 +1,4 @@
+[
+{"id":524,"slug":"kpn-telefoon-centrale-524","name":"KPN Telefoon Centrale","operator":"KPN","city":"Alkmaar","country":"NL","status":"operating","precision":"address","position":[4.742799,52.631967],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.kpn.com/"},
+{"id":4593,"slug":"kpn-amsterdam-4593","name":"KPN Amsterdam","operator":"KPN","city":"Amsterdam","country":"NL","status":"operating","precision":"building","position":[4.955337,52.300304],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.kpn.com/"}
+]

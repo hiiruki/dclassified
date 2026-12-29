@@ -1,0 +1,5 @@
+[
+{"id":1393,"slug":"free-pro-datacenter-limonest-lyo02-dcfordata-1393","name":"Free Pro - Datacenter Limonest (LYO02 - DCForData)","operator":"Free Pro (Ex. Jaguar Network - DCForData)","city":"Limonest","country":"FR","status":"operating","precision":"building","position":[4.772012,45.806681],"capacityMw":1.13,"pue":null,"yearBuilt":2011,"tier":null,"security":[],"description":"Was DCforData","website":"https://www.freepro.com"},
+{"id":1682,"slug":"free-pro-datacenter-marseille-mar02-1682","name":"Free Pro - Datacenter Marseille (MAR02)","operator":"Free Pro (Ex. Jaguar Network - DCForData)","city":null,"country":"FR","status":"operating","precision":"building","position":[5.337966,43.361227],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":3039,"slug":"free-pro-datacenter-rock-lyo03-3039","name":"Free Pro - Datacenter Rock (LYO03)","operator":"Free Pro (Ex. Jaguar Network - DCForData)","city":null,"country":"FR","status":"operating","precision":"building","position":[4.889858,45.738576],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

@@ -1,0 +1,4 @@
+[
+{"id":7006,"slug":"root-data-center-mtl-r1-7006","name":"Root Data Center MTL-R1","operator":"Root Data Center","city":"Montreal","country":"CA","status":"operating","precision":"address","position":[-73.6437,45.438899],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.rootdatacenter.com/"},
+{"id":8287,"slug":"root-data-center-mtl-r2-8287","name":"Root Data Center MTL-R2","operator":"Root Data Center","city":"Baie-D'Urfe","country":"CA","status":"operating","precision":"address","position":[-73.913932,45.424138],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://rootdatacenter.com"}
+]

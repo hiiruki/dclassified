@@ -1,0 +1,4 @@
+[
+{"id":2091,"slug":"iu-data-center-2091","name":"IU Data Center","operator":"Indiana University","city":"Bloomington","country":"US","status":"operating","precision":"building","position":[-86.500703,39.174419],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://dcops.iu.edu/​"},
+{"id":6536,"slug":"iupui-informatics-communications-technology-complex-6536","name":"IUPUI Informatics & Communications Technology Complex","operator":"Indiana University","city":"Indianapolis","country":"US","status":"operating","precision":"address","position":[-86.167904,39.77382],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://dcops.iu.edu/"}
+]

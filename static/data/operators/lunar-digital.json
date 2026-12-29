@@ -1,0 +1,4 @@
+[
+{"id":1638,"slug":"lunar-1-2-1638","name":"Lunar 1&2","operator":"Lunar Digital","city":"Manchester","country":"GB","status":"operating","precision":"building","position":[-2.247604,53.464412],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":27114,"slug":"lunar-5-27114","name":"Lunar 5","operator":"Lunar Digital","city":null,"country":"GB","status":"planned","precision":"address","position":[-0.427373,51.642916],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Lunar 5 is described as a “premium data-center facility” with 7,400 m² of net customer space across eight data halls.","website":null}
+]

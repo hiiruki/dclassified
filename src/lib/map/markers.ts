@@ -20,6 +20,10 @@ export interface MarkerProperties {
 	status: Status;
 	/** Sites this marker stands for. */
 	count: number;
+	/** Known capacity of the sites, in MW. */
+	capacity: number;
+	/** How many of them publish a capacity. */
+	knownCapacity: number;
 }
 type Marker = Feature<Point, MarkerProperties> & { id: number };
 export interface Markers {
@@ -36,12 +40,14 @@ export const isArea = (precision: Precision): precision is 'city' | 'country' =>
 	precision === 'city' || precision === 'country';
 
 /** One site as it is drawn, whatever it shares its point with. */
-export function siteProperties({ name, precision, status }: Site): MarkerProperties {
+export function siteProperties({ name, precision, status, capacityMw }: Site): MarkerProperties {
 	return {
 		name: name && name.length > MAX_NAME ? `${name.slice(0, MAX_NAME - 1).trimEnd()}…` : name,
 		precision,
 		status,
-		count: 1
+		count: 1,
+		capacity: capacityMw ?? 0,
+		knownCapacity: capacityMw == null ? 0 : 1
 	};
 }
 
@@ -57,6 +63,8 @@ export function siteMarkers(sites: Site[]): Markers {
 		if (existing) {
 			const group = existing.properties;
 			group.count++;
+			group.capacity += site.capacityMw ?? 0;
+			group.knownCapacity += site.capacityMw == null ? 0 : 1;
 			points.get(existing.id)?.sites.push(site);
 			group.name = null;
 			// One marker speaks for all: the vaguest location, the most advanced status.
@@ -89,7 +97,11 @@ export const sitesSource: GeoJSONSourceSpecification = {
 	cluster: true,
 	clusterMaxZoom: 4,
 	clusterRadius: 64,
-	clusterProperties: { count: ['+', ['get', 'count']] }
+	clusterProperties: {
+		count: ['+', ['get', 'count']],
+		capacity: ['+', ['get', 'capacity']],
+		knownCapacity: ['+', ['get', 'knownCapacity']]
+	}
 };
 
 /** Core and ring width in pixels per size step. */
@@ -105,7 +117,20 @@ const GROUP_CORE = 19;
 
 const COUNT: ExpressionSpecification = ['get', 'count'];
 const COUNT_TEXT: ExpressionSpecification = ['number-format', COUNT, { locale: 'en' }];
+const CAPACITY_TEXT: ExpressionSpecification = [
+	'case',
+	['>', ['get', 'knownCapacity'], 0],
+	[
+		'concat',
+		['number-format', ['get', 'capacity'], { locale: 'en', 'max-fraction-digits': 1 }],
+		' MW'
+	],
+	COUNT_TEXT
+];
 const IS_GROUP: ExpressionSpecification = ['>', COUNT, 1];
+/** The number on a cluster: sites, or known capacity when the visitor asks for MW. */
+export const clusterLabel = (byCapacity: boolean): ExpressionSpecification =>
+	byCapacity ? CAPACITY_TEXT : COUNT_TEXT;
 
 const image = (size: number): ExpressionSpecification => [
 	'concat',
@@ -201,7 +226,7 @@ export const siteLayers: LayerSpecification[] = [
 				'cluster-52'
 			],
 			'icon-allow-overlap': true,
-			'text-field': COUNT_TEXT,
+			'text-field': clusterLabel(false),
 			'text-font': ['Sometype Mono Bold'],
 			'text-size': ['step', COUNT, 12, 100, 13, 1000, 14],
 			'text-allow-overlap': true,

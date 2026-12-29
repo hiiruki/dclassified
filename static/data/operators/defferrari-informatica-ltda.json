@@ -1,0 +1,4 @@
+[
+{"id":8224,"slug":"pix-defferrari-porto-alegre-8224","name":"PIX Defferrari - Porto Alegre","operator":"Defferrari Informática Ltda.","city":"Porto Alegre","country":"BR","status":"operating","precision":"address","position":[-51.204482,-30.029477],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://dsi.net.br"},
+{"id":8709,"slug":"pix-defferrari-novo-hamburgo-8709","name":"PIX Defferrari - Novo Hamburgo","operator":"Defferrari Informática Ltda.","city":"Novo Hamburgo","country":"BR","status":"operating","precision":"address","position":[-51.127764,-29.685272],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.dsi.net.br"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":2766,"slug":"nhn-2766","name":null,"operator":"NHN","city":null,"country":"KR","status":"operating","precision":"building","position":[127.772977,37.889212],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":2767,"slug":"nhn-2767","name":"네이버데이터센터 각","operator":"NHN","city":null,"country":"KR","status":"operating","precision":"building","position":[127.773834,37.889302],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

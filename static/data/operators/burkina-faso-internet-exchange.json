@@ -1,0 +1,4 @@
+[
+{"id":7314,"slug":"datacenter-immeuble-du-faso-7314","name":"Datacenter Immeuble du Faso","operator":"Burkina Faso Internet eXchange","city":"Ouagadougou","country":"BF","status":"operating","precision":"address","position":[-1.511823,12.37367],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.bfix.bf"},
+{"id":8317,"slug":"datacenter-ministere-de-l-agriculture-8317","name":"Datacenter Ministere de l'agriculture","operator":"Burkina Faso Internet eXchange","city":"Ouagadougou","country":"BF","status":"operating","precision":"address","position":[-1.499937,12.304813],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.bfix.bf"}
+]

@@ -286,7 +286,14 @@ What this cannot do:
 | `static/data/index.json` | What the map, the filter and the list need, active sites only, and the retired IDs for old links |
 | `static/data/search.json` | What else a site can be found by: address, other names and operators |
 | `static/data/meta.json` | Totals |
-| `static/data/details/<country>.json` | Full records, removed sites included |
+| `static/data/profile.json` | Filterable facts per active site: capacity, PUE, year built, tier and security count |
+| `static/data/quality.json` | Field and source coverage counts shown on the data quality page |
+| `static/data/changes.json` | Added, removed and changed sites since the previous run |
+| `static/data/countries/<CC>.json` | Light JSON of the active sites in one country |
+| `static/data/operators/<slug>.json` | Light JSON of the active sites of one operator with two or more sites |
+| `static/data/details/<country>.json` | Full records, removed sites included; large countries are split into numbered files such as `US-1.json`..`US-5.json` |
+| `static/data/details-index.json` | Maps a site ID to its split detail file, when the country is split |
+| `data/changes.json` | The persistent change log; `static/data/changes.json` mirrors it |
 | `data/ids.json` | IDs, slugs and source references |
 | `data/review.json` | Uncertain pairs, for a person to look at |
 | `data/withheld.json` | References left out on request |

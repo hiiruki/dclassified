@@ -1,0 +1,6 @@
+[
+{"id":3561,"slug":"42310-thunderball-dr-3561","name":"42310 THUNDERBALL DR","operator":"True North Data Solutions","city":"Leesburg","country":"US","status":"operating","precision":"building","position":[-77.539674,39.044099],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":4451,"slug":"42311-thunderball-dr-4451","name":"42311 THUNDERBALL DR","operator":"True North Data Solutions","city":"Leesburg","country":"US","status":"operating","precision":"building","position":[-77.5383,39.042553],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":4452,"slug":"42255-thunderball-dr-4452","name":"42255 THUNDERBALL DR","operator":"True North Data Solutions","city":"Leesburg","country":"US","status":"operating","precision":"building","position":[-77.539224,39.041623],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":4453,"slug":"42254-thunderball-dr-4453","name":"42254 THUNDERBALL DR","operator":"True North Data Solutions","city":"Leesburg","country":"US","status":"operating","precision":"building","position":[-77.540874,39.043502],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

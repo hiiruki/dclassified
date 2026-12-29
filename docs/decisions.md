@@ -270,7 +270,21 @@ Cloudflare Pages Free holds 20,000 files and the directories take the site count
 
 It says what is not on record or what the sources do not name. Some operators do name the buildings of a cloud region, some sites have a published address without a position, and a missing operator is often known elsewhere. `NO PUBLIC RECORD` stays the label of an empty field, and "Exact building not published" the notice of a city-level site without an address.
 
-## 2026-12-29: Data Centre Info and operator logos
+## 2026-12-29: full Data Center Map profiles and Baxtel photo pass
+
+All 13,145 Data Center Map facility profile pages are cached and applied to the directory snapshot, adding capacity (4,739 entries), PUE (881), year built (4,050), tier (2,417), certifications, technical details, conveniences and security where published. The Baxtel photo pass covers all 12,364 active listings: 1,013 listings publish photos (1,608 URLs); 1,595 files were downloaded, 170 URLs were dropped because the CDN refused them with 403. The full Baxtel crawl and photo caches live under `pipeline/.cache/directories/`. Large detail files are split into numbered parts so the largest file stays under 20 MiB; `details-index.json` maps split site IDs to their file. Local preview photos and logos remain in `static/` but are excluded from git.
+
+## 2026-12-29: profiles, operator pages and change tracking
+
+`profile.json` holds the filterable facts separately from `index.json`, because the index is
+already near its 800 KB budget. Lists and maps load both. Operator pages exist for operators with
+at least two active sites; one-site operators keep only the site page. Country and operator JSON
+files are light records for research and exports. `data/changes.json` records the baseline import
+and each later run's added, removed and changed sites; a run without changes adds nothing. Site
+pages show grouped public security facts, nearby sites within 500 m or at one address, and the
+sources of every claim. The timeline page groups sites by published year built.
+
++## 2026-12-29: Data Centre Info and operator logos
 
 The owner asked for the Data Centre Info dataset because its records carry design power,
 technical space, tier, year opened, certifications, connectivity, technical details and

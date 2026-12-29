@@ -1,0 +1,4 @@
+[
+{"id":9851,"slug":"tech-ru-dc2-9851","name":"Tech.ru DC2","operator":"Tech.ru","city":"Moscow","country":"RU","status":"operating","precision":"address","position":[37.643887,55.819504],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.tech.ru/services/colocation"},
+{"id":9852,"slug":"tech-ru-dc4-9852","name":"Tech.ru DC4","operator":"Tech.ru","city":"Moscow","country":"RU","status":"operating","precision":"address","position":[37.644832,55.67862],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.tech.ru/services/colocation"}
+]

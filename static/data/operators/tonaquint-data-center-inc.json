@@ -1,0 +1,4 @@
+[
+{"id":6480,"slug":"tonaquint-data-center-saint-george-6480","name":"Tonaquint Data Center - Saint George","operator":"Tonaquint Data Center, Inc.","city":"Saint George","country":"US","status":"operating","precision":"address","position":[-113.607242,37.081472],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.tonaquint.com/"},
+{"id":8795,"slug":"tonaquint-data-center-boise-id-8795","name":"Tonaquint Data Center - Boise ID","operator":"Tonaquint Data Center, Inc.","city":"Boise","country":"US","status":"operating","precision":"address","position":[-116.310153,43.60801],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.tonaquint.com"}
+]

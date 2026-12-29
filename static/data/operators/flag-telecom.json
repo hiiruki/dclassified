@@ -1,0 +1,5 @@
+[
+{"id":6483,"slug":"reliance-st-denis-6483","name":"Reliance St. Denis","operator":"FLAG Telecom","city":"Paris","country":"FR","status":"operating","precision":"address","position":[2.350664,48.927166],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.relianceidc.com/HTML/index.html"},
+{"id":6484,"slug":"reliance-plerin-6484","name":"Reliance Plerin","operator":"FLAG Telecom","city":"Plérin","country":"FR","status":"operating","precision":"address","position":[-2.791928,48.547554],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.relianceidc.com/HTML/index.html"},
+{"id":6485,"slug":"reliance-taipei-colo-6485","name":"Reliance Taipei Colo","operator":"FLAG Telecom","city":"Taipei","country":"TW","status":"operating","precision":"address","position":[121.577712,25.073509],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.relianceidc.com/HTML/index.html"}
+]

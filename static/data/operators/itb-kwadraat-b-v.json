@@ -1,0 +1,4 @@
+[
+{"id":9630,"slug":"itb2-datacenter-deventer-9630","name":"ITB2 Datacenter Deventer","operator":"ITB-Kwadraat B.V.","city":"Deventer","country":"NL","status":"operating","precision":"address","position":[6.195148,52.238674],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://itb-kwadraat.nl/datacenters/deventer/"},
+{"id":9631,"slug":"itb2-datacenter-apeldoorn-9631","name":"ITB2 Datacenter Apeldoorn","operator":"ITB-Kwadraat B.V.","city":"Apeldoorn","country":"NL","status":"operating","precision":"address","position":[6.025796,52.200471],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://itb-kwadraat.nl/datacenters/apeldoorn/"}
+]

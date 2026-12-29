@@ -22,8 +22,18 @@
 		onfilter(filter: Filter): void;
 		/** Where the same sites are a list. Null on that page. */
 		listHref: string | null;
+		weighted?: boolean;
+		onweight?: (on: boolean) => void;
 	}
-	let { meta, sites, filter, onfilter, listHref }: Props = $props();
+	let {
+		meta,
+		sites,
+		filter,
+		onfilter,
+		listHref,
+		weighted = false,
+		onweight = undefined
+	}: Props = $props();
 
 	const PRECISION_NOTE: Record<Precision, string> = {
 		building: 'Exact building',
@@ -55,6 +65,21 @@
 	}
 	const operators = $derived(options(counts?.operator, filter.operator));
 	const countries = $derived(options(counts?.country, filter.country, countryName));
+	const CAPACITIES = [1, 5, 10, 50, 100, 500] as const;
+	const PUES = [1.2, 1.4, 1.6, 2] as const;
+	const years = $derived(
+		[
+			...new Set([
+				...(counts?.built.keys() ?? []),
+				...(filter.built === null ? [] : [filter.built])
+			])
+		].sort((a, b) => b - a)
+	);
+	const tiers = $derived(
+		[...new Set([...(counts?.tier.keys() ?? []), ...(filter.tier ? [filter.tier] : [])])].sort(
+			(a, b) => (counts?.tier.get(b) ?? 0) - (counts?.tier.get(a) ?? 0) || compare(a, b)
+		)
+	);
 
 	/** In the order of `known`, so the same filter always has the same address. */
 	const toggled = <T>(known: readonly T[], chosen: readonly T[], value: T) =>
@@ -177,6 +202,92 @@
 					</select>
 				</label>
 			</fieldset>
+			<fieldset class="selects" disabled={!sites}>
+				<legend>Facts: capacity, PUE and year</legend>
+				<label>
+					<span class="label">Capacity</span>
+					<select
+						value={filter.minCapacity === null ? '' : String(filter.minCapacity)}
+						onchange={({ currentTarget }) =>
+							onfilter({
+								...filter,
+								minCapacity: currentTarget.value ? Number(currentTarget.value) : null
+							})}
+					>
+						<option value="">Any capacity</option>
+						{#each CAPACITIES as mw (mw)}
+							<option value={String(mw)}>{mw}+ MW</option>
+						{/each}
+					</select>
+				</label>
+				<label>
+					<span class="label">PUE up to</span>
+					<select
+						value={filter.maxPue === null ? '' : String(filter.maxPue)}
+						onchange={({ currentTarget }) =>
+							onfilter({
+								...filter,
+								maxPue: currentTarget.value ? Number(currentTarget.value) : null
+							})}
+					>
+						<option value="">Any PUE</option>
+						{#each PUES as pue (pue)}
+							<option value={String(pue)}>PUE ≤ {pue}</option>
+						{/each}
+					</select>
+				</label>
+				<label>
+					<span class="label">Year built</span>
+					<select
+						value={filter.built === null ? '' : String(filter.built)}
+						onchange={({ currentTarget }) =>
+							onfilter({
+								...filter,
+								built: currentTarget.value ? Number(currentTarget.value) : null
+							})}
+					>
+						<option value="">Any year</option>
+						{#each years as year (year)}
+							<option value={String(year)}>{year}</option>
+						{/each}
+					</select>
+				</label>
+				<label>
+					<span class="label">Tier</span>
+					<select
+						value={filter.tier ?? ''}
+						onchange={({ currentTarget }) =>
+							onfilter({ ...filter, tier: currentTarget.value || null })}
+					>
+						<option value="">Any tier</option>
+						{#each tiers as tier (tier)}
+							<option value={tier}>{tier} ({count(counts?.tier.get(tier) ?? 0)})</option>
+						{/each}
+					</select>
+				</label>
+				<label class="row">
+					<input
+						type="checkbox"
+						checked={filter.security}
+						onchange={({ currentTarget }) =>
+							onfilter({ ...filter, security: currentTarget.checked })}
+					>
+					<span class="label">Has security details</span>
+				</label>
+			</fieldset>
+			{#if onweight}
+				<fieldset class="selects">
+					<legend>Map: cluster weight</legend>
+					<label class="row">
+						<input
+							type="checkbox"
+							checked={weighted}
+							onchange={({ currentTarget }) => onweight(currentTarget.checked)}
+						>
+						<span class="label">Known capacity (MW)</span>
+					</label>
+				</fieldset>
+			{/if}
 			{#if listHref !== null}
 				<h3>Number: sites grouped</h3>
 				<ul>

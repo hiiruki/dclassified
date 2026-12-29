@@ -1,0 +1,5 @@
+[
+{"id":2715,"slug":"venture-west-2715","name":"Venture West","operator":"The Bunker Secure Hosting Ltd","city":null,"country":"GB","status":"operating","precision":"building","position":[-1.290527,51.377009],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.thebunker.net/our-data-centres/#newbury"},
+{"id":6175,"slug":"the-bunker-ash-6175","name":"The Bunker (Ash)","operator":"The Bunker Secure Hosting Ltd","city":"Sandwich","country":"GB","status":"operating","precision":"address","position":[1.295809,51.271106],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.thebunker.net/"},
+{"id":6322,"slug":"the-bunker-newbury-6322","name":"The Bunker (Newbury)","operator":"The Bunker Secure Hosting Ltd","city":"Thatcham","country":"GB","status":"operating","precision":"address","position":[-1.277122,51.373297],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.thebunker.net/"}
+]

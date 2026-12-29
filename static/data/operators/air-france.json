@@ -1,0 +1,4 @@
+[
+{"id":1589,"slug":"b4-1589","name":"B4","operator":"Air France","city":null,"country":"FR","status":"operating","precision":"building","position":[7.032565,43.626984],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":1707,"slug":"oscar-1707","name":"Oscar","operator":"Air France","city":null,"country":"FR","status":"operating","precision":"building","position":[1.370669,43.593409],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

@@ -50,6 +50,7 @@
 	/** The list the target was picked from. */
 	let origin = $state.raw<Site[] | null>(null);
 	let orbiting = $state(false);
+	let weighted = $state(false);
 	let announcement = $state('');
 	/** What became of a link that no longer leads where it did. */
 	let notice = $state.raw<Notice | null>(null);
@@ -403,6 +404,11 @@
 			{filter}
 			onfilter={setFilter}
 			listHref={linkTo(resolve('/list'), { lock: target?.site.id ?? null, filter })}
+			{weighted}
+			onweight={(on) => {
+				weighted = on;
+				map?.weight(on);
+			}}
 		/>
 		<Readout bind:this={readout} entries={log.entries} />
 		{#if status !== 'no-webgl' && status !== 'failed'}

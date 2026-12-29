@@ -1,0 +1,4 @@
+[
+{"id":9823,"slug":"telia-vilnius-1-9823","name":"Telia Vilnius 1","operator":"Telia Lietuva, AB","city":"Vilnius","country":"LT","status":"operating","precision":"address","position":[25.266602,54.675458],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.telia.lt/eng/it-export/services/data-centers"},
+{"id":9824,"slug":"telia-vilnius-2-9824","name":"Telia Vilnius 2","operator":"Telia Lietuva, AB","city":"Vilnius","country":"LT","status":"operating","precision":"address","position":[25.297332,54.724094],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.telia.lt/eng/it-export/services/data-centers"}
+]

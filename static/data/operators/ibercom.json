@@ -1,0 +1,4 @@
+[
+{"id":6891,"slug":"ibercom-madrid-6891","name":"Ibercom Madrid","operator":"Ibercom","city":"Madrid","country":"ES","status":"operating","precision":"address","position":[-3.673567,40.513898],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.ibercom.com"},
+{"id":6892,"slug":"ibercom-san-sebastian-6892","name":"Ibercom San Sebastian","operator":"Ibercom","city":"San Sebastián","country":"ES","status":"operating","precision":"address","position":[-2.009168,43.296669],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.ibercom.com"}
+]

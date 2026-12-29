@@ -10,7 +10,7 @@ body:
 
         **What is accepted:** facts that anyone can check in a public source. No private knowledge, nothing from work or customers, no leaks.
 
-        **This report is public.** Do not write personal data into it, such as names, phone numbers or email addresses. Write nothing about security: no guards, access, cameras or internal layout.
+        **This report is public.** Do not write personal data into it, such as names, phone numbers or email addresses. Public security details are accepted with a public source; private or leaked security information is not.
   - type: input
     id: site
     attributes:

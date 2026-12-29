@@ -1,0 +1,4 @@
+[
+{"id":6242,"slug":"carolina-internet-caronet-6242","name":"Carolina Internet / CaroNet","operator":"CaroNet","city":"Charlotte","country":"US","status":"operating","precision":"address","position":[-80.925975,35.173324],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.caro.net/"},
+{"id":6642,"slug":"carolina-internet-caronet-xb-6642","name":"Carolina Internet / CaroNet XB","operator":"CaroNet","city":"Charlotte","country":"US","status":"operating","precision":"address","position":[-80.932278,35.179019],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.caro.net"}
+]

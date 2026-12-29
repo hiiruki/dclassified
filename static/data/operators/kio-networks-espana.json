@@ -1,0 +1,4 @@
+[
+{"id":4357,"slug":"data-center-kio-murcia-4357","name":"Data Center KIO Murcia","operator":"KIO Networks España","city":null,"country":"ES","status":"operating","precision":"building","position":[-1.170844,38.024653],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.kionetworks.es/"},
+{"id":4358,"slug":"data-center-kio-valencia-4358","name":"Data Center KIO Valencia","operator":"KIO Networks España","city":null,"country":"ES","status":"operating","precision":"building","position":[-0.44868,39.515641],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.kionetworks.es/"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":8752,"slug":"gds-shenzhen-san-8752","name":"GDS Shenzhen San","operator":"GDS Services Ltd","city":"Shenzhen","country":"CN","status":"operating","precision":"address","position":[114.05798,22.502825],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.gds-services.com/en/about_4.html"},
+{"id":9148,"slug":"gds-beijing-9148","name":"GDS Beijing","operator":"GDS Services Ltd","city":"Beijing","country":"CN","status":"operating","precision":"address","position":[116.651726,39.907314],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.gds-services.com/en/about_4.html"}
+]

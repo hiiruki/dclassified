@@ -1,0 +1,4 @@
+[
+{"id":7363,"slug":"den-bosch-7363","name":"Den Bosch","operator":"Acknowledge Benelux B.V.","city":"Den Bosch","country":"NL","status":"operating","precision":"address","position":[5.358962,51.686946],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.acknowledge.nl/cloud-services/hosting/"},
+{"id":7364,"slug":"eindhoven-7364","name":"Eindhoven","operator":"Acknowledge Benelux B.V.","city":"Eindhoven","country":"NL","status":"operating","precision":"address","position":[5.387441,51.442134],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.acknowledge.nl/cloud-services/hosting/"}
+]

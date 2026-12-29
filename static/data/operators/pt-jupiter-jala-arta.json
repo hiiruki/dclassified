@@ -1,0 +1,5 @@
+[
+{"id":8731,"slug":"jupiterdc-01-8731","name":"JupiterDC 01","operator":"PT. Jupiter Jala Arta","city":"Jakarta Selatan","country":"ID","status":"operating","precision":"address","position":[106.8204,-6.235163],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.jupiterdc.com"},
+{"id":8732,"slug":"jupiterdc-02-8732","name":"JupiterDC 02","operator":"PT. Jupiter Jala Arta","city":"Jakarta Selatan","country":"ID","status":"operating","precision":"address","position":[106.824115,-6.238698],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.jupiterdc.com"},
+{"id":8733,"slug":"jupiterdc-03-8733","name":"JupiterDC 03","operator":"PT. Jupiter Jala Arta","city":"Jakarta Selatan","country":"ID","status":"operating","precision":"address","position":[106.824227,-6.238456],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.jupiterdc.com"}
+]

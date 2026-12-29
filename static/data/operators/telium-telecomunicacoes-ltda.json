@@ -1,0 +1,4 @@
+[
+{"id":6401,"slug":"pix-telium-6401","name":"PIX Telium","operator":"Telium Telecomunicações Ltda","city":"São Paulo","country":"BR","status":"operating","precision":"address","position":[-46.702253,-23.620044],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.telium.com.br"},
+{"id":9569,"slug":"pix-telium-porto-alegre-9569","name":"PIX Telium Porto Alegre","operator":"Telium Telecomunicações Ltda","city":"Porto Alegre","country":"BR","status":"operating","precision":"address","position":[-51.207881,-30.029201],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.telium.com.br"}
+]

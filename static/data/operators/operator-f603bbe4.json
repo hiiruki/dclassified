@@ -1,0 +1,4 @@
+[
+{"id":570,"slug":"data-harbour-570","name":"Data Harbour","operator":"ООО \"ДатаПорт\"","city":null,"country":"RU","status":"operating","precision":"address","position":[39.292226,51.716375],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://dataharbour.ru/"},
+{"id":1610,"slug":"dataharbour-1610","name":"DataHarbour","operator":"ООО \"ДатаПорт\"","city":null,"country":"RU","status":"operating","precision":"building","position":[39.288336,51.717784],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://dataharbour.ru/"}
+]

@@ -1,0 +1,5 @@
+[
+{"id":8590,"slug":"mindshift-ashburn-8590","name":"mindSHIFT Ashburn","operator":"MINDSHIFT TECHNOLOGIES","city":"Ashburn","country":"US","status":"operating","precision":"address","position":[-77.459022,39.016363],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.mindshift.com/"},
+{"id":8591,"slug":"mindshit-commack-8591","name":"mindSHIT Commack","operator":"MINDSHIFT TECHNOLOGIES","city":"Commack","country":"US","status":"operating","precision":"address","position":[-73.291647,40.822677],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.mindshift.com"},
+{"id":8592,"slug":"mindshift-minneapolis-8592","name":"mindSHIFT Minneapolis","operator":"MINDSHIFT TECHNOLOGIES","city":"Minneapolis","country":"US","status":"operating","precision":"address","position":[-93.25458,44.971408],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.mindshift.com"}
+]

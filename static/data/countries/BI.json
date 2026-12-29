@@ -1,0 +1,4 @@
+[
+{"id":8491,"slug":"smart-burundi-8491","name":"Smart Burundi","operator":"Lacell SU","city":"Bujumbura","country":"BI","status":"operating","precision":"address","position":[29.371944,-3.38034],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.smart.bi/"},
+{"id":28718,"slug":"bbs-data-centre-bujumbura-28718","name":"BBS Data Centre Bujumbura","operator":"Burundi Backbone System","city":"Bujumbura","country":"BI","status":"operating","precision":"city","position":[29.367503,-3.363812],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"BBS Data Centre Bujumbura is a data center in Bujumbura, Burundi, operated by Burundi Backbone System. The building provides 115m² of technical space.","website":"https://bbs.bi/pages/services/colocation-serveurs.php"}
+]

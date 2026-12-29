@@ -1,0 +1,4 @@
+[
+{"id":8767,"slug":"globenet-boca-raton-cls-8767","name":"Globenet Boca Raton CLS","operator":"Vtal","city":"Boca Raton","country":"US","status":"operating","precision":"address","position":[-80.08815,26.344915],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.vtal.com"},
+{"id":9476,"slug":"globenet-maiquetia-9476","name":"Globenet Maiquetia","operator":"Vtal","city":"La Guaira","country":"VE","status":"operating","precision":"address","position":[-67.006072,10.597271],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.vtal.com"}
+]

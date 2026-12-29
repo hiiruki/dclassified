@@ -1,6 +1,17 @@
 import type { Facility } from './schema.ts';
 
-const countries = new Map<string, Promise<Facility[]>>();
+const files = new Map<string, Promise<Facility[]>>();
+let index: Promise<Record<string, string>> | undefined;
+
+function loadIndex(folder: string): Promise<Record<string, string>> {
+	index ??= fetch(new URL('../details-index.json', folder)).then((response) =>
+		response.ok ? response.json() : {}
+	);
+	index.catch(() => {
+		index = undefined;
+	});
+	return index;
+}
 
 /**
  * The full record of one site.
@@ -10,15 +21,18 @@ export async function loadFacility(
 	{ id, country }: { id: number; country: string },
 	folder: string
 ): Promise<Facility> {
-	let records = countries.get(country);
+	const shard =
+		(await loadIndex(folder).catch((): Record<string, string> => ({})))[String(id)] ??
+		`${country}.json`;
+	let records = files.get(shard);
 	if (!records) {
-		records = fetch(`${folder}${country}.json`).then((response) => {
+		records = fetch(`${folder}${shard}`).then((response) => {
 			if (!response.ok) throw new Error(`Records of ${country}: HTTP ${response.status}`);
 			return response.json();
 		});
-		countries.set(country, records);
+		files.set(shard, records);
 		// A failed download is tried again the next time.
-		records.catch(() => countries.delete(country));
+		records.catch(() => files.delete(shard));
 	}
 	const facility = (await records).find((record) => record.id === id);
 	if (!facility) throw new Error(`No record of site ${id} in ${country}`);

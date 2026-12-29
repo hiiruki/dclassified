@@ -1,0 +1,4 @@
+[
+{"id":7780,"slug":"gabix-pop-ace-7780","name":"GABIX POP ACE","operator":"Gabon Internet eXchange (GABIX)","city":"Libreville","country":"GA","status":"operating","precision":"address","position":[9.393191,0.522265],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"POP localisé à la station atterrissage du câble sous-marin ACE.","website":"http://www.gabix.ga"},
+{"id":7781,"slug":"gabix-pop-ct-1-7781","name":"GABIX POP CT-1","operator":"Gabon Internet eXchange (GABIX)","city":"Libreville","country":"GA","status":"operating","precision":"address","position":[9.467299,0.416185],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"POP localisé au Centre Technique National 1 du Backbone Nationale Fibre Optique.","website":"https://www.gabix.ga"}
+]

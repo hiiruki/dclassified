@@ -1,0 +1,5 @@
+[
+{"id":9843,"slug":"peace-communications-cha1-9843","name":"Peace Communications CHA1","operator":"Peace Communications","city":"Chattanooga","country":"US","status":"operating","precision":"address","position":[-85.293181,35.03746],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.peacecom.net/pages/colocation"},
+{"id":9844,"slug":"peace-communications-hsv1-9844","name":"Peace Communications HSV1","operator":"Peace Communications","city":"Huntsville","country":"US","status":"operating","precision":"address","position":[-86.593493,34.699841],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.peacecom.net/pages/colocation"},
+{"id":23920,"slug":"nexus-group-nashville-23920","name":"Nexus Group Nashville","operator":"Peace Communications","city":null,"country":"US","status":"operating","precision":"address","position":[-86.669257,36.103311],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

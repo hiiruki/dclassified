@@ -1,0 +1,6 @@
+[
+{"id":8415,"slug":"paratus-ita-dc1-8415","name":"Paratus ITA-DC1","operator":"Paratus Group Holdings LTD","city":"Luanda","country":"AO","status":"operating","precision":"address","position":[13.197341,-8.958489],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.ita.ao"},
+{"id":9363,"slug":"paratus-vanguard-9363","name":"Paratus Vanguard","operator":"Paratus Group Holdings LTD","city":"Lusaka","country":"ZM","status":"operating","precision":"address","position":[28.293612,-15.407677],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://paratus.africa/zm"},
+{"id":9364,"slug":"paratus-ita-dc2-9364","name":"Paratus ITA-DC2","operator":"Paratus Group Holdings LTD","city":"Luanda","country":"AO","status":"operating","precision":"address","position":[13.197341,-8.958489],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.ita.ao"},
+{"id":9475,"slug":"paratus-armada-9475","name":"Paratus Armada","operator":"Paratus Group Holdings LTD","city":"Windhoek","country":"NA","status":"operating","precision":"address","position":[17.068081,-22.414477],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://armada.paratus.africa/"}
+]

@@ -14,13 +14,21 @@
 			{:else}
 				{#each [row, ...row.others] as claim, position (claim)}
 					<dd class="claim">
-						<bdi class="value">
-							{#if claim.href}
-								<External href={claim.href}>{claim.text}</External>
-							{:else}
-								{claim.text}
-							{/if}
-						</bdi>
+						{#if claim.items?.length}
+							<ul class="value items">
+								{#each claim.items as item (item)}
+									<li>{item}</li>
+								{/each}
+							</ul>
+						{:else}
+							<bdi class="value">
+								{#if claim.href}
+									<External href={claim.href}>{claim.text}</External>
+								{:else}
+									{claim.text}
+								{/if}
+							</bdi>
+						{/if}
 						<span class="sources">
 							{#if position}
 								<span class="other">Other claim</span>
@@ -66,6 +74,12 @@
 
 	.claim + .claim {
 		margin-top: 0.25rem;
+	}
+
+	.items {
+		margin: 0;
+		padding-left: 1.25rem;
+		list-style: square;
 	}
 
 	.sources {

@@ -1,0 +1,4 @@
+[
+{"id":9974,"slug":"rc-solutions-9974","name":"RC Solutions","operator":"Rootcloud LLC","city":"Ashburn","country":"US","status":"operating","precision":"address","position":[-77.459262,39.016494],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.rootcloud.io"},
+{"id":9996,"slug":"rc-facility-9996","name":"RC-Facility","operator":"Rootcloud LLC","city":"Ashburn","country":"US","status":"operating","precision":"address","position":[-77.467576,39.008455],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://rootcloud.io"}
+]

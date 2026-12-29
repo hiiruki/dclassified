@@ -1,0 +1,5 @@
+[
+{"id":8782,"slug":"dtel-ix-k21-8782","name":"DTEL-IX K21","operator":"Digital Telecom IX LLC","city":"Kyiv","country":"UA","status":"operating","precision":"address","position":[30.493162,50.492695],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://dtel-ix.net/en/services/colocation"},
+{"id":10241,"slug":"l7-10241","name":"L7","operator":"Digital Telecom IX LLC","city":"Kyiv","country":"UA","status":"operating","precision":"address","position":[30.510077,50.445416],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://l7.ua"},
+{"id":10246,"slug":"dtel-ix-sp50-10246","name":"DTEL-IX SP50","operator":"Digital Telecom IX LLC","city":"Kyiv","country":"UA","status":"operating","precision":"address","position":[30.33271,50.46436],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://dtel-ix.net/en/services/colocation"}
+]

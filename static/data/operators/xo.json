@@ -1,0 +1,4 @@
+[
+{"id":2538,"slug":"xo-fremont-2538","name":"XO Fremont","operator":"XO","city":null,"country":"US","status":"operating","precision":"building","position":[-121.922113,37.475337],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":6187,"slug":"xo-nashville-6187","name":"XO Nashville","operator":"XO","city":"Nashville","country":"US","status":"operating","precision":"address","position":[-86.772516,36.158837],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.xo.com"}
+]

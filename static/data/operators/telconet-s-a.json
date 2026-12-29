@@ -1,0 +1,4 @@
+[
+{"id":6713,"slug":"telconet-cloudcenter-guayaquil-6713","name":"Telconet Cloudcenter Guayaquil","operator":"Telconet S.A","city":"Guayaquil","country":"EC","status":"operating","precision":"address","position":[-79.953097,-2.152709],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.telconet.net"},
+{"id":6714,"slug":"telconet-cloudcenter-quito-6714","name":"Telconet Cloudcenter Quito","operator":"Telconet S.A","city":"Quito","country":"EC","status":"operating","precision":"address","position":[-78.473374,-0.113375],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.telconet.net"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":6349,"slug":"global-e-datacenter-nlri1-6349","name":"Global-e Datacenter NLRI1","operator":"Global-e Datacenter BV","city":"Rijen","country":"NL","status":"operating","precision":"address","position":[4.929288,51.579078],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.global-datacenter.nl/"},
+{"id":8612,"slug":"global-e-datacenter-nlri2-8612","name":"Global-e Datacenter NLRI2","operator":"Global-e Datacenter BV","city":"Rijen","country":"NL","status":"operating","precision":"address","position":[4.936938,51.576174],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.global-datacenter.nl"}
+]

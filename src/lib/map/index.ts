@@ -18,6 +18,7 @@ import { linkedCamera } from './link.ts';
 import { createLock, lockLabelLayers, lockLayers, lockSource } from './lock.ts';
 import {
 	CLUSTER_LAYER,
+	clusterLabel,
 	drawMarker,
 	MARKER_LAYER,
 	type Markers,
@@ -103,6 +104,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			zoomOut: nothing,
 			world: nothing,
 			show: nothing,
+			weight: nothing,
 			frame: nothing,
 			saveLink: nothing,
 			select: nothing,
@@ -483,6 +485,11 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		zoomOut: () => motion.zoomBy(-1),
 		world,
 		show: setShown,
+		weight(byCapacity) {
+			if (map.getLayer(CLUSTER_LAYER)) {
+				map.setLayoutProperty(CLUSTER_LAYER, 'text-field', clusterLabel(byCapacity));
+			}
+		},
 		frame,
 		saveLink: motion.saveLink,
 		select(site, { stay = false } = {}) {

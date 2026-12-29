@@ -1,0 +1,4 @@
+[
+{"id":6801,"slug":"dc-kounicova-6801","name":"DC Kounicova","operator":"Brno University of Technology","city":"Brno","country":"CZ","status":"operating","precision":"address","position":[16.593014,49.210343],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.vutbr.cz"},
+{"id":6802,"slug":"dc-antoninska-6802","name":"DC Antoninska","operator":"Brno University of Technology","city":"Brno","country":"CZ","status":"operating","precision":"address","position":[16.603317,49.20172],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.vutbr.cz"}
+]

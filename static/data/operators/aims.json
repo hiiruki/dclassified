@@ -1,0 +1,4 @@
+[
+{"id":3927,"slug":"aims-3927","name":"AIMS","operator":"AIMS","city":"Cyberjaya","country":"MY","status":"construction","precision":"address","position":[101.657381,2.937761],"capacityMw":50,"pue":null,"yearBuilt":2021,"tier":"Tier III","security":[],"description":"AIMS Cyberjaya is a data center in Cyberjaya, Malaysia, operated by AIMS.","website":"https://aims.com.my/"},
+{"id":14682,"slug":"aims-cyberjaya-cj1-14682","name":"AIMS CJ1 Cyberjaya","operator":"AIMS","city":"Cyberjaya","country":"MY","status":"operating","precision":"address","position":[101.649673,2.913913],"capacityMw":null,"pue":null,"yearBuilt":2012,"tier":"Tier III","security":[],"description":"AIMS CJ1 Cyberjaya is a data center in Cyberjaya, Malaysia, operated by AIMS.","website":"https://www.aims.com.my/"}
+]

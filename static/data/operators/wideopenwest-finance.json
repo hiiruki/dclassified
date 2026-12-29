@@ -1,0 +1,4 @@
+[
+{"id":6202,"slug":"wow-business-tampa-datacenter-6202","name":"WOW! Business (Tampa Datacenter)","operator":"WideOpenWest Finance","city":"Tampa","country":"US","status":"operating","precision":"address","position":[-82.459331,27.947729],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.esnet.com/"},
+{"id":6811,"slug":"wow-business-columbus-datacenter-6811","name":"WOW! Business (Columbus Datacenter)","operator":"WideOpenWest Finance","city":"Columbus","country":"US","status":"operating","precision":"address","position":[-82.995434,39.967631],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://wowway.biz"}
+]

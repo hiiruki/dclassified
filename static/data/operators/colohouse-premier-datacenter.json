@@ -1,0 +1,4 @@
+[
+{"id":6335,"slug":"colohouse-miami-6335","name":"ColoHouse Miami","operator":"ColoHouse Premier Datacenter","city":"Miami","country":"US","status":"operating","precision":"address","position":[-80.192959,25.775811],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.colohouse.com/"},
+{"id":8909,"slug":"colohouse-new-york-8909","name":"ColoHouse New York","operator":"ColoHouse Premier Datacenter","city":"Orangeburg","country":"US","status":"operating","precision":"address","position":[-73.97584,41.034512],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://colohouse.com"}
+]

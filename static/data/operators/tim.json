@@ -1,0 +1,6 @@
+[
+{"id":873,"slug":"tim-873","name":null,"operator":"TIM","city":null,"country":"IT","status":"operating","precision":"address","position":[9.005672,44.99329],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":1132,"slug":"noovle-1132","name":"Noovle","operator":"TIM","city":null,"country":"IT","status":"operating","precision":"address","position":[11.406477,44.499763],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.gruppotim.it/"},
+{"id":1385,"slug":"tier-iv-1385","name":"TIER IV","operator":"TIM","city":"Roma","country":"IT","status":"operating","precision":"building","position":[12.342962,41.764623],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":1612,"slug":"centrale-tim-trento-nord-1612","name":"Centrale TIM Trento Nord","operator":"TIM","city":null,"country":"IT","status":"operating","precision":"building","position":[11.115079,46.084651],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

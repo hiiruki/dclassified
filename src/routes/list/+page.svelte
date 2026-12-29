@@ -7,6 +7,7 @@
 	import Attribution from '#lib/hud/Attribution.svelte';
 	import { count, sitesText } from '#lib/hud/count.ts';
 	import Filters from '#lib/hud/Filters.svelte';
+	import { toCsv, toGeoJson } from '#lib/list/export.ts';
 	import Message from '#lib/list/Message.svelte';
 	import SiteTable from '#lib/list/SiteTable.svelte';
 	import { COLUMNS, type Column, type Sort, sortSites } from '#lib/list/sort.ts';
@@ -228,6 +229,24 @@
 		return () => clearTimeout(timer);
 	});
 
+	function download(name: string, text: string, type: string) {
+		const url = URL.createObjectURL(new Blob([text], { type }));
+		const link = document.createElement('a');
+		link.href = url;
+		link.download = name;
+		link.click();
+		URL.revokeObjectURL(url);
+	}
+
+	async function copyView() {
+		try {
+			await navigator.clipboard.writeText(location.href);
+			announcement = 'View link copied.';
+		} catch {
+			announcement = 'The browser refused to copy. Use the address bar.';
+		}
+	}
+
 	const onKey = (event: KeyboardEvent) => {
 		if (event.key !== 'Escape' || event.defaultPrevented) return;
 		// There it closes a menu.
@@ -322,6 +341,29 @@
 				{/if}
 				{#if dataset}
 					<p class="shown">{shownText}</p>
+				{/if}
+				{#if dataset && rows.length}
+					<div class="export">
+						<button
+							type="button"
+							onclick={() =>
+								download('dclassified-sites.csv', toCsv(rows), 'text/csv;charset=utf-8')}
+						>
+							Download CSV
+						</button>
+						<button
+							type="button"
+							onclick={() =>
+								download(
+									'dclassified-sites.geojson',
+									JSON.stringify(toGeoJson(rows)),
+									'application/geo+json'
+								)}
+						>
+							Download GeoJSON
+						</button>
+						<button type="button" onclick={copyView}>Copy view link</button>
+					</div>
 				{/if}
 				{#if hasMap}
 					<a class="to-map" href={linkTo(resolve('/'), { lock: target?.site.id ?? null, filter })}
@@ -510,6 +552,28 @@
 		flex: 1 1 20rem;
 		align-items: center;
 		gap: 0.75rem;
+	}
+
+	.export {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-block: 0.375rem;
+	}
+
+	.export button {
+		min-height: 2.75rem;
+		padding: 0.25rem 0.75rem;
+		border: 1px solid var(--line);
+		background: transparent;
+		color: var(--text);
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.export button:hover {
+		background: var(--signal);
+		color: var(--ground);
 	}
 
 	input {

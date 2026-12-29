@@ -1,0 +1,5 @@
+[
+{"id":9964,"slug":"cnt-ep-pichincha-uioinq-9964","name":"CNT EP - PICHINCHA - UIOINQ","operator":"CORPORACION NACIONAL DE TELECOMUNICACIONES CNT EP","city":"Quito","country":"EC","status":"operating","precision":"address","position":[-78.4847,-0.1689],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.cnt.gob.ec"},
+{"id":9967,"slug":"cnt-ep-galapagos-pbmpay-9967","name":"CNT EP - GALÁPAGOS - PBMPAY","operator":"CORPORACION NACIONAL DE TELECOMUNICACIONES CNT EP","city":"Puerto Ayora","country":"EC","status":"operating","precision":"address","position":[-90.315,-0.744928],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.cnt.com.ec/"},
+{"id":10069,"slug":"cnt-ep-pichincha-uioett-10069","name":"CNT EP - PICHINCHA - UIOETT","operator":"CORPORACION NACIONAL DE TELECOMUNICACIONES CNT EP","city":"Quito","country":"EC","status":"operating","precision":"address","position":[-78.4753,-0.273055],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://empresas.cnt.com.ec/"}
+]

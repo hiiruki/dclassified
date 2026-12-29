@@ -3,6 +3,7 @@ import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promise
 import { basename } from 'node:path';
 import * as v from 'valibot';
 import {
+	ChangeLogSchema,
 	CuratedFileSchema,
 	DetailsSchema,
 	DirectoryFileSchema,
@@ -15,6 +16,7 @@ import {
 	WithheldSchema
 } from '../src/lib/data/schema.ts';
 import { build } from './build.ts';
+import { detectChanges } from './changes.ts';
 import { createCountryLocator } from './country.ts';
 import { countOld } from './curated.ts';
 import {
@@ -99,7 +101,18 @@ const meta = buildMeta(active, osm.fetched);
 const index = v.parse(SiteIndexSchema, buildIndex(active, result.ids, osm.fetched));
 const search = v.parse(SearchIndexSchema, buildSearch(active, index));
 const logos = v.parse(LogosSchema, matchLogos(index.operators, logoFile));
-const files = buildFiles(all, result.ids, reviews, index, search, meta, logos);
+const storedChanges = (await readData('data/changes.json', ChangeLogSchema)) ?? [];
+const baseline = storedChanges.find((entry) => entry.kind === 'baseline') ?? {
+	date: osm.fetched,
+	kind: 'baseline' as const,
+	count: active.length
+};
+const detected = detectChanges(previous.details, all, osm.fetched, result.ids);
+const changes = [
+	baseline,
+	...[...storedChanges.filter((entry) => entry.kind !== 'baseline'), ...detected].slice(-5000)
+];
+const files = buildFiles(all, result.ids, reviews, index, search, meta, logos, changes);
 
 const summary = summarize(meta, metaBefore, diff(previous.details, all), result.ids, [
 	`${osm.data.length} OpenStreetMap elements, ${curated.size} curated files and ${[...directories.values()].reduce((sum, file) => sum + file.entries.length, 0)} directory listings read`,
@@ -130,8 +143,24 @@ if (stale.length === 0 && unchanged.every(Boolean)) {
 } else {
 	await mkdir(new URL(DETAILS, ROOT), { recursive: true });
 	await mkdir(new URL(PENDING, ROOT), { recursive: true });
-	const pending = (path: string) => new URL(`${PENDING}${basename(path)}`, ROOT);
+	for (const path of files.keys()) {
+		const folder = path.slice(0, path.lastIndexOf('/') + 1);
+		if (folder) await mkdir(new URL(folder, ROOT), { recursive: true });
+	}
+	const pending = (path: string) => new URL(`${PENDING}${path.replaceAll('/', '__')}`, ROOT);
 	for (const [path, text] of files) await writeFile(pending(path), text);
 	for (const name of stale) await rm(new URL(`${DETAILS}${name}`, ROOT));
+	for (const folder of ['static/data/countries/', 'static/data/operators/']) {
+		const expected = new Set(
+			[...files.keys()]
+				.filter((path) => path.startsWith(folder))
+				.map((path) => path.slice(folder.length))
+		);
+		const existing = await readdir(new URL(folder, ROOT)).catch(() => []);
+		for (const name of existing) {
+			if (name.endsWith('.json') && !expected.has(name))
+				await rm(new URL(`${folder}${name}`, ROOT));
+		}
+	}
 	for (const path of files.keys()) await rename(pending(path), new URL(path, ROOT));
 }

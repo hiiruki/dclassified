@@ -1,0 +1,4 @@
+[
+{"id":6973,"slug":"internexa-lima-san-juan-6973","name":"Internexa Lima San Juan","operator":"InterNexa Peru","city":"Lima","country":"PE","status":"operating","precision":"address","position":[-76.974613,-12.179186],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":"Tier III","security":[],"description":"Please visit the website of InterNexa for further details about InterNexa Lima.","website":"http://www.internexa.com"},
+{"id":8735,"slug":"internexa-arequipa-socabaya-8735","name":"Internexa Arequipa - Socabaya","operator":"InterNexa Peru","city":"Arequipa","country":"PE","status":"operating","precision":"address","position":[-71.517647,16.472942],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.internexa.com/en/soluciones/datacenter-2/"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":838,"slug":"invitech-dc14-838","name":"Invitech DC14","operator":"Invitech Megoldások Zrt.","city":"Budapest","country":"HU","status":"operating","precision":"address","position":[19.098015,47.508798],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.invitech.hu/adatkozpont-es-kolokacio"},
+{"id":1392,"slug":"invitech-dc10-1392","name":"Invitech DC10","operator":"Invitech Megoldások Zrt.","city":"Budapest","country":"HU","status":"operating","precision":"building","position":[19.181199,47.485701],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://invitech.hu/adatkozpont-es-kolokacio"}
+]

@@ -11,6 +11,7 @@
 		<nav aria-label="Pages">
 			<a href={resolve('/')}>Map</a>
 			<a href={resolve('/list')}>List</a>
+			<a href={resolve('/timeline')}>Timeline</a>
 			<a href={resolve('/about')} aria-current={about ? 'page' : undefined}>About</a>
 		</nav>
 	</header>
@@ -27,6 +28,7 @@
 			<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. The
 			dataset is available under the
 			<a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.
+			<a href={resolve('/changes')}>Changes</a> · <a href={resolve('/quality')}>Data quality</a>
 		</p>
 	</footer>
 </div>

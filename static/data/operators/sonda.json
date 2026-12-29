@@ -1,0 +1,4 @@
+[
+{"id":24435,"slug":"sonda-kudos-colombia-24435","name":"SONDA: Kudos Colombia","operator":"SONDA","city":null,"country":"CO","status":"operating","precision":"address","position":[-74.054166,4.701601],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Opened in 2019, Sonda's first data center in Colombia, located in Bogota, is a Tier III facility, ensuring high availability and redundancy for critical operations.","website":null},
+{"id":24438,"slug":"sonda-zona-franca-24438","name":"SONDA: Zona Franca","operator":"SONDA","city":null,"country":"CO","status":"operating","precision":"address","position":[-74.154784,4.674868],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Sonda’s data center, situated in the Zona Franca de Bogotá, Colombia, commenced operations in 2018. It holds a Tier III certification from the Uptime Institute.","website":null}
+]

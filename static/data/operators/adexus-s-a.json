@@ -1,0 +1,4 @@
+[
+{"id":8200,"slug":"adexus-santiago-8200","name":"Adexus Santiago","operator":"Adexus S.A.","city":"Santiago","country":"CL","status":"operating","precision":"address","position":[-70.645367,-33.438249],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.adexus.com/servicio/servicios-gestionados/"},
+{"id":8201,"slug":"adexus-santiago-clink-extension-8201","name":"Adexus Santiago - CLink Extension","operator":"Adexus S.A.","city":"Santiago","country":"CL","status":"operating","precision":"address","position":[-70.67626,-33.357991],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.adexus.com/servicio/servicios-gestionados/"}
+]

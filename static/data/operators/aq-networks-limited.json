@@ -1,0 +1,5 @@
+[
+{"id":6444,"slug":"aql-dc2-6444","name":"aql DC2","operator":"(aq) networks limited","city":"Leeds","country":"GB","status":"operating","precision":"address","position":[-1.54109,53.793329],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://aql.com/colo/colo/leeds-site-2/"},
+{"id":7075,"slug":"aql-dc5-7075","name":"aql DC5","operator":"(aq) networks limited","city":"Leeds","country":"GB","status":"operating","precision":"address","position":[-1.544078,53.785246],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.aql.com"},
+{"id":8600,"slug":"aql-dc3-8600","name":"aql DC3","operator":"(aq) networks limited","city":"Leeds","country":"GB","status":"operating","precision":"address","position":[-1.540763,53.792351],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.aql.com"}
+]

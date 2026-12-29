@@ -1,0 +1,5 @@
+[
+{"id":3919,"slug":"macroharder-3919","name":"Macroharder","operator":"SpaceXSI","city":"Memphis","country":"US","status":"operating","precision":"building","position":[-90.03417,34.993488],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":4715,"slug":"macrohard-4715","name":"Macrohard","operator":"SpaceXSI","city":"Memphis","country":"US","status":"operating","precision":"building","position":[-90.034867,34.997983],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":5432,"slug":"gun-range-5432","name":"Gun Range","operator":"SpaceXSI","city":null,"country":"US","status":"construction","precision":"address","position":[-90.044755,34.981503],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

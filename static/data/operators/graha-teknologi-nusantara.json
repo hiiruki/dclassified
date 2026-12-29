@@ -1,0 +1,4 @@
+[
+{"id":3893,"slug":"gtn-data-center-3893","name":"GTN Data Center","operator":"Graha Teknologi Nusantara","city":null,"country":"ID","status":"operating","precision":"building","position":[107.167084,-6.346024],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":8992,"slug":"graha-teknologi-bekasi-8992","name":"Graha Teknologi Bekasi","operator":"Graha Teknologi Nusantara","city":"Bekasi","country":"ID","status":"operating","precision":"address","position":[107.164818,-6.346707],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://gtndatacenter.com"}
+]

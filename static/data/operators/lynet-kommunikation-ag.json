@@ -1,0 +1,4 @@
+[
+{"id":8728,"slug":"lynet-hamburg-8728","name":"LYNET Hamburg","operator":"LYNET Kommunikation AG","city":"Hamburg","country":"DE","status":"operating","precision":"address","position":[10.047057,53.550912],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.lynet.de"},
+{"id":8730,"slug":"lynet-lubeck-8730","name":"LYNET Lübeck","operator":"LYNET Kommunikation AG","city":"Lübeck","country":"DE","status":"operating","precision":"address","position":[10.706476,53.898954],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.lynet.de"}
+]

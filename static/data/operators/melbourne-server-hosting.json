@@ -1,0 +1,5 @@
+[
+{"id":6575,"slug":"iomart-dc6-turing-house-6575","name":"iomart DC6 Turing House","operator":"Melbourne Server Hosting","city":"Manchester","country":"GB","status":"operating","precision":"address","position":[-2.246272,53.464408],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.melbourne.co.uk"},
+{"id":6581,"slug":"iomart-dc7-the-server-hotel-reynolds-6581","name":"iomart DC7 The Server Hotel Reynolds","operator":"Melbourne Server Hosting","city":"Manchester","country":"GB","status":"operating","precision":"address","position":[-2.246751,53.464423],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.melbourne.co.uk"},
+{"id":6582,"slug":"greenheys-6582","name":"Greenheys","operator":"Melbourne Server Hosting","city":"Manchester","country":"GB","status":"operating","precision":"address","position":[-2.24141,53.461255],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.melbourne.co.uk"}
+]

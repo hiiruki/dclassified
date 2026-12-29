@@ -1,0 +1,5 @@
+[
+{"id":6598,"slug":"colo-34-downtown-6598","name":"Colo@34 (Downtown)","operator":"Performive","city":"Atlanta","country":"US","status":"operating","precision":"address","position":[-84.389635,33.754975],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.coloat.com"},
+{"id":7027,"slug":"colo-buckhead-7027","name":"Colo@ (Buckhead)","operator":"Performive","city":"Atlanta","country":"US","status":"operating","precision":"address","position":[-84.372429,33.83887],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.coloat.com"},
+{"id":7028,"slug":"atlanta-tech-village-7028","name":"Atlanta Tech Village","operator":"Performive","city":"Atlanta","country":"US","status":"operating","precision":"address","position":[-84.373313,33.848673],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.totalserversolutions.com/"}
+]

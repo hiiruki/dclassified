@@ -1,0 +1,4 @@
+[
+{"id":6192,"slug":"iconnect-billings-fiber-hotel-6192","name":"iConnect Billings Fiber Hotel","operator":"iConnect Montana","city":"Billings","country":"US","status":"operating","precision":"address","position":[-108.512522,45.781098],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.iconnectmontana.com/"},
+{"id":6193,"slug":"iconnect-missoula-6193","name":"iConnect Missoula","operator":"iConnect Montana","city":"Missoula","country":"US","status":"operating","precision":"address","position":[-113.989835,46.87101],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.iconnectmontana.com/"}
+]

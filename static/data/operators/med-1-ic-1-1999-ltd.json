@@ -1,0 +1,4 @@
+[
+{"id":7073,"slug":"medone-pt1-petach-tikva-7073","name":"MedOne PT1 (Petach Tikva)","operator":"Med-1 IC-1 (1999) LTD.","city":"Petah Tikva","country":"IL","status":"operating","precision":"address","position":[34.858941,32.092304],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://medone.co.il/en/medonecloud/interconnection/"},
+{"id":8234,"slug":"medone-tc1-tc2-tc3-tirat-carmel-8234","name":"MedOne TC1, TC2, TC3 (Tirat Carmel)","operator":"Med-1 IC-1 (1999) LTD.","city":"Tirat Carmel","country":"IL","status":"operating","precision":"address","position":[34.966486,32.770949],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://medone.co.il/en/medonecloud/interconnection/"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":8668,"slug":"datacenter-leipzig-lindenau-rzw-pyur-business-8668","name":"Datacenter Leipzig Lindenau (RZW) - PŸUR Business","operator":"HLkomm Telekommunikations GmbH","city":"Leipzig","country":"DE","status":"operating","precision":"address","position":[12.30131,51.33973],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.rechenzentrum-leipzig.de/"},
+{"id":8669,"slug":"datacenter-berlin-mahlsdorf-rzb-pyur-business-8669","name":"Datacenter Berlin Mahlsdorf (RZB) - PŸUR Business","operator":"HLkomm Telekommunikations GmbH","city":"Berlin","country":"DE","status":"operating","precision":"address","position":[13.61844,52.51407],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.rechenzentrum-ost-berlin.de/"}
+]

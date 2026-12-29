@@ -1,0 +1,4 @@
+[
+{"id":7825,"slug":"entel-cnt-torre-entel-7825","name":"entel - CNT (torre entel)","operator":"Entel Chile S.A.","city":"Santiago","country":"CL","status":"operating","precision":"address","position":[-70.655821,-33.444436],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.entelwholesale.com"},
+{"id":7856,"slug":"entel-data-center-amunategui-7856","name":"entel - Data Center Amunategui","operator":"Entel Chile S.A.","city":"Santiago","country":"CL","status":"operating","precision":"address","position":[-70.656075,-33.444275],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.entelwholesale.com"}
+]

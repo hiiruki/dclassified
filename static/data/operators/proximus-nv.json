@@ -1,0 +1,4 @@
+[
+{"id":8846,"slug":"proximus-netcenter-8846","name":"Proximus Netcenter","operator":"Proximus NV","city":"Evere","country":"BE","status":"operating","precision":"address","position":[4.393104,50.879584],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.proximus.be/en/id_cl_datacenterinfrastructure/companies-and-public-sector/it-services/cloud-solutions/proximus-data-centers.html"},
+{"id":8847,"slug":"proximus-netcenter-2-8847","name":"Proximus Netcenter 2","operator":"Proximus NV","city":"Machelen","country":"BE","status":"operating","precision":"address","position":[4.423264,50.911924],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.proximus.be/en/id_cl_datacenterinfrastructure/companies-and-public-sector/it-services/cloud-solutions/proximus-data-centers.html"}
+]

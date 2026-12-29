@@ -1,0 +1,4 @@
+[
+{"id":7253,"slug":"inap-houston-7253","name":"INAP Houston","operator":"INAP Holding LLC","city":"Houston","country":"US","status":"operating","precision":"address","position":[-95.365771,29.753536],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.inap.com/data-centers/"},
+{"id":8602,"slug":"inap-phoenix-8602","name":"INAP Phoenix","operator":"INAP Holding LLC","city":"Phoenix","country":"US","status":"operating","precision":"address","position":[-112.053638,33.298287],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://inap.com"}
+]

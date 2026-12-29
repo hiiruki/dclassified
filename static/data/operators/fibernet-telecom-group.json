@@ -1,0 +1,5 @@
+[
+{"id":6103,"slug":"fibernet-telecom-group-60-hudson-st-6103","name":"FiberNet Telecom Group - 60 Hudson St","operator":"FiberNet Telecom Group","city":"New York","country":"US","status":"operating","precision":"address","position":[-74.008333,40.717664],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.ftgx.com"},
+{"id":6104,"slug":"fibernet-telecom-group-new-york-111-eighth-ave-6104","name":"FiberNet Telecom Group New York (111 Eighth Ave)","operator":"FiberNet Telecom Group","city":"New York","country":"US","status":"operating","precision":"address","position":[-74.003203,40.741355],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.ftgx.com"},
+{"id":6303,"slug":"fibernet-telecom-group-newark-165-halsey-6303","name":"FiberNet Telecom Group Newark - 165 Halsey","operator":"FiberNet Telecom Group","city":"Newark","country":"US","status":"operating","precision":"address","position":[-74.173402,40.736844],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.ftgx.com/"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":8277,"slug":"internet-group-ag-datacenter-1-8277","name":"Internet Group AG Datacenter 1","operator":"Internet Group AG","city":"Widnau","country":"CH","status":"operating","precision":"address","position":[9.638591,47.416532],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.internetgroup.com"},
+{"id":8278,"slug":"internet-group-ag-datacenter-3-8278","name":"Internet Group AG Datacenter 3","operator":"Internet Group AG","city":"Winterthur","country":"CH","status":"operating","precision":"address","position":[8.761566,47.498928],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.internetgroup.com"}
+]

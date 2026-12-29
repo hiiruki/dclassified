@@ -53,6 +53,8 @@ export interface SiteMap {
 	world(): void;
 	/** Draws these sites and no others. A selected site keeps its mark even when it is not among them. */
 	show(sites: Site[]): void;
+	/** Draws cluster numbers as sites or as the known capacity in MW. */
+	weight(byCapacity: boolean): void;
 	/**
 	 * Goes where all of these sites are in view, as close as their locations are known. From 100 sites
 	 * on it leaves out up to 1% that lie far away, if that brings the others clearly closer.

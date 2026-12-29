@@ -1,0 +1,4 @@
+[
+{"id":9173,"slug":"pkix-lahore-9173","name":"PKIX Lahore","operator":"PKIX","city":"Lahore","country":"PK","status":"operating","precision":"address","position":[74.342492,31.475643],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://pkix.pk"},
+{"id":9694,"slug":"pkix-islamabad-9694","name":"PKIX Islamabad","operator":"PKIX","city":"Islamabad","country":"PK","status":"operating","precision":"address","position":[73.054592,33.673603],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://pkix.pk"}
+]

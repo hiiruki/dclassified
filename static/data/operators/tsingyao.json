@@ -1,0 +1,4 @@
+[
+{"id":8984,"slug":"tsingyao-inner-mongolia-dc-8984","name":"TsingYao Inner Mongolia DC","operator":"TsingYao","city":"Hohhot City","country":"CN","status":"operating","precision":"address","position":[111.838562,40.55126],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://cloud.tsingyao.com/idc/buy.html"},
+{"id":8985,"slug":"tsingyao-hebei-dc-8985","name":"TsingYao HeBei DC","operator":"TsingYao","city":"Chengde city","country":"CN","status":"operating","precision":"address","position":[117.958202,40.924757],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://cloud.tsingyao.com/idc/buy.html"}
+]

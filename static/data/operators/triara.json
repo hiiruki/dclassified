@@ -1,0 +1,4 @@
+[
+{"id":2043,"slug":"centro-de-datos-triara-queretaro-2043","name":"Centro de datos Triara Querétaro","operator":"Triara","city":null,"country":"MX","status":"operating","precision":"building","position":[-100.39422,20.611517],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":3587,"slug":"centro-de-datos-triara-3587","name":"Centro de datos Triara","operator":"Triara","city":null,"country":"MX","status":"operating","precision":"address","position":[-100.179543,25.784214],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

@@ -1,0 +1,4 @@
+[
+{"id":8059,"slug":"itself-th-brno-8059","name":"itself TH Brno","operator":"itself s.r.o.","city":"Brno","country":"CZ","status":"operating","precision":"address","position":[16.661715,49.205764],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.itself.cz/en/housing-en/data-centers/data-center-brno"},
+{"id":8060,"slug":"itself-th-ivancice-8060","name":"itself TH Ivančice","operator":"itself s.r.o.","city":"Ivančice","country":"CZ","status":"operating","precision":"address","position":[16.35622,49.090268],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.itself.cz/en/housing-en/data-centers/data-center-ivancice"}
+]

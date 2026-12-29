@@ -1,0 +1,4 @@
+[
+{"id":6828,"slug":"erlang-ekb-ms145-6828","name":"Erlang.Ekb.MS145","operator":"Erlang company Ltd.","city":"Ekaterinburg","country":"RU","status":"operating","precision":"address","position":[60.619669,56.836636],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://erlang.ru"},
+{"id":9065,"slug":"erlang-ekb-sh10-9065","name":"Erlang.Ekb.SH10","operator":"Erlang company Ltd.","city":"Ekaterinburg","country":"RU","status":"operating","precision":"address","position":[60.583577,56.839272],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://erlang.ru"}
+]

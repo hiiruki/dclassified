@@ -1,0 +1,4 @@
+[
+{"id":1878,"slug":"worldline-dassault-1878","name":"Worldline Dassault","operator":"Worldline","city":null,"country":"FR","status":"operating","precision":"building","position":[3.040272,50.566911],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":1968,"slug":"la-pointe-1-1968","name":"La Pointe 1","operator":"Worldline","city":"Noyelles-lès-Seclin","country":"FR","status":"operating","precision":"building","position":[3.028632,50.566832],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+]

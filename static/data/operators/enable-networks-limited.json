@@ -1,0 +1,4 @@
+[
+{"id":7201,"slug":"enable-networks-hornby-poi-7201","name":"Enable Networks Hornby POI","operator":"Enable Networks Limited","city":"Christchurch","country":"NZ","status":"operating","precision":"address","position":[172.555049,-43.538834],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.enable.net.nz/contact-us/"},
+{"id":8295,"slug":"enable-networks-riccarton-poi-8295","name":"Enable Networks Riccarton POI","operator":"Enable Networks Limited","city":"Christchurch","country":"NZ","status":"operating","precision":"address","position":[172.606677,-43.543077],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.enable.net.nz"}
+]

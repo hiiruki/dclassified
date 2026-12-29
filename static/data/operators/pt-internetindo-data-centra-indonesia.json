@@ -1,0 +1,5 @@
+[
+{"id":7907,"slug":"idc-3d-7907","name":"IDC 3D","operator":"PT. Internetindo Data Centra Indonesia","city":"Jakarta Selatan","country":"ID","status":"operating","precision":"address","position":[106.832834,-6.253714],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.idc.co.id/"},
+{"id":7908,"slug":"idc-batam-7908","name":"IDC Batam","operator":"PT. Internetindo Data Centra Indonesia","city":"Batam","country":"ID","status":"operating","precision":"address","position":[104.057849,1.130877],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.idc.co.id"},
+{"id":7909,"slug":"idc-makassar-7909","name":"IDC Makassar","operator":"PT. Internetindo Data Centra Indonesia","city":"Makassar","country":"ID","status":"operating","precision":"address","position":[119.414281,-5.134783],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.idc.co.id"}
+]
