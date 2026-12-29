@@ -237,7 +237,7 @@
 					</select>
 				</label>
 				<label>
-					<span class="label">Year built</span>
+					<span class="label">Built by</span>
 					<select
 						value={filter.built === null ? '' : String(filter.built)}
 						onchange={({ currentTarget }) =>
@@ -248,7 +248,7 @@
 					>
 						<option value="">Any year</option>
 						{#each years as year (year)}
-							<option value={String(year)}>{year}</option>
+							<option value={String(year)}>{year} ({count(counts?.built.get(year) ?? 0)})</option>
 						{/each}
 					</select>
 				</label>

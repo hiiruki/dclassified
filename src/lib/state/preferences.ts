@@ -3,6 +3,7 @@
  * Kept in this browser only.
  */
 const SINGLE_KEYS = 'single-keys';
+const PERFORMANCE_MODE = 'performance-mode';
 
 /** Where the browser blocks storage and throws, the choice lasts as long as the page. */
 let chosen: boolean | undefined;
@@ -23,5 +24,26 @@ export function useSingleKeys(on: boolean): void {
 		else localStorage.setItem(SINGLE_KEYS, 'off');
 	} catch {
 		// `chosen` has it.
+	}
+}
+
+let performanceChosen: boolean | undefined;
+
+export function usesPerformanceMode(): boolean {
+	if (performanceChosen !== undefined) return performanceChosen;
+	try {
+		return localStorage.getItem(PERFORMANCE_MODE) === 'on';
+	} catch {
+		return false;
+	}
+}
+
+export function usePerformanceMode(on: boolean): void {
+	performanceChosen = on;
+	try {
+		if (on) localStorage.setItem(PERFORMANCE_MODE, 'on');
+		else localStorage.removeItem(PERFORMANCE_MODE);
+	} catch {
+		// `performanceChosen` has it.
 	}
 }

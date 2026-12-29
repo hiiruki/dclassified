@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import type { Facility } from '#lib/data/schema.ts';
-import { distanceMeters, nearbyMap } from './nearby.ts';
+import type { Site } from '#lib/data/sites.ts';
+import { distanceMeters, nearbyMap, nearbySites } from './nearby.ts';
 
 const source = { source: 'https://example.com/listing', accessed: '2026-12-29' };
 const facility = (
@@ -50,4 +51,42 @@ test('the same address wins over a nearby point and city-level sites are not gue
 	const map = nearbyMap([one, two, city]);
 	expect(map.get(1)?.[0]).toMatchObject({ facility: { id: 2 }, relation: 'same address' });
 	expect(map.get(3)).toBeUndefined();
+});
+
+const place = (id: number, position: [number, number], rest: Partial<Site> = {}): Site => ({
+	id,
+	name: `Site ${id}`,
+	operator: null,
+	city: null,
+	country: 'DE',
+	status: 'operating',
+	precision: 'building',
+	position,
+	...rest
+});
+
+test('nearby sites use exact positions only and keep the closest first', () => {
+	const target = place(1, [0, 0]);
+	const sites = [
+		target,
+		place(2, [0.0002, 0]),
+		place(3, [0.004, 0]),
+		place(4, [0.006, 0]),
+		place(5, [0.0001, 0], { precision: 'city' }),
+		place(6, [0, 0], { precision: 'address' })
+	];
+	const found = nearbySites(sites, target);
+	expect(found.map(({ site, relation }) => [site.id, relation])).toEqual([
+		[6, 'same point'],
+		[2, 'within 30 m'],
+		[3, 'nearby']
+	]);
+	expect(found[1]?.meters).toBeGreaterThan(20);
+	expect(found[1]?.meters).toBeLessThan(25);
+	expect(nearbySites(sites, target, 2)).toHaveLength(2);
+});
+
+test('a vague target never gets exact neighbour lines', () => {
+	const target = place(1, [0, 0], { precision: 'city' });
+	expect(nearbySites([target, place(2, [0.0002, 0])], target)).toEqual([]);
 });

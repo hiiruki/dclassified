@@ -231,7 +231,10 @@ test('the log tells what happened, and keeps the last 50 lines', async ({ page, 
 	await hidden.evaluate(async (box: HTMLInputElement) => {
 		for (let i = 0; i < 50; i++) {
 			box.click();
-			await new Promise(requestAnimationFrame);
+			// Let Svelte flush the filter state; waiting for a frame would await the map render too.
+			const wait = Promise.withResolvers<void>();
+			setTimeout(wait.resolve, 0);
+			await wait.promise;
 		}
 	});
 	await expect(lines).toHaveCount(50);

@@ -1,4 +1,5 @@
 import type { Facility } from '#lib/data/schema.ts';
+import type { Site } from '#lib/data/sites.ts';
 
 export type Relation = 'same building' | 'same address' | 'nearby';
 
@@ -30,6 +31,44 @@ const addressKey = (facility: Facility) =>
 		.toLowerCase()
 		.replace(/[^\p{L}\p{N}]+/gu, ' ')
 		.trim() ?? '';
+
+export type SiteRelation = 'same point' | 'within 30 m' | 'nearby';
+
+export interface SiteNeighbor {
+	site: Site;
+	meters: number;
+	relation: SiteRelation;
+}
+
+/** Active exact sites near a site, from the map index alone. Vague points are never drawn as nearby. */
+export function nearbySites(sites: Site[], target: Site, limit = 8): SiteNeighbor[] {
+	if (target.precision !== 'building' && target.precision !== 'address') return [];
+	const [lon, lat] = target.position;
+	// 500 m box; the exact distance decides.
+	const spanLat = 0.006;
+	const spanLon = 0.006 / Math.max(0.2, Math.cos((lat * Math.PI) / 180));
+	const found: SiteNeighbor[] = [];
+	for (const site of sites) {
+		if (site.id === target.id) continue;
+		if (site.precision !== 'building' && site.precision !== 'address') continue;
+		const [otherLon, otherLat] = site.position;
+		if (Math.abs(otherLat - lat) > spanLat || Math.abs(otherLon - lon) > spanLon) continue;
+		const meters = distanceMeters(target.position, site.position);
+		if (meters > RADIUS) continue;
+		found.push({
+			site,
+			meters,
+			relation: meters < 1 ? 'same point' : meters <= SAME_BUILDING_M ? 'within 30 m' : 'nearby'
+		});
+	}
+	const order: Record<SiteRelation, number> = { 'same point': 0, 'within 30 m': 1, nearby: 2 };
+	return found
+		.sort(
+			(a, b) =>
+				order[a.relation] - order[b.relation] || a.meters - b.meters || a.site.id - b.site.id
+		)
+		.slice(0, limit);
+}
 
 /** Active sites near each other: at one address, one building, or within 500 m. */
 export function nearbyMap(facilities: Facility[]): Map<number, Neighbor[]> {

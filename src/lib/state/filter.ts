@@ -13,7 +13,7 @@ export interface Filter {
 	readonly minCapacity: number | null;
 	/** At most this PUE. */
 	readonly maxPue: number | null;
-	/** Exact year the site opened. */
+	/** Opened in or before this year. */
 	readonly built: number | null;
 	readonly tier: string | null;
 	readonly security: boolean;
@@ -52,7 +52,7 @@ const matches = (site: Site, filter: Filter) =>
 	(filter.minCapacity === null ||
 		(site.capacityMw != null && site.capacityMw >= filter.minCapacity)) &&
 	(filter.maxPue === null || (site.pue != null && site.pue <= filter.maxPue)) &&
-	(filter.built === null || site.yearBuilt === filter.built) &&
+	(filter.built === null || (site.yearBuilt != null && site.yearBuilt <= filter.built)) &&
 	(filter.tier === null || site.tier === filter.tier) &&
 	(!filter.security || (site.securityCount ?? 0) > 0);
 
@@ -80,13 +80,22 @@ export function choices(sites: Site[], filter: Filter): Choices {
 		return counts;
 	}
 	const tier = new Map<string, number>();
-	const built = new Map<number, number>();
+	const exact = new Map<number, number>();
 	for (const site of sites) {
 		if (site.tier != null && matches(site, { ...filter, tier: null })) {
 			tier.set(site.tier, (tier.get(site.tier) ?? 0) + 1);
 		}
 		if (site.yearBuilt != null && matches(site, { ...filter, built: null })) {
-			built.set(site.yearBuilt, (built.get(site.yearBuilt) ?? 0) + 1);
+			exact.set(site.yearBuilt, (exact.get(site.yearBuilt) ?? 0) + 1);
+		}
+	}
+	const built = new Map<number, number>();
+	if (exact.size > 0) {
+		const years = [...exact.keys()];
+		let total = 0;
+		for (let year = Math.min(...years); year <= Math.max(...years); year++) {
+			total += exact.get(year) ?? 0;
+			built.set(year, total);
 		}
 	}
 	return {
@@ -119,7 +128,7 @@ export const describeFilter = ({
 			`${precision.map((value) => PRECISION_LABEL[value]).join(' or ')} precision`,
 		minCapacity !== null && `${minCapacity}+ MW`,
 		maxPue !== null && `PUE ≤ ${maxPue}`,
-		built !== null && `Built ${built}`,
+		built !== null && `Built by ${built}`,
 		tier,
 		security && 'Has security'
 	]

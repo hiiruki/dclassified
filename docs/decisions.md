@@ -284,7 +284,7 @@ and each later run's added, removed and changed sites; a run without changes add
 pages show grouped public security facts, nearby sites within 500 m or at one address, and the
 sources of every claim. The timeline page groups sites by published year built.
 
-+## 2026-12-29: Data Centre Info and operator logos
+## 2026-12-29: Data Centre Info and operator logos
 
 The owner asked for the Data Centre Info dataset because its records carry design power,
 technical space, tier, year opened, certifications, connectivity, technical details and
@@ -303,3 +303,44 @@ holds all place pages in its sitemap; the remaining pages were fetched through f
 after Cloudflare blocked the host IP. Its capacity data comes from the source's design power and
 PUE fields, and Data Center Map's cached detail pages add capacity, PUE, year built and security
 facts for the listings they cover.
+
+## 2026-12-29: year built is cumulative, and the map has a timeline
+
+`built=YYYY` now means built in or before that year. It keeps every existing link readable while
+making the map timeline show growth instead of isolated annual cohorts. The timeline slider and
+play button write the same parameter as the `Built by` filter; sites without a year are counted
+separately and never silently treated as old sites. The timeline page, list, map and operator
+year links all use the cumulative meaning; a site record still shows its exact year.
+
+## 2026-12-29: clusters open an inspector
+
+A cluster click opens the record panel instead of flying away. The panel counts only known
+capacity and says how many sites publish it, lists the leading operators and countries, and shows
+up to five largest sites. `Zoom into cluster` performs the old fly-to-expansion action. Cluster
+leaves come from MapLibre's source; its cluster properties are the fallback when leaves cannot
+be read.
+
+## 2026-12-29: nearby lines use only the map index
+
+The map index has no addresses, so relation lines never claim "same address". Exact sites within
+500 m get a dashed line and endpoint dot labelled `same point`, `within 30 m` or `nearby · N m`.
+Only exact target sites get lines; city and country points do not pretend to know a neighbour.
+Lines are limited to eight and use the same selection callback as markers.
+
+## 2026-12-29: adaptive quality and performance mode
+
+Automatic quality measures rendered frame intervals. More than 20 ms for one second steps down in
+order: pixel ratio, road glow, building distance, automatic orbit. Five seconds of frames at or
+below 16.8 ms step one level back up. Gaps over 250 ms are idle time and do not count. Software
+rasterisers (SwiftShader, llvmpipe) are detected and excluded from automatic stepping because
+every frame is slow there; manual performance mode still works and shows FPS in the readout only.
+Performance mode is stored in this browser, never in the URL or an account.
+
+## 2026-12-29: 1.0.0 accessibility audit
+
+The built site and its interactive states (map, filter, timeline, cluster inspector, performance
+mode, search, record, list, read-only pages) were checked with axe against WCAG 2 A/AA, 2.1 and
+2.2 AA and best practices at desktop and touch sizes, with zero remaining violations. Keyboard
+focus, 320px width, 200% zoom, reduced motion, no-WebGL and failure states remain covered by the
+Playwright suite. The audit is a check of this build, not a permanent claim: new surfaces need
+the same test.

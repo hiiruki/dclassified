@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { loadFacility } from '#lib/data/details.ts';
 	import { countryName } from '#lib/data/labels.ts';
 	import type { Facility } from '#lib/data/schema.ts';
@@ -13,8 +13,10 @@
 	import Readout from '#lib/hud/Readout.svelte';
 	import Search from '#lib/hud/Search.svelte';
 	import StatusLine, { type HudStatus, type Notice } from '#lib/hud/StatusLine.svelte';
+	import Timeline from '#lib/hud/Timeline.svelte';
 	import { hasWebGL2 } from '#lib/map/support.ts';
-	import type { SiteMap } from '#lib/map/types.ts';
+	import type { MapCluster, SiteMap } from '#lib/map/types.ts';
+	import type ClusterPanel from '#lib/record/ClusterPanel.svelte';
 	import type Record from '#lib/record/Record.svelte';
 	import type SiteList from '#lib/record/SiteList.svelte';
 	import Head from '#lib/seo/Head.svelte';
@@ -27,7 +29,11 @@
 	} from '#lib/state/filter.ts';
 	import { linkTo, readLink, resolveLink, writeLink } from '#lib/state/link.ts';
 	import { Log } from '#lib/state/log.svelte.ts';
-	import { usesSingleKeys } from '#lib/state/preferences.ts';
+	import {
+		usePerformanceMode,
+		usesPerformanceMode,
+		usesSingleKeys
+	} from '#lib/state/preferences.ts';
 	import { TILES_URL } from '$app/env/public';
 	import { goto } from '$app/navigation';
 	import { asset, resolve } from '$app/paths';
@@ -47,17 +53,37 @@
 	let target = $state.raw<{ site: Site; facility: Promise<Facility> } | null>(null);
 	/** Sites published at one point, to choose from. */
 	let group = $state.raw<Site[] | null>(null);
+	/** Sites gathered by a map cluster. */
+	let cluster = $state.raw<MapCluster | null>(null);
 	/** The list the target was picked from. */
 	let origin = $state.raw<Site[] | null>(null);
 	let orbiting = $state(false);
 	let weighted = $state(false);
+	let performance = $state(false);
+	let fps = $state<number | null>(null);
 	let announcement = $state('');
 	/** What became of a link that no longer leads where it did. */
 	let notice = $state.raw<Notice | null>(null);
 	/** Loaded with the map, after the first paint. */
-	let panels = $state.raw<{ Record: typeof Record; SiteList: typeof SiteList }>();
+	let panels = $state.raw<{
+		Record: typeof Record;
+		SiteList: typeof SiteList;
+		ClusterPanel: typeof ClusterPanel;
+	}>();
 
 	const dataFolder = () => new URL('.', new URL(asset('data/index.json'), location.href));
+	onMount(() => {
+		performance = usesPerformanceMode();
+		if (performance) map?.performance(true);
+	});
+
+	function setPerformance(on: boolean) {
+		performance = on;
+		fps = null;
+		usePerformanceMode(on);
+		map?.performance(on);
+		log.add('Performance', on ? 'On' : 'Off');
+	}
 	const isLockable = ({ precision }: Site) => precision === 'building' || precision === 'address';
 	const hasFocus = (selector: string) => document.activeElement?.closest(selector) != null;
 	const focusMap = () => container?.querySelector('canvas')?.focus({ preventScroll: true });
@@ -74,6 +100,7 @@
 		target = null;
 		save();
 		group = sites;
+		cluster = null;
 		notice = null;
 		announcement = `${sites.length} sites at this point.`;
 		focusPanel();
@@ -83,6 +110,7 @@
 		map?.select(site, options);
 		origin = null;
 		notice = null;
+		cluster = null;
 		load(site);
 		save();
 		const action = isLockable(site) ? 'Locked' : 'Marked';
@@ -118,16 +146,26 @@
 	}
 
 	function release() {
-		if (!target && !group) return;
+		if (!target && !group && !cluster) return;
 		const focused = hasFocus('.record');
 		map?.release();
 		if (target) log.add('Released', siteTitle(target.site));
 		target = null;
 		group = null;
+		cluster = null;
 		save();
 		announcement = 'Released.';
 		// The panel takes its focus with it.
 		if (focused) focusMap();
+	}
+
+	function showCluster(next: MapCluster) {
+		release();
+		cluster = next;
+		notice = null;
+		announcement = `${next.count} sites in this cluster.`;
+		log.add('Cluster', `${next.count} sites`);
+		focusPanel();
 	}
 
 	/** Shows the sites that match, and leaves camera and selected site alone. */
@@ -144,6 +182,7 @@
 		if (!dataset || !changed) return;
 		// Their list may hold sites that are no longer shown.
 		if (group) release();
+		cluster = null;
 		origin = null;
 		const shown = applyFilter(dataset.sites, next);
 		map?.show(shown);
@@ -289,13 +328,18 @@
 			// The map reports this failure. If the map never arrives, nobody else may handle it.
 			loading.catch(() => {});
 			try {
-				const [{ createSiteMap, hasLinkedCamera }, record, list] = await Promise.all([
+				const [{ createSiteMap, hasLinkedCamera }, record, list, clusterPanel] = await Promise.all([
 					import('#lib/map/index.ts'),
 					import('#lib/record/Record.svelte'),
-					import('#lib/record/SiteList.svelte')
+					import('#lib/record/SiteList.svelte'),
+					import('#lib/record/ClusterPanel.svelte')
 				]);
 				if (gone) return;
-				panels = { Record: record.default, SiteList: list.default };
+				panels = {
+					Record: record.default,
+					SiteList: list.default,
+					ClusterPanel: clusterPanel.default
+				};
 				// The map writes its camera to the address, so ask before it does.
 				let camera = hasLinkedCamera();
 				const loaded = loading.then((known) => {
@@ -311,6 +355,7 @@
 					assetsUrl: new URL('.', new URL(asset('map/coastline.json'), location.href)).href,
 					sites: loaded.then(({ sites }) => applyFilter(sites, filter)),
 					reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+					performance,
 					onStatus: (next) => {
 						status = next;
 						if (next === 'no-webgl') openList();
@@ -318,8 +363,12 @@
 						if (entry) log.add(...entry);
 					},
 					onChoose: choose,
+					onCluster: showCluster,
 					onOrbit: (on) => {
 						orbiting = on;
+					},
+					onFps: (value) => {
+						if (performance) fps = value;
 					},
 					onView: (view) => readout.update(view)
 				});
@@ -395,6 +444,19 @@
 			/>
 		{:else if panels && group}
 			<panels.SiteList sites={group} onpick={pick} onclose={release} />
+		{:else if panels && cluster}
+			<panels.ClusterPanel
+				{cluster}
+				onpick={select}
+				onzoom={() => {
+					if (!cluster) return;
+					map?.zoomCluster(cluster);
+					cluster = null;
+					log.add('Zoomed', 'Cluster');
+					focusMap();
+				}}
+				onclose={release}
+			/>
 		{/if}
 		<div class="unseen" aria-live="polite">{announcement}</div>
 		<StatusLine {status} {notice} ondismiss={dismiss} />
@@ -410,9 +472,14 @@
 				map?.weight(on);
 			}}
 		/>
-		<Readout bind:this={readout} entries={log.entries} />
+		<Timeline sites={dataset?.sites ?? null} {filter} onfilter={setFilter} />
+		<Readout bind:this={readout} entries={log.entries} {performance} {fps} />
 		{#if status !== 'no-webgl' && status !== 'failed'}
-			<MapControls map={status === 'lost' ? undefined : map} />
+			<MapControls
+				map={status === 'lost' ? undefined : map}
+				{performance}
+				onperformance={setPerformance}
+			/>
 		{/if}
 	</main>
 	<Attribution version={data.version} />
@@ -426,6 +493,7 @@
 			'search search' auto
 			'status status' auto
 			'. controls' minmax(9rem, 1fr)
+			'timeline timeline' auto
 			'filter readout' auto
 			'record record' auto
 			'attribution attribution' auto / minmax(0, 1fr) auto;
@@ -476,12 +544,17 @@
 	}
 
 	@media (max-height: 26em) {
+		.screen :global(.timeline) {
+			display: none;
+		}
+
 		.screen {
 			grid-template:
 				'masthead masthead masthead' auto
 				'search controls controls' auto
 				'status status status' auto
 				'. . .' 1fr
+				'timeline timeline timeline' auto
 				'filter filter readout' auto
 				'record record record' auto
 				'attribution attribution attribution' auto / minmax(0, 1fr) auto auto;
@@ -497,7 +570,7 @@
 				max-height: calc(100% - 1rem);
 			}
 
-			:global(:is(.controls, .readout)) {
+			:global(:is(.controls, .readout, .timeline)) {
 				visibility: hidden;
 			}
 		}
@@ -526,7 +599,7 @@
 
 	/* The sheet needs the room, and says in words what the key explains. */
 	@media (max-width: 47.99em), (max-width: 59.99em) and (min-height: 40.01em) {
-		.selected :global(:is(.filter, .readout)) {
+		.selected :global(:is(.filter, .readout, .timeline)) {
 			display: none;
 		}
 
@@ -564,7 +637,7 @@
 				'search . .' auto
 				'status . .' auto
 				'filter readout controls' minmax(3.75rem, 1fr)
-				'filter attribution attribution' auto
+				'filter timeline attribution' auto
 				'record record record' auto / 19rem minmax(0, 1fr) auto;
 			padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
 				max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
@@ -592,7 +665,9 @@
 				'search . . record' auto
 				'status . . record' auto
 				'filter . . record' minmax(3.75rem, 1fr)
-				'filter readout readout controls' auto
+				'filter . . controls' auto
+				'filter timeline timeline timeline' auto
+				'filter readout readout readout' auto
 				'filter attribution attribution attribution' auto / 19rem minmax(0, 1fr) 5rem 22rem;
 		}
 
@@ -610,9 +685,10 @@
 				'status . . record'
 				'filter . . record'
 				'filter . . controls'
+				'filter timeline timeline timeline'
 				'filter readout readout readout'
 				'filter attribution attribution attribution';
-			grid-template-rows: auto auto auto minmax(3.75rem, 1fr) auto auto auto;
+			grid-template-rows: auto auto auto minmax(3.75rem, 1fr) auto auto auto auto;
 		}
 	}
 
@@ -624,12 +700,30 @@
 				'status . . record'
 				'filter . . record'
 				'filter . . controls'
+				'filter timeline timeline timeline'
 				'filter readout attribution attribution';
-			grid-template-rows: auto auto auto minmax(3.75rem, 1fr) auto auto;
+			grid-template-rows: auto auto auto minmax(3.75rem, 1fr) auto auto auto;
 		}
 
 		.screen :global(.readout) {
 			margin-bottom: 0;
+		}
+	}
+
+	/* Short wide screens keep the original compact bottom rows and hide the timeline strip. */
+	@media (min-width: 48em) and (max-height: 26em) {
+		.screen {
+			grid-template:
+				'masthead . . record' auto
+				'search . . record' auto
+				'status . . record' auto
+				'filter . . record' minmax(3.75rem, 1fr)
+				'filter readout readout controls' auto
+				'filter attribution attribution attribution' auto / 19rem minmax(0, 1fr) 5rem 22rem;
+		}
+
+		.screen :global(.timeline) {
+			display: none;
 		}
 	}
 </style>

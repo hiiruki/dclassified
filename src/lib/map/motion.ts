@@ -212,6 +212,7 @@ export function createMotion(container: HTMLElement, reducedMotion: boolean) {
 		movement = started;
 		moves++;
 		if (reducedMotion) {
+			link.write(started.to, true);
 			map.jumpTo(target);
 			return;
 		}

@@ -41,7 +41,7 @@ export function operatorSummaries(
 	for (const [name, sites] of groups) {
 		if (sites.length < 2) continue;
 		const countries = new Map<string, Facility[]>();
-		const years = new Map<number, number>();
+		const exact = new Map<number, number>();
 		let capacityMw = 0;
 		let capacitySites = 0;
 		for (const site of sites) {
@@ -49,12 +49,18 @@ export function operatorSummaries(
 			if (country) country.push(site);
 			else countries.set(site.country, [site]);
 			const year = site.yearBuilt?.[0]?.value;
-			if (year !== undefined) years.set(year, (years.get(year) ?? 0) + 1);
+			if (year !== undefined) exact.set(year, (exact.get(year) ?? 0) + 1);
 			const capacity = site.capacityMw?.[0]?.value;
 			if (capacity !== undefined) {
 				capacityMw += capacity;
 				capacitySites++;
 			}
+		}
+		const years = new Map<number, number>();
+		let running = 0;
+		for (const year of [...exact.keys()].toSorted((a, b) => a - b)) {
+			running += exact.get(year) ?? 0;
+			years.set(year, running);
 		}
 		const slug = operatorSlug(name);
 		out.set(slug, { name, slug, sites, countries, capacityMw, capacitySites, years });

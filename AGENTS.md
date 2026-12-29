@@ -4,7 +4,7 @@ A full-screen 3D map of the world's data centers, built only on public data. Sve
 
 Read `PRODUCT.md` for what it is, `DESIGN.md` before any UI or map change, `docs/decisions.md` for why things are as they are, `docs/data.md` for data rules and `docs/deploy.md` for hosting.
 
-Current milestone: 0.4.0. Do not build or link to features that `PRODUCT.md` lists as planned.
+Current milestone: 1.0.0. Do not build or link to features that `PRODUCT.md` lists as planned.
 
 ## Commands
 

@@ -41,21 +41,24 @@ test('everything works by keyboard', async ({ page, isMobile }) => {
 		filter.getByRole('combobox', { name: 'Country' }),
 		filter.getByRole('combobox', { name: 'Capacity' }),
 		filter.getByRole('combobox', { name: 'PUE up to' }),
-		filter.getByRole('combobox', { name: 'Year built' }),
+		filter.getByRole('combobox', { name: 'Built by' }),
 		filter.getByRole('combobox', { name: 'Tier' }),
 		filter.getByRole('checkbox', { name: 'Has security details' }),
 		filter.getByRole('checkbox', { name: 'Known capacity (MW)' }),
+		button('Play year playback'),
+		page.getByRole('slider', { name: 'Built by' }),
 		button('Log'),
 		button('Zoom in'),
 		button('Zoom out'),
 		button('World view'),
+		button('Performance mode'),
 		link('© OpenStreetMap contributors'),
 		link('© OpenMapTiles'),
 		link('OpenFreeMap'),
 		link('About'),
 		link('changelog')
 	];
-	expect(stops).toHaveLength(28);
+	expect(stops).toHaveLength(31);
 	for (const stop of stops) {
 		await page.keyboard.press('Tab');
 		await expect(stop).toBeFocused();
@@ -191,7 +194,7 @@ for (const [width, height] of [
 		await expect(record.getByRole('link', { name: 'Name, source' })).toBeVisible();
 		await expectToFit(page, width);
 		expect(await record.evaluate((panel) => panel.scrollWidth - panel.clientWidth)).toBe(0);
-		await expectUsable(page.getByRole('group', { name: 'Map controls' }).getByRole('button'), 3);
+		await expectUsable(page.getByRole('group', { name: 'Map controls' }).getByRole('button'), 4);
 	});
 }
 
@@ -206,14 +209,14 @@ test('on a phone the record is a sheet that peeks and opens', async ({ page, isM
 
 	await expect(record.getByRole('definition').first()).toBeHidden();
 	expect(await share()).toBeLessThan(0.25);
-	await expectUsable(controls, 3);
+	await expectUsable(controls, 4);
 
 	const toggle = record.getByRole('button', { name: 'Record', exact: true });
 	await toggle.tap();
 	await expect(record.getByRole('link', { name: 'Name, source' })).toBeVisible();
 	expect(await share()).toBeGreaterThan(0.4);
 	expect(await share()).toBeLessThanOrEqual(0.601);
-	await expectUsable(controls, 3);
+	await expectUsable(controls, 4);
 
 	await toggle.tap();
 	await expect(record.getByRole('definition').first()).toBeHidden();

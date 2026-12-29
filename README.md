@@ -8,9 +8,7 @@ A full-screen 3D map of the world's data centers, built only on public data. It 
 
 Live at **[dclassified.hiiruki.moe](https://dclassified.hiiruki.moe)**. [`CHANGELOG.md`](CHANGELOG.md) lists what each version added.
 
-What works: the map from the globe to the building, site markers with precision, locking onto a site with an orbit and its record, search with operator logos, filters for capacity, PUE, year built, tier and security, a list view that needs no WebGL with CSV/GeoJSON export, links that open the same view, a page for every site and operator that needs no JavaScript, a year-built timeline, change and data-quality dashboards, and the data pipeline with a weekly refresh.
-
-Planned for 1.0.0, not built: adaptive quality for slow graphics cards, and a full accessibility audit.
+What works: the map from the globe to the building, site markers with precision, locking onto a site with an orbit and its record, search with operator logos, filters for capacity, PUE, year built, tier and security, a list view that needs no WebGL with CSV/GeoJSON export, links that open the same view, a page for every site and operator that needs no JavaScript, a year-built timeline, change and data-quality dashboards, a cluster inspector, nearby-site relation lines, year-built playback on the map, adaptive drawing quality with a manual performance mode, and the data pipeline with a weekly refresh. The 1.0.0 accessibility audit and adaptive quality work are included.
 
 ## How precision works
 
@@ -32,9 +30,13 @@ Unknown facts stay unknown. Nothing is filled in with a guess.
 ## Find a site
 
 - **Search** with `/` or `Ctrl/Cmd+K`: sites, operators, cities, countries and addresses. Typing errors are fine.
-- **Filter** by operator, country, status, precision, capacity, PUE, year built, tier and security in the key of the map.
+- **Filter** by operator, country, status, precision, capacity, PUE, year built, tier and security in the key of the map. `built` means built in or before that year.
+- **Timeline** above the readout: drag the year slider or press play to watch the map grow year by year. Sites without a published year are counted separately and never silently included.
+- **Cluster inspector**: click a cluster for its known capacity, operators, countries and largest sites, then zoom into it.
+- **Relations**: lock an exact site to see dashed lines to nearby exact sites within 500 m, with distance labels; click a line or endpoint to switch. City and country markers get no lines.
+- **Performance mode** in the map controls: lowers pixel ratio, turns road glow off, hides buildings until closer, and stops automatic orbit. FPS appears in the readout only while it is on. Adaptive quality steps down automatically on sustained slow frames and back up after sustained headroom; software rasterisers are left alone.
 - **List** at `/list`: the same sites as a sortable table. Browsers without WebGL2 get it instead of the map.
-- **Keyboard on the map**: arrow keys move, `+` and `-` zoom, `Enter` opens the site nearest to the center, `Esc` releases it.
+- **Keyboard on the map**: arrow keys move, `+` and `-` zoom, `Enter` opens the site nearest to the center, `Esc` releases it. The timeline slider, playback button and performance mode work by keyboard too.
 
 The address holds the view, so a copied link opens the same one:
 
@@ -42,7 +44,7 @@ The address holds the view, so a copied link opens the same one:
 /#map=16/39.0077/-77.4676/30/62&lock=1381&operator=Equinix&country=DE&status=construction,planned&precision=building
 ```
 
-`map` is zoom, latitude, longitude, heading and pitch. `lock` is the ID of a site. Every part is optional.
+`map` is zoom, latitude, longitude, heading and pitch. `lock` is the ID of a site. `built` is the latest year built to include; sites without a year are left out of that filter and counted separately in the timeline. Every part is optional.
 
 Every site also has a page of its own at `/dc/<slug>`, with every fact, its source and the outline of the building. That address never changes, also when the site is renamed or leaves the map.
 

@@ -8,7 +8,7 @@
 
 	let { data } = $props();
 	const description = $derived(
-		`Data centers by year built: ${count(data.dated)} of ${count(data.total)} sites have a published year.`
+		`Data centers by year built: ${count(data.dated)} of ${count(data.total)} sites have a published year. Pick a year to see every site built by then.`
 	);
 </script>
 
@@ -19,7 +19,8 @@
 	<div class="prose">
 		<p>
 			{count(data.dated)} of {count(data.total)} sites have a published opening year. Pick a year to
-			see those sites on the list and map.
+			see every site built by then on the list and map. Sites without a year are left out of a year
+			filter.
 		</p>
 	</div>
 	{#if data.years.length === 0}
@@ -31,7 +32,7 @@
 					<a href={linkTo(resolve('/list'), { filter: { ...NO_FILTER, built: year } })}>
 						<span class="year">{year}</span>
 						<span class="bar" aria-hidden="true"></span>
-						<span class="number">{count(sites)}</span>
+						<span class="number" title="Built by this year">{count(sites)}</span>
 					</a>
 				</li>
 			{/each}

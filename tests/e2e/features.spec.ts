@@ -22,7 +22,7 @@ test('timeline groups years and links to the filtered list', async ({ page }) =>
 		.click();
 	await expect(page).toHaveURL(/\/list#.*built=/);
 	expect(linkOf(page).get('built')).toBe(String(year));
-	const expected = sites.filter(({ yearBuilt }) => yearBuilt === year).length;
+	const expected = sites.filter(({ yearBuilt }) => yearBuilt != null && yearBuilt <= year).length;
 	await expect(filterResult(page)).toHaveText(`${count(expected)} of ${count(sites.length)} sites`);
 });
 

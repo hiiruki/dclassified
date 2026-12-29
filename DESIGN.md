@@ -174,6 +174,7 @@ The map is full screen at every size and panels cover as little of it as they ca
 - **Readout:** one line of camera values between filter and attribution from 90em wide, above the attribution below that. Under 64em it is a button that opens values and log together.
 - **Filter:** starts open only from 64em wide and 50em high. Elsewhere it is one line with the number of sites.
 - **A selected site:** its record stands on the right from 60em wide, or from 48em on screens up to 40em high. Otherwise it is a sheet of at most 60% of the height that starts as the banner and one line. The target is centered in what the panels leave free.
+- **Timeline:** a horizontal strip above the readout from 40em wide, and above the filter/readout row on phones. It is hidden on very short screens and while a record is open on narrow screens; the `Built by` filter in the key remains available there.
 - **Below 40em:** masthead and search are bars flush with the top edge, the attribution one flush with the bottom edge. The closed filter and the closed readout share one row above it; an open one covers the controls. Search fills the screen. While a site is selected, its sheet takes the place of search, filter and readout.
 
 Touch targets are at least 44px. Content works at 320px width and 200% zoom. Attribution is visible at every size.
@@ -211,7 +212,15 @@ A numbered orange disc is a cluster of sites, at world zooms only. A number insi
 
 **Search** looks like a field and opens a dialog in its own place. Every row says what it is and, for an operator, a place or a country, how many sites it stands for. Picking it shows exactly those.
 
-**Readout.** Labels in `--muted`, values in `--text`, in fixed widths so nothing jumps. Decimals follow the zoom, about one pixel and never finer than a meter. No frame rate outside a performance mode.
+**Readout.** Labels in `--muted`, values in `--text`, in fixed widths so nothing jumps. Decimals follow the zoom, about one pixel and never finer than a meter. FPS appears only in performance mode.
+
+**Timeline.** A range slider controls `built` (in or before the year), with a play/pause button that advances one year every 600 ms. The summary always names the dated count and the separate `no year` count. Sites without a year are not hidden; they are counted apart.
+
+**Cluster inspector.** A cluster opens the record panel with its site count, known capacity (and how many sites publish it), top operators and countries, and up to five largest sites. `Zoom into cluster` moves the camera; the cluster click no longer flies away on its own.
+
+**Relations.** A locked exact site draws dashed `--site` lines and endpoint dots to up to eight exact neighbours within 500 m. Each line carries a precision label: `same point`, `within 30 m`, or `nearby · N m`. City and country markers get none. Lines sit above the world and below the site markers, and choosing a line or endpoint switches the lock.
+
+**Performance mode.** A map control toggles manual performance mode: lower pixel ratio, road glow off, buildings from closer, no automatic orbit. An FPS row joins the readout only while it is on. Automatic quality steps down after one second above 20 ms frames in order: pixel ratio, glow, building distance, orbit; it steps back up after five seconds of headroom. Software rasterisers are excluded from automatic stepping.
 
 **Log.** Time, action, object. Only what happened, 50 lines at most, closed until asked for.
 

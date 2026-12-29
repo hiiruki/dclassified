@@ -11,6 +11,26 @@ import type { Site } from '#lib/data/sites.ts';
  */
 export type MapStatus = 'starting' | 'live' | 'no-tiles' | 'no-sites' | 'no-webgl' | 'lost';
 
+export interface MapCluster {
+	count: number;
+	/** Known capacity in MW. */
+	capacityMw: number;
+	/** How many sites in the cluster publish capacity. */
+	knownCapacity: number;
+	operators: { name: string; count: number }[];
+	countries: { name: string; count: number }[];
+	topSites: Site[];
+	center: [number, number];
+	/** Zoom that splits the cluster. */
+	zoom: number;
+}
+
+export interface MapQuality {
+	/** 0 full, 1 lower pixel ratio, 2 no glow, 3 buildings from closer, 4 no automatic orbit. */
+	level: number;
+	performance: boolean;
+}
+
 /** Where the camera is, in the terms of a shared link: with panels open, the place they leave free. */
 export interface MapView {
 	lat: number;
@@ -33,12 +53,20 @@ export interface SiteMapOptions {
 	/** The sites to begin with. `show` changes them. */
 	sites: Promise<Site[]>;
 	reducedMotion: boolean;
+	/** Start in manual performance mode. */
+	performance?: boolean;
 	onStatus(status: MapStatus): void;
 	/**
 	 * A marker was chosen by click, tap or Enter. More than one site when a source publishes them
 	 * at the same city or country point; the map then goes there by itself.
 	 */
 	onChoose(sites: Site[]): void;
+	/** A cluster was chosen. Its leaves are already aggregated. */
+	onCluster(cluster: MapCluster): void;
+	/** The map changed its drawing quality. */
+	onQuality?(quality: MapQuality): void;
+	/** Frames per second while the map is drawing, null when it is idle. */
+	onFps?(fps: number | null): void;
 	/** The orbit started or stopped, by command or because the visitor took over the camera. */
 	onOrbit(orbiting: boolean): void;
 	/** The view changed. At most 10 times a second, for text written straight to the page. */
@@ -55,6 +83,10 @@ export interface SiteMap {
 	show(sites: Site[]): void;
 	/** Draws cluster numbers as sites or as the known capacity in MW. */
 	weight(byCapacity: boolean): void;
+	/** Goes to a cluster and zooms in far enough to split it. */
+	zoomCluster(cluster: MapCluster): void;
+	/** Turns manual performance mode on or off. */
+	performance(on: boolean): void;
 	/**
 	 * Goes where all of these sites are in view, as close as their locations are known. From 100 sites
 	 * on it leaves out up to 1% that lie far away, if that brings the others clearly closer.

@@ -35,7 +35,7 @@ Milestones, each finished before the next starts:
 | 0.2.0 | Lock onto a site: flight, orbit, footprint, record with sources | Done |
 | 0.3.0 | Search, filters, camera readout, session log, list view | Done |
 | 0.4.0 | Facility pages, about page, social images, corrections, weekly data refresh | Done |
-| 1.0.0 | Accessibility audit, adaptive quality, full test pass | Planned, needs owner approval |
+| 1.0.0 | Accessibility audit, adaptive quality, failure states, full test pass | Done |
 
 Constraints:
 
