@@ -84,6 +84,7 @@ export const FacilitySchema = v.strictObject({
 	technical: v.optional(claims(v.array(Text))),
 	sustainability: v.optional(claims(v.array(Text))),
 	conveniences: v.optional(claims(v.array(Text))),
+	security: v.optional(claims(v.array(Text))),
 	datasheet: v.optional(claims(WebUrl)),
 	location: v.strictObject({
 		position: LonLat,
@@ -215,6 +216,7 @@ export const DirectoryFileSchema = v.strictObject({
 			technical: v.optional(v.array(Text)),
 			sustainability: v.optional(v.array(Text)),
 			conveniences: v.optional(v.array(Text)),
+			security: v.optional(v.array(Text)),
 			datasheet: v.optional(WebUrl),
 			/** Position quality, where the directory itself does not give coordinates. */
 			precision: v.optional(v.picklist(PRECISIONS)),

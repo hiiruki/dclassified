@@ -10,9 +10,9 @@ How `static/data/` is made. The code is in `pipeline/`, the schemas in `src/lib/
 | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) | Label and official website of an operator | CC0 |
 | `data/curated/*.json` | Facts operators publish themselves, each with a source link and a date | Facts, see the link on each |
 | `data/directories/peeringdb.json` | Interconnection facilities: position, operator, address, description, year built, counts of networks, carriers and exchanges | Public data from [PeeringDB](https://www.peeringdb.com/), each entry links to its page |
-| `data/directories/datacentermap.json` | Commercial sites: position, operator, address, description, a photograph | Public listings from [Data Center Map](https://www.datacentermap.com/), each entry links to its page |
+| `data/directories/datacentermap.json` | Commercial sites: position, operator, address, description, capacity, PUE, year built, security, a photograph | Public listings from [Data Center Map](https://www.datacentermap.com/), each entry links to its page |
 | `data/directories/baxtel.json` | Commercial sites: position, operator, city, status, year built, PUE, utility, lot size, photographs | Public listings from [Baxtel](https://baxtel.com/), each entry links to its page |
-| `data/directories/datacentreinfo.json` | Sites: address, city, capacity, tier, technical space, year opened, certifications, connectivity, technical details, sustainability, conveniences, description, datasheet. Position from OpenStreetMap's geocoder, at address or city precision | Public listings from [Data Centre Info](https://datacentreinfo.com/datacentres/), each entry links to its page |
+| `data/directories/datacentreinfo.json` | Sites: address, city, capacity, PUE, tier, technical space, year opened, certifications, connectivity, technical details, sustainability, conveniences, security, description, datasheet. Position from OpenStreetMap's geocoder, at address or city precision; cities already in the dataset reuse their city centre | Public listings from [Data Centre Info](https://datacentreinfo.com/datacentres/), each entry links to its page |
 | `data/logos.json` | Operator logos, keyed by the provider pages of [Datacenters.com](https://www.datacenters.com/providers) | Public provider listing in `data/logos.json`; the published map is in `static/data/logos.json` |
 | [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 5.1.2, 10m map units | Country of a position | Public domain |
 
@@ -74,8 +74,8 @@ are cached in `pipeline/.cache/directories/datacentreinfo-geocode.json`.
 A directory listing is a site like a curated one: its ref is `<file>:<key>`, every fact points to
 the listing's URL, and its precision is `address` unless the entry names an OpenStreetMap
 geocoder position and says otherwise (`precision`, `positionSource`). The fields a listing does
-not have stay empty. Directory facts that mention physical security details are dropped before
-they reach a snapshot.
+not have stay empty. Directory facts that mention physical security details are kept before
+they reach a snapshot, because the project is also used by law enforcement.
 Listings that name the same operator and building are grouped before they are matched against
 mapped sites, so two directories that list one site become one, and each may add its own facts.
 

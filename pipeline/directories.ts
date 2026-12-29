@@ -49,6 +49,7 @@ export function readDirectory(name: string, { accessed, entries }: DirectoryFile
 				? {}
 				: { sustainability: claim(entry.sustainability) }),
 			...(entry.conveniences === undefined ? {} : { conveniences: claim(entry.conveniences) }),
+			...(entry.security === undefined ? {} : { security: claim(entry.security) }),
 			...(entry.datasheet === undefined ? {} : { datasheet: claim(entry.datasheet) }),
 			...(photos.length === 0
 				? {}

@@ -131,7 +131,8 @@ Code and data have different licenses.
 - **Wrong or missing site?** Fix it in [OpenStreetMap](https://www.openstreetmap.org/) if it is mapped there. The weekly refresh picks it up. For everything else there is a correction form, linked from every record.
 - **A record that should go?** Use the same form. `docs/data.md` says how a record is withheld and what stays.
 - **Facts an operator publishes** go in `data/curated/`, with the operator's own page as the source and the date you read it.
-- **Not accepted:** private or leaked information, and physical security details.
+- **Not accepted:** private or leaked information.
+- **Security details** from public sources are allowed and kept, because this project is also used by law enforcement.
 - **Code:** branch from `main`, use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and run `pnpm check`, `pnpm lint`, `pnpm test` and `pnpm build` before opening a pull request.
 
 `AGENTS.md` has the architecture rules, `DESIGN.md` the design system.

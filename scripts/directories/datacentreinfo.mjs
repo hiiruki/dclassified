@@ -3,8 +3,8 @@
 // Run by hand: node scripts/directories/datacentreinfo.mjs
 // The crawl resumes from pipeline/.cache/directories/datacentreinfo.jsonl and the geocoder from
 // pipeline/.cache/directories/datacentreinfo-geocode.json. `--build-only` skips both fetches.
-// Cloudflare rate-limits a plain IP quickly; set DCI_PROXIES to a file of `ip:port` HTTP proxies
-// (one per line) to fetch through them instead of a browser.
+// Cloudflare rate-limits a plain IP quickly; set DCI_PROXIES to a file of proxies
+// (`ip:port` or `scheme://ip:port`, one per line) to fetch through them instead of a browser.
 import { execFile } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { promisify } from 'node:util';
@@ -204,6 +204,7 @@ if (!buildOnly) {
 			const proxy = proxies[proxyIndex++ % proxies.length];
 			if ((failure.get(proxy) ?? 0) >= 3) continue;
 			try {
+				const proxyUrl = proxy.includes('://') ? proxy : `http://${proxy}`;
 				const { stdout } = await run(
 					'curl',
 					[
@@ -213,7 +214,7 @@ if (!buildOnly) {
 						'--connect-timeout',
 						'6',
 						'-x',
-						`http://${proxy}`,
+						proxyUrl,
 						'-A',
 						UA,
 						'--compressed',
@@ -304,7 +305,11 @@ const ALIAS = {
 	'Vatican City': 'VA',
 	Micronesia: 'FM',
 	Curaçao: 'CW',
-	'United Kingdom': 'GB'
+	'United Kingdom': 'GB',
+	'Bosnia and Herzegovina': 'BA',
+	'Saint Barthélemy': 'BL',
+	'Trinidad and Tobago': 'TT',
+	"Côte d'Ivoire": 'CI'
 };
 const display = new Intl.DisplayNames(['en'], { type: 'region' });
 const nameToCode = new Map();
@@ -330,17 +335,6 @@ const clean = (value) =>
 				.replace(/[\p{Cc}\s]+/gu, ' ')
 				.trim()
 		: '';
-const SECURITY =
-	/\b(biometric\w*|cctv|cameras?|video surveillance|surveillance|guards?|security personnel|mantraps?|man-traps?|access control|transponders?|key ?cards?|card access|turnstiles?|intercom|bollards?|barriers?|fences?|bullet[- ]?(?:proof|resistant)|ballistic|sbir|scif|security zones?|layers? of security|multi-?layer security|physical security|security checks?)\b/i;
-const scrubText = (text) =>
-	clean(
-		(text ?? '')
-			.split(/(?<=[.!?])\s+/)
-			.filter((part) => !SECURITY.test(part))
-			.join(' ')
-	);
-const scrubBullets = (list) => list?.filter((item) => !SECURITY.test(item));
-
 const cache = existsSync(GEOCODE) ? JSON.parse(readFileSync(GEOCODE, 'utf8')) : {};
 let lastRequest = 0;
 const geocode = async (query) => {
@@ -464,16 +458,28 @@ for (const place of places.values()) {
 	const datasheet = (place.buttons ?? []).find(
 		(button) => /^https?:\/\//.test(button.href) && /datasheet/i.test(button.text)
 	)?.href;
-	const powerText = place.props?.['Design power'];
-	const power =
-		powerText && /^[\d.]+\s*MW/i.test(powerText)
-			? Number(powerText.match(/^[\d.]+/)?.[0])
-			: undefined;
+	const powerMatch = place.props?.['Design power']?.match(/^\s*([\d,]+(?:\.\d+)?)\s*(MW|kW|GW)\b/i);
+	const power = powerMatch
+		? Number(
+				(
+					Number(powerMatch[1].replace(/,/g, '')) *
+					(powerMatch[2].toLowerCase() === 'gw'
+						? 1000
+						: powerMatch[2].toLowerCase() === 'kw'
+							? 0.001
+							: 1)
+				).toFixed(2)
+			)
+		: undefined;
+	const pueMatch = clean(place.props?.PUE).match(
+		/^([0-9]+(?:\.[0-9]+)?)(?:\s*\([^)]*\))?(?:\s+TTM)?$/i
+	);
+	const pue = pueMatch ? Number(pueMatch[1]) : undefined;
 	const panel = (key) => {
-		const list = scrubBullets(place.panels?.[key]);
+		const list = place.panels?.[key];
 		return list?.length ? list : undefined;
 	};
-	const description = scrubText(place.description) || clean(place.short) || undefined;
+	const description = clean(place.description) || clean(place.short) || undefined;
 	entries.push({
 		key: place.slug,
 		url: place.url,
@@ -490,6 +496,7 @@ for (const place of places.values()) {
 		...(description && { description }),
 		...(/^(19|20)\d{2}$/.test(clean(place.opened)) && { yearBuilt: Number(place.opened) }),
 		...(power && power > 0 && { capacityMw: power }),
+		...(pue && pue > 0 && pue <= 10 && { pue }),
 		...(clean(place.tier) && { tier: clean(place.tier) }),
 		...(clean(place.props?.['Technical space']) && {
 			technicalSpace: clean(place.props['Technical space'])

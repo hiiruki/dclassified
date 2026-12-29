@@ -279,10 +279,13 @@ logos (its facility images are mostly not real photographs). Data Centre Info li
 directory sources as `datacentreinfo:<slug>`, after PeeringDB and before Data Center Map for trust
 and positions. Its coordinates come from OpenStreetMap's Nominatim search: an address result is
 `address` precision, a city result `city` precision, and `location.source` names the OpenStreetMap
-element. Its extra facts are optional claims, like the other directories'; bullets that describe
-physical security are dropped. Operator logos are operator-level, so they live in `data/logos.json`
-and publish as `static/data/logos.json` keyed by operator name, never inside every facility
-record. Both are mirrored into the `dclassified-dc` R2 bucket (`/logos/...` served by the same
-Worker as `/photos/...`). The Data Centre Info snapshot in this release holds only the pages a free
-proxy crawl could reach after Cloudflare blocked the host IP; the committed snapshot and its
-cached crawl resume on the next run.
+element; cities already in the dataset reuse their city-precision centre. Its extra facts are
+optional claims, like the other directories', and include PUE and security details because the
+project is also used by law enforcement. Operator logos are
+operator-level, so they live in `data/logos.json` and publish as `static/data/logos.json` keyed by
+operator name, never inside every facility record. Both are mirrored into the `dclassified-dc` R2
+bucket (`/logos/...` served by the same Worker as `/photos/...`). The Data Centre Info snapshot
+holds all place pages in its sitemap; the remaining pages were fetched through free HTTP proxies
+after Cloudflare blocked the host IP. Its capacity data comes from the source's design power and
+PUE fields, and Data Center Map's cached detail pages add capacity, PUE, year built and security
+facts for the listings they cover.

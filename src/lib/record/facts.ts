@@ -183,6 +183,7 @@ export function facts(site: Site, record: Facility | null): Row[] {
 		...extra('Technical details', record?.technical, list),
 		...extra('Sustainability', record?.sustainability, list),
 		...extra('Conveniences', record?.conveniences, list),
+		...extra('Security', record?.security, list),
 		row('Website', record?.website, (value) => ({ text: shortUrl(value), href: value })),
 		...extra('Datasheet', record?.datasheet, (value) => ({
 			text: shortUrl(value),

@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import type { CuratedFile, DirectoryFile } from '../src/lib/data/schema.ts';
 import { readCurated } from './curated.ts';
-import { dedupe, sameListing, sharesCode } from './dedupe.ts';
+import { dedupe, distinctNames, sameListing, sharesCode } from './dedupe.ts';
 import { readDirectory } from './directories.ts';
 import fixture from './fixtures/osm.json' with { type: 'json' };
 import { compareNames } from './identity.ts';
@@ -224,4 +224,17 @@ test('a code with a two-letter prefix is the same code, and one digit more is no
 	)[0];
 	expect(a && b && sameListing(a, b)).toBe(true);
 	expect(a && c && sameListing(a, c)).toBe(false);
+});
+
+test('names that differ only in punctuation or case are one name', () => {
+	const names = [
+		{ value: 'NeutraDC Surabaya' },
+		{ value: 'NeutraDC: Surabaya' },
+		{ value: 'neutradc  surabaya' },
+		{ value: 'NeutraDC Batam' }
+	];
+	expect(distinctNames(names).map(({ value }) => value)).toEqual([
+		'NeutraDC Surabaya',
+		'NeutraDC Batam'
+	]);
 });

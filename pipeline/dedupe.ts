@@ -485,6 +485,19 @@ export function distinct<T extends { value: unknown }>(claims: T[]): T[] {
 	return claims.filter(({ value }) => !seen.has(key(value)) && seen.add(key(value)));
 }
 
+/** Names that read the same once case and punctuation are ignored are one name. */
+export function distinctNames<T extends { value: string }>(claims: T[]): T[] {
+	const seen = new Set<string>();
+	return claims.filter(({ value }) => {
+		const key = value
+			.normalize('NFKD')
+			.replace(/\p{M}/gu, '')
+			.toLowerCase()
+			.replace(/[^\p{L}\p{N}]+/gu, '');
+		return key ? !seen.has(key) && seen.add(key) : true;
+	});
+}
+
 function combine({ members, campus }: Cluster, area: (record: SourceRecord) => number): Draft {
 	// The most precise record gives the position, and an outline beats a point.
 	const byPosition = members
@@ -554,6 +567,9 @@ function combine({ members, campus }: Cluster, area: (record: SourceRecord) => n
 		...(byTrust.some((draft) => draft.conveniences)
 			? { conveniences: distinct(byTrust.flatMap((draft) => draft.conveniences ?? [])) }
 			: {}),
+		...(byTrust.some((draft) => draft.security)
+			? { security: distinct(byTrust.flatMap((draft) => draft.security ?? [])) }
+			: {}),
 		...(byTrust.some((draft) => draft.datasheet)
 			? { datasheet: distinct(byTrust.flatMap((draft) => draft.datasheet ?? [])) }
 			: {})
@@ -568,7 +584,7 @@ function combine({ members, campus }: Cluster, area: (record: SourceRecord) => n
 
 	return {
 		kind: primary.kind,
-		name: distinct((isShared ? byPosition : byTrust).flatMap((draft) => draft.name)),
+		name: distinctNames((isShared ? byPosition : byTrust).flatMap((draft) => draft.name)),
 		operator: inherits ? campus.operator : operator,
 		operatorQid: inherits ? campus.operatorQid : (operatorSource?.operatorQid ?? null),
 		address: distinct(byTrust.flatMap((draft) => draft.address)),
