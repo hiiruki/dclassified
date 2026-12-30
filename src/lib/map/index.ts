@@ -12,8 +12,10 @@ import {
 } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import type { Site } from '#lib/data/sites.ts';
+import type { Near } from '#lib/state/filter.ts';
 import { measureLabel, measureResult } from '#lib/state/measure.ts';
 import { clusterZoom, countInView, directions, MAX_PITCH, worldZoom } from './camera.ts';
+import { CAPACITY_SOURCE, capacityData, capacityLayers, capacitySource } from './capacity.ts';
 import { COVERAGE_SOURCE, coverageData, coverageLayers, coverageSource } from './coverage.ts';
 import { frameView } from './frame.ts';
 import { HEATMAP_SOURCE, heatmapData, heatmapLayers, heatmapSource } from './heatmap.ts';
@@ -33,6 +35,7 @@ import {
 } from './markers.ts';
 import { createMotion } from './motion.ts';
 import { createFrameGovernor, isSoftwareRenderer, MAX_QUALITY } from './quality.ts';
+import { RADIUS_SOURCE, radiusData, radiusLayers, radiusSource } from './radius.ts';
 import {
 	RELATION_LINE_LAYER,
 	RELATION_POINT_LAYER,
@@ -81,11 +84,15 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 	style.sources[RELATIONS_SOURCE] = relationsSource;
 	style.sources[LOCATION_SOURCE] = locationSource;
 	style.sources[COVERAGE_SOURCE] = coverageSource;
+	style.sources[CAPACITY_SOURCE] = capacitySource;
+	style.sources[RADIUS_SOURCE] = radiusSource;
 	style.sources[MEASURE_SOURCE] = measureSource;
 	style.sources[HEATMAP_SOURCE] = heatmapSource;
 	const buildings = style.layers.findIndex(({ type }) => type === 'fill-extrusion');
 	style.layers.splice(buildings, 0, ...heatmapLayers, ...coverageLayers, ...lockLayers);
 	style.layers.push(
+		...radiusLayers,
+		...capacityLayers,
 		...relationLayers,
 		...siteLayers,
 		...lockLabelLayers,
@@ -96,6 +103,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 	let destroyed = false;
 	container.dataset.location = 'false';
 	container.dataset.heatmap = 'false';
+	container.dataset.capacity = 'false';
 	let status: MapStatus | null = null;
 	const report = (next: MapStatus) => {
 		if (next === status) return;
@@ -145,6 +153,8 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			setMeasure: nothing,
 			coverage: nothing,
 			heatmap: nothing,
+			capacity: nothing,
+			radius: nothing,
 			saveLink: nothing,
 			select: nothing,
 			outline: nothing,
@@ -267,6 +277,8 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 
 	let coverageMetric: CoverageMetric | null = null;
 	let heatmapOn = false;
+	let capacityOn = false;
+	let radiusNear: Near | null = null;
 	let measuring = false;
 	let measurePoints: MeasurePoint[] = [];
 	const updateHeatmap = () => {
@@ -276,6 +288,18 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			?.setData(
 				heatmapOn && shown ? heatmapData(shown) : { type: 'FeatureCollection', features: [] }
 			);
+	};
+	const updateCapacity = () => {
+		container.dataset.capacity = capacityOn ? 'true' : 'false';
+		map
+			.getSource<GeoJSONSource>(CAPACITY_SOURCE)
+			?.setData(
+				capacityOn && shown ? capacityData(shown) : { type: 'FeatureCollection', features: [] }
+			);
+	};
+	const updateRadius = () => {
+		container.dataset.radius = radiusNear ? 'true' : 'false';
+		map.getSource<GeoJSONSource>(RADIUS_SOURCE)?.setData(radiusData(radiusNear));
 	};
 	const updateCoverage = () => {
 		container.dataset.coverage = coverageMetric ?? '';
@@ -335,6 +359,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		lock.redraw();
 		updateRelations();
 		updateHeatmap();
+		updateCapacity();
 		updateCoverage();
 		reportView();
 	}
@@ -365,6 +390,8 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		updateLocation();
 		updateMeasure();
 		updateHeatmap();
+		updateCapacity();
+		updateRadius();
 		updateCoverage();
 		applyQuality();
 		ready = true;
@@ -747,6 +774,14 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			heatmapOn = on;
 			updateHeatmap();
 		},
+		capacity(on) {
+			capacityOn = on;
+			updateCapacity();
+		},
+		radius(near) {
+			radiusNear = near;
+			updateRadius();
+		},
 		saveLink: motion.saveLink,
 		select(site, { stay = false } = {}) {
 			framing = null;
@@ -787,7 +822,9 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			delete container.dataset.relations;
 			delete container.dataset.location;
 			delete container.dataset.heatmap;
+			delete container.dataset.capacity;
 			delete container.dataset.coverage;
+			delete container.dataset.radius;
 			delete container.dataset.measure;
 			delete container.dataset.measuring;
 		}

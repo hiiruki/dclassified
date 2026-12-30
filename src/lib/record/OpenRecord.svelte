@@ -18,11 +18,9 @@
 	import { type Logo, loadLogos } from '#lib/data/logos.ts';
 	import type { Facility } from '#lib/data/schema.ts';
 	import { type Site, siteTitle } from '#lib/data/sites.ts';
-	import { correctionUrl, osmEditUrl } from '#lib/facility/correct.ts';
-	import { REPO_URL, SITE_URL } from '$app/env/public';
 	import { asset, resolve } from '$app/paths';
 	import External from './External.svelte';
-	import { coordinates, facts, osmLink, pointLabel, sourceLabel, vagueness } from './facts.ts';
+	import { coordinates, type Fact, facts, osmLink, pointLabel, vagueness } from './facts.ts';
 	import Sheet from './Sheet.svelte';
 
 	interface Props {
@@ -101,10 +99,49 @@
 	const point = $derived(pointLabel(site.precision, record?.location.source));
 	const osm = $derived(record && osmLink(record));
 	const page = $derived(record && resolve('/dc/[slug]', { slug: record.slug }));
-	const osmEdit = $derived(record && osmEditUrl(record));
 	const place = $derived(
 		[record?.city[0]?.value, countryName(site.country)].filter(Boolean).join(', ')
 	);
+	const groups = $derived.by(() => {
+		const available = new Map<string, Fact>();
+		for (const row of rows) if ('text' in row) available.set(row.label, row);
+		const take = (labels: readonly string[]) =>
+			labels.flatMap((label) => {
+				const row = available.get(label);
+				return row ? [row] : [];
+			});
+		const siteFacts = take(['Name', 'Operator', 'Status', 'Website']);
+		const placeFacts = take(['Address', 'City', 'Country', point, 'Precision']);
+		const publishedFacts = take([
+			'Capacity',
+			'Year built',
+			'PUE',
+			'Tier',
+			'Technical space',
+			'Utility provider',
+			'Lot size',
+			'Networks',
+			'Carriers',
+			'Internet exchanges',
+			'Datasheet'
+		]);
+		const detailFacts = take([
+			'Description',
+			'Certifications',
+			'Connectivity',
+			'Technical details',
+			'Sustainability',
+			'Conveniences',
+			'Security',
+			'Last checked'
+		]);
+		return [
+			{ title: 'Site', rows: siteFacts },
+			{ title: 'Place', rows: placeFacts },
+			{ title: 'Published facts', rows: publishedFacts },
+			{ title: 'More details', rows: detailFacts }
+		].filter(({ rows }) => rows.length > 0);
+	});
 
 	/** Only matters on narrow screens; wide ones always show everything. */
 	let open = $state(false);
@@ -158,12 +195,6 @@
 	</button>
 {/snippet}
 
-{#snippet cited(label: string, source: { url: string })}
-	<span class="source">
-		<External href={source.url} about="{label}, source">{sourceLabel(source.url)}</External>
-	</span>
-{/snippet}
-
 <Sheet
 	heading="{vague ? 'Marked' : 'Locked'}: {siteTitle(site)}"
 	target={vague ? 'marked' : 'locked'}
@@ -201,6 +232,11 @@
 			{#if orbiting !== null}
 				{@render orbit('action orbit')}
 			{/if}
+			{#if page}
+				<a class="action" href={page} data-sveltekit-reload aria-label="Page of this site">
+					Site page
+				</a>
+			{/if}
 			<a class="action" href="{resolve('/compare')}?sites={record?.slug ?? site.id}"> Compare </a>
 			<button type="button" class="action" onclick={() => copy('Link', link())}>Copy link</button>
 			<button
@@ -233,105 +269,56 @@
 					</div>
 				{/if}
 			</div>
-			{#if logo}
-				<figure class="operator-logo">
-					<img
-						src={logo.path}
-						alt="Logo of {operatorName ?? 'the operator'}"
-						loading="lazy"
-						decoding="async"
-					>
-					<figcaption>
-						Logo from <External href={logo.source}>{sourceLabel(logo.source)}</External>
-					</figcaption>
-				</figure>
-			{/if}
-			<dl aria-busy={!record && !failed}>
-				{#each rows as row, position (row.label)}
-					{#if !('missing' in row)}
-						<div>
-							<dt class="label">{row.label}</dt>
-							<dd>
-								<div class="claim">
-									{#if row.items?.length}
-										<ul class="value items" {@attach bar(position)}>
-											{#each row.items as item (item)}
-												<li>{item}</li>
-											{/each}
-										</ul>
-									{:else}
-										<span class={['value', row.href && 'web']} {@attach bar(position)}>
-											{#if row.href}
-												<External href={row.href}>{row.text}</External>
-											{:else}
-												{row.text}
-											{/if}
-										</span>
-									{/if}
-									{#each row.sources as source (source.url)}
-										{@render cited(row.label, source)}
-									{:else}
-										{#if !record && !failed}
-											<!-- Keeps the rows in place when the sources arrive. -->
-											<span class="source pending"></span>
+			<div class="fact-groups" aria-busy={!record && !failed}>
+				{#each groups as group (group.title)}
+					<section class="group">
+						<h3 class="label">{group.title}</h3>
+						<dl>
+							{#each group.rows as row, position (row.label)}
+								<div
+									class={{
+										fact: true,
+										wide:
+											row.label === 'Address' ||
+											row.label === 'Name' ||
+											row.label === 'Operator' ||
+											row.label === 'Description' ||
+											Boolean(row.items?.length)
+									}}
+								>
+									<dt class="label">{row.label}</dt>
+									<dd class="claim">
+										{#if row.label === 'Operator' && logo}
+											<img
+												class="record-logo"
+												src={logo.path}
+												alt="Logo of {operatorName ?? 'the operator'}"
+												loading="lazy"
+												decoding="async"
+											>
 										{/if}
-									{/each}
+										{#if row.items?.length}
+											<ul class="value items" {@attach bar(position)}>
+												{#each row.items as item (item)}
+													<li>{item}</li>
+												{/each}
+											</ul>
+										{:else}
+											<span class={['value', row.href && 'web']} {@attach bar(position)}>
+												{#if row.href}
+													<External href={row.href}>{row.text}</External>
+												{:else}
+													{row.text}
+												{/if}
+											</span>
+										{/if}
+									</dd>
 								</div>
-								{#if row.others.length}
-									<details>
-										<summary>
-											{row.others.length}
-											other {row.others.length === 1 ? 'claim' : 'claims'}
-											<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" /></svg>
-										</summary>
-										<ul>
-											{#each row.others as other (other)}
-												<li class="claim">
-													<span class={['value', other.href && 'web']}>
-														{#if other.href}
-															<External href={other.href}>{other.text}</External>
-														{:else}
-															{other.text}
-														{/if}
-													</span>
-													{#each other.sources as source (source.url)}
-														{@render cited(row.label, source)}
-													{/each}
-												</li>
-											{/each}
-										</ul>
-									</details>
-								{/if}
-							</dd>
-						</div>
-					{:else if row.missing === 'none'}
-						<div>
-							<dt class="label">{row.label}</dt>
-							<dd class="label">No public record</dd>
-						</div>
-					{:else if !failed}
-						<div>
-							<dt class="label">{row.label}</dt>
-							<dd class="loading">Loading</dd>
-						</div>
-					{/if}
+							{/each}
+						</dl>
+					</section>
 				{/each}
-			</dl>
-			{#if page}
-				<!-- At the end: it arrives late, and one reads the facts before one corrects them. -->
-				<div class="after">
-					<a class="action" href={page} data-sveltekit-reload>Page of this site</a>
-					<p>Something wrong or missing?</p>
-					{#if osmEdit}
-						<span class="action"><External href={osmEdit}>Edit OpenStreetMap</External></span>
-					{/if}
-					<span class="action">
-						<External href={correctionUrl(REPO_URL, siteTitle(site), new URL(page, SITE_URL).href)}>
-							Report a correction
-						</External>
-					</span>
-				</div>
-			{/if}
+			</div>
 		</div>
 	</div>
 </Sheet>
@@ -412,50 +399,70 @@
 		color: var(--fault);
 	}
 
-	.operator-logo {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		margin: 0 0 0.75rem;
-	}
-
-	.operator-logo img {
-		display: block;
-		max-width: 7rem;
-		max-height: 2.25rem;
-		width: auto;
-		height: auto;
-		padding: 0.25rem;
-		border: 1px solid var(--line);
-		background: var(--text);
-		object-fit: contain;
-	}
-
-	.operator-logo figcaption {
-		color: var(--muted);
-		font-size: 0.75rem;
-	}
-
-	dl > div {
+	.fact-groups {
 		display: grid;
-		grid-template-columns: 6.5rem minmax(0, 1fr);
-		align-items: baseline;
-		column-gap: 0.5rem;
-		padding-block: 0.25rem;
+		gap: 0.375rem;
 	}
 
-	dt,
-	dd.label,
-	.loading {
+	.group {
+		min-width: 0;
+		padding: 0.375rem 0.5rem;
+		border: 1px solid var(--line);
+	}
+
+	.group h3 {
+		margin-bottom: 0.25rem;
 		color: var(--muted);
 	}
 
-	/* The source stands beside the value, or below it when both do not fit. */
+	.group dl {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.125rem 0.75rem;
+	}
+
+	.fact {
+		display: grid;
+		gap: 0.125rem;
+		min-width: 0;
+	}
+
+	.fact.wide {
+		grid-column: 1 / -1;
+	}
+
+	.group dt {
+		color: var(--muted);
+		font-size: 0.625rem;
+		letter-spacing: 0.04em;
+		line-height: 0.875rem;
+		text-transform: uppercase;
+	}
+
+	.group dd {
+		min-width: 0;
+		font-size: 0.8125rem;
+		line-height: 1.125rem;
+	}
+
 	.claim {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: baseline;
-		column-gap: 1rem;
+		align-items: center;
+		gap: 0.25rem 0.5rem;
+	}
+
+	.record-logo {
+		display: block;
+		flex: none;
+		width: auto;
+		height: auto;
+		max-width: 5rem;
+		max-height: 1.75rem;
+		padding: 0.125rem 0.25rem;
+		border: 1px solid var(--line);
+		background: var(--text);
+		object-fit: contain;
 	}
 
 	/* As wide as the text, so the bar is too. */
@@ -475,46 +482,14 @@
 		transform-origin: right;
 	}
 
-	.source {
-		min-width: 0;
-		font-size: 0.75rem;
-		line-height: 1.5rem;
-		overflow-wrap: anywhere;
-	}
-
 	/* An inline link reacts on the height of its letters only. */
-	:is(.source, .web) :global(a) {
+	.web :global(a) {
 		display: block;
 		width: fit-content;
 	}
 
-	/* About as wide as a source. */
-	.source.pending {
-		width: 7rem;
-		height: 1.5rem;
-	}
-
 	.action.pending {
 		visibility: hidden;
-	}
-
-	summary {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		width: fit-content;
-		font-size: 0.75rem;
-		line-height: 1.5rem;
-		cursor: pointer;
-		list-style: none;
-	}
-
-	summary::-webkit-details-marker {
-		display: none;
-	}
-
-	summary:hover {
-		color: var(--signal);
 	}
 
 	li {
@@ -524,30 +499,12 @@
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem;
+		gap: 0.375rem;
 		padding-top: 0.25rem;
 	}
 
 	.facts {
-		padding-bottom: 0.75rem;
-	}
-
-	.after {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin-top: 0.75rem;
-		padding-top: 0.75rem;
-		border-top: 1px solid var(--line);
-	}
-
-	.after p,
-	.after > a {
-		flex-basis: 100%;
-	}
-
-	.after p {
-		margin-top: 0.25rem;
+		padding-bottom: 0.25rem;
 	}
 
 	.action {
@@ -589,22 +546,13 @@
 	.actions p {
 		flex-basis: 100%;
 		grid-column: 1 / -1;
-		min-height: 1.5rem;
+		min-height: 1rem;
 	}
 
 	@media (pointer: coarse) {
-		.source,
-		summary {
-			line-height: 2.75rem;
-		}
-
 		.action:not(span),
 		.action :global(a) {
 			min-height: 2.75rem;
-		}
-
-		.source.pending {
-			height: 2.75rem;
 		}
 
 		.web :global(a) {
@@ -637,7 +585,7 @@
 		.actions {
 			display: grid;
 			grid-template-columns: 1fr 1fr;
-			padding-top: 0.75rem;
+			padding-top: 0.5rem;
 		}
 	}
 </style>

@@ -121,6 +121,17 @@
 			{#if shown === 0}
 				<p class="none">No site matches all of this. Undo a choice or clear the filter.</p>
 			{/if}
+			{#if filter.near}
+				<fieldset class="radius">
+					<legend>Radius</legend>
+					<p class="note">
+						Within {filter.near.km} km straight-line of {filter.near.lat}, {filter.near.lon}.
+						<button type="button" onclick={() => onfilter({ ...filter, near: null })}>
+							Remove radius
+						</button>
+					</p>
+				</fieldset>
+			{/if}
 			<div class="actions">
 				{#if listHref !== null}
 					<a href={listHref}>Open as list</a>
@@ -514,6 +525,16 @@
 		color: var(--text);
 	}
 
+	.radius button {
+		color: var(--signal);
+		text-decoration: underline;
+		cursor: pointer;
+	}
+
+	.radius button:where(:hover) {
+		color: var(--text);
+	}
+
 	.presets {
 		display: flex;
 		flex-wrap: wrap;
@@ -643,6 +664,13 @@
 		color: var(--muted);
 		font-size: 0.75rem;
 		line-height: 1rem;
+	}
+
+	.radius .note {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.375rem;
 	}
 
 	text {

@@ -70,6 +70,32 @@ test('site pages show security details, sources and operator link', async ({ pag
 	}
 });
 
+test('campus pages group exact addresses and link from site pages', async ({ page }) => {
+	const { campusPages } = await import('#lib/facility/campus.ts');
+	const campus = [...(await campusPages()).values()].find(
+		({ active, address }) => active >= 2 && address !== null
+	);
+	if (!campus) throw new Error('No campus with two active sites');
+	const member = campus.sites.find(({ removed }) => removed === null);
+	if (!member) throw new Error('No active campus member');
+	await page.goto(`/campus/${campus.slug}`);
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Sites at ${campus.address}`);
+	await expect(page.getByText('Published capacity')).toBeVisible();
+	await page.goto(`/dc/${member.slug}`);
+	await expect(
+		page.getByRole('link', { name: /sites at this address or building/ })
+	).toHaveAttribute('href', new RegExp(`/campus/${campus.slug}$`));
+});
+
+test('sources page counts claims by field and source', async ({ page }) => {
+	await page.goto('/sources');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sources and provenance');
+	await expect(page.getByRole('heading', { name: 'Claims by source' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Claims by field' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Most cited domains' })).toBeVisible();
+	await expect(page.getByRole('link', { name: /OpenStreetMap/ }).first()).toBeVisible();
+});
+
 test('list exports the current view and filters by capacity', async ({ page }) => {
 	await page.goto('/list');
 	await expect(page.getByRole('button', { name: 'Download CSV' })).toBeVisible();

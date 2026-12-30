@@ -1,6 +1,7 @@
 import { countryName, PRECISION_LABEL, STATUS_LABEL } from '#lib/data/labels.ts';
 import { PRECISIONS, type Precision, STATUSES, type Status } from '#lib/data/schema.ts';
 import type { Site } from '#lib/data/sites.ts';
+import { distanceMeters } from '#lib/facility/nearby.ts';
 
 export const FACT_KEYS = ['capacity', 'pue', 'year'] as const;
 export type FactKey = (typeof FACT_KEYS)[number];
@@ -36,6 +37,14 @@ export interface Filter {
 	readonly known: readonly FactKey[];
 	/** Facts that must be missing. */
 	readonly missing: readonly FactKey[];
+	/** Straight-line radius around a point, in kilometres. */
+	readonly near: Near | null;
+}
+
+export interface Near {
+	lat: number;
+	lon: number;
+	km: number;
 }
 
 export const NO_FILTER: Filter = {
@@ -49,7 +58,8 @@ export const NO_FILTER: Filter = {
 	tier: null,
 	security: false,
 	known: [],
-	missing: []
+	missing: [],
+	near: null
 };
 
 export const isFiltered = (filter: Filter): boolean =>
@@ -63,7 +73,8 @@ export const isFiltered = (filter: Filter): boolean =>
 	filter.tier !== null ||
 	filter.security ||
 	filter.known.length > 0 ||
-	filter.missing.length > 0;
+	filter.missing.length > 0 ||
+	filter.near !== null;
 
 const allows = <T>(chosen: readonly T[], value: T) => chosen.length === 0 || chosen.includes(value);
 
@@ -81,7 +92,9 @@ const matches = (site: Site, filter: Filter) =>
 	(filter.tier === null || site.tier === filter.tier) &&
 	(!filter.security || (site.securityCount ?? 0) > 0) &&
 	filter.known.every((key) => hasFact(site, key)) &&
-	filter.missing.every((key) => !hasFact(site, key));
+	filter.missing.every((key) => !hasFact(site, key)) &&
+	(filter.near === null ||
+		distanceMeters(site.position, [filter.near.lon, filter.near.lat]) <= filter.near.km * 1000);
 
 export const applyFilter = (sites: Site[], filter: Filter): Site[] =>
 	isFiltered(filter) ? sites.filter((site) => matches(site, filter)) : sites;
@@ -147,7 +160,8 @@ export const describeFilter = ({
 	tier,
 	security,
 	known,
-	missing
+	missing,
+	near
 }: Filter): string =>
 	[
 		operator,
@@ -161,7 +175,8 @@ export const describeFilter = ({
 		tier,
 		security && 'Has security',
 		known.length > 0 && `${known.map((key) => FACT_LABEL[key]).join(', ')} published`,
-		missing.length > 0 && `${missing.map((key) => FACT_LABEL[key]).join(', ')} missing`
+		missing.length > 0 && `${missing.map((key) => FACT_LABEL[key]).join(', ')} missing`,
+		near !== null && `Within ${near.km} km straight-line of ${near.lat}, ${near.lon}`
 	]
 		.filter(Boolean)
 		.join(', ') || 'None';
@@ -178,6 +193,20 @@ const numberIn = (value: string | null, min: number, max: number): number | null
 	return Number.isFinite(number) && number >= min && number <= max ? number : null;
 };
 
+const numberText = (value: number, digits = 5) => String(Number(value.toFixed(digits)));
+
+export const readNear = (value: string | null): Near | null => {
+	if (!value) return null;
+	const parts = value.split(',').map(Number);
+	if (parts.length !== 3 || parts.some((part) => !Number.isFinite(part))) return null;
+	const [lat, lon, km] = parts as [number, number, number];
+	if (lat < -90 || lat > 90 || lon < -180 || lon > 180 || km <= 0 || km > 20_000) return null;
+	return { lat, lon, km };
+};
+
+export const writeNear = ({ lat, lon, km }: Near): string =>
+	`${numberText(lat)},${numberText(lon)},${numberText(km, 3)}`;
+
 /** Takes what it understands and leaves the rest. */
 export const readFilter = (params: URLSearchParams): Filter => ({
 	operator: params.get('operator') || null,
@@ -190,7 +219,8 @@ export const readFilter = (params: URLSearchParams): Filter => ({
 	tier: params.get('tier') || null,
 	security: params.get('security') === '1',
 	known: listed(params.get('known'), FACT_KEYS),
-	missing: listed(params.get('missing'), FACT_KEYS)
+	missing: listed(params.get('missing'), FACT_KEYS),
+	near: readNear(params.get('near'))
 });
 
 export function writeFilter(params: URLSearchParams, filter: Filter): void {
@@ -205,7 +235,8 @@ export function writeFilter(params: URLSearchParams, filter: Filter): void {
 		tier: filter.tier,
 		security: filter.security ? '1' : null,
 		known: filter.known.join(','),
-		missing: filter.missing.join(',')
+		missing: filter.missing.join(','),
+		near: filter.near ? writeNear(filter.near) : null
 	};
 	for (const [name, value] of Object.entries(values)) {
 		if (value) params.set(name, value);

@@ -37,11 +37,11 @@ Unknown facts stay unknown. Nothing is filled in with a guess.
 - **My location** in the map controls is off by default. A click asks the browser for location permission, marks one point and moves the camera there; clicking again hides it. No location is requested on load, no watcher starts, and the point is not kept between visits. While shown, **Sites near you** lists the nearest published points with straight-line distance and precision.
 - **Compare**: open **Compare** from a site page or a map/list record, or go to `/compare?sites=<slug>,<slug>` (slugs or IDs, up to four). The table shows each published fact, missing values stay empty, and straight-line pair distances sit below it.
 - **Measure distance** in the map controls: click two points or two sites to draw a dashed straight line with distance and bearing. The pair is saved in the URL as `measure=`; click the control again to clear it.
-- **Map display** in the map controls: cluster labels by site count or known capacity, a site-density heatmap of the shown sites, and a coverage grid for known capacity, PUE or year built. Cells with sites but no value are marked no data.
+- **Map display** in the map controls: cluster labels by site count or known capacity, a site-density heatmap, published-capacity circles with a coverage count, and a coverage grid for known capacity, PUE or year built. Sites without a value are not drawn as zero.
 - **Visible sites in list** in the map controls: opens `/list` with the current map bounds in `bbox=west,south,east,north` beside the active filter. The list shows the count in view, exports only those rows, and offers **Clear bounds**.
 - **Performance mode** in the map controls: lowers pixel ratio, turns road glow off, hides buildings until closer, and stops automatic orbit. FPS appears in the readout only while it is on. Adaptive quality steps down automatically on sustained slow frames and back up after sustained headroom; software rasterisers are left alone.
 - **List** at `/list`: the same sites as a sortable table. Browsers without WebGL2 get it instead of the map.
-- **Keyboard on the map**: arrow keys move, `+` and `-` zoom, `Enter` opens the site nearest to the center, `Esc` releases it. The timeline slider, playback button, my location, visible-sites control and performance mode work by keyboard too.
+- **Keyboard on the map**: arrow keys move, `+` and `-` zoom, `Enter` opens the site nearest to the center, `Esc` releases it. The timeline toggle opens the slider and playback button; those, my location, the visible-sites control and performance mode work by keyboard too.
 
 The address holds the view, so a copied link opens the same one:
 
@@ -49,13 +49,17 @@ The address holds the view, so a copied link opens the same one:
 /#map=16/39.0077/-77.4676/30/62&lock=1381&operator=Equinix&country=DE&status=construction,planned&precision=building
 ```
 
-`map` is zoom, latitude, longitude, heading and pitch. `lock` is the ID of a site. `built` is the latest year built to include; sites without a year are left out of that filter and counted separately in the timeline. On the list, `bbox` limits sites to the visible map bounds; `known` and `missing` name published or missing facts. Every part is optional.
+`map` is zoom, latitude, longitude, heading and pitch. `lock` is the ID of a site. `built` is the latest year built to include; sites without a year are left out of that filter and counted separately in the timeline. On the list, `bbox` limits sites to the visible map bounds; `known` and `missing` name published or missing facts. `near=lat,lon,km` limits sites to a straight-line radius around a point; the map draws a dashed ring and the list can export the result. Every part is optional.
 
-Every site also has a page of its own at `/dc/<slug>`, with every fact, its own source and access date, and the outline of the building. That address never changes, also when the site is renamed or leaves the map.
+Every site also has a page of its own at `/dc/<slug>`, with every fact, its own source and access date, and the outline of the building. That address never changes, also when the site is renamed or leaves the map. The map record is a compact value-only summary in Site, Place and Published facts boxes; sources, other claims and long detail lists live on the site page, linked as `Site page`.
 
 Each country with active sites has an overview at `/country/<code>`: site and operator counts, precision distribution, coverage of capacity, PUE and year built, and the largest operators and cities. `/countries` lists every country with its coverage; both pages work without JavaScript.
 
+Campus pages group active sites that share one exact normalized address within 1.5 km or sit within 30 m in one building: `/campus/<slug>` lists the sites, operators and published capacity total. Slugs use the lowest permanent site ID in the group; the grouping is not an operator's campus claim.
+
 `/stats` is a static dataset summary without JavaScript: key totals, field coverage, location precision and status, leading countries and operators, published capacity totals and distribution, the largest published capacities, opening years and PUE. Missing values are counted separately and never treated as zero.
+
+`/sources` is a static provenance summary without JavaScript: claims by source family and field, sites with multiple claims, the most cited domains and latest access dates. Each claim keeps its source URL and access date; disagreements keep every claim.
 
 `/compare` compares two to four sites side by side, with a search picker for adding sites. It loads the published dataset in the browser and needs JavaScript.
 

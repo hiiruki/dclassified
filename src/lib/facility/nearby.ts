@@ -24,7 +24,7 @@ export function distanceMeters(a: [number, number], b: [number, number]): number
 	return 2 * 6_371_000 * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
-const addressKey = (facility: Facility) =>
+export const addressKey = (facility: Facility) =>
 	facility.address[0]?.value
 		?.normalize('NFKD')
 		.replace(/\p{M}/gu, '')

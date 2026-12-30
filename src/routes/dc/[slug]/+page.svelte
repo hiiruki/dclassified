@@ -87,7 +87,7 @@
 {/snippet}
 
 {#snippet more()}
-	{#if context.operator || context.country}
+	{#if context.operator || context.country || context.campus}
 		<section>
 			<h2>More sites</h2>
 			<ul>
@@ -118,6 +118,14 @@
 					<li>
 						<a href={resolve('/country/[code]', { code: code.toLowerCase() })}>
 							Country page for {inCountry(code)}
+						</a>
+					</li>
+				{/if}
+				{#if context.campus}
+					{const { slug, sites } = $derived(context.campus)}
+					<li>
+						<a href={resolve('/campus/[slug]', { slug })}>
+							{count(sites)} sites at this address or building
 						</a>
 					</li>
 				{/if}

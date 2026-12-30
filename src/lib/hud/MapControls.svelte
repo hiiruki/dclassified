@@ -189,7 +189,7 @@
 		}
 	}
 
-	@media (max-height: 26em) {
+	@media (max-height: 26em), (min-width: 60em), (min-width: 48em) and (max-height: 40em) {
 		.controls {
 			flex-direction: row;
 		}

@@ -83,7 +83,7 @@ Surfaces and their modes:
 - **List (`/list`)**: Operate. The same sites as a table on the plain ground, for reading, comparing and for browsers that cannot draw the map.
 - **Site pages (`/dc/<slug>`) and about page (`/about`)**: Read. Paragraphs, a real measure, comprehension first. No JavaScript, so nothing here may depend on it.
 
-The authored moment is **declassification**. When a record opens, solid bars over its values wipe away left to right and reveal each public fact with its source. It takes 700 ms at most and never blocks reading. The text is in the DOM from the start. A field without public data says `NO PUBLIC RECORD` and never gets a bar, because a bar would imply that something is hidden. With reduced motion, values simply appear.
+The authored moment is **declassification**. When a record opens, solid bars over its values wipe away left to right and reveal each public fact. It takes 700 ms at most and never blocks reading. The text is in the DOM from the start. A field without public data says `NO PUBLIC RECORD` and never gets a bar, because a bar would imply that something is hidden. With reduced motion, values simply appear.
 
 **Key Characteristics:**
 
@@ -170,11 +170,11 @@ Map labels use the same family through generated glyphs, in the fontstacks `Some
 
 The map is full screen at every size and panels cover as little of it as they can. Instruments sit at the corners and the center stays clear.
 
-- **From 40em wide:** masthead top left with search and the status line under it, filter bottom left, controls and attribution bottom right, 16px from the edges.
+- **From 40em wide:** masthead top left with search and the status line under it, filter bottom left, map controls and attribution bottom right, 16px from the edges. The display menu and map buttons share the bottom-right corner; when a record is open, the record panel stacks above them instead of sitting beside them.
 - **Readout:** one line of camera values between filter and attribution from 90em wide, above the attribution below that. Under 64em it is a button that opens values and log together.
 - **Filter:** starts open only from 64em wide and 50em high. Elsewhere it is one line with the number of sites. Advanced facts and the legend sit in closed disclosures; an active facts filter opens its disclosure.
 - **A selected site:** its record stands on the right from 60em wide, or from 48em on screens up to 40em high. Otherwise it is a sheet of at most 60% of the height that starts as the banner and one line. The target is centered in what the panels leave free.
-- **Timeline:** a horizontal strip above the readout from 40em wide, and above the filter/readout row on phones. It is hidden on very short screens and while a record is open on narrow screens; the `Built by` filter in the key remains available there. On phones it is one row; the dated summary appears only when a year filter is active.
+- **Timeline:** a compact `Built by` toggle, closed by default, at the top center from 60em wide and above the readout on narrower screens. Opening it reveals the play button, year slider and dated summary; on phones it is one row. It is hidden on very short screens and while a record is open on narrow screens; the `Built by` filter in the key remains available there. The toggle always shows the active year or `Any year`.
 - **Below 40em:** masthead and search are bars flush with the top edge, the attribution one flush with the bottom edge. The masthead keeps only the site total beside the wordmark. The closed filter and the closed readout share one row above it; an open one covers the controls. Search fills the screen. While a site is selected, its sheet takes the place of search, filter and readout. The map buttons use two columns, with the display menu above them.
 - **Notices:** on very short screens a notice floats over the map instead of pushing the controls and attribution out of the viewport.
 
@@ -215,7 +215,7 @@ A numbered orange disc is a cluster of sites, at world zooms only. A number insi
 
 **Readout.** Labels in `--muted`, values in `--text`, in fixed widths so nothing jumps. Decimals follow the zoom, about one pixel and never finer than a meter. FPS appears only in performance mode.
 
-**Timeline.** A range slider controls `built` (in or before the year), with a play/pause button that advances one year every 600 ms. The summary always names the dated count and the separate `no year` count. Sites without a year are not hidden; they are counted apart.
+**Timeline.** A compact toggle opens the timeline, closed by default. The range slider controls `built` (in or before the year), with a play/pause button that advances one year every 600 ms. The open summary always names the dated count and the separate `no year` count; the closed toggle still shows `Any year` or the active year. Sites without a year are not hidden; they are counted apart.
 
 **Relations.** A locked exact site draws dashed `--site` lines and endpoint dots to up to eight exact neighbours within 500 m. Each line carries a precision label: `same point`, `within 30 m`, or `nearby · N m`. City and country markers get none. Lines sit above the world and below the site markers, and choosing a line or endpoint switches the lock.
 
@@ -223,11 +223,11 @@ A numbered orange disc is a cluster of sites, at world zooms only. A number insi
 
 **Performance mode.** A map control toggles manual performance mode: lower pixel ratio, road glow off, buildings from closer, no automatic orbit. An FPS row joins the readout only while it is on. Automatic quality steps down after one second above 20 ms frames in order: pixel ratio, glow, building distance, orbit; it steps back up after five seconds of headroom. Software rasterisers are excluded from automatic stepping.
 
-**Map display.** A disclosure above the map buttons holds cluster-label weight (sites or known capacity), a site-density heatmap and the coverage grid (off, known capacity, known PUE, known year built). The heatmap shows the density of the shown sites after filters, with a gradient legend and a note that it is not capacity; it fades out at close zoom. The grid colours cells by the share of shown sites with a published value; cells with sites but no value have a separate no-data swatch and wording.
+**Map display.** A disclosure above the map buttons holds cluster-label weight (sites or known capacity), a site-density heatmap, published-capacity circles and the coverage grid (off, known capacity, known PUE, known year built). The heatmap shows the density of the shown sites after filters, with a gradient legend and a note that it is not capacity; it fades out at close zoom. Published-capacity circles use graduated `--signal` strokes for sites with a value, with a size legend and a coverage count; sites without a value are never drawn as zero. The grid colours cells by the share of shown sites with a published value; cells with sites but no value have a separate no-data swatch and wording.
 
 **Visible sites in list.** A map control opens `/list` with the current `#map=` camera and a `bbox=west,south,east,north` hash parameter beside the active filter. The list filters to sites inside the bounds, says how many of the filtered sites are in view, exports only those rows, and offers `Clear bounds`. Bounds may cross the antimeridian when west is greater than east.
 
-**Nearby sites.** After My location succeeds or a coordinate search selects a point, the record panel lists the nearest published points with straight-line distance and precision. My location uses the heading `Sites near you`; coordinates use `Sites near <lat>, <lon>`. City and country markers are marked approximate. Picking a row opens its record; the list is computed locally from the loaded dataset.
+**Nearby sites.** After My location succeeds or a coordinate search selects a point, the record panel lists the nearest published points with straight-line distance and precision. My location uses the heading `Sites near you`; coordinates use `Sites near <lat>, <lon>`. City and country markers are marked approximate. Picking a row opens its record; the list is computed locally from the loaded dataset. A `near=lat,lon,km` filter narrows the map and list to a straight-line radius; the map draws a dashed `--notice` ring and the filter panel names the centre and radius.
 
 **Measure distance.** A map control starts a two-point straight-line measure. Clicking map points or sites draws a dashed `--text` line with endpoints and a midpoint label naming the straight-line distance and bearing clockwise from north. The pair is written to `measure=` in the address; starting a new measure clears the old line.
 
@@ -248,6 +248,10 @@ A site page says in one or two sentences what is known and how exactly, then sho
 `/countries` is a static Read surface without JavaScript, sorted by site count. It lists every country with its site and operator counts and the percentage coverage of capacity, PUE and year built, and links to each country page.
 
 `/stats` is a static Read surface without JavaScript. It describes the published dataset with real totals and coverage, not scores: key figures for sites, operators, countries and published capacity; coverage bars by field; location precision and status counts with their marker glyphs; leading countries and operators; published capacity totals, site-size distribution, country totals and largest sites; opening-year and PUE distributions. Every bar has a visible count and share, and missing values stay separate from zero.
+
+**Map record.** Beside the map the record is a value-only, scrollable panel in bordered boxes: Site (name, operator with the operator logo inline, status, website), Place, Published facts, and More details (description, certifications, connectivity, technical details, sustainability, conveniences, security and last checked) when the record has them. It shows no source links or other claims; `Site page` opens `/dc/<slug>` for the complete record with every claim and dated source. On wide screens the panel stacks above the bottom-right map tools instead of pushing those tools into the middle of the screen; the panel keeps its own scroll area.
+
+`/sources` is a static Read surface without JavaScript. It counts claims by source family and field, sites with more than one claim, the most cited domains and the latest access date. `/campus/<slug>` is a static Read surface without JavaScript for active sites in one exact address or same building; its slug uses the lowest permanent site ID in the group, and the copy says the grouping is not an operator's campus claim.
 
 **The outline** is what no other map of data centers shows: the mapped building, north up, filling its frame at any size. A scale bar and a grid of the same step carry the size. It takes the color of its marker, not `--lock`, because nothing is selected here. Without an outline there is no such section: the sentence on the location already says what is not known.
 

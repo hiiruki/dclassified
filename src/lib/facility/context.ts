@@ -9,6 +9,7 @@ import {
 	SiteIndexSchema
 } from '#lib/data/schema.ts';
 import { decodeSites } from '#lib/data/sites.ts';
+import { campusBySite } from './campus.ts';
 import { type ImageSize, imageSizes } from './image-sizes.ts';
 import { type Neighbor, nearbyMap } from './nearby.ts';
 import { type FacilityPage, facilityPages, isIndexed } from './records.ts';
@@ -32,6 +33,8 @@ export interface PageContext {
 	merged: { slug: string; heading: string } | null;
 	/** Other sites at this address, in this building or within 500 m. */
 	nearby: Neighbor[];
+	/** The exact-address or same-building group this site belongs to. */
+	campus: { slug: string; sites: number } | null;
 	/** Recorded changes for this site, newest first. */
 	changes: ChangeEntry[];
 }
@@ -78,6 +81,7 @@ async function read() {
 				removed === null && facility ? [facility] : []
 			)
 		),
+		campus: await campusBySite(),
 		changes
 	};
 }
@@ -87,8 +91,18 @@ let known: ReturnType<typeof read> | undefined;
 /** Build time only, like the pages themselves. */
 export async function pageContext(page: FacilityPage): Promise<PageContext> {
 	known ??= read();
-	const { pages, titles, operatorOf, operators, countries, logos, imageSizes, nearby, changes } =
-		await known;
+	const {
+		pages,
+		titles,
+		operatorOf,
+		operators,
+		countries,
+		logos,
+		imageSizes,
+		nearby,
+		campus,
+		changes
+	} = await known;
 	const { id, removed, facility, mergedInto } = page;
 	/** A removed site is not in the list itself, so one other is enough. */
 	const others = removed ? 1 : 2;
@@ -121,6 +135,10 @@ export async function pageContext(page: FacilityPage): Promise<PageContext> {
 		country: facility && inCountry >= others ? { code: facility.country, sites: inCountry } : null,
 		merged: target ? { slug: target.slug, heading: pageHeading(target) } : null,
 		nearby: nearby.get(id) ?? [],
+		campus: (() => {
+			const group = campus.get(id);
+			return group ? { slug: group.slug, sites: group.active } : null;
+		})(),
 		changes: (changes.get(id) ?? []).toReversed()
 	};
 }

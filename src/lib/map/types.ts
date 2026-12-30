@@ -107,6 +107,10 @@ export interface SiteMap {
 	coverage(metric: CoverageMetric | null): void;
 	/** Shows the density of the shown sites as a heatmap. */
 	heatmap(on: boolean): void;
+	/** Draws published capacity as graduated circles. Sites without a value stay out. */
+	capacity(on: boolean): void;
+	/** Draws the straight-line ring of the active radius filter, or clears it with `null`. */
+	radius(near: { lat: number; lon: number; km: number } | null): void;
 	/** Writes the camera to the address right now, also in the middle of an orbit. */
 	saveLink(): void;
 	/**

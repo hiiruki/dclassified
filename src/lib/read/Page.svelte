@@ -34,7 +34,8 @@
 			<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. The
 			dataset is available under the
 			<a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.
-			<a href={resolve('/changes')}>Changes</a> · <a href={resolve('/quality')}>Data quality</a>
+			<a href={resolve('/changes')}>Changes</a> · <a href={resolve('/quality')}>Data quality</a> ·
+			<a href={resolve('/sources')}>Sources</a>
 		</p>
 	</footer>
 </div>

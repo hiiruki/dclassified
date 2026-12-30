@@ -306,7 +306,8 @@
 				<dt>Views</dt>
 				<dd>
 					<a href={resolve('/stats')}>Statistics</a> ·
-					<a href={resolve('/quality')}>Data quality</a>
+					<a href={resolve('/quality')}>Data quality</a> ·
+					<a href={resolve('/sources')}>Sources</a>
 				</dd>
 				<dd>
 					<a href={resolve('/countries')}>Countries</a> ·
