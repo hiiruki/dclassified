@@ -5,10 +5,19 @@
 	interface Props {
 		weighted?: boolean;
 		onweight?: (on: boolean) => void;
+		heatmap?: boolean;
+		onheatmap?: (on: boolean) => void;
 		coverage?: CoverageMetric | null;
 		oncoverage?: (metric: CoverageMetric | null) => void;
 	}
-	let { weighted = false, onweight, coverage = null, oncoverage }: Props = $props();
+	let {
+		weighted = false,
+		onweight,
+		heatmap = false,
+		onheatmap,
+		coverage = null,
+		oncoverage
+	}: Props = $props();
 </script>
 
 <details class="display panel">
@@ -24,6 +33,23 @@
 				>
 				<span class="label">Known capacity (MW)</span>
 			</label>
+		</fieldset>
+		<fieldset>
+			<legend class="label">Heatmap</legend>
+			<label class="row">
+				<input
+					type="checkbox"
+					checked={heatmap}
+					onchange={({ currentTarget }) => onheatmap?.(currentTarget.checked)}
+				>
+				<span class="label">Show site density</span>
+			</label>
+			{#if heatmap}
+				<div class="heat-scale" aria-hidden="true"></div>
+				<p class="note">
+					Density of the shown sites, not capacity. Counts follow the active filters.
+				</p>
+			{/if}
 		</fieldset>
 		<fieldset>
 			<legend class="label">Coverage grid</legend>
@@ -163,6 +189,13 @@
 	.swatch.none {
 		background: var(--muted);
 		opacity: 0.35;
+	}
+
+	.heat-scale {
+		height: 0.375rem;
+		margin-top: 0.5rem;
+		border: 1px solid var(--line);
+		background: linear-gradient(90deg, var(--panel), var(--signal), var(--notice), var(--fault));
 	}
 
 	.note {

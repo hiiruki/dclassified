@@ -347,11 +347,14 @@ and separate unnamed counts stay visible, and no missing value is treated as zer
 
 ## 2026-12-30: map display, compare, measuring and nearby
 
-The map display is one closed disclosure above the buttons: cluster labels by known capacity and a
-coverage grid for capacity, PUE or year built. Coverage cells with no published value stay in the
-layer with `known: 0` and a separate no-data colour, so an empty value never reads as zero. The
-filter only filters sites; cluster weight moved beside the map controls. Advanced facts and the
-map legend are closed disclosures, opened automatically while a facts filter is active.
+The map display is one closed disclosure above the buttons: cluster labels by known capacity, a
+site-density heatmap and a coverage grid for capacity, PUE or year built. The heatmap counts the
+shown sites after filters with one point per site, sits below the coverage grid and fades out at
+zoom 15; it says density, not capacity, because most sites do not publish capacity. Coverage cells
+with no published value stay in the layer with `known: 0` and a separate no-data colour, so an
+empty value never reads as zero. The filter only filters sites; cluster weight moved beside the
+map controls. Advanced facts and the map legend are closed disclosures, opened automatically while
+a facts filter is active.
 
 `/compare` accepts up to four IDs or slugs in `?sites=`; `static/data/slugs.json` maps public slugs to
 IDs only when a slug is present. The page loads the published index in the browser, keeps missing
