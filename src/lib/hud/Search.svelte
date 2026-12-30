@@ -91,7 +91,9 @@
 		<span class="fault">Search did not load. Try again.</span>
 	{:else}
 		<span>Search</span>
-		<span class="scope">{phase === 'loading' ? 'loading' : 'site, operator, place'}</span>
+		<span class="scope"
+			>{phase === 'loading' ? 'loading' : 'site, operator, place, coordinates'}</span
+		>
 		<kbd aria-hidden="true">{singleKeys ? '/' : 'Ctrl K'}</kbd>
 	{/if}
 </button>

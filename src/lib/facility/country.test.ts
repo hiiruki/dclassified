@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { type CountrySite, summarizeCountry } from './country.ts';
+import { type CountrySite, countryList, summarizeCountry } from './country.ts';
 
 const site = (overrides: Partial<CountrySite>): CountrySite => ({
 	id: 1,
@@ -63,6 +63,17 @@ test('country summary counts sites, operators, cities and coverage', () => {
 		['Ashburn', 2],
 		['Dallas', 1]
 	]);
+});
+
+test('countries are listed by sites, then by name', () => {
+	const list = countryList(
+		new Map([
+			['US', summarizeCountry('US', [site({}), site({})])],
+			['DE', summarizeCountry('DE', [site({})])],
+			['FR', summarizeCountry('FR', [site({})])]
+		])
+	);
+	expect(list.map(({ code }) => code)).toEqual(['US', 'FR', 'DE']);
 });
 
 test('country summary puts equal counts in name order', () => {

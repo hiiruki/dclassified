@@ -1,5 +1,6 @@
 import type { Facility } from '#lib/data/schema.ts';
 import type { Site } from '#lib/data/sites.ts';
+import type { Bounds } from '#lib/state/bounds.ts';
 
 /**
  * `starting`: nothing drawn yet
@@ -10,22 +11,6 @@ import type { Site } from '#lib/data/sites.ts';
  * `lost`: WebGL context lost, waiting for the browser to restore it
  */
 export type MapStatus = 'starting' | 'live' | 'no-tiles' | 'no-sites' | 'no-webgl' | 'lost';
-
-export interface MapCluster {
-	count: number;
-	/** Known capacity in MW. */
-	capacityMw: number;
-	/** How many sites in the cluster publish capacity. */
-	knownCapacity: number;
-	operators: { name: string; count: number }[];
-	countries: { name: string; count: number }[];
-	topSites: Site[];
-	/** All sites inside the cluster, for the list view. */
-	siteIds: number[];
-	center: [number, number];
-	/** Zoom that splits the cluster. */
-	zoom: number;
-}
 
 export interface MapQuality {
 	/** 0 full, 1 lower pixel ratio, 2 no glow, 3 buildings from closer, 4 no automatic orbit. */
@@ -77,8 +62,6 @@ export interface SiteMapOptions {
 	 * at the same city or country point; the map then goes there by itself.
 	 */
 	onChoose(sites: Site[]): void;
-	/** A cluster was chosen. Its leaves are already aggregated. */
-	onCluster(cluster: MapCluster): void;
 	/** The second point of a measuring line was chosen. */
 	onMeasure?(result: MeasureResult): void;
 	/** The map changed its drawing quality. */
@@ -101,8 +84,10 @@ export interface SiteMap {
 	show(sites: Site[]): void;
 	/** Draws cluster numbers as sites or as the known capacity in MW. */
 	weight(byCapacity: boolean): void;
-	/** Goes to a cluster and zooms in far enough to split it. */
-	zoomCluster(cluster: MapCluster): void;
+	/** The visible bounds, or null when the map cannot say. */
+	viewBounds(): Bounds | null;
+	/** Moves the camera to coordinates, at a useful local zoom. */
+	goTo(position: { lon: number; lat: number }): void;
 	/** Turns manual performance mode on or off. */
 	performance(on: boolean): void;
 	/**

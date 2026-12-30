@@ -12,24 +12,17 @@ import {
 	test
 } from './fixtures.ts';
 
-test('a cluster opens an inspector and its zoom action closes it', async ({ page, isMobile }) => {
+test('a cluster click zooms in without opening a panel', async ({ page, isMobile }) => {
 	await page.goto('/#map=2/39/-77.5/0/0');
 	await live(page);
 	const box = await mapOf(page).boundingBox();
 	if (!box) throw new Error('The map has no box');
+	const before = camera(page)?.zoom ?? 0;
 	if (isMobile) await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
 	else await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 
-	const panel = page.locator('.record');
-	await expect(panel).toBeVisible();
-	await expect(panel.getByRole('heading', { level: 2 })).toContainText('sites in this cluster');
-	await expect(panel).toContainText(/MW known across|No capacity published/);
-	await expect(panel.getByRole('heading', { name: 'Operators' })).toBeVisible();
-	await expect(panel.getByRole('button', { name: 'Show in list' })).toBeVisible();
-	const before = camera(page)?.zoom ?? 0;
-	await panel.getByRole('button', { name: 'Zoom into cluster' }).click();
-	await expect(panel).toHaveCount(0);
 	await expect.poll(() => camera(page)?.zoom ?? 0).toBeGreaterThan(before + 1);
+	await expect(page.locator('.record')).toHaveCount(0);
 });
 
 test('the year timeline filters cumulatively and keeps unknown years separate', async ({

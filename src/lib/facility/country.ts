@@ -80,6 +80,13 @@ export function summarizeCountry(code: string, sites: CountrySite[]): CountryPag
 	};
 }
 
+/** Largest countries first, then alphabetically. */
+export function countryList(pages: Map<string, CountryPage>): CountryPage[] {
+	return [...pages.values()].toSorted(
+		(a, b) => b.total - a.total || a.name.localeCompare(b.name, 'en')
+	);
+}
+
 let pages: Promise<Map<string, CountryPage>> | undefined;
 
 /** Build time only, like the pages themselves. Reads the light files the site already publishes. */

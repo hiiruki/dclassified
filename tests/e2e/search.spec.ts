@@ -159,3 +159,24 @@ test('a search without a match says so', async ({ page }) => {
 	await expect(searchOf(page)).toBeHidden();
 	await expect(searchButton(page)).toBeFocused();
 });
+
+test('coordinates go there and open the nearest sites', async ({ page }) => {
+	await page.goto('/');
+	await live(page);
+	await searchButton(page).click();
+	await field(page).fill('52.52, 13.405');
+	const result = searchOf(page)
+		.getByRole('option')
+		.filter({
+			has: page.getByText('52.52, 13.405', { exact: true })
+		});
+	await expect(result).toContainText('Coordinates. Goes there and shows nearby sites.');
+	await result.click();
+	await expect(searchOf(page)).toBeHidden();
+	const panel = page.locator('.record');
+	await expect(panel).toBeVisible();
+	await expect(panel.getByRole('heading', { level: 2 })).toHaveText('Sites near 52.52, 13.405');
+	await expect(panel.getByRole('button').first()).toBeVisible();
+	await expect.poll(() => camera(page)?.lat).toBeCloseTo(52.52, 1);
+	await expect.poll(() => camera(page)?.lon).toBeCloseTo(13.405, 1);
+});

@@ -4,6 +4,7 @@ import {
 	applyFilter,
 	choices,
 	describeFilter,
+	FILTER_PRESETS,
 	type Filter,
 	NO_FILTER,
 	readFilter,
@@ -73,7 +74,9 @@ test('an address with nonsense keeps what makes sense', () => {
 });
 
 test('no filter leaves no trace in the address', () => {
-	const params = new URLSearchParams('operator=a&country=DE&status=planned&precision=city');
+	const params = new URLSearchParams(
+		'operator=a&country=DE&status=planned&precision=city&known=pue&missing=year'
+	);
 	writeFilter(params, NO_FILTER);
 	expect(formatHash(params)).toBe('');
 });
@@ -121,6 +124,42 @@ test('capacity, PUE, year, tier and security narrow and survive the address', ()
 	expect(params.get('pue')).toBe('1.4');
 	expect(params.get('built')).toBe('2020');
 	expect(params.get('security')).toBe('1');
+});
+
+test('published and missing facts narrow and survive the address', () => {
+	const facts = [
+		site(1, { capacityMw: 12, pue: 1.3, yearBuilt: 2020 }),
+		site(2, { capacityMw: 2, pue: null, yearBuilt: null }),
+		site(3, {})
+	];
+	expect(applyFilter(facts, { ...NO_FILTER, known: ['capacity'] }).map(({ id }) => id)).toEqual([
+		1, 2
+	]);
+	expect(applyFilter(facts, { ...NO_FILTER, known: ['pue'] }).map(({ id }) => id)).toEqual([1]);
+	expect(applyFilter(facts, { ...NO_FILTER, missing: ['pue'] }).map(({ id }) => id)).toEqual([
+		2, 3
+	]);
+	expect(applyFilter(facts, { ...NO_FILTER, missing: ['year'] }).map(({ id }) => id)).toEqual([
+		2, 3
+	]);
+	const filter: Filter = { ...NO_FILTER, known: ['capacity'], missing: ['pue', 'year'] };
+	const params = new URLSearchParams();
+	writeFilter(params, filter);
+	expect(readFilter(params)).toEqual(filter);
+	expect(params.get('known')).toBe('capacity');
+	expect(params.get('missing')).toBe('pue,year');
+	expect(describeFilter(filter)).toBe('Capacity published, PUE, Year built missing');
+
+	expect(FILTER_PRESETS.map(({ label }) => label)).toEqual([
+		'Exact buildings',
+		'Operating with capacity',
+		'Under construction',
+		'PUE unknown',
+		'Year unknown'
+	]);
+	expect(applyFilter(facts, FILTER_PRESETS[0].filter)).toHaveLength(3);
+	expect(applyFilter(facts, FILTER_PRESETS[1].filter).map(({ id }) => id)).toEqual([1, 2]);
+	expect(applyFilter(facts, FILTER_PRESETS[3].filter).map(({ id }) => id)).toEqual([2, 3]);
 });
 
 test('year counts are cumulative up to each year', () => {

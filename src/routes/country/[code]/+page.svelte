@@ -42,6 +42,7 @@
 	<p class="actions">
 		<a href={mapLink}>Open on the map</a>
 		<a href={listLink()}>Open as list</a>
+		<a href={resolve('/countries')}>All countries</a>
 	</p>
 
 	<section>

@@ -8,6 +8,7 @@
 		locating = false,
 		measuring = false,
 		performance = false,
+		onvisible,
 		onlocate,
 		onmeasure,
 		onperformance
@@ -17,6 +18,7 @@
 		locating?: boolean;
 		measuring?: boolean;
 		performance?: boolean;
+		onvisible?: () => void;
 		onlocate?: () => void;
 		onmeasure?: () => void;
 		onperformance?: (on: boolean) => void;
@@ -54,6 +56,17 @@
 			<circle cx="10" cy="10" r="7.5" />
 			<ellipse cx="10" cy="10" rx="3.25" ry="7.5" />
 			<path d="M2.5 10h15" />
+		</svg>
+	</button>
+	<button
+		type="button"
+		aria-label="Open visible sites in list"
+		title="Open visible sites in list"
+		disabled={!map}
+		onclick={() => onvisible?.()}
+	>
+		<svg viewBox="0 0 20 20" aria-hidden="true">
+			<path d="M4 4h12v12H4zM7 8h6M7 12h6" />
 		</svg>
 	</button>
 	<button

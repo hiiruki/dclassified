@@ -11,6 +11,7 @@ export async function GET() {
 	const paths = [
 		resolve('/'),
 		resolve('/list'),
+		resolve('/countries'),
 		resolve('/compare'),
 		resolve('/about'),
 		...countries.map(({ slug }) => resolve('/country/[code]', { code: slug })),

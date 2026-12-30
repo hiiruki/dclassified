@@ -91,12 +91,17 @@ test('the OpenStreetMap link is the element, a position, or nothing', () => {
 	);
 });
 
-test('the first claim is displayed and the others keep their sources', () => {
+const cite = ({ source, accessed }: { source: string; accessed: string }) => ({
+	url: source,
+	accessed
+});
+
+test('the first claim is displayed and the others keep their dated sources', () => {
 	expect(rowOf(facts(site, record), 'Name')).toEqual({
 		label: 'Name',
 		text: 'Digital Realty Stockholm STO1-STO5',
-		sources: [osm.source],
-		others: [{ text: 'Digital Realty STO1', sources: [list.source] }]
+		sources: [cite(osm)],
+		others: [{ text: 'Digital Realty STO1', sources: [cite(list)] }]
 	});
 });
 
@@ -105,14 +110,16 @@ test('an area is credited to whoever placed the site in it, its center to the ma
 	const location = { ...record.location, precision: 'city' as const, source: place };
 	const vagueSite: Site = { ...site, precision: 'city' };
 	const rows = facts(vagueSite, { ...record, location });
-	expect(rowOf(rows, 'Precision')).toMatchObject({ sources: [list.source] });
-	expect(rowOf(rows, 'Area center')).toMatchObject({ sources: [place] });
+	expect(rowOf(rows, 'Precision')).toMatchObject({ sources: [cite(list)] });
+	expect(rowOf(rows, 'Area center')).toMatchObject({
+		sources: [{ url: place, accessed: record.location.accessed }]
+	});
 	expect(rowOf(rows, 'Coordinates')).toBeUndefined();
 	const guessed = facts(vagueSite, { ...record, location: { ...location, source: osm.source } });
-	expect(rowOf(guessed, 'Rough point')).toMatchObject({ sources: [osm.source] });
+	expect(rowOf(guessed, 'Rough point')).toMatchObject({ sources: [cite(osm)] });
 	const cityless = facts(vagueSite, { ...record, location, city: [] });
-	expect(rowOf(cityless, 'Precision')).toMatchObject({ sources: [osm.source] });
-	expect(rowOf(facts(site, record), 'Precision')).toMatchObject({ sources: [osm.source] });
+	expect(rowOf(cityless, 'Precision')).toMatchObject({ sources: [cite(osm)] });
+	expect(rowOf(facts(site, record), 'Precision')).toMatchObject({ sources: [cite(osm)] });
 });
 
 test('a fact without a source is told apart from one that has not loaded', () => {
@@ -131,8 +138,8 @@ test('claims that read the same are one claim with both sources', () => {
 	];
 	expect(rowOf(facts(site, { ...record, website }), 'Website')).toMatchObject({
 		href: 'https://example.com/a',
-		sources: [osm.source, list.source],
-		others: [{ text: 'example.com/b', sources: [list.source] }]
+		sources: [cite(osm), cite(list)],
+		others: [{ text: 'example.com/b', sources: [cite(list)] }]
 	});
 });
 
@@ -149,7 +156,7 @@ test("a directory's extra facts show only when it has them", () => {
 		technical: [{ value: ['2N power', 'CRAC units at N+1'], ...source }],
 		datasheet: [{ value: 'https://example.com/factsheet.pdf', ...source }]
 	});
-	expect(rowOf(rows, 'Tier')).toMatchObject({ text: 'Tier IV', sources: [source.source] });
+	expect(rowOf(rows, 'Tier')).toMatchObject({ text: 'Tier IV', sources: [cite(source)] });
 	expect(rowOf(rows, 'Technical space')).toMatchObject({ text: '4,000m²' });
 	expect(rowOf(rows, 'Certifications')).toMatchObject({ text: 'ISO 27001; PCI-DSS' });
 	expect(rowOf(rows, 'Technical details')).toMatchObject({
@@ -160,6 +167,37 @@ test("a directory's extra facts show only when it has them", () => {
 		href: 'https://example.com/factsheet.pdf'
 	});
 	expect(rowOf(facts(site, record), 'Tier')).toBeUndefined();
+});
+
+test('key facts keep the access date of each source', () => {
+	const later = {
+		source: 'https://datacentreinfo.com/neutradc-surabaya/',
+		accessed: '2026-12-30'
+	};
+	const rows = facts(site, {
+		...record,
+		capacityMw: [
+			{ value: 42, ...list },
+			{ value: 42, ...later }
+		],
+		pue: [{ value: 1.25, ...later }],
+		yearBuilt: [
+			{ value: 1987, ...list },
+			{ value: 2008, ...later }
+		],
+		tier: [{ value: 'Tier III', ...later }]
+	});
+	expect(rowOf(rows, 'Capacity')).toMatchObject({
+		sources: [cite(list), cite(later)]
+	});
+	expect(rowOf(rows, 'PUE')).toMatchObject({ sources: [cite(later)] });
+	expect(rowOf(rows, 'Year built')).toEqual({
+		label: 'Year built',
+		text: '1987',
+		sources: [cite(list)],
+		others: [{ text: '2008', sources: [cite(later)] }]
+	});
+	expect(rowOf(rows, 'Tier')).toMatchObject({ sources: [cite(later)] });
 });
 
 test('a list of sites only calls their places unpublished when they are', () => {

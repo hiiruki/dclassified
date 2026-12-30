@@ -32,6 +32,7 @@ test('everything works by keyboard', async ({ page, isMobile }) => {
 		canvas,
 		filter.locator('summary').first(),
 		link('Open as list'),
+		...(await filter.getByRole('group', { name: 'Quick filters' }).getByRole('button').all()),
 		...(await filter
 			.getByRole('group', { name: 'Shape: location precision' })
 			.getByRole('checkbox')
@@ -48,6 +49,7 @@ test('everything works by keyboard', async ({ page, isMobile }) => {
 		button('Zoom in'),
 		button('Zoom out'),
 		button('World view'),
+		button('Open visible sites in list'),
 		button('My location'),
 		button('Measure distance'),
 		button('Performance mode'),
@@ -57,7 +59,7 @@ test('everything works by keyboard', async ({ page, isMobile }) => {
 		link('About'),
 		link('changelog')
 	];
-	expect(stops).toHaveLength(30);
+	expect(stops).toHaveLength(36);
 	for (const stop of stops) {
 		await page.keyboard.press('Tab');
 		await expect(stop).toBeFocused();
@@ -193,7 +195,7 @@ for (const [width, height] of [
 		await expect(record.getByRole('link', { name: 'Name, source' })).toBeVisible();
 		await expectToFit(page, width);
 		expect(await record.evaluate((panel) => panel.scrollWidth - panel.clientWidth)).toBe(0);
-		await expectUsable(page.getByRole('group', { name: 'Map controls' }).getByRole('button'), 6);
+		await expectUsable(page.getByRole('group', { name: 'Map controls' }).getByRole('button'), 7);
 	});
 }
 
@@ -220,7 +222,7 @@ test('a location notice leaves the controls and footer usable on short screens',
 		await page.getByRole('button', { name: 'My location' }).click();
 		await expect(page.getByText('Location permission denied.', { exact: true })).toBeVisible();
 		await expectToFit(page, width);
-		await expectUsable(page.getByRole('group', { name: 'Map controls' }).getByRole('button'), 6);
+		await expectUsable(page.getByRole('group', { name: 'Map controls' }).getByRole('button'), 7);
 	}
 });
 
@@ -235,14 +237,14 @@ test('on a phone the record is a sheet that peeks and opens', async ({ page, isM
 
 	await expect(record.getByRole('definition').first()).toBeHidden();
 	expect(await share()).toBeLessThan(0.25);
-	await expectUsable(controls, 6);
+	await expectUsable(controls, 7);
 
 	const toggle = record.getByRole('button', { name: 'Record', exact: true });
 	await toggle.tap();
 	await expect(record.getByRole('link', { name: 'Name, source' })).toBeVisible();
 	expect(await share()).toBeGreaterThan(0.4);
 	expect(await share()).toBeLessThanOrEqual(0.601);
-	await expectUsable(controls, 6);
+	await expectUsable(controls, 7);
 
 	await toggle.tap();
 	await expect(record.getByRole('definition').first()).toBeHidden();

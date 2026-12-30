@@ -16,8 +16,7 @@
 	import StatusLine, { type HudStatus, type Notice } from '#lib/hud/StatusLine.svelte';
 	import Timeline from '#lib/hud/Timeline.svelte';
 	import { hasWebGL2 } from '#lib/map/support.ts';
-	import type { CoverageMetric, MapCluster, MeasureResult, SiteMap } from '#lib/map/types.ts';
-	import type ClusterPanel from '#lib/record/ClusterPanel.svelte';
+	import type { CoverageMetric, MeasureResult, SiteMap } from '#lib/map/types.ts';
 	import type NearbyPanel from '#lib/record/NearbyPanel.svelte';
 	import type Record from '#lib/record/Record.svelte';
 	import type SiteList from '#lib/record/SiteList.svelte';
@@ -29,7 +28,7 @@
 		isFiltered,
 		NO_FILTER
 	} from '#lib/state/filter.ts';
-	import { formatHash } from '#lib/state/hash.ts';
+	import { hashParams } from '#lib/state/hash.ts';
 	import { linkTo, readLink, resolveLink, writeLink } from '#lib/state/link.ts';
 	import { type LocationFailure, requestMyLocation } from '#lib/state/location.ts';
 	import { Log } from '#lib/state/log.svelte.ts';
@@ -58,8 +57,6 @@
 	let target = $state.raw<{ site: Site; facility: Promise<Facility> } | null>(null);
 	/** Sites published at one point, to choose from. */
 	let group = $state.raw<Site[] | null>(null);
-	/** Sites gathered by a map cluster. */
-	let cluster = $state.raw<MapCluster | null>(null);
 	/** The list the target was picked from. */
 	let origin = $state.raw<Site[] | null>(null);
 	let orbiting = $state(false);
@@ -71,6 +68,7 @@
 	let coverage = $state<CoverageMetric | null>(null);
 	let measuring = $state(false);
 	let nearbyPoint = $state.raw<[number, number] | null>(null);
+	let nearbyTitle = $state('Sites near you');
 	let fps = $state<number | null>(null);
 	let announcement = $state('');
 	/** What became of a link that no longer leads where it did. */
@@ -79,7 +77,6 @@
 	let panels = $state.raw<{
 		Record: typeof Record;
 		SiteList: typeof SiteList;
-		ClusterPanel: typeof ClusterPanel;
 		NearbyPanel: typeof NearbyPanel;
 	}>();
 	const nearby = $derived(
@@ -148,9 +145,10 @@
 		}
 		locating = false;
 		if (!map || !container?.isConnected) return;
-		if (target || group || cluster) release();
+		if (target || group) release();
 		located = true;
 		nearbyPoint = [result.lon, result.lat];
+		nearbyTitle = 'Sites near you';
 		map.locate({ lon: result.lon, lat: result.lat });
 		log.add('Location', 'Shown');
 		announcement = 'My location shown. Nearby sites are in the panel.';
@@ -236,7 +234,6 @@
 		target = null;
 		save();
 		group = sites;
-		cluster = null;
 		nearbyPoint = null;
 		notice = null;
 		announcement = `${sites.length} sites at this point.`;
@@ -247,7 +244,6 @@
 		map?.select(site, options);
 		origin = null;
 		notice = null;
-		cluster = null;
 		nearbyPoint = null;
 		load(site);
 		save();
@@ -284,13 +280,12 @@
 	}
 
 	function release() {
-		if (!target && !group && !cluster && nearbyPoint === null) return;
+		if (!target && !group && nearbyPoint === null) return;
 		const focused = hasFocus('.record');
 		map?.release();
 		if (target) log.add('Released', siteTitle(target.site));
 		target = null;
 		group = null;
-		cluster = null;
 		nearbyPoint = null;
 		save();
 		announcement = 'Released.';
@@ -298,20 +293,18 @@
 		if (focused) focusMap();
 	}
 
-	function openClusterList() {
-		if (!cluster || cluster.siteIds.length === 0) return;
-		const params = new URLSearchParams();
-		params.set('sites', cluster.siteIds.join(','));
-		goto(`${resolve('/list')}${formatHash(params)}`);
-	}
-
-	function showCluster(next: MapCluster) {
-		release();
-		cluster = next;
-		notice = null;
-		announcement = `${next.count} sites in this cluster.`;
-		log.add('Cluster', `${next.count} sites`);
-		focusPanel();
+	/** Opens the list for the current camera bounds, keeping the active filter. */
+	function openVisible() {
+		const bounds = map?.viewBounds();
+		if (!bounds) return;
+		goto(
+			linkTo(resolve('/list'), {
+				lock: target?.site.id ?? null,
+				filter,
+				bounds,
+				camera: hashParams().get('map')
+			})
+		);
 	}
 
 	/** Shows the sites that match, and leaves camera and selected site alone. */
@@ -328,7 +321,6 @@
 		if (!dataset || !changed) return;
 		// Their list may hold sites that are no longer shown.
 		if (group) release();
-		cluster = null;
 		origin = null;
 		const shown = applyFilter(dataset.sites, next);
 		map?.show(shown);
@@ -348,6 +340,17 @@
 			return;
 		}
 		release();
+		if (result.kind === 'coordinates') {
+			setFilter(NO_FILTER);
+			const label = `${result.lat}, ${result.lon}`;
+			nearbyPoint = [result.lon, result.lat];
+			nearbyTitle = `Sites near ${label}`;
+			map?.goTo(result);
+			log.add('Went to', label);
+			announcement = `Went to ${label}. Nearby sites are in the panel.`;
+			focusPanel(true);
+			return;
+		}
 		if (result.kind === 'city') {
 			setFilter(NO_FILTER);
 			const { name, country } = result;
@@ -402,7 +405,7 @@
 		const siteMap = map;
 		const area = container;
 		// Another panel to watch.
-		const panel = (target || group || cluster || nearby) && document.querySelector('.record');
+		const panel = (target || group || nearby) && document.querySelector('.record');
 		const update = () => {
 			const all = area.getBoundingClientRect();
 			const record = panel?.getBoundingClientRect();
@@ -475,19 +478,16 @@
 			// The map reports this failure. If the map never arrives, nobody else may handle it.
 			loading.catch(() => {});
 			try {
-				const [{ createSiteMap, hasLinkedCamera }, record, list, clusterPanel, nearbyPanel] =
-					await Promise.all([
-						import('#lib/map/index.ts'),
-						import('#lib/record/Record.svelte'),
-						import('#lib/record/SiteList.svelte'),
-						import('#lib/record/ClusterPanel.svelte'),
-						import('#lib/record/NearbyPanel.svelte')
-					]);
+				const [{ createSiteMap, hasLinkedCamera }, record, list, nearbyPanel] = await Promise.all([
+					import('#lib/map/index.ts'),
+					import('#lib/record/Record.svelte'),
+					import('#lib/record/SiteList.svelte'),
+					import('#lib/record/NearbyPanel.svelte')
+				]);
 				if (gone) return;
 				panels = {
 					Record: record.default,
 					SiteList: list.default,
-					ClusterPanel: clusterPanel.default,
 					NearbyPanel: nearbyPanel.default
 				};
 				// The map writes its camera to the address, so ask before it does.
@@ -513,7 +513,6 @@
 						if (entry) log.add(...entry);
 					},
 					onChoose: choose,
-					onCluster: showCluster,
 					onMeasure: handleMeasure,
 					onOrbit: (on) => {
 						orbiting = on;
@@ -569,7 +568,7 @@
 
 <svelte:window onkeydown={onKey} />
 
-<div class={['screen', (target || group || cluster || nearby) && 'selected']}>
+<div class={['screen', (target || group || nearby) && 'selected']}>
 	<Masthead meta={data.meta} />
 	<main>
 		<Search
@@ -598,24 +597,11 @@
 			/>
 		{:else if panels && group}
 			<panels.SiteList sites={group} onpick={pick} onclose={release} />
-		{:else if panels && cluster}
-			<panels.ClusterPanel
-				{cluster}
-				onpick={select}
-				onzoom={() => {
-					if (!cluster) return;
-					map?.zoomCluster(cluster);
-					cluster = null;
-					log.add('Zoomed', 'Cluster');
-					focusMap();
-				}}
-				onlist={openClusterList}
-				onclose={release}
-			/>
 		{:else if panels && nearby}
 			<panels.NearbyPanel
 				origin={nearby.origin}
 				sites={nearby.sites}
+				heading={nearbyTitle}
 				onpick={select}
 				onclose={closeNearby}
 			/>
@@ -647,6 +633,7 @@
 					{locating}
 					{measuring}
 					{performance}
+					onvisible={openVisible}
 					onlocate={toggleLocation}
 					onmeasure={toggleMeasure}
 					onperformance={setPerformance}

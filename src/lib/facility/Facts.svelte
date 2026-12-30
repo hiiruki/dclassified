@@ -33,8 +33,15 @@
 							{#if position}
 								<span class="other">Other claim</span>
 							{/if}
-							{#each claim.sources as source (source)}
-								<External href={source} about="{row.label}, source">{sourceLabel(source)}</External>
+							{#each claim.sources as source (source.url)}
+								<span class="citation">
+									<External href={source.url} about="{row.label}, source"
+										>{sourceLabel(source.url)}</External
+									>
+									<time class="accessed" datetime={source.accessed}
+										>accessed {source.accessed}</time
+									>
+								</span>
 							{/each}
 						</span>
 					</dd>
@@ -91,6 +98,18 @@
 		line-height: 1.5rem;
 	}
 
+	.citation {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 0.375rem;
+	}
+
+	.accessed {
+		color: var(--muted);
+		white-space: nowrap;
+	}
+
 	@media (pointer: coarse) {
 		.sources :global(a) {
 			line-height: 2.75rem;
@@ -114,7 +133,7 @@
 
 		.claim {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) 13rem;
+			grid-template-columns: minmax(0, 1fr) 15rem;
 		}
 	}
 

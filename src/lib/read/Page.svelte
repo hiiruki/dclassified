@@ -11,6 +11,7 @@
 		<nav aria-label="Pages">
 			<a href={resolve('/')}>Map</a>
 			<a href={resolve('/list')}>List</a>
+			<a href={resolve('/countries')}>Countries</a>
 			<a href={resolve('/timeline')}>Timeline</a>
 			<a href={resolve('/about')} aria-current={about ? 'page' : undefined}>About</a>
 		</nav>
@@ -74,7 +75,10 @@
 
 	nav {
 		display: flex;
-		gap: 1.5rem;
+		flex-wrap: wrap;
+		gap: 0 1rem;
+		min-width: 0;
+		max-width: 100%;
 	}
 
 	[aria-current] {

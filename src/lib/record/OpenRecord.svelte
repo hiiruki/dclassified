@@ -158,9 +158,9 @@
 	</button>
 {/snippet}
 
-{#snippet cited(label: string, source: string)}
+{#snippet cited(label: string, source: { url: string })}
 	<span class="source">
-		<External href={source} about="{label}, source">{sourceLabel(source)}</External>
+		<External href={source.url} about="{label}, source">{sourceLabel(source.url)}</External>
 	</span>
 {/snippet}
 
@@ -268,7 +268,7 @@
 											{/if}
 										</span>
 									{/if}
-									{#each row.sources as source (source)}
+									{#each row.sources as source (source.url)}
 										{@render cited(row.label, source)}
 									{:else}
 										{#if !record && !failed}
@@ -294,7 +294,7 @@
 															{other.text}
 														{/if}
 													</span>
-													{#each other.sources as source (source)}
+													{#each other.sources as source (source.url)}
 														{@render cited(row.label, source)}
 													{/each}
 												</li>

@@ -389,3 +389,15 @@ mode, search, record, list, read-only pages) were checked with axe against WCAG 
 focus, 320px width, 200% zoom, reduced motion, no-WebGL and failure states remain covered by the
 Playwright suite. The audit is a check of this build, not a permanent claim: new surfaces need
 the same test.
+
+## 2026-12-30: cluster clicks zoom again
+
+Supersedes "clusters open an inspector". Clicking a cluster flies to its expansion zoom and center, as in the first release, and opens no panel. The inspector and its `Show in list` action are removed; `/list#sites=` still reads existing shared links.
+
+## 2026-12-30: bounds, coordinates, countries and dated facts
+
+The map control "Open visible sites in list" writes `bbox=west,south,east,north` and the current `map=` camera beside the active filter. The list filters to those bounds, supports wrapping across the antimeridian, exports only the bounded rows, and removes the bounds with `Clear bounds`. Search accepts `lat, lon` or hemisphere pairs and opens the nearby-sites panel at that point after clearing the filter.
+
+`/countries` is a static, no-script index of the 195 country pages, sorted by site count, with capacity, PUE and year-built coverage shown as percentages. Site pages now show the access date of each source beside every claim, including capacity, PUE, year built and tier, instead of only listing general sources.
+
+Quick-filter presets use `known=` and `missing=` facts beside the existing filter fields: exact buildings, operating with capacity, under construction, PUE unknown and year unknown. Map controls now have seven buttons; the visible-sites button sits between World view and My location.

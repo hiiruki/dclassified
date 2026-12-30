@@ -209,9 +209,9 @@ A numbered orange disc is a cluster of sites, at world zooms only. A number insi
 
 ## Instruments
 
-**The key is the filter.** The rows that explain shape and fill are checkboxes with the number of sites each leads to. Nothing checked means any. When a filter is on, the label turns into a filled `FILTERED` in `--signal` and the count reads "182 of 6,014 sites".
+**The key is the filter.** The rows that explain shape and fill are checkboxes with the number of sites each leads to. Nothing checked means any. When a filter is on, the label turns into a filled `FILTERED` in `--signal` and the count reads "182 of 6,014 sites". Quick-filter buttons apply the common presets: exact buildings, operating with published capacity, under construction, PUE unknown and year unknown. Published and missing facts live in the address as `known=` and `missing=`.
 
-**Search** looks like a field and opens a dialog in its own place. Every row says what it is and, for an operator, a place or a country, how many sites it stands for. Picking it shows exactly those.
+**Search** looks like a field and opens a dialog in its own place. Every row says what it is and, for an operator, a place or a country, how many sites it stands for. Picking it shows exactly those. A coordinate pair such as `52.52, 13.405` or `52.52N 13.405E` is also a result: it moves the camera there, clears the filter and opens the same nearby-sites panel with a coordinate heading.
 
 **Readout.** Labels in `--muted`, values in `--text`, in fixed widths so nothing jumps. Decimals follow the zoom, about one pixel and never finer than a meter. FPS appears only in performance mode.
 
@@ -225,15 +225,17 @@ A numbered orange disc is a cluster of sites, at world zooms only. A number insi
 
 **Map display.** A disclosure above the map buttons holds cluster-label weight (sites or known capacity), a site-density heatmap and the coverage grid (off, known capacity, known PUE, known year built). The heatmap shows the density of the shown sites after filters, with a gradient legend and a note that it is not capacity; it fades out at close zoom. The grid colours cells by the share of shown sites with a published value; cells with sites but no value have a separate no-data swatch and wording.
 
-**Nearby sites.** After My location succeeds, the record panel lists the nearest published points with straight-line distance and precision. City and country markers are marked approximate. Picking a row opens its record; the list is computed locally from the loaded dataset.
+**Visible sites in list.** A map control opens `/list` with the current `#map=` camera and a `bbox=west,south,east,north` hash parameter beside the active filter. The list filters to sites inside the bounds, says how many of the filtered sites are in view, exports only those rows, and offers `Clear bounds`. Bounds may cross the antimeridian when west is greater than east.
+
+**Nearby sites.** After My location succeeds or a coordinate search selects a point, the record panel lists the nearest published points with straight-line distance and precision. My location uses the heading `Sites near you`; coordinates use `Sites near <lat>, <lon>`. City and country markers are marked approximate. Picking a row opens its record; the list is computed locally from the loaded dataset.
 
 **Measure distance.** A map control starts a two-point straight-line measure. Clicking map points or sites draws a dashed `--text` line with endpoints and a midpoint label naming the straight-line distance and bearing clockwise from north. The pair is written to `measure=` in the address; starting a new measure clears the old line.
 
-**Cluster inspector.** A cluster opens the record panel with its site count, known capacity (and how many sites publish it), top operators and countries, and up to five largest sites. `Zoom into cluster` moves the camera; `Show in list` opens the list scoped to the cluster's sites. The cluster click no longer flies away on its own.
+**Clusters.** A cluster click flies to its expansion zoom and center, as in the first release. It opens no panel; zooming in splits the cluster.
 
 **Log.** Time, action, object. Only what happened, 50 lines at most, closed until asked for.
 
-**Table.** Rows on the ground, divided by `--line` at reduced strength, headings as labels with their sort direction. A missing value says "No public record" in `--muted` and sorts last. On narrow screens a row becomes a block and keeps its table roles.
+**Table.** Rows on the ground, divided by `--line` at reduced strength, headings as labels with their sort direction. A missing value says "No public record" in `--muted` and sorts last. On narrow screens a row becomes a block and keeps its table roles. View bounds and the cluster `sites=` selection stay above the table as removable notes, and exports use the rows left after both.
 
 ## Compare
 
@@ -241,7 +243,9 @@ A numbered orange disc is a cluster of sites, at world zooms only. A number insi
 
 ## Read surfaces
 
-A site page says in one or two sentences what is known and how exactly, then shows every fact with its source. No bars: declassification belongs to the map.
+A site page says in one or two sentences what is known and how exactly, then shows every fact with its source and the access date of that source. No bars: declassification belongs to the map. Capacity, PUE, year built, tier and every other claim display their own dated citation rather than only a general source list.
+
+`/countries` is a static Read surface without JavaScript, sorted by site count. It lists every country with its site and operator counts and the percentage coverage of capacity, PUE and year built, and links to each country page.
 
 **The outline** is what no other map of data centers shows: the mapped building, north up, filling its frame at any size. A scale bar and a grid of the same step carry the size. It takes the color of its marker, not `--lock`, because nothing is selected here. Without an outline there is no such section: the sentence on the location already says what is not known.
 

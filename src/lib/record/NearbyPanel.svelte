@@ -8,15 +8,16 @@
 		/** `[lon, lat]` of the visitor's position. */
 		origin: [number, number];
 		sites: Site[];
+		heading?: string;
 		onpick(site: Site): void;
 		onclose(): void;
 	}
-	let { origin, sites, onpick, onclose }: Props = $props();
+	let { origin, sites, heading = 'Sites near you', onpick, onclose }: Props = $props();
 
 	const rows = $derived(nearbySitesFrom(sites, origin));
 </script>
 
-<Sheet heading="Sites near you" closeLabel="Close nearby sites" {onclose}>
+<Sheet {heading} closeLabel="Close nearby sites" {onclose}>
 	<p class="note">
 		Straight-line distance to published points. City and country markers are approximate.
 	</p>

@@ -14,6 +14,7 @@
 	import { hasWebGL2 } from '#lib/map/support.ts';
 	import type Record from '#lib/record/Record.svelte';
 	import Head from '#lib/seo/Head.svelte';
+	import { type Bounds, inBounds, readBounds } from '#lib/state/bounds.ts';
 	import { applyFilter, type Filter, isFiltered, NO_FILTER } from '#lib/state/filter.ts';
 	import { hashParams, replaceHash } from '#lib/state/hash.ts';
 	import { linkTo, type Resolved, readLink, resolveLink, writeLink } from '#lib/state/link.ts';
@@ -29,6 +30,8 @@
 	/** Assumed until the browser says otherwise, so that hardly anyone sees the link go. */
 	let hasMap = $state(true);
 	let filter = $state.raw<Filter>(NO_FILTER);
+	let bounds = $state.raw<Bounds | null>(null);
+	let camera = $state<string | null>(null);
 	let siteIds = $state.raw<Set<number> | null>(null);
 	let target = $state.raw<{ site: Site; facility: Promise<Facility> } | null>(null);
 	let problem = $state.raw<Resolved['problem']>(null);
@@ -50,11 +53,17 @@
 	const byName = $derived(
 		dataset ? sortSites(dataset.sites, { column: 'name', descending: false }) : []
 	);
+	const filteredSites = $derived.by(() => {
+		const filtered = applyFilter(byName, filter);
+		return siteIds ? filtered.filter(({ id }) => siteIds?.has(id)) : filtered;
+	});
+	const bounded = $derived.by(() => {
+		const view = bounds;
+		return view ? filteredSites.filter((site) => inBounds(site, view)) : filteredSites;
+	});
 	const matching = $derived.by(() => {
 		const ranks = found;
-		const filtered = applyFilter(byName, filter);
-		const sites = siteIds ? filtered.filter(({ id }) => siteIds?.has(id)) : filtered;
-		return ranks ? sites.filter(({ id }) => ranks.has(id)) : sites;
+		return ranks ? bounded.filter(({ id }) => ranks.has(id)) : bounded;
 	});
 	const rows = $derived.by(() => {
 		if (sort) return sortSites(matching, sort);
@@ -96,6 +105,15 @@
 		siteIds = null;
 		limit = PAGE;
 		announcement = 'Showing all sites.';
+	}
+
+	function clearBounds() {
+		const params = hashParams();
+		params.delete('bbox');
+		replaceHash(params);
+		bounds = null;
+		limit = PAGE;
+		announcement = 'Showing all sites in the filter.';
 	}
 
 	function setSort(column: Column) {
@@ -172,6 +190,9 @@
 	async function followLink(known: Dataset) {
 		const link = resolveLink(known, readLink());
 		filter = link.filter;
+		const params = hashParams();
+		bounds = readBounds(params);
+		camera = params.get('map');
 		siteIds = readSiteSet();
 		limit = PAGE;
 		problem = link.problem;
@@ -365,6 +386,12 @@
 				{#if dataset}
 					<p class="shown">{shownText}</p>
 				{/if}
+				{#if bounds}
+					<p class="bounds">
+						View bounds: {count(bounded.length)} of {count(filteredSites.length)} filtered sites.
+						<button type="button" onclick={clearBounds}>Clear bounds</button>
+					</p>
+				{/if}
 				{#if siteIds}
 					<p class="cluster">
 						Cluster selection: {count(rows.length)} of {count(siteIds.size)} sites.
@@ -395,7 +422,13 @@
 					</div>
 				{/if}
 				{#if hasMap}
-					<a class="to-map" href={linkTo(resolve('/'), { lock: target?.site.id ?? null, filter })}
+					<a
+						class="to-map"
+						href={linkTo(resolve('/'), {
+							lock: target?.site.id ?? null,
+							filter,
+							camera
+						})}
 						>Open on map</a
 					>
 				{/if}
@@ -428,6 +461,7 @@
 							: undefined}
 						actions={[
 							...(query ? [{ label: 'Clear search', run: () => clear(() => find('')) }] : []),
+							...(bounds ? [{ label: 'Clear bounds', run: () => clear(clearBounds) }] : []),
 							...(isFiltered(filter)
 								? [{ label: 'Clear filter', run: () => clear(() => setFilter(NO_FILTER)) }]
 								: [])
@@ -642,6 +676,7 @@
 		font-variant-numeric: tabular-nums;
 	}
 
+	.bounds,
 	.cluster {
 		display: flex;
 		flex-wrap: wrap;
@@ -651,19 +686,18 @@
 		font-size: 0.75rem;
 	}
 
-	/* biome-ignore lint/style/noDescendingSpecificity: cluster controls after export buttons */
-	.cluster button {
+	.bar :is(.bounds, .cluster) button {
 		min-height: 2.75rem;
 		padding-inline: 0.5rem;
 		color: var(--signal);
 		cursor: pointer;
 	}
 
-	.cluster button:hover {
+	:is(.bounds, .cluster) button:hover {
 		color: var(--text);
 	}
 
-	.cluster button:focus-visible {
+	:is(.bounds, .cluster) button:focus-visible {
 		outline-offset: -2px;
 	}
 

@@ -189,6 +189,43 @@ test('the page of a site leads to the map and the list, and loads no script', as
 	await expect(filterResult(page)).toHaveText(`${count(ofOperator)} of ${total} sites`);
 });
 
+test('the countries index links every country and shows coverage', async ({ page }) => {
+	const scripts: string[] = [];
+	page.on('request', (request) => {
+		if (request.resourceType() === 'script') scripts.push(request.url());
+	});
+	await page.goto('/countries', { waitUntil: 'networkidle' });
+	expect(scripts).toEqual([]);
+	await expect(heading(page)).toHaveText('Countries');
+	const rows = page.locator('.countries > li');
+	await expect(rows).toHaveCount(meta.countries);
+	await expect(rows.first().getByRole('link')).toHaveAttribute(
+		'href',
+		/(?:^|\/)country\/[a-z]{2}$/
+	);
+	const coverage = (await rows.first().innerText()).replace(/\s+/g, ' ');
+	expect(coverage).toMatch(/Capacity \d+% · PUE \d+% · Year built \d+%/);
+});
+
+test('key facts show their own source and access date', async ({ page }) => {
+	const target = sites.find(({ capacityMw }) => capacityMw != null);
+	if (!target) throw new Error('No site with a published capacity');
+	const facility = facilityOf(target);
+	const claim = facility.capacityMw[0];
+	if (!claim) throw new Error('No capacity claim');
+	await page.goto(pathOf(target));
+	const row = page.locator('dl > div').filter({
+		has: page.getByText('Capacity', { exact: true })
+	});
+	await expect(row.getByRole('link', { name: /Capacity, source/ })).toHaveAttribute(
+		'href',
+		claim.source
+	);
+	const date = row.locator('time.accessed');
+	await expect(date).toHaveText(`accessed ${claim.accessed}`);
+	await expect(date).toHaveAttribute('datetime', claim.accessed);
+});
+
 test('the country page has its overview, links and no script', async ({ page }) => {
 	const scripts: string[] = [];
 	page.on('request', (request) => {

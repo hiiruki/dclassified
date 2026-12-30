@@ -102,6 +102,21 @@ describe('find', () => {
 		expect([...wrong]).toEqual([]);
 	});
 
+	it('offers a coordinate pair as a point', () => {
+		expect(index.find('52.52, 13.405', 40)[0]).toEqual({
+			kind: 'coordinates',
+			lat: 52.52,
+			lon: 13.405
+		});
+		expect(index.find('52.52N, 13.405E', 40)[0]).toEqual({
+			kind: 'coordinates',
+			lat: 52.52,
+			lon: 13.405
+		});
+		expect(index.find('95, 13.4', 40)).toEqual([]);
+		expect(index.sites('52.52, 13.405')).toEqual([]);
+	});
+
 	it('finds text written without spaces', () => {
 		const chinese = createIndex([{ ...fixed, name: '武威电信综合大楼' }], []);
 		expect(chinese.find('电信', 40)).toEqual([{ kind: 'site', id: 1 }]);

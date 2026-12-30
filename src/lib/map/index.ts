@@ -14,7 +14,6 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import type { Site } from '#lib/data/sites.ts';
 import { measureLabel, measureResult } from '#lib/state/measure.ts';
 import { clusterZoom, countInView, directions, MAX_PITCH, worldZoom } from './camera.ts';
-import { summarizeCluster } from './clusters.ts';
 import { COVERAGE_SOURCE, coverageData, coverageLayers, coverageSource } from './coverage.ts';
 import { frameView } from './frame.ts';
 import { HEATMAP_SOURCE, heatmapData, heatmapLayers, heatmapSource } from './heatmap.ts';
@@ -136,7 +135,8 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			world: nothing,
 			show: nothing,
 			weight: nothing,
-			zoomCluster: nothing,
+			viewBounds: () => null,
+			goTo: nothing,
 			performance: nothing,
 			frame: nothing,
 			locate: nothing,
@@ -423,31 +423,15 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		if (feature.layer.id === CLUSTER_LAYER) {
 			const moves = motion.moves();
 			const chosen = lock.selected();
-			const source = map.getSource<GeoJSONSource>(SITES_SOURCE);
-			const clusterId = feature.properties.cluster_id;
-			const leavesCount = Math.max(1, Number(feature.properties.point_count) || 1);
-			const [zoom, leaves] = await Promise.all([
-				source?.getClusterExpansionZoom(clusterId).catch(() => undefined),
-				source?.getClusterLeaves(clusterId, leavesCount, 0).catch(() => [])
-			]);
-			// Something else was chosen or moved while the cluster was being read.
+			const zoom = await map
+				.getSource<GeoJSONSource>(SITES_SOURCE)
+				?.getClusterExpansionZoom(feature.properties.cluster_id)
+				.catch(() => undefined);
+			// Something else was chosen or moved while the cluster worked out its zoom.
 			const late = motion.moves() !== moves || lock.selected() !== chosen;
-			if (late || destroyed) return;
-			const clusterSites = (leaves ?? []).flatMap(
-				(leaf) => data?.points.get(leaf.id as number)?.sites ?? []
-			);
-			options.onCluster(
-				summarizeCluster(
-					clusterSites,
-					{
-						count: Number(feature.properties.count) || 0,
-						capacityMw: Number(feature.properties.capacity) || 0,
-						knownCapacity: Number(feature.properties.knownCapacity) || 0
-					},
-					position,
-					zoom ?? map.getZoom()
-				)
-			);
+			if (zoom !== undefined && !late && !destroyed) {
+				motion.fly({ center: position, zoom: clusterZoom(zoom, map.getZoom()) });
+			}
 			return;
 		}
 		const id = feature.id as number;
@@ -700,8 +684,30 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 				map.setLayoutProperty(CLUSTER_LAYER, 'text-field', clusterLabel(byCapacity));
 			}
 		},
-		zoomCluster(cluster) {
-			motion.fly({ center: cluster.center, zoom: clusterZoom(cluster.zoom, map.getZoom()) });
+		viewBounds() {
+			const bounds = map.getBounds();
+			const west = bounds.getWest();
+			const east = bounds.getEast();
+			if (!Number.isFinite(west) || !Number.isFinite(east) || east - west >= 360) {
+				return { west: -180, south: -90, east: 180, north: 90 };
+			}
+			const normalize = (lon: number) => {
+				const value = ((((lon + 180) % 360) + 360) % 360) - 180;
+				return value === -180 && lon > 0 ? 180 : value;
+			};
+			return {
+				west: normalize(west),
+				south: Math.max(-90, bounds.getSouth()),
+				east: normalize(east),
+				north: Math.min(90, bounds.getNorth())
+			};
+		},
+		goTo(position) {
+			framing = null;
+			motion.fly({
+				center: [position.lon, position.lat],
+				zoom: Math.max(10, Math.min(map.getZoom(), 13))
+			});
 		},
 		performance(on) {
 			if (manualPerformance === on) return;

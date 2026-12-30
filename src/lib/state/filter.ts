@@ -2,6 +2,21 @@ import { countryName, PRECISION_LABEL, STATUS_LABEL } from '#lib/data/labels.ts'
 import { PRECISIONS, type Precision, STATUSES, type Status } from '#lib/data/schema.ts';
 import type { Site } from '#lib/data/sites.ts';
 
+export const FACT_KEYS = ['capacity', 'pue', 'year'] as const;
+export type FactKey = (typeof FACT_KEYS)[number];
+
+const FACT_LABEL: Record<FactKey, string> = {
+	capacity: 'Capacity',
+	pue: 'PUE',
+	year: 'Year built'
+};
+
+const FACT_VALUE = {
+	capacity: (site: Site) => site.capacityMw,
+	pue: (site: Site) => site.pue,
+	year: (site: Site) => site.yearBuilt
+} satisfies Record<FactKey, (site: Site) => number | null | undefined>;
+
 /** Null or empty: any. A site has to match every part. */
 export interface Filter {
 	readonly operator: string | null;
@@ -17,6 +32,10 @@ export interface Filter {
 	readonly built: number | null;
 	readonly tier: string | null;
 	readonly security: boolean;
+	/** Facts that must be published. */
+	readonly known: readonly FactKey[];
+	/** Facts that must be missing. */
+	readonly missing: readonly FactKey[];
 }
 
 export const NO_FILTER: Filter = {
@@ -28,7 +47,9 @@ export const NO_FILTER: Filter = {
 	maxPue: null,
 	built: null,
 	tier: null,
-	security: false
+	security: false,
+	known: [],
+	missing: []
 };
 
 export const isFiltered = (filter: Filter): boolean =>
@@ -40,9 +61,13 @@ export const isFiltered = (filter: Filter): boolean =>
 	filter.maxPue !== null ||
 	filter.built !== null ||
 	filter.tier !== null ||
-	filter.security;
+	filter.security ||
+	filter.known.length > 0 ||
+	filter.missing.length > 0;
 
 const allows = <T>(chosen: readonly T[], value: T) => chosen.length === 0 || chosen.includes(value);
+
+const hasFact = (site: Site, key: FactKey) => FACT_VALUE[key](site) != null;
 
 const matches = (site: Site, filter: Filter) =>
 	(filter.operator === null || site.operator === filter.operator) &&
@@ -54,7 +79,9 @@ const matches = (site: Site, filter: Filter) =>
 	(filter.maxPue === null || (site.pue != null && site.pue <= filter.maxPue)) &&
 	(filter.built === null || (site.yearBuilt != null && site.yearBuilt <= filter.built)) &&
 	(filter.tier === null || site.tier === filter.tier) &&
-	(!filter.security || (site.securityCount ?? 0) > 0);
+	(!filter.security || (site.securityCount ?? 0) > 0) &&
+	filter.known.every((key) => hasFact(site, key)) &&
+	filter.missing.every((key) => !hasFact(site, key));
 
 export const applyFilter = (sites: Site[], filter: Filter): Site[] =>
 	isFiltered(filter) ? sites.filter((site) => matches(site, filter)) : sites;
@@ -118,7 +145,9 @@ export const describeFilter = ({
 	maxPue,
 	built,
 	tier,
-	security
+	security,
+	known,
+	missing
 }: Filter): string =>
 	[
 		operator,
@@ -130,7 +159,9 @@ export const describeFilter = ({
 		maxPue !== null && `PUE ≤ ${maxPue}`,
 		built !== null && `Built by ${built}`,
 		tier,
-		security && 'Has security'
+		security && 'Has security',
+		known.length > 0 && `${known.map((key) => FACT_LABEL[key]).join(', ')} published`,
+		missing.length > 0 && `${missing.map((key) => FACT_LABEL[key]).join(', ')} missing`
 	]
 		.filter(Boolean)
 		.join(', ') || 'None';
@@ -157,7 +188,9 @@ export const readFilter = (params: URLSearchParams): Filter => ({
 	maxPue: numberIn(params.get('pue'), 1, 10),
 	built: numberIn(params.get('built'), 1800, 2100),
 	tier: params.get('tier') || null,
-	security: params.get('security') === '1'
+	security: params.get('security') === '1',
+	known: listed(params.get('known'), FACT_KEYS),
+	missing: listed(params.get('missing'), FACT_KEYS)
 });
 
 export function writeFilter(params: URLSearchParams, filter: Filter): void {
@@ -170,10 +203,23 @@ export function writeFilter(params: URLSearchParams, filter: Filter): void {
 		pue: filter.maxPue === null ? null : String(filter.maxPue),
 		built: filter.built === null ? null : String(filter.built),
 		tier: filter.tier,
-		security: filter.security ? '1' : null
+		security: filter.security ? '1' : null,
+		known: filter.known.join(','),
+		missing: filter.missing.join(',')
 	};
 	for (const [name, value] of Object.entries(values)) {
 		if (value) params.set(name, value);
 		else params.delete(name);
 	}
 }
+
+export const FILTER_PRESETS = [
+	{ label: 'Exact buildings', filter: { ...NO_FILTER, precision: ['building'] } },
+	{
+		label: 'Operating with capacity',
+		filter: { ...NO_FILTER, status: ['operating'], known: ['capacity'] }
+	},
+	{ label: 'Under construction', filter: { ...NO_FILTER, status: ['construction'] } },
+	{ label: 'PUE unknown', filter: { ...NO_FILTER, missing: ['pue'] } },
+	{ label: 'Year unknown', filter: { ...NO_FILTER, missing: ['year'] } }
+] as const satisfies readonly { label: string; filter: Filter }[];
