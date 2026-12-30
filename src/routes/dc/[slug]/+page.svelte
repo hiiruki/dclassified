@@ -323,7 +323,12 @@
 <style>
 	.layout {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 2.5rem;
+	}
+
+	.layout > * {
+		min-width: 0;
 	}
 
 	h1 + :global(*) {
