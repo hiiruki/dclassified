@@ -2,7 +2,11 @@
 	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
 
-	let { about = false, children }: { about?: boolean; children: Snippet } = $props();
+	let {
+		about = false,
+		stats = false,
+		children
+	}: { about?: boolean; stats?: boolean; children: Snippet } = $props();
 </script>
 
 <div class="read">
@@ -12,6 +16,7 @@
 			<a href={resolve('/')}>Map</a>
 			<a href={resolve('/list')}>List</a>
 			<a href={resolve('/countries')}>Countries</a>
+			<a href={resolve('/stats')} aria-current={stats ? 'page' : undefined}>Stats</a>
 			<a href={resolve('/timeline')}>Timeline</a>
 			<a href={resolve('/about')} aria-current={about ? 'page' : undefined}>About</a>
 		</nav>

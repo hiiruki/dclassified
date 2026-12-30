@@ -304,7 +304,10 @@
 			</div>
 			<div>
 				<dt>Views</dt>
-				<dd><a href={resolve('/quality')}>Data quality</a></dd>
+				<dd>
+					<a href={resolve('/stats')}>Statistics</a> ·
+					<a href={resolve('/quality')}>Data quality</a>
+				</dd>
 				<dd>
 					<a href={resolve('/countries')}>Countries</a> ·
 					<a href={resolve('/changes')}>Dataset changes</a> ·

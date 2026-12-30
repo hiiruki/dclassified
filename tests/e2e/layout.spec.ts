@@ -161,7 +161,7 @@ for (const [width, height] of [
 
 	test(`the pages to read fit ${width}x${height}`, async ({ page }) => {
 		await page.setViewportSize({ width, height });
-		for (const path of [pathOf(longest), pathOf(building), '/about']) {
+		for (const path of [pathOf(longest), pathOf(building), '/about', '/stats']) {
 			await page.goto(path);
 			await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
 			await expectNoOverflow(page, width);
@@ -180,6 +180,19 @@ for (const [width, height] of [
 		await expect(recordOf(page, longest)).toBeVisible();
 		await openFilter(page);
 		await expectNoOverflow(page, width);
+		const toolbar = await page.evaluate(() => {
+			const bar = document.querySelector<HTMLElement>('.bar');
+			const head = document.querySelector<HTMLElement>('thead');
+			const map = document.querySelector<HTMLElement>('.to-map');
+			if (!bar || !head) return null;
+			return {
+				overflows: bar.scrollHeight > bar.clientHeight,
+				overlaps: map
+					? map.getBoundingClientRect().bottom > head.getBoundingClientRect().top
+					: false
+			};
+		});
+		expect(toolbar).toEqual({ overflows: false, overlaps: false });
 		await page.getByRole('searchbox', { name: 'Search' }).fill(siteTitle(longest));
 		await expect(page.getByRole('row').nth(1)).toContainText(siteTitle(longest));
 		await expectNoOverflow(page, width);

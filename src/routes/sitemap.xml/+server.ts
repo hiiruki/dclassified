@@ -12,6 +12,7 @@ export async function GET() {
 		resolve('/'),
 		resolve('/list'),
 		resolve('/countries'),
+		resolve('/stats'),
 		resolve('/compare'),
 		resolve('/about'),
 		...countries.map(({ slug }) => resolve('/country/[code]', { code: slug })),

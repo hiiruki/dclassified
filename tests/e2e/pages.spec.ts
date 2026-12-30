@@ -207,6 +207,40 @@ test('the countries index links every country and shows coverage', async ({ page
 	expect(coverage).toMatch(/Capacity \d+% · PUE \d+% · Year built \d+%/);
 });
 
+test('the statistics page summarises the dataset without script', async ({ page }) => {
+	const scripts: string[] = [];
+	page.on('request', (request) => {
+		if (request.resourceType() === 'script') scripts.push(request.url());
+	});
+	await page.goto('/stats', { waitUntil: 'networkidle' });
+	expect(scripts).toEqual([]);
+	await expect(heading(page)).toHaveText('Dataset statistics');
+	await expect(
+		page.getByRole('navigation', { name: 'Pages' }).getByRole('link', { name: 'Stats' })
+	).toHaveAttribute('aria-current', 'page');
+	const main = page.getByRole('main');
+	const totalMw = sites.reduce((sum, { capacityMw }) => sum + (capacityMw ?? 0), 0);
+	const expectedMw = new Intl.NumberFormat('en', { maximumFractionDigits: 1 }).format(totalMw);
+	await expect(main).toContainText(
+		`${count(meta.total)} active sites in ${count(meta.countries)} countries`
+	);
+	await expect(main.locator('.figures')).toContainText(`${expectedMw} MW`);
+	await expect(main.getByRole('heading', { name: 'What is on record', exact: true })).toBeVisible();
+	await expect(
+		main.getByRole('heading', { name: 'Published capacity', exact: true })
+	).toBeVisible();
+	await expect(
+		main.getByRole('heading', { name: 'Published opening year', exact: true })
+	).toBeVisible();
+	await expect(main.getByRole('heading', { name: 'PUE on record', exact: true })).toBeVisible();
+	await expect(main.getByRole('link', { name: 'All fields and sources' })).toHaveAttribute(
+		'href',
+		/\/quality$/
+	);
+	await expect(main.locator('a[href*="country/"]').first()).toBeVisible();
+	await expect(main.locator('a[href*="dc/"]').first()).toBeVisible();
+});
+
 test('key facts show their own source and access date', async ({ page }) => {
 	const target = sites.find(({ capacityMw }) => capacityMw != null);
 	if (!target) throw new Error('No site with a published capacity');

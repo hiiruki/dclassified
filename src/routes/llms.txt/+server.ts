@@ -28,6 +28,7 @@ No permission is granted to crawl, scrape, mirror, bulk-download, reproduce, red
 
 - [Map](${site('/')})
 - [List](${site('/list')})
+- [Statistics](${site('/stats')})
 - [About](${site('/about')})
 - [Robots](${site('/robots.txt')})
 - [Corrections](${REPO_URL}/issues/new)
