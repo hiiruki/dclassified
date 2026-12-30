@@ -1,3 +1,4 @@
+import { countryPages } from '#lib/facility/country.ts';
 import { facilityPages, isIndexed } from '#lib/facility/records.ts';
 import { SITE_URL } from '$app/env/public';
 import { resolve } from '$app/paths';
@@ -6,10 +7,13 @@ export const prerender = true;
 
 export async function GET() {
 	const sites = [...(await facilityPages()).values()].filter(isIndexed);
+	const countries = [...(await countryPages()).values()];
 	const paths = [
 		resolve('/'),
 		resolve('/list'),
+		resolve('/compare'),
 		resolve('/about'),
+		...countries.map(({ slug }) => resolve('/country/[code]', { code: slug })),
 		...sites.map(({ slug }) => resolve('/dc/[slug]', { slug }))
 	];
 	// Slugs are plain ASCII, so nothing needs to be escaped.

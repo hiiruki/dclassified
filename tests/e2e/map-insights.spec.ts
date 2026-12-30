@@ -25,6 +25,7 @@ test('a cluster opens an inspector and its zoom action closes it', async ({ page
 	await expect(panel.getByRole('heading', { level: 2 })).toContainText('sites in this cluster');
 	await expect(panel).toContainText(/MW known across|No capacity published/);
 	await expect(panel.getByRole('heading', { name: 'Operators' })).toBeVisible();
+	await expect(panel.getByRole('button', { name: 'Show in list' })).toBeVisible();
 	const before = camera(page)?.zoom ?? 0;
 	await panel.getByRole('button', { name: 'Zoom into cluster' }).click();
 	await expect(panel).toHaveCount(0);

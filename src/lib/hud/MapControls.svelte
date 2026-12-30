@@ -4,11 +4,21 @@
 	/** Without a map the buttons hold their place but do nothing. */
 	let {
 		map,
+		located = false,
+		locating = false,
+		measuring = false,
 		performance = false,
+		onlocate,
+		onmeasure,
 		onperformance
 	}: {
 		map: SiteMap | undefined;
+		located?: boolean;
+		locating?: boolean;
+		measuring?: boolean;
 		performance?: boolean;
+		onlocate?: () => void;
+		onmeasure?: () => void;
 		onperformance?: (on: boolean) => void;
 	} = $props();
 </script>
@@ -44,6 +54,34 @@
 			<circle cx="10" cy="10" r="7.5" />
 			<ellipse cx="10" cy="10" rx="3.25" ry="7.5" />
 			<path d="M2.5 10h15" />
+		</svg>
+	</button>
+	<button
+		type="button"
+		aria-label="My location"
+		title={locating ? 'Finding my location' : located ? 'Hide my location' : 'Show my location'}
+		aria-pressed={located}
+		aria-busy={locating}
+		disabled={!map}
+		onclick={() => {
+			if (!locating) onlocate?.();
+		}}
+	>
+		<svg viewBox="0 0 20 20" aria-hidden="true">
+			<circle cx="10" cy="10" r="5.5" />
+			<path d="M10 1.5v4M10 14.5v4M1.5 10h4M14.5 10h4" />
+		</svg>
+	</button>
+	<button
+		type="button"
+		aria-label="Measure distance"
+		title={measuring ? 'Cancel measuring' : 'Measure straight-line distance'}
+		aria-pressed={measuring}
+		disabled={!map}
+		onclick={() => onmeasure?.()}
+	>
+		<svg viewBox="0 0 20 20" aria-hidden="true">
+			<path d="M3.5 16.5 16.5 3.5M3.5 13.5v3h3M13.5 3.5h3v3" />
 		</svg>
 	</button>
 	<button
@@ -90,6 +128,10 @@
 		color: var(--signal);
 	}
 
+	button[aria-busy='true'] {
+		cursor: progress;
+	}
+
 	button:active,
 	button[aria-pressed='true'] {
 		background: var(--signal);
@@ -112,6 +154,26 @@
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 1.5;
+	}
+
+	@media (max-width: 39.99em) and (min-height: 26.01em) {
+		.controls {
+			display: grid;
+			grid-template-columns: repeat(2, 2.75rem);
+		}
+
+		button + button {
+			border-top: 0;
+			border-left: 0;
+		}
+
+		button:nth-child(even) {
+			border-left: 1px solid var(--line);
+		}
+
+		button:nth-child(n + 3) {
+			border-top: 1px solid var(--line);
+		}
 	}
 
 	@media (max-height: 26em) {

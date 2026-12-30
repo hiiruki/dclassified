@@ -77,6 +77,44 @@
 		font-variant-numeric: tabular-nums;
 	}
 
+	@media (max-width: 39.99em) {
+		header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1rem;
+			padding-block: max(0.5rem, env(safe-area-inset-top)) 0.5rem;
+		}
+
+		.title {
+			display: block;
+			min-width: 0;
+		}
+
+		.title p {
+			font-size: 0.75rem;
+		}
+
+		dl {
+			display: flex;
+			flex: none;
+			margin-top: 0;
+			font-size: 0.75rem;
+		}
+
+		dl div {
+			display: none;
+		}
+
+		dl div:first-child {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
+			gap: 0;
+			line-height: 1.25;
+		}
+	}
+
 	@media (min-width: 40em) {
 		header {
 			padding: 0.75rem 1rem;

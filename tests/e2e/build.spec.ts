@@ -93,11 +93,16 @@ test('the sitemap has every page for search engines, and only files that exist',
 	expect(origin).toMatch(/^https:\/\/[^/]+$/);
 	const sitemap = readFileSync('build/sitemap.xml', 'utf8');
 	const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url as string);
+	const countryCodes = readdirSync('static/data/countries')
+		.filter((file) => file.endsWith('.json'))
+		.map((file) => file.slice(0, -'.json'.length).toLowerCase());
 	expect(urls.toSorted()).toEqual(
 		[
 			`${origin}/`,
 			`${origin}/list`,
+			`${origin}/compare`,
 			`${origin}/about`,
+			...countryCodes.map((code) => `${origin}/country/${code}`),
 			...ids.filter(isIndexed).map(({ slug }) => `${origin}/dc/${slug}`)
 		].sort()
 	);

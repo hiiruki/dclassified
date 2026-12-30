@@ -15,6 +15,7 @@
 	import type Record from '#lib/record/Record.svelte';
 	import Head from '#lib/seo/Head.svelte';
 	import { applyFilter, type Filter, isFiltered, NO_FILTER } from '#lib/state/filter.ts';
+	import { hashParams, replaceHash } from '#lib/state/hash.ts';
 	import { linkTo, type Resolved, readLink, resolveLink, writeLink } from '#lib/state/link.ts';
 	import { asset, resolve } from '$app/paths';
 
@@ -28,6 +29,7 @@
 	/** Assumed until the browser says otherwise, so that hardly anyone sees the link go. */
 	let hasMap = $state(true);
 	let filter = $state.raw<Filter>(NO_FILTER);
+	let siteIds = $state.raw<Set<number> | null>(null);
 	let target = $state.raw<{ site: Site; facility: Promise<Facility> } | null>(null);
 	let problem = $state.raw<Resolved['problem']>(null);
 	let RecordPanel = $state.raw<typeof Record>();
@@ -50,7 +52,8 @@
 	);
 	const matching = $derived.by(() => {
 		const ranks = found;
-		const sites = applyFilter(byName, filter);
+		const filtered = applyFilter(byName, filter);
+		const sites = siteIds ? filtered.filter(({ id }) => siteIds?.has(id)) : filtered;
 		return ranks ? sites.filter(({ id }) => ranks.has(id)) : sites;
 	});
 	const rows = $derived.by(() => {
@@ -74,6 +77,25 @@
 		filter = next;
 		limit = PAGE;
 		save();
+	}
+
+	const readSiteSet = (): Set<number> | null => {
+		const raw = hashParams().get('sites');
+		if (!raw) return null;
+		const ids = raw
+			.split(',')
+			.map(Number)
+			.filter((id) => Number.isInteger(id) && id > 0);
+		return ids.length > 0 ? new Set(ids) : null;
+	};
+
+	function clearSiteSet() {
+		const params = hashParams();
+		params.delete('sites');
+		replaceHash(params);
+		siteIds = null;
+		limit = PAGE;
+		announcement = 'Showing all sites.';
 	}
 
 	function setSort(column: Column) {
@@ -150,6 +172,7 @@
 	async function followLink(known: Dataset) {
 		const link = resolveLink(known, readLink());
 		filter = link.filter;
+		siteIds = readSiteSet();
 		limit = PAGE;
 		problem = link.problem;
 		if (link.site && link.site !== target?.site) {
@@ -341,6 +364,12 @@
 				{/if}
 				{#if dataset}
 					<p class="shown">{shownText}</p>
+				{/if}
+				{#if siteIds}
+					<p class="cluster">
+						Cluster selection: {count(rows.length)} of {count(siteIds.size)} sites.
+						<button type="button" onclick={clearSiteSet}>Show all</button>
+					</p>
 				{/if}
 				{#if dataset && rows.length}
 					<div class="export">
@@ -611,6 +640,31 @@
 	.shown {
 		padding-block: 0.75rem;
 		font-variant-numeric: tabular-nums;
+	}
+
+	.cluster {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		color: var(--muted);
+		font-size: 0.75rem;
+	}
+
+	/* biome-ignore lint/style/noDescendingSpecificity: cluster controls after export buttons */
+	.cluster button {
+		min-height: 2.75rem;
+		padding-inline: 0.5rem;
+		color: var(--signal);
+		cursor: pointer;
+	}
+
+	.cluster button:hover {
+		color: var(--text);
+	}
+
+	.cluster button:focus-visible {
+		outline-offset: -2px;
 	}
 
 	.to-map {

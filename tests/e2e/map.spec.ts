@@ -40,7 +40,7 @@ test('loads the map and shows the numbers of the dataset', async ({ page, isMobi
 	];
 	if (isMobile) {
 		await expect(precisions).toBeHidden();
-		await filter.locator('summary').tap();
+		await filter.locator('summary').first().tap();
 	}
 	await expect(precisions).toBeVisible();
 	const shown = (values: Record<string, number>) =>

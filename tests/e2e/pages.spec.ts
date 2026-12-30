@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { STATUS_LABEL } from '#lib/data/labels.ts';
 import { type Facility, PRECISIONS, STATUSES } from '#lib/data/schema.ts';
 import { count } from '#lib/hud/count.ts';
@@ -187,6 +187,42 @@ test('the page of a site leads to the map and the list, and loads no script', as
 	await expect(page).toHaveURL(/\/list#/);
 	expect(linkOf(page).get('operator')).toBe(building.operator);
 	await expect(filterResult(page)).toHaveText(`${count(ofOperator)} of ${total} sites`);
+});
+
+test('the country page has its overview, links and no script', async ({ page }) => {
+	const scripts: string[] = [];
+	page.on('request', (request) => {
+		if (request.resourceType() === 'script') scripts.push(request.url());
+	});
+	const us = sites.filter(({ country }) => country === 'US');
+	const operators = new Set(us.map(({ operator }) => operator).filter(Boolean));
+	await page.goto('/country/us', { waitUntil: 'networkidle' });
+	expect(scripts).toEqual([]);
+	await expect(heading(page)).toHaveText('Data centers in the United States');
+	const main = page.getByRole('main');
+	await expect(main).toContainText(
+		`${count(us.length)} sites in the United States, with ${count(operators.size)} operators on record.`
+	);
+	await expect(main.getByRole('heading', { name: 'Precision' })).toBeVisible();
+	await expect(main.getByRole('heading', { name: 'Coverage' })).toBeVisible();
+	await expect(main.getByText('Published capacity')).toBeVisible();
+	await expect(main.getByText('PUE', { exact: true })).toBeVisible();
+	await expect(main.getByText('Year built', { exact: true })).toBeVisible();
+	const targetOf = async (link: Locator) =>
+		new URL((await link.getAttribute('href')) ?? '', page.url());
+	const mapTarget = await targetOf(main.getByRole('link', { name: 'Open on the map' }));
+	expect(mapTarget.pathname).toBe('/');
+	expect(mapTarget.hash).toBe('#country=US');
+	const listTarget = await targetOf(main.getByRole('link', { name: 'Open as list' }));
+	expect(listTarget.pathname).toBe('/list');
+	expect(listTarget.hash).toBe('#country=US');
+	const operator = main.locator('.named').first().getByRole('link').first();
+	await expect(operator).toBeVisible();
+	const operatorTarget = await targetOf(operator);
+	expect(operatorTarget.pathname).toBe('/list');
+	expect(operatorTarget.hash).toContain('operator=');
+	expect(operatorTarget.hash).toContain('country=US');
+	await expect(main.getByRole('heading', { name: /^Cities$/ })).toBeVisible();
 });
 
 test('the map leads to the page of a site and to the about page, and back', async ({ page }) => {

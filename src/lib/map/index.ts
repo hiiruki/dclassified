@@ -12,10 +12,13 @@ import {
 } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import type { Site } from '#lib/data/sites.ts';
+import { measureLabel, measureResult } from '#lib/state/measure.ts';
 import { clusterZoom, countInView, directions, MAX_PITCH, worldZoom } from './camera.ts';
 import { summarizeCluster } from './clusters.ts';
+import { COVERAGE_SOURCE, coverageData, coverageLayers, coverageSource } from './coverage.ts';
 import { frameView } from './frame.ts';
 import { linkedCamera } from './link.ts';
+import { LOCATION_SOURCE, locationData, locationLayers, locationSource } from './location.ts';
 import { createLock, lockLabelLayers, lockLayers, lockSource } from './lock.ts';
 import {
 	CLUSTER_LAYER,
@@ -39,8 +42,9 @@ import {
 	relationsSource
 } from './relations.ts';
 import { createReport } from './report.ts';
+import { MEASURE_SOURCE, measureLayers, measureSource, rulerData } from './ruler.ts';
 import { buildStyle, COASTLINE_LAYER, GLOW_LAYERS } from './style.ts';
-import type { MapStatus, SiteMap, SiteMapOptions } from './types.ts';
+import type { CoverageMetric, MapStatus, MeasurePoint, SiteMap, SiteMapOptions } from './types.ts';
 
 setWorkerUrl(workerUrl);
 
@@ -59,6 +63,9 @@ const TILE_RETRY = 15_000;
 /** How often one tile is asked for again while the provider answers others. */
 const TILE_RETRIES = 4;
 
+/** The closest zoom used when the visitor asks for their own location. */
+const LOCATION_ZOOM = 15;
+
 /** Whether the address says where the camera is. */
 export const hasLinkedCamera = (hash?: string): boolean => linkedCamera(hash) !== null;
 
@@ -72,11 +79,21 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 	style.sources[SITES_SOURCE] = sitesSource;
 	style.sources.lock = lockSource;
 	style.sources[RELATIONS_SOURCE] = relationsSource;
+	style.sources[LOCATION_SOURCE] = locationSource;
+	style.sources[COVERAGE_SOURCE] = coverageSource;
+	style.sources[MEASURE_SOURCE] = measureSource;
 	const buildings = style.layers.findIndex(({ type }) => type === 'fill-extrusion');
-	style.layers.splice(buildings, 0, ...lockLayers);
-	style.layers.push(...relationLayers, ...siteLayers, ...lockLabelLayers);
+	style.layers.splice(buildings, 0, ...coverageLayers, ...lockLayers);
+	style.layers.push(
+		...relationLayers,
+		...siteLayers,
+		...lockLabelLayers,
+		...measureLayers,
+		...locationLayers
+	);
 
 	let destroyed = false;
+	container.dataset.location = 'false';
 	let status: MapStatus | null = null;
 	const report = (next: MapStatus) => {
 		if (next === status) return;
@@ -119,6 +136,11 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			zoomCluster: nothing,
 			performance: nothing,
 			frame: nothing,
+			locate: nothing,
+			clearLocation: nothing,
+			measure: nothing,
+			setMeasure: nothing,
+			coverage: nothing,
 			saveLink: nothing,
 			select: nothing,
 			outline: nothing,
@@ -233,6 +255,44 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		framing = { sites, moves: motion.moves() };
 	}
 
+	let myLocation: { lon: number; lat: number } | null = null;
+	const updateLocation = () => {
+		container.dataset.location = myLocation ? 'true' : 'false';
+		map.getSource<GeoJSONSource>(LOCATION_SOURCE)?.setData(locationData(myLocation));
+	};
+
+	let coverageMetric: CoverageMetric | null = null;
+	let measuring = false;
+	let measurePoints: MeasurePoint[] = [];
+	const updateCoverage = () => {
+		container.dataset.coverage = coverageMetric ?? '';
+		map
+			.getSource<GeoJSONSource>(COVERAGE_SOURCE)
+			?.setData(
+				coverageMetric && shown
+					? coverageData(shown, coverageMetric, map.getZoom())
+					: { type: 'FeatureCollection', features: [] }
+			);
+	};
+	const updateMeasure = () => {
+		const [from, to] = measurePoints;
+		const result = from && to ? measureResult(from, to) : null;
+		container.dataset.measure = result ? measureLabel(result) : '';
+		map.getSource<GeoJSONSource>(MEASURE_SOURCE)?.setData(rulerData(measurePoints));
+	};
+	const addMeasurePoint = (point: MeasurePoint) => {
+		if (!measuring) return;
+		measurePoints = measurePoints.length >= 2 ? [point] : [...measurePoints, point];
+		updateMeasure();
+		const [from, to] = measurePoints;
+		if (from && to) {
+			measuring = false;
+			container.dataset.measuring = 'false';
+			updateCursor();
+			options.onMeasure?.(measureResult(from, to));
+		}
+	};
+
 	// --- Sites --------------------------------------------------------------------------------
 
 	const imageRatio = Math.ceil(map.getPixelRatio());
@@ -261,6 +321,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		showSites();
 		lock.redraw();
 		updateRelations();
+		updateCoverage();
 		reportView();
 	}
 	map.on('sourcedata', (event) => {
@@ -287,6 +348,9 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		showSites();
 		lock.styled();
 		updateRelations();
+		updateLocation();
+		updateMeasure();
+		updateCoverage();
 		applyQuality();
 		ready = true;
 		if (framing && motion.moves() === framing.moves) frame(framing.sites);
@@ -384,10 +448,22 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		}
 	}
 
-	map.on('click', ({ point, originalEvent }) => {
+	map.on('click', ({ point, originalEvent, lngLat }) => {
 		const touch = (originalEvent as PointerEvent).pointerType !== 'mouse';
 		const reach = touch ? TOUCH_REACH : MOUSE_REACH;
 		const hit = markerAt(point, reach);
+		if (measuring) {
+			const at =
+				hit && hit.feature.layer.id !== CLUSTER_LAYER
+					? (() => {
+							const [lon, lat] = (hit.feature.geometry as Point).coordinates as [number, number];
+							return { lon, lat };
+						})()
+					: { lon: lngLat.lng, lat: lngLat.lat };
+			motion.pressed(originalEvent as MouseEvent);
+			addMeasurePoint(at);
+			return;
+		}
 		if (hit) {
 			motion.pressed(originalEvent);
 			choose(hit);
@@ -397,6 +473,9 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		if (!neighbor) return;
 		motion.pressed(originalEvent);
 		options.onChoose([neighbor]);
+	});
+	map.on('zoomend', () => {
+		if (coverageMetric) updateCoverage();
 	});
 
 	const canvas = map.getCanvas();
@@ -426,6 +505,10 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 
 	let mouse: { x: number; y: number } | null = null;
 	const updateCursor = () => {
+		if (measuring) {
+			canvas.style.cursor = 'crosshair';
+			return;
+		}
 		if (!mouse || (map.isMoving() && !lock.isTurning())) return;
 		canvas.style.cursor = markerAt(mouse, MOUSE_REACH) || relationAt(mouse, 10) ? 'pointer' : '';
 	};
@@ -613,6 +696,32 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			applyQuality();
 		},
 		frame,
+		locate(position) {
+			myLocation = position;
+			framing = null;
+			updateLocation();
+			motion.fly({
+				center: [position.lon, position.lat],
+				zoom: Math.max(map.getZoom(), LOCATION_ZOOM)
+			});
+		},
+		clearLocation() {
+			myLocation = null;
+			updateLocation();
+		},
+		measure(on) {
+			measuring = on;
+			container.dataset.measuring = on ? 'true' : 'false';
+			updateCursor();
+		},
+		setMeasure(points) {
+			measurePoints = points ? [...points] : [];
+			updateMeasure();
+		},
+		coverage(metric) {
+			coverageMetric = metric;
+			updateCoverage();
+		},
 		saveLink: motion.saveLink,
 		select(site, { stay = false } = {}) {
 			framing = null;
@@ -651,6 +760,10 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			delete container.dataset.quality;
 			delete container.dataset.performance;
 			delete container.dataset.relations;
+			delete container.dataset.location;
+			delete container.dataset.coverage;
+			delete container.dataset.measure;
+			delete container.dataset.measuring;
 		}
 	};
 }

@@ -284,6 +284,7 @@ What this cannot do:
 | File | Content |
 |---|---|
 | `static/data/index.json` | What the map, the filter and the list need, active sites only, and the retired IDs for old links |
+| `static/data/slugs.json` | Map of every public site slug to its numeric ID, for compare links |
 | `static/data/search.json` | What else a site can be found by: address, other names and operators |
 | `static/data/meta.json` | Totals |
 | `static/data/profile.json` | Filterable facts per active site: capacity, PUE, year built, tier and security count |

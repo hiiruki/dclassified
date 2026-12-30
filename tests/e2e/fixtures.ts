@@ -133,8 +133,15 @@ export const searchButton = (page: Page) => page.getByRole('button', { name: /^S
 export async function openFilter(page: Page) {
 	const filter = filterOf(page);
 	const choices = filter.locator('fieldset').first();
-	if (!(await choices.isVisible())) await filter.locator('summary').click();
+	if (!(await choices.isVisible())) await filter.locator('summary').first().click();
 	await expect(choices).toBeVisible();
+	const extra = filter.locator('details.extra');
+	if (
+		(await extra.count()) > 0 &&
+		!(await extra.evaluate((element) => (element as HTMLDetailsElement).open))
+	) {
+		await extra.locator('summary').click();
+	}
 	return filter;
 }
 
