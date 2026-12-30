@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/hiiruki/dclassified/compare/v1.1.0...v1.2.0) (2026-12-30)
+
+
+### Features
+
+* **map:** add site density heatmap ([b8313ff](https://github.com/hiiruki/dclassified/commit/b8313ff51da0261a886852b1588a164179e6adc0841c21ec7c2fa971bb9d36f9))
+
 ## [1.1.0](https://github.com/hiiruki/dclassified/compare/v1.0.0...v1.1.0) (2026-12-30)
 
 ### Features
