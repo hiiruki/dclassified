@@ -298,7 +298,9 @@ test('a point shared by several sites lists them all', async ({ page, isMobile }
 	await expect(record).toBeVisible();
 	await expect(list).toHaveCount(0);
 	expect(lockId(page)).toBe(String(chosen.id));
-	expect(camera(page)?.zoom).toBe(10);
+	// Opening the record shifts the camera by a fraction. It stays at the zoom of the point.
+	await expect.poll(() => camera(page)?.zoom ?? 0).toBeGreaterThanOrEqual(10);
+	await expect.poll(() => camera(page)?.zoom ?? 0).toBeLessThan(11);
 });
 
 test('a filter closes the list of a shared point', async ({ page, isMobile }) => {
