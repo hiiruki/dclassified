@@ -7,6 +7,7 @@
 		applyFilter,
 		choices,
 		describeFilter,
+		FILTER_PRESETS,
 		type Filter,
 		isFiltered,
 		NO_FILTER
@@ -130,6 +131,14 @@
 					<span class="note">None checked: all shown.</span>
 				{/if}
 			</div>
+			<fieldset class="presets" disabled={!sites}>
+				<legend class="unseen">Quick filters</legend>
+				{#each FILTER_PRESETS as preset (preset.label)}
+					<button type="button" onclick={() => onfilter(preset.filter)}>
+						{preset.label}
+					</button>
+				{/each}
+			</fieldset>
 			<fieldset disabled={!sites}>
 				<legend>Shape: location precision</legend>
 				{#each precisions as precision (precision)}
@@ -503,6 +512,47 @@
 
 	.actions > :is(a, button):hover {
 		color: var(--text);
+	}
+
+	.presets {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.presets button {
+		min-height: 2rem;
+		padding-inline: 0.5rem;
+		border: 1px solid var(--line);
+		background: transparent;
+		color: var(--text);
+		font: inherit;
+		font-size: 0.75rem;
+		cursor: pointer;
+		transition:
+			background-color 150ms,
+			color 150ms;
+	}
+
+	.presets button:hover {
+		background: var(--signal);
+		color: var(--ground);
+	}
+
+	.presets button:focus-visible {
+		outline-offset: -2px;
+	}
+
+	.presets button:disabled {
+		color: var(--line);
+		cursor: default;
+	}
+
+	@media (pointer: coarse) {
+		.presets button {
+			min-height: 2.75rem;
+		}
 	}
 
 	fieldset {

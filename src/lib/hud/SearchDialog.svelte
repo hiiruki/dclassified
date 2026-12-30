@@ -63,6 +63,13 @@
 
 	function describe(result: SearchResult) {
 		// A site opens, as anyone expects. The others say what they do.
+		if (result.kind === 'coordinates') {
+			return {
+				result,
+				title: `${result.lat}, ${result.lon}`,
+				detail: 'Coordinates. Goes there and shows nearby sites.'
+			};
+		}
 		if (result.kind === 'operator') {
 			return { result, title: result.name, detail: 'Operator. Shows only its sites.' };
 		}
@@ -198,7 +205,7 @@
 			aria-expanded={rows.length > 0}
 			aria-controls="search-results"
 			aria-activedescendant={rows[active] && `search-${active}`}
-			placeholder="Site, operator, city, country"
+			placeholder="Site, operator, place or 52.52, 13.40"
 			autocomplete="off"
 			autocapitalize="off"
 			autocorrect="off"
@@ -227,10 +234,15 @@
 			<p class="wait">Loading the search index.</p>
 		{:else if rows.length === 0}
 			<p>No match for “<bdi>{answer.query}</bdi>”.</p>
-			<p class="hint">Try fewer words, or an operator, city, country or site code.</p>
+			<p class="hint">
+				Try fewer words, an operator, city, country, site code or coordinates such as 52.52, 13.40.
+			</p>
 		{:else}
 			{#if isBlank}
-				<p class="hint">Finds names, addresses and codes such as IAD39. Most sites:</p>
+				<p class="hint">
+					Finds names, addresses, codes such as IAD39 and coordinates such as 52.52, 13.40. Most
+					sites:
+				</p>
 			{/if}
 			<div
 				id="search-results"
@@ -261,6 +273,11 @@
 							>
 						{:else if site}
 							<Glyph precision={site.precision} status={site.status} />
+						{:else if result.kind === 'coordinates'}
+							<svg viewBox="-13 -13 26 26" class="kind" aria-hidden="true">
+								<circle r="8" />
+								<path d="M0-12v4M0 8v4M-12 0h4M8 0h4" />
+							</svg>
 						{:else}
 							<svg viewBox="-13 -13 26 26" class="kind" aria-hidden="true">
 								{#if result.kind === 'operator'}
@@ -279,13 +296,15 @@
 							<bdi class="title">{title}</bdi>
 							<bdi class="detail">{detail}</bdi>
 						</span>
-						{#if result.kind !== 'site'}
-							<span class="side">{sitesText(result.count)}</span>
-						{:else if site}
+						{#if result.kind === 'site' && site}
 							<span class={['side', site.status === 'operating' && 'unseen']}>
 								{STATUS_LABEL[site.status]}
 							</span>
 							<span class="unseen">Precision: {PRECISION_LABEL[site.precision]}</span>
+						{:else if result.kind !== 'site' && result.kind !== 'coordinates'}
+							<span class="side">{sitesText(result.count)}</span>
+						{:else}
+							<span class="unseen">Coordinates</span>
 						{/if}
 					</div>
 				{/each}

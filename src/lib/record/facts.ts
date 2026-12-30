@@ -90,13 +90,18 @@ export function osmLink({ location, refs }: Pick<Facility, 'location' | 'refs'>)
 	return `${OSM}?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}`;
 }
 
+export interface Citation {
+	url: string;
+	accessed: string;
+}
+
 interface Claim {
 	text: string;
 	/** Only a website is a link itself. */
 	href?: string;
 	/** The values when a fact is a list, so a page can show one line each. */
 	items?: string[];
-	sources: string[];
+	sources: Citation[];
 }
 export interface Fact extends Claim {
 	label: string;
@@ -110,7 +115,7 @@ export type Row = Fact | { label: string; missing: 'loading' | 'none' };
 export function facts(site: Site, record: Facility | null): Row[] {
 	function row<T>(
 		label: string,
-		claims: { value: T; source: string }[] | undefined,
+		claims: { value: T; source: string; accessed: string }[] | undefined,
 		show: (value: T, source?: string) => Omit<Claim, 'sources'>,
 		known?: T | null
 	): Row {
@@ -122,11 +127,13 @@ export function facts(site: Site, record: Facility | null): Row[] {
 		}
 		// Claims that read the same are one claim with several sources.
 		const byText = new Map<string, Claim>();
-		for (const { value, source } of claims) {
-			const claim = { ...show(value, source), sources: [source] };
+		for (const { value, source, accessed } of claims) {
+			const claim = { ...show(value, source), sources: [{ url: source, accessed }] };
 			const same = byText.get(claim.text);
 			if (!same) byText.set(claim.text, claim);
-			else if (!same.sources.includes(source)) same.sources.push(source);
+			else if (!same.sources.some(({ url }) => url === source)) {
+				same.sources.push({ url: source, accessed });
+			}
 		}
 		const [shown, ...others] = byText.values();
 		return shown ? { label, ...shown, others } : { label, missing: 'none' };
@@ -139,22 +146,24 @@ export function facts(site: Site, record: Facility | null): Row[] {
 			? text('Operating, as far as mapped')
 			: text(STATUS_LABEL[value]);
 	/** Follows from the position, so it has the same source. */
-	const located = (label: string, value: string, source = record?.location.source): Row => ({
+	const located = (
+		label: string,
+		value: string,
+		source: { source: string; accessed: string } | null | undefined = record?.location
+	): Row => ({
 		label,
 		text: value,
-		sources: source ? [source] : [],
+		sources: source ? [{ url: source.source, accessed: source.accessed }] : [],
 		others: []
 	});
 	// The page behind the point of an area describes the area. That the site is somewhere in it is
 	// what the source of its city or name says.
-	const placed = vagueness(site.precision)
-		? (record?.city[0]?.source ?? record?.name[0]?.source)
-		: undefined;
+	const placed = vagueness(site.precision) ? (record?.city[0] ?? record?.name[0]) : undefined;
 
 	/** Only the rows a record has something for. */
 	const extra = <T>(
 		label: string,
-		claims: { value: T; source: string }[] | undefined,
+		claims: { value: T; source: string; accessed: string }[] | undefined,
 		show: (value: T, source?: string) => Omit<Claim, 'sources'>
 	): Row[] => (claims?.length ? [row(label, claims, show)] : []);
 
@@ -169,7 +178,7 @@ export function facts(site: Site, record: Facility | null): Row[] {
 			pointLabel(site.precision, record?.location.source),
 			coordinates(site.position, site.precision).text
 		),
-		located('Precision', PRECISION_TEXT[site.precision], placed),
+		located('Precision', PRECISION_TEXT[site.precision], placed ?? record?.location),
 		row('Capacity', record?.capacityMw, (value) => ({ text: `${count(value)} MW` })),
 		...extra('Year built', record?.yearBuilt, (value) => ({ text: String(value) })),
 		...extra('PUE', record?.pue, (value) => ({ text: String(value) })),

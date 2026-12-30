@@ -306,6 +306,7 @@
 				<dt>Views</dt>
 				<dd><a href={resolve('/quality')}>Data quality</a></dd>
 				<dd>
+					<a href={resolve('/countries')}>Countries</a> ·
 					<a href={resolve('/changes')}>Dataset changes</a> ·
 					<a href={resolve('/timeline')}>Year built</a>
 				</dd>

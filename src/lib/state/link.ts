@@ -1,4 +1,5 @@
 import type { Dataset, Site } from '#lib/data/sites.ts';
+import { type Bounds, writeBounds } from './bounds.ts';
 import { type Filter, NO_FILTER, readFilter, writeFilter } from './filter.ts';
 import { formatHash, hashParams, replaceHash } from './hash.ts';
 
@@ -70,5 +71,17 @@ export function resolveLink({ sites, retired }: Dataset, { lock, filter }: Link)
 }
 
 /** The same state on another page, which has no camera: `/list` and `/` understand each other. */
-export const linkTo = (path: string, { lock = null, filter = NO_FILTER }: Partial<Link>): string =>
-	path + formatHash(write(new URLSearchParams(), { lock, filter }));
+export const linkTo = (
+	path: string,
+	{
+		lock = null,
+		filter = NO_FILTER,
+		bounds = null,
+		camera = null
+	}: Partial<Link> & { bounds?: Bounds | null; camera?: string | null }
+): string => {
+	const params = write(new URLSearchParams(), { lock, filter });
+	writeBounds(params, bounds);
+	if (camera) params.set('map', camera);
+	return path + formatHash(params);
+};

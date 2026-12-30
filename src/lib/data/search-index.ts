@@ -1,4 +1,5 @@
 import MiniSearch from 'minisearch';
+import { parseCoordinates } from './coordinates.ts';
 import { countryName } from './labels.ts';
 import type { SearchIndex } from './schema.ts';
 import type { SearchResult } from './search.ts';
@@ -45,12 +46,13 @@ function operatorNames(operator: string): string[] {
 	return words.length > 2 ? [name, words.map((word) => word[0]).join('')] : [name];
 }
 
-type Group = Exclude<SearchResult, { kind: 'site' }>;
+type Group = Exclude<SearchResult, { kind: 'site' | 'coordinates' }>;
+type EntryResult = Exclude<SearchResult, { kind: 'coordinates' }>;
 
 /** Every text is folded. */
 interface Entry {
 	id: number;
-	result: SearchResult;
+	result: EntryResult;
 	/** What it is called. Only a site can also be found by the other fields alone. */
 	name: string[];
 	operator: string[];
@@ -183,17 +185,22 @@ export function createIndex(sites: Site[], words: SearchIndex) {
 
 	return {
 		find(query: string, limit: number): SearchResult[] {
+			const coordinates = parseCoordinates(query);
 			const text = fold(query);
 			const similar = { operator: 0, country: 0, city: 0 };
-			return (text ? rank(text) : query.trim() ? [] : largest)
+			const found = (text ? rank(text) : query.trim() ? [] : largest)
 				.filter(({ name, result: { kind } }) => {
 					if (kind === 'site' || (text && name.includes(text))) return true;
 					return similar[kind]++ < MAX_SIMILAR;
 				})
-				.slice(0, limit)
 				.map(({ result }) => result);
+			return [
+				...(coordinates ? [{ kind: 'coordinates' as const, ...coordinates }] : []),
+				...found
+			].slice(0, limit);
 		},
 		sites(query: string): number[] {
+			if (parseCoordinates(query)) return [];
 			const text = fold(query);
 			if (!text) return [];
 			return rank(text).flatMap(({ result }) => (result.kind === 'site' ? [result.id] : []));

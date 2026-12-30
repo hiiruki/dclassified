@@ -67,6 +67,20 @@ test('measure draws a straight line with bearing and restores it from the addres
 	);
 });
 
+test('visible sites open in the list with their bounds and can be cleared', async ({ page }) => {
+	await page.goto('/#map=4/40/-77/0/0');
+	await live(page);
+	await page.getByRole('button', { name: 'Open visible sites in list' }).click();
+	await expect(page).toHaveURL(/\/list#.*bbox=/);
+	const params = linkOf(page);
+	expect(params.get('bbox')).toMatch(/^-?\d+(\.\d+)?,-?\d+(\.\d+)?,-?\d+(\.\d+)?,-?\d+(\.\d+)?$/);
+	await expect(page.getByText(/View bounds:/)).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Download CSV' })).toBeVisible();
+	await page.getByRole('button', { name: 'Clear bounds' }).click();
+	await expect(page.getByText(/View bounds:/)).toHaveCount(0);
+	await expect.poll(() => linkOf(page).get('bbox')).toBeNull();
+});
+
 test('a cluster site set becomes the list and can be cleared', async ({ page }) => {
 	const [a, b] = sites.slice(0, 2);
 	if (!a || !b) throw new Error('Need two sites');

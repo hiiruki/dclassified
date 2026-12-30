@@ -5,7 +5,9 @@ export type SearchResult =
 	| { kind: 'operator'; name: string; count: number }
 	/** `code` is ISO 3166-1 alpha-2. */
 	| { kind: 'country'; code: string; count: number }
-	| { kind: 'city'; name: string; country: string; count: number };
+	| { kind: 'city'; name: string; country: string; count: number }
+	/** A parsed latitude and longitude from the query. */
+	| { kind: 'coordinates'; lat: number; lon: number };
 
 /** Without a limit it asks for the IDs of all matching sites. */
 export interface SearchRequest {
