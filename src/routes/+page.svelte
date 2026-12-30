@@ -67,6 +67,7 @@
 	let performance = $state(false);
 	let located = $state(false);
 	let locating = $state(false);
+	let heatmap = $state(false);
 	let coverage = $state<CoverageMetric | null>(null);
 	let measuring = $state(false);
 	let nearbyPoint = $state.raw<[number, number] | null>(null);
@@ -173,6 +174,12 @@
 		pue: 'Known PUE',
 		year: 'Known year built'
 	};
+
+	function setHeatmap(on: boolean) {
+		heatmap = on;
+		map?.heatmap(on);
+		log.add('Heatmap', on ? 'On' : 'Off');
+	}
 
 	function setCoverage(metric: CoverageMetric | null) {
 		coverage = metric;
@@ -517,6 +524,7 @@
 					onView: (view) => readout.update(view)
 				});
 				if (weighted) map.weight(true);
+				if (heatmap) map.heatmap(true);
 				if (coverage) map.coverage(coverage);
 				/** Of several addresses while the sites load, the last one counts. */
 				const follow = () =>
@@ -625,7 +633,14 @@
 		<Readout bind:this={readout} entries={log.entries} {performance} {fps} />
 		{#if status !== 'no-webgl' && status !== 'failed'}
 			<div class="corner">
-				<MapDisplay {weighted} onweight={setWeight} {coverage} oncoverage={setCoverage} />
+				<MapDisplay
+					{weighted}
+					onweight={setWeight}
+					{heatmap}
+					onheatmap={setHeatmap}
+					{coverage}
+					oncoverage={setCoverage}
+				/>
 				<MapControls
 					map={status === 'lost' ? undefined : map}
 					{located}

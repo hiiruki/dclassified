@@ -17,6 +17,7 @@ import { clusterZoom, countInView, directions, MAX_PITCH, worldZoom } from './ca
 import { summarizeCluster } from './clusters.ts';
 import { COVERAGE_SOURCE, coverageData, coverageLayers, coverageSource } from './coverage.ts';
 import { frameView } from './frame.ts';
+import { HEATMAP_SOURCE, heatmapData, heatmapLayers, heatmapSource } from './heatmap.ts';
 import { linkedCamera } from './link.ts';
 import { LOCATION_SOURCE, locationData, locationLayers, locationSource } from './location.ts';
 import { createLock, lockLabelLayers, lockLayers, lockSource } from './lock.ts';
@@ -82,8 +83,9 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 	style.sources[LOCATION_SOURCE] = locationSource;
 	style.sources[COVERAGE_SOURCE] = coverageSource;
 	style.sources[MEASURE_SOURCE] = measureSource;
+	style.sources[HEATMAP_SOURCE] = heatmapSource;
 	const buildings = style.layers.findIndex(({ type }) => type === 'fill-extrusion');
-	style.layers.splice(buildings, 0, ...coverageLayers, ...lockLayers);
+	style.layers.splice(buildings, 0, ...heatmapLayers, ...coverageLayers, ...lockLayers);
 	style.layers.push(
 		...relationLayers,
 		...siteLayers,
@@ -94,6 +96,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 
 	let destroyed = false;
 	container.dataset.location = 'false';
+	container.dataset.heatmap = 'false';
 	let status: MapStatus | null = null;
 	const report = (next: MapStatus) => {
 		if (next === status) return;
@@ -141,6 +144,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			measure: nothing,
 			setMeasure: nothing,
 			coverage: nothing,
+			heatmap: nothing,
 			saveLink: nothing,
 			select: nothing,
 			outline: nothing,
@@ -262,8 +266,17 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 	};
 
 	let coverageMetric: CoverageMetric | null = null;
+	let heatmapOn = false;
 	let measuring = false;
 	let measurePoints: MeasurePoint[] = [];
+	const updateHeatmap = () => {
+		container.dataset.heatmap = heatmapOn ? 'true' : 'false';
+		map
+			.getSource<GeoJSONSource>(HEATMAP_SOURCE)
+			?.setData(
+				heatmapOn && shown ? heatmapData(shown) : { type: 'FeatureCollection', features: [] }
+			);
+	};
 	const updateCoverage = () => {
 		container.dataset.coverage = coverageMetric ?? '';
 		map
@@ -321,6 +334,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		showSites();
 		lock.redraw();
 		updateRelations();
+		updateHeatmap();
 		updateCoverage();
 		reportView();
 	}
@@ -350,6 +364,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		updateRelations();
 		updateLocation();
 		updateMeasure();
+		updateHeatmap();
 		updateCoverage();
 		applyQuality();
 		ready = true;
@@ -722,6 +737,10 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			coverageMetric = metric;
 			updateCoverage();
 		},
+		heatmap(on) {
+			heatmapOn = on;
+			updateHeatmap();
+		},
 		saveLink: motion.saveLink,
 		select(site, { stay = false } = {}) {
 			framing = null;
@@ -761,6 +780,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			delete container.dataset.performance;
 			delete container.dataset.relations;
 			delete container.dataset.location;
+			delete container.dataset.heatmap;
 			delete container.dataset.coverage;
 			delete container.dataset.measure;
 			delete container.dataset.measuring;

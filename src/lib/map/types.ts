@@ -120,6 +120,8 @@ export interface SiteMap {
 	setMeasure(points: [MeasurePoint, MeasurePoint] | null): void;
 	/** Paints the coverage grid for one fact, or clears it with `null`. */
 	coverage(metric: CoverageMetric | null): void;
+	/** Shows the density of the shown sites as a heatmap. */
+	heatmap(on: boolean): void;
 	/** Writes the camera to the address right now, also in the middle of an orbit. */
 	saveLink(): void;
 	/**

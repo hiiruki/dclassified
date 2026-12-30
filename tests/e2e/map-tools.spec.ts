@@ -19,6 +19,21 @@ test('map display toggles the coverage grid and cluster weight', async ({ page }
 	await expect(weight).not.toBeChecked();
 });
 
+test('map display heatmap follows the shown sites', async ({ page }) => {
+	await page.goto('/');
+	await live(page);
+	const display = page.locator('.display');
+	await display.locator('summary').click();
+	const heatmap = display.getByRole('checkbox', { name: 'Show site density' });
+	await heatmap.check();
+	await expect(heatmap).toBeChecked();
+	await expect(mapOf(page)).toHaveAttribute('data-heatmap', 'true');
+	await expect(display.getByText(/Density of the shown sites/)).toBeVisible();
+	await heatmap.uncheck();
+	await expect(heatmap).not.toBeChecked();
+	await expect(mapOf(page)).toHaveAttribute('data-heatmap', 'false');
+});
+
 test('measure draws a straight line with bearing and restores it from the address', async ({
 	page,
 	isMobile

@@ -223,7 +223,7 @@ A numbered orange disc is a cluster of sites, at world zooms only. A number insi
 
 **Performance mode.** A map control toggles manual performance mode: lower pixel ratio, road glow off, buildings from closer, no automatic orbit. An FPS row joins the readout only while it is on. Automatic quality steps down after one second above 20 ms frames in order: pixel ratio, glow, building distance, orbit; it steps back up after five seconds of headroom. Software rasterisers are excluded from automatic stepping.
 
-**Map display.** A disclosure above the map buttons holds cluster-label weight (sites or known capacity) and the coverage grid (off, known capacity, known PUE, known year built). The grid colours cells by the share of shown sites with a published value; cells with sites but no value have a separate no-data swatch and wording.
+**Map display.** A disclosure above the map buttons holds cluster-label weight (sites or known capacity), a site-density heatmap and the coverage grid (off, known capacity, known PUE, known year built). The heatmap shows the density of the shown sites after filters, with a gradient legend and a note that it is not capacity; it fades out at close zoom. The grid colours cells by the share of shown sites with a published value; cells with sites but no value have a separate no-data swatch and wording.
 
 **Nearby sites.** After My location succeeds, the record panel lists the nearest published points with straight-line distance and precision. City and country markers are marked approximate. Picking a row opens its record; the list is computed locally from the loaded dataset.
 
