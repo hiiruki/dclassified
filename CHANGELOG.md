@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/hiiruki/dclassified/compare/v1.3.0...v1.4.0) (2026-12-30)
+
+
+### Features
+
+* add dataset statistics and fix list toolbar ([#18](https://github.com/hiiruki/dclassified/issues/18)) ([98c3854](https://github.com/hiiruki/dclassified/commit/98c385472f6f65e71f8c8f694c464ef9ccf58cd112dfa8d72134314dd4b47d5b))
+
 ## [1.3.0](https://github.com/hiiruki/dclassified/compare/v1.2.0...v1.3.0) (2026-12-30)
 
 
