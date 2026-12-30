@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/hiiruki/dclassified/compare/v1.2.0...v1.3.0) (2026-12-30)
+
+
+### Features
+
+* add viewport bounds, coordinate search and country index ([#16](https://github.com/hiiruki/dclassified/issues/16)) ([dccd19f](https://github.com/hiiruki/dclassified/commit/dccd19f3c0cfcb2f4a83104c63861980736372b436a0ae47a9d5aa30c3df05da))
+
 ## [1.2.0](https://github.com/hiiruki/dclassified/compare/v1.1.0...v1.2.0) (2026-12-30)
 
 
