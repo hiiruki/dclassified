@@ -45,7 +45,7 @@ typography:
     fontWeight: 500
     letterSpacing: "0.06em"
   body:
-    fontFamily: "B612, B612 Fallback, sans-serif"
+    fontFamily: "B612, B612 DejaVu Fallback, B612 Fallback, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.65

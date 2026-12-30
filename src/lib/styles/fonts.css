@@ -134,6 +134,16 @@
 }
 
 @font-face {
+	font-family: 'B612 DejaVu Fallback';
+	font-weight: 400;
+	src: local('DejaVu Sans');
+	size-adjust: 97.25%;
+	ascent-override: 98.71%;
+	descent-override: 25.71%;
+	line-gap-override: 0%;
+}
+
+@font-face {
 	font-family: 'B612 Fallback';
 	font-weight: 400;
 	src: local('Arial'), local('Liberation Sans');
