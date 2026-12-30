@@ -218,6 +218,23 @@
 		}
 	}
 
+	@media (max-height: 26em) {
+		.status:not(.block) {
+			position: relative;
+			z-index: 3;
+			height: 0;
+		}
+
+		.status:not(.block) .message {
+			position: absolute;
+			top: 0.25rem;
+			left: 0;
+			width: min(100%, 30rem);
+			margin-top: 0;
+			background: var(--panel);
+		}
+	}
+
 	@media (min-width: 40em) {
 		.message {
 			margin-top: 0.5rem;

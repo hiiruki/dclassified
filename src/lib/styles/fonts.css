@@ -3,7 +3,7 @@
 	font-family: 'Sometype Mono';
 	font-style: normal;
 	font-weight: 500;
-	font-display: swap;
+	font-display: optional;
 	src: url('@fontsource/sometype-mono/files/sometype-mono-latin-ext-500-normal.woff2')
 		format('woff2');
 	unicode-range:
@@ -16,7 +16,7 @@
 	font-family: 'Sometype Mono';
 	font-style: normal;
 	font-weight: 500;
-	font-display: swap;
+	font-display: optional;
 	src: url('@fontsource/sometype-mono/files/sometype-mono-latin-500-normal.woff2') format('woff2');
 	unicode-range:
 		U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301,
@@ -28,7 +28,7 @@
 	font-family: 'Sometype Mono';
 	font-style: normal;
 	font-weight: 700;
-	font-display: swap;
+	font-display: optional;
 	src: url('@fontsource/sometype-mono/files/sometype-mono-latin-ext-700-normal.woff2')
 		format('woff2');
 	unicode-range:
@@ -41,7 +41,7 @@
 	font-family: 'Sometype Mono';
 	font-style: normal;
 	font-weight: 700;
-	font-display: swap;
+	font-display: optional;
 	src: url('@fontsource/sometype-mono/files/sometype-mono-latin-700-normal.woff2') format('woff2');
 	unicode-range:
 		U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301,
@@ -53,7 +53,7 @@
 	font-family: 'B612';
 	font-style: normal;
 	font-weight: 400;
-	font-display: swap;
+	font-display: optional;
 	src: url('@fontsource/b612/files/b612-extra-400-normal.woff2') format('woff2');
 	unicode-range:
 		U+160-161, U+178, U+192, U+2C7, U+2D8-2D9, U+2DB, U+2DD, U+391-39F, U+3A1, U+3A3-3A9,
@@ -74,7 +74,7 @@
 	font-family: 'B612';
 	font-style: normal;
 	font-weight: 400;
-	font-display: swap;
+	font-display: optional;
 	src: url('@fontsource/b612/files/b612-latin-400-normal.woff2') format('woff2');
 	unicode-range:
 		U+0, U+20-7E, U+A0-FF, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A,
@@ -86,7 +86,7 @@
 	font-family: 'B612';
 	font-style: normal;
 	font-weight: 700;
-	font-display: swap;
+	font-display: optional;
 	src: url('@fontsource/b612/files/b612-extra-700-normal.woff2') format('woff2');
 	unicode-range:
 		U+160-161, U+178, U+192, U+2C7, U+2D8-2D9, U+2DB, U+2DD, U+391-39F, U+3A1, U+3A3-3A9,
@@ -107,7 +107,7 @@
 	font-family: 'B612';
 	font-style: normal;
 	font-weight: 700;
-	font-display: swap;
+	font-display: optional;
 	src: url('@fontsource/b612/files/b612-latin-700-normal.woff2') format('woff2');
 	unicode-range:
 		U+0, U+20-7E, U+A0-FF, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A,
@@ -116,8 +116,10 @@
 }
 
 /*
- * System fonts with the metrics of the faces above, shown until those arrive: same line height and
- * width, so the swap moves nothing. Name them right after the real family in a font stack.
+ * System fonts with the metrics of the faces above, shown when the web face is not ready in time:
+ * same line height and width, so the first paint already fits. The web faces are optional, so a
+ * late download never swaps under the reader and moves layout. Name them right after the real
+ * family in a font stack.
  * size-adjust is the ratio of advance widths; the overrides are the real metrics divided by it.
  */
 @font-face {
@@ -128,6 +130,16 @@
 	size-adjust: 96.67%;
 	ascent-override: 95.69%;
 	descent-override: 28.45%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'B612 DejaVu Fallback';
+	font-weight: 400;
+	src: local('DejaVu Sans');
+	size-adjust: 97.25%;
+	ascent-override: 98.71%;
+	descent-override: 25.71%;
 	line-gap-override: 0%;
 }
 

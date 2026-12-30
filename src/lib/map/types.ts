@@ -20,6 +20,8 @@ export interface MapCluster {
 	operators: { name: string; count: number }[];
 	countries: { name: string; count: number }[];
 	topSites: Site[];
+	/** All sites inside the cluster, for the list view. */
+	siteIds: number[];
 	center: [number, number];
 	/** Zoom that splits the cluster. */
 	zoom: number;
@@ -29,6 +31,20 @@ export interface MapQuality {
 	/** 0 full, 1 lower pixel ratio, 2 no glow, 3 buildings from closer, 4 no automatic orbit. */
 	level: number;
 	performance: boolean;
+}
+
+export type CoverageMetric = 'capacity' | 'pue' | 'year';
+
+export interface MeasurePoint {
+	lon: number;
+	lat: number;
+}
+
+export interface MeasureResult {
+	points: [MeasurePoint, MeasurePoint];
+	meters: number;
+	/** Degrees clockwise from north, 0 to 360. */
+	bearing: number;
 }
 
 /** Where the camera is, in the terms of a shared link: with panels open, the place they leave free. */
@@ -63,6 +79,8 @@ export interface SiteMapOptions {
 	onChoose(sites: Site[]): void;
 	/** A cluster was chosen. Its leaves are already aggregated. */
 	onCluster(cluster: MapCluster): void;
+	/** The second point of a measuring line was chosen. */
+	onMeasure?(result: MeasureResult): void;
 	/** The map changed its drawing quality. */
 	onQuality?(quality: MapQuality): void;
 	/** Frames per second while the map is drawing, null when it is idle. */
@@ -92,6 +110,16 @@ export interface SiteMap {
 	 * on it leaves out up to 1% that lie far away, if that brings the others clearly closer.
 	 */
 	frame(sites: Site[]): void;
+	/** Shows the visitor's location and moves the camera there. */
+	locate(position: { lon: number; lat: number }): void;
+	/** Removes the visitor's location mark. The camera stays where it is. */
+	clearLocation(): void;
+	/** Turns the straight-line measuring tool on or off. */
+	measure(on: boolean): void;
+	/** Draws a saved measuring line, or clears it with `null`. */
+	setMeasure(points: [MeasurePoint, MeasurePoint] | null): void;
+	/** Paints the coverage grid for one fact, or clears it with `null`. */
+	coverage(metric: CoverageMetric | null): void;
 	/** Writes the camera to the address right now, also in the middle of an orbit. */
 	saveLink(): void;
 	/**

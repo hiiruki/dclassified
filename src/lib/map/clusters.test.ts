@@ -37,6 +37,7 @@ test('a cluster summarises known capacity without counting unknown as zero', () 
 		{ name: 'Germany', count: 1 }
 	]);
 	expect(cluster.topSites.map(({ id }) => id)).toEqual([1, 2, 3]);
+	expect(cluster.siteIds).toEqual([1, 2, 3]);
 	expect(cluster.center).toEqual([-77.5, 39]);
 	expect(cluster.zoom).toBe(4);
 });

@@ -9,14 +9,16 @@
 	import { count, sitesText } from '#lib/hud/count.ts';
 	import Filters from '#lib/hud/Filters.svelte';
 	import MapControls from '#lib/hud/MapControls.svelte';
+	import MapDisplay from '#lib/hud/MapDisplay.svelte';
 	import Masthead from '#lib/hud/Masthead.svelte';
 	import Readout from '#lib/hud/Readout.svelte';
 	import Search from '#lib/hud/Search.svelte';
 	import StatusLine, { type HudStatus, type Notice } from '#lib/hud/StatusLine.svelte';
 	import Timeline from '#lib/hud/Timeline.svelte';
 	import { hasWebGL2 } from '#lib/map/support.ts';
-	import type { MapCluster, SiteMap } from '#lib/map/types.ts';
+	import type { CoverageMetric, MapCluster, MeasureResult, SiteMap } from '#lib/map/types.ts';
 	import type ClusterPanel from '#lib/record/ClusterPanel.svelte';
+	import type NearbyPanel from '#lib/record/NearbyPanel.svelte';
 	import type Record from '#lib/record/Record.svelte';
 	import type SiteList from '#lib/record/SiteList.svelte';
 	import Head from '#lib/seo/Head.svelte';
@@ -27,8 +29,11 @@
 		isFiltered,
 		NO_FILTER
 	} from '#lib/state/filter.ts';
+	import { formatHash } from '#lib/state/hash.ts';
 	import { linkTo, readLink, resolveLink, writeLink } from '#lib/state/link.ts';
+	import { type LocationFailure, requestMyLocation } from '#lib/state/location.ts';
 	import { Log } from '#lib/state/log.svelte.ts';
+	import { type MeasureLine, measureLabel, readMeasure, writeMeasure } from '#lib/state/measure.ts';
 	import {
 		usePerformanceMode,
 		usesPerformanceMode,
@@ -60,6 +65,11 @@
 	let orbiting = $state(false);
 	let weighted = $state(false);
 	let performance = $state(false);
+	let located = $state(false);
+	let locating = $state(false);
+	let coverage = $state<CoverageMetric | null>(null);
+	let measuring = $state(false);
+	let nearbyPoint = $state.raw<[number, number] | null>(null);
 	let fps = $state<number | null>(null);
 	let announcement = $state('');
 	/** What became of a link that no longer leads where it did. */
@@ -69,7 +79,11 @@
 		Record: typeof Record;
 		SiteList: typeof SiteList;
 		ClusterPanel: typeof ClusterPanel;
+		NearbyPanel: typeof NearbyPanel;
 	}>();
+	const nearby = $derived(
+		nearbyPoint && dataset ? { origin: nearbyPoint, sites: dataset.sites } : null
+	);
 
 	const dataFolder = () => new URL('.', new URL(asset('data/index.json'), location.href));
 	onMount(() => {
@@ -84,6 +98,121 @@
 		map?.performance(on);
 		log.add('Performance', on ? 'On' : 'Off');
 	}
+	const LOCATION_ERRORS: { [K in LocationFailure]: Notice } = {
+		denied: {
+			headline: 'Location permission denied.',
+			detail: 'Allow location access in the browser settings, then try again.'
+		},
+		unavailable: {
+			headline: 'Location unavailable.',
+			detail: 'The browser could not find your position. Try again.'
+		},
+		timeout: {
+			headline: 'Location timed out.',
+			detail: 'The browser did not answer in time. Try again.'
+		},
+		unsupported: {
+			headline: 'Location not available.',
+			detail: 'This browser does not provide location.'
+		}
+	};
+	const LOCATION_LOG: { [K in LocationFailure]: string } = {
+		denied: 'Permission denied',
+		unavailable: 'Unavailable',
+		timeout: 'Timed out',
+		unsupported: 'Not supported'
+	};
+
+	/** Asks for location only after a click, and keeps no position between visits. */
+	async function toggleLocation() {
+		if (located) {
+			located = false;
+			nearbyPoint = null;
+			map?.clearLocation();
+			log.add('Location', 'Hidden');
+			announcement = 'My location hidden.';
+			return;
+		}
+		if (locating || !map) return;
+		locating = true;
+		notice = null;
+		announcement = 'Requesting location permission.';
+		const result = await requestMyLocation();
+		if (!result.ok) {
+			locating = false;
+			const message = LOCATION_ERRORS[result.reason];
+			notice = message;
+			log.add('Location', LOCATION_LOG[result.reason]);
+			return;
+		}
+		locating = false;
+		if (!map || !container?.isConnected) return;
+		if (target || group || cluster) release();
+		located = true;
+		nearbyPoint = [result.lon, result.lat];
+		map.locate({ lon: result.lon, lat: result.lat });
+		log.add('Location', 'Shown');
+		announcement = 'My location shown. Nearby sites are in the panel.';
+		focusPanel();
+	}
+
+	function closeNearby() {
+		nearbyPoint = null;
+		announcement = 'Nearby sites closed.';
+		focusMap();
+	}
+
+	function setWeight(on: boolean) {
+		weighted = on;
+		map?.weight(on);
+		log.add('Cluster labels', on ? 'Known capacity (MW)' : 'Sites');
+	}
+
+	const COVERAGE_LOG: { [K in CoverageMetric]: string } = {
+		capacity: 'Known capacity',
+		pue: 'Known PUE',
+		year: 'Known year built'
+	};
+
+	function setCoverage(metric: CoverageMetric | null) {
+		coverage = metric;
+		map?.coverage(metric);
+		log.add('Coverage', metric ? COVERAGE_LOG[metric] : 'Off');
+	}
+
+	function toggleMeasure() {
+		if (measuring) {
+			measuring = false;
+			map?.measure(false);
+			map?.setMeasure(null);
+			writeMeasure(null);
+			log.add('Measure', 'Cancelled');
+			announcement = 'Measurement cancelled.';
+			return;
+		}
+		measuring = true;
+		map?.setMeasure(null);
+		writeMeasure(null);
+		map?.measure(true);
+		log.add('Measure', 'Click two points');
+		announcement = 'Measure straight-line distance. Click two points on the map.';
+	}
+
+	function handleMeasure(result: MeasureResult) {
+		measuring = false;
+		writeMeasure(result.points);
+		const text = measureLabel(result);
+		log.add('Measure', text);
+		announcement = `${text}.`;
+	}
+
+	function restoreMeasure() {
+		const line: MeasureLine | null = readMeasure(location.hash);
+		measuring = false;
+		map?.measure(false);
+		map?.setMeasure(line);
+	}
+
 	const isLockable = ({ precision }: Site) => precision === 'building' || precision === 'address';
 	const hasFocus = (selector: string) => document.activeElement?.closest(selector) != null;
 	const focusMap = () => container?.querySelector('canvas')?.focus({ preventScroll: true });
@@ -101,6 +230,7 @@
 		save();
 		group = sites;
 		cluster = null;
+		nearbyPoint = null;
 		notice = null;
 		announcement = `${sites.length} sites at this point.`;
 		focusPanel();
@@ -111,6 +241,7 @@
 		origin = null;
 		notice = null;
 		cluster = null;
+		nearbyPoint = null;
 		load(site);
 		save();
 		const action = isLockable(site) ? 'Locked' : 'Marked';
@@ -146,17 +277,25 @@
 	}
 
 	function release() {
-		if (!target && !group && !cluster) return;
+		if (!target && !group && !cluster && nearbyPoint === null) return;
 		const focused = hasFocus('.record');
 		map?.release();
 		if (target) log.add('Released', siteTitle(target.site));
 		target = null;
 		group = null;
 		cluster = null;
+		nearbyPoint = null;
 		save();
 		announcement = 'Released.';
 		// The panel takes its focus with it.
 		if (focused) focusMap();
+	}
+
+	function openClusterList() {
+		if (!cluster || cluster.siteIds.length === 0) return;
+		const params = new URLSearchParams();
+		params.set('sites', cluster.siteIds.join(','));
+		goto(`${resolve('/list')}${formatHash(params)}`);
 	}
 
 	function showCluster(next: MapCluster) {
@@ -237,6 +376,7 @@
 	function followLink(known: Dataset, camera: boolean) {
 		const link = readLink();
 		const { filter: next, site, problem } = resolveLink(known, link);
+		restoreMeasure();
 		// Saving here would put the site selected until now back into the address.
 		showFilter(next);
 		if (site && site === target?.site) save();
@@ -255,7 +395,7 @@
 		const siteMap = map;
 		const area = container;
 		// Another panel to watch.
-		const panel = (target || group) && document.querySelector('.record');
+		const panel = (target || group || cluster || nearby) && document.querySelector('.record');
 		const update = () => {
 			const all = area.getBoundingClientRect();
 			const record = panel?.getBoundingClientRect();
@@ -328,17 +468,20 @@
 			// The map reports this failure. If the map never arrives, nobody else may handle it.
 			loading.catch(() => {});
 			try {
-				const [{ createSiteMap, hasLinkedCamera }, record, list, clusterPanel] = await Promise.all([
-					import('#lib/map/index.ts'),
-					import('#lib/record/Record.svelte'),
-					import('#lib/record/SiteList.svelte'),
-					import('#lib/record/ClusterPanel.svelte')
-				]);
+				const [{ createSiteMap, hasLinkedCamera }, record, list, clusterPanel, nearbyPanel] =
+					await Promise.all([
+						import('#lib/map/index.ts'),
+						import('#lib/record/Record.svelte'),
+						import('#lib/record/SiteList.svelte'),
+						import('#lib/record/ClusterPanel.svelte'),
+						import('#lib/record/NearbyPanel.svelte')
+					]);
 				if (gone) return;
 				panels = {
 					Record: record.default,
 					SiteList: list.default,
-					ClusterPanel: clusterPanel.default
+					ClusterPanel: clusterPanel.default,
+					NearbyPanel: nearbyPanel.default
 				};
 				// The map writes its camera to the address, so ask before it does.
 				let camera = hasLinkedCamera();
@@ -364,6 +507,7 @@
 					},
 					onChoose: choose,
 					onCluster: showCluster,
+					onMeasure: handleMeasure,
 					onOrbit: (on) => {
 						orbiting = on;
 					},
@@ -372,6 +516,8 @@
 					},
 					onView: (view) => readout.update(view)
 				});
+				if (weighted) map.weight(true);
+				if (coverage) map.coverage(coverage);
 				/** Of several addresses while the sites load, the last one counts. */
 				const follow = () =>
 					loaded.then(
@@ -415,7 +561,7 @@
 
 <svelte:window onkeydown={onKey} />
 
-<div class={['screen', (target || group) && 'selected']}>
+<div class={['screen', (target || group || cluster || nearby) && 'selected']}>
 	<Masthead meta={data.meta} />
 	<main>
 		<Search
@@ -455,7 +601,15 @@
 					log.add('Zoomed', 'Cluster');
 					focusMap();
 				}}
+				onlist={openClusterList}
 				onclose={release}
+			/>
+		{:else if panels && nearby}
+			<panels.NearbyPanel
+				origin={nearby.origin}
+				sites={nearby.sites}
+				onpick={select}
+				onclose={closeNearby}
 			/>
 		{/if}
 		<div class="unseen" aria-live="polite">{announcement}</div>
@@ -466,20 +620,23 @@
 			{filter}
 			onfilter={setFilter}
 			listHref={linkTo(resolve('/list'), { lock: target?.site.id ?? null, filter })}
-			{weighted}
-			onweight={(on) => {
-				weighted = on;
-				map?.weight(on);
-			}}
 		/>
 		<Timeline sites={dataset?.sites ?? null} {filter} onfilter={setFilter} />
 		<Readout bind:this={readout} entries={log.entries} {performance} {fps} />
 		{#if status !== 'no-webgl' && status !== 'failed'}
-			<MapControls
-				map={status === 'lost' ? undefined : map}
-				{performance}
-				onperformance={setPerformance}
-			/>
+			<div class="corner">
+				<MapDisplay {weighted} onweight={setWeight} {coverage} oncoverage={setCoverage} />
+				<MapControls
+					map={status === 'lost' ? undefined : map}
+					{located}
+					{locating}
+					{measuring}
+					{performance}
+					onlocate={toggleLocation}
+					onmeasure={toggleMeasure}
+					onperformance={setPerformance}
+				/>
+			</div>
 		{/if}
 	</main>
 	<Attribution version={data.version} />
@@ -517,6 +674,30 @@
 	/* The canvas fills the screen, so an outer ring would be cut off. */
 	.map :global(:focus-visible) {
 		outline-offset: -2px;
+	}
+
+	.corner {
+		grid-area: controls;
+		align-self: end;
+		justify-self: end;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 0.5rem;
+		min-width: 0;
+	}
+
+	.corner :global(.controls) {
+		grid-area: auto;
+		align-self: auto;
+		margin: 0;
+	}
+
+	@media (max-height: 26em) {
+		.corner {
+			flex-direction: row;
+			align-items: flex-end;
+		}
 	}
 
 	.screen :global(.search) {
@@ -563,7 +744,7 @@
 
 	@media (max-width: 39.99em) {
 		/* Open, it takes the width and what height it needs. What it covers must not take focus. */
-		.screen:has(:global(.filter [open])) {
+		.screen:has(:global(.filter > details[open])) {
 			:global(.filter) {
 				grid-area: 4 / 1 / 6 / -1;
 				z-index: 1;
@@ -582,7 +763,7 @@
 
 	/* Too short to share: the open filter covers everything but the attribution. */
 	@media (max-width: 39.99em) and (max-height: 26em) {
-		.screen:has(:global(.filter [open])) {
+		.screen:has(:global(.filter > details[open])) {
 			:global(.filter) {
 				grid-area: 1 / 1 / -2 / -1;
 				align-self: stretch;

@@ -201,6 +201,7 @@
 			{#if orbiting !== null}
 				{@render orbit('action orbit')}
 			{/if}
+			<a class="action" href="{resolve('/compare')}?sites={record?.slug ?? site.id}"> Compare </a>
 			<button type="button" class="action" onclick={() => copy('Link', link())}>Copy link</button>
 			<button
 				type="button"

@@ -61,7 +61,7 @@ test('parts of the filter narrow each other, down to nothing', async ({ page }) 
 
 	await filter.getByRole('button', { name: 'Clear' }).click();
 	await expect(filterResult(page)).toHaveText(`${total} sites`);
-	await expect(filter.locator('summary')).toBeFocused();
+	await expect(filter.locator('summary').first()).toBeFocused();
 	for (const part of ['status', 'country', 'precision']) {
 		expect(linkOf(page).get(part)).toBeNull();
 	}
@@ -80,7 +80,7 @@ test('markers follow the filter, camera and locked site do not', async ({ page, 
 		const filter = await openFilter(page);
 		await checkbox(page, STATUS_LABEL[other]).click();
 		// Open, it covers the map of a phone.
-		if (isMobile) await filter.locator('summary').click();
+		if (isMobile) await filter.locator('summary').first().click();
 	};
 	await toggle();
 	await expectMarkerAt(page, x, y, false);
@@ -189,7 +189,7 @@ test('the readout matches the address and the dataset', async ({ page, isMobile 
 		const filter = await openFilter(page);
 		await filter.getByRole('combobox', { name: 'Country' }).selectOption(code);
 		if (isMobile) {
-			await filter.locator('summary').click();
+			await filter.locator('summary').first().click();
 			await readout.getByRole('button').click();
 		}
 		await expect(values.last()).toHaveText(String(inView));
@@ -210,7 +210,7 @@ test('the log tells what happened, and keeps the last 50 lines', async ({ page, 
 	await page.keyboard.press('Escape');
 	await expect(recordOf(page, building)).toHaveCount(0);
 
-	if (isMobile) await filterOf(page).locator('summary').click();
+	if (isMobile) await filterOf(page).locator('summary').first().click();
 	await page.getByRole('region', { name: 'Readout' }).getByRole('button').click();
 	const lines = page.getByRole('region', { name: 'Log' }).getByRole('listitem');
 	const planned = sites.filter(({ status }) => status === 'planned').length;

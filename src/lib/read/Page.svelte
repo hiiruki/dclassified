@@ -92,7 +92,7 @@
 	main :global(.prose) {
 		/* About 65 characters of B612. */
 		max-width: 36rem;
-		font-family: 'B612', 'B612 Fallback', sans-serif;
+		font-family: 'B612', 'B612 DejaVu Fallback', 'B612 Fallback', sans-serif;
 		font-size: 1rem;
 		font-weight: 400;
 		line-height: 1.65;

@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0](https://github.com/hiiruki/dclassified/compare/v1.0.0...v1.1.0) (2026-12-30)
+
+### Features
+
+- Country overview pages at `/country/<code>`, with coverage for capacity, PUE and year built, and links to the filtered map and list.
+- Compare pages at `/compare?sites=...`, with picker, fact table and straight-line distances between exact points.
+- My location is off by default and asks for GPS permission only after a click, then shows nearby sites and a map marker.
+- Map display panel: known-capacity coverage grid and cluster weight moved out of the filter.
+- Measure straight-line distance with a labelled line, keyboard-friendly URL state and boundary safeguards.
+- Cluster inspector can open the cluster sites in the list view.
+- Filter, phone masthead, timeline, map control rail and notices compacted for small screens.
+
 ## [1.0.0](https://github.com/hiiruki/dclassified/compare/v0.4.0...v1.0.0) (2026-12-29)
 
 

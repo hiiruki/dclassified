@@ -40,6 +40,31 @@ export interface SiteNeighbor {
 	relation: SiteRelation;
 }
 
+/** A point on the map and how far it lies from a location, in metres. */
+export interface NearLocation {
+	site: Site;
+	meters: number;
+}
+
+/** Closest published points to the visitor's position. Order is straight-line distance. */
+export function nearbySitesFrom(
+	sites: Site[],
+	origin: [number, number],
+	limit = 8
+): NearLocation[] {
+	return sites
+		.map((site) => ({ site, meters: distanceMeters(origin, site.position) }))
+		.sort((a, b) => a.meters - b.meters || a.site.id - b.site.id)
+		.slice(0, limit);
+}
+
+/** Metres under one kilometre, then kilometres with one decimal below ten. */
+export function formatMeters(meters: number): string {
+	if (meters < 1000) return `${Math.round(meters)} m`;
+	const km = meters / 1000;
+	return `${new Intl.NumberFormat('en', { maximumFractionDigits: km < 10 ? 1 : 0 }).format(km)} km`;
+}
+
 /** Active exact sites near a site, from the map index alone. Vague points are never drawn as nearby. */
 export function nearbySites(sites: Site[], target: Site, limit = 8): SiteNeighbor[] {
 	if (target.precision !== 'building' && target.precision !== 'address') return [];

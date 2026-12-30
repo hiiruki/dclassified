@@ -115,6 +115,11 @@
 							{sites === 1 ? 'site' : 'sites'} in {inCountry(code)}
 						</a>
 					</li>
+					<li>
+						<a href={resolve('/country/[code]', { code: code.toLowerCase() })}>
+							Country page for {inCountry(code)}
+						</a>
+					</li>
 				{/if}
 			</ul>
 		</section>
@@ -176,6 +181,7 @@
 				{#if !removed}
 					<p class="actions">
 						<a href={linkTo(resolve('/'), { lock: page.id })}>Open on the map</a>
+						<a href="{resolve('/compare')}?sites={page.slug}">Compare</a>
 						{#if osm}
 							<External href={osm}>OpenStreetMap</External>
 						{/if}
@@ -317,7 +323,12 @@
 <style>
 	.layout {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 2.5rem;
+	}
+
+	.layout > * {
+		min-width: 0;
 	}
 
 	h1 + :global(*) {

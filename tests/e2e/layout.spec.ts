@@ -30,7 +30,7 @@ test('everything works by keyboard', async ({ page, isMobile }) => {
 	const stops = [
 		searchButton(page),
 		canvas,
-		filter.locator('summary'),
+		filter.locator('summary').first(),
 		link('Open as list'),
 		...(await filter
 			.getByRole('group', { name: 'Shape: location precision' })
@@ -39,18 +39,17 @@ test('everything works by keyboard', async ({ page, isMobile }) => {
 		...(await filter.getByRole('group', { name: 'Fill: status' }).getByRole('checkbox').all()),
 		filter.getByRole('combobox', { name: 'Operator' }),
 		filter.getByRole('combobox', { name: 'Country' }),
-		filter.getByRole('combobox', { name: 'Capacity' }),
-		filter.getByRole('combobox', { name: 'PUE up to' }),
-		filter.getByRole('combobox', { name: 'Built by' }),
-		filter.getByRole('combobox', { name: 'Tier' }),
-		filter.getByRole('checkbox', { name: 'Has security details' }),
-		filter.getByRole('checkbox', { name: 'Known capacity (MW)' }),
+		filter.locator('details.extra > summary'),
+		filter.locator('details.legend > summary'),
 		button('Play year playback'),
 		page.getByRole('slider', { name: 'Built by' }),
 		button('Log'),
+		page.locator('.display > summary'),
 		button('Zoom in'),
 		button('Zoom out'),
 		button('World view'),
+		button('My location'),
+		button('Measure distance'),
 		button('Performance mode'),
 		link('© OpenStreetMap contributors'),
 		link('© OpenMapTiles'),
@@ -58,7 +57,7 @@ test('everything works by keyboard', async ({ page, isMobile }) => {
 		link('About'),
 		link('changelog')
 	];
-	expect(stops).toHaveLength(31);
+	expect(stops).toHaveLength(30);
 	for (const stop of stops) {
 		await page.keyboard.press('Tab');
 		await expect(stop).toBeFocused();
@@ -77,7 +76,7 @@ test('everything works by keyboard', async ({ page, isMobile }) => {
 	await page.keyboard.press('-');
 	await expect.poll(zoom).toBe(6);
 
-	await filter.locator('summary').focus();
+	await filter.locator('summary').first().focus();
 	const content = filter.getByRole('group', { name: 'Fill: status' });
 	await expect(content).toBeVisible();
 	await page.keyboard.press('Enter');
@@ -136,7 +135,7 @@ for (const [width, height] of [
 		await live(page);
 		await expectToFit(page, width);
 
-		const summary = filterOf(page).locator('summary');
+		const summary = filterOf(page).locator('summary').first();
 		const startsOpen = await filterOf(page).locator('fieldset').first().isVisible();
 		await summary.click();
 		await expectToFit(page, width);
@@ -194,9 +193,36 @@ for (const [width, height] of [
 		await expect(record.getByRole('link', { name: 'Name, source' })).toBeVisible();
 		await expectToFit(page, width);
 		expect(await record.evaluate((panel) => panel.scrollWidth - panel.clientWidth)).toBe(0);
-		await expectUsable(page.getByRole('group', { name: 'Map controls' }).getByRole('button'), 4);
+		await expectUsable(page.getByRole('group', { name: 'Map controls' }).getByRole('button'), 6);
 	});
 }
+
+test('a location notice leaves the controls and footer usable on short screens', async ({
+	page
+}) => {
+	await page.addInitScript(() => {
+		Object.defineProperty(navigator, 'geolocation', {
+			configurable: true,
+			value: {
+				getCurrentPosition(_success: PositionCallback, error?: PositionErrorCallback | null) {
+					error?.({ code: 1 } as GeolocationPositionError);
+				}
+			}
+		});
+	});
+	for (const [width, height] of [
+		[320, 640],
+		[844, 390]
+	] as const) {
+		await page.setViewportSize({ width, height });
+		await page.goto('/');
+		await live(page);
+		await page.getByRole('button', { name: 'My location' }).click();
+		await expect(page.getByText('Location permission denied.', { exact: true })).toBeVisible();
+		await expectToFit(page, width);
+		await expectUsable(page.getByRole('group', { name: 'Map controls' }).getByRole('button'), 6);
+	}
+});
 
 test('on a phone the record is a sheet that peeks and opens', async ({ page, isMobile }) => {
 	test.skip(!isMobile, 'Wide screens show the record beside the map');
@@ -209,14 +235,14 @@ test('on a phone the record is a sheet that peeks and opens', async ({ page, isM
 
 	await expect(record.getByRole('definition').first()).toBeHidden();
 	expect(await share()).toBeLessThan(0.25);
-	await expectUsable(controls, 4);
+	await expectUsable(controls, 6);
 
 	const toggle = record.getByRole('button', { name: 'Record', exact: true });
 	await toggle.tap();
 	await expect(record.getByRole('link', { name: 'Name, source' })).toBeVisible();
 	expect(await share()).toBeGreaterThan(0.4);
 	expect(await share()).toBeLessThanOrEqual(0.601);
-	await expectUsable(controls, 4);
+	await expectUsable(controls, 6);
 
 	await toggle.tap();
 	await expect(record.getByRole('definition').first()).toBeHidden();

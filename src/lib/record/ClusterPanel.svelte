@@ -9,9 +9,10 @@
 		cluster: MapCluster;
 		onpick(site: Site): void;
 		onzoom(): void;
+		onlist?: () => void;
 		onclose(): void;
 	}
-	let { cluster, onpick, onzoom, onclose }: Props = $props();
+	let { cluster, onpick, onzoom, onlist, onclose }: Props = $props();
 
 	const mw = (value: number) =>
 		new Intl.NumberFormat('en', { maximumFractionDigits: 1 }).format(value);
@@ -25,7 +26,12 @@
 <Sheet heading="{count(cluster.count)} sites in this cluster" closeLabel="Close cluster" {onclose}>
 	<div class="summary">
 		<p>{capacity}</p>
-		<button type="button" class="action" onclick={onzoom}>Zoom into cluster</button>
+		<div class="cluster-actions">
+			<button type="button" class="action" onclick={onzoom}>Zoom into cluster</button>
+			{#if onlist && cluster.siteIds.length > 0}
+				<button type="button" class="action" onclick={onlist}>Show in list</button>
+			{/if}
+		</div>
 	</div>
 	{#if cluster.operators.length}
 		<section aria-label="Operators in this cluster">
@@ -87,6 +93,12 @@
 		flex: 1;
 		min-width: 12rem;
 		color: var(--muted);
+	}
+
+	.cluster-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
 	}
 
 	.action,

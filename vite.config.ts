@@ -41,7 +41,7 @@ export default defineConfig(({ mode }) => {
 							'sha256-S8qMpvofolR8Mpjy4kQvEm7m1q8clzU4dfDH0AmvZjo='
 						],
 						'img-src': ['self', 'data:', 'blob:'],
-						'font-src': ['self'],
+						'font-src': ['self', 'data:'],
 						'connect-src': ['self', tilesOrigin],
 						'worker-src': ['self', 'blob:'],
 						'manifest-src': ['self'],
@@ -51,6 +51,15 @@ export default defineConfig(({ mode }) => {
 				}
 			})
 		],
+		build: {
+			assetsInlineLimit(filePath) {
+				// The two faces that can change text wrapping wait for no network request.
+				if (/(?:b612-latin-400|sometype-mono-latin-700)-normal\.woff2$/.test(filePath)) {
+					return true;
+				}
+				return undefined;
+			}
+		},
 		test: {
 			// Vitest blanks CSS imports by default; the map reads its colors from this file.
 			css: { include: [/tokens\.css/] },

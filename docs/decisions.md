@@ -336,6 +336,48 @@ rasterisers (SwiftShader, llvmpipe) are detected and excluded from automatic ste
 every frame is slow there; manual performance mode still works and shows FPS in the readout only.
 Performance mode is stored in this browser, never in the URL or an account.
 
+## 2026-12-30: country overview pages
+
+`/country/<code>` is generated for every country file in `static/data/countries/` as a static page
+with no JavaScript. The light country files supply the site count, precision distribution,
+capacity/PUE/year-built coverage, and city totals. Operator names are resolved through
+`static/data/index.json` to the displayed operator name used by filters, so each operator link
+opens the matching filtered list and map. Top operators and cities are limited to ten; totals
+and separate unnamed counts stay visible, and no missing value is treated as zero.
+
+## 2026-12-30: map display, compare, measuring and nearby
+
+The map display is one closed disclosure above the buttons: cluster labels by known capacity and a
+coverage grid for capacity, PUE or year built. Coverage cells with no published value stay in the
+layer with `known: 0` and a separate no-data colour, so an empty value never reads as zero. The
+filter only filters sites; cluster weight moved beside the map controls. Advanced facts and the
+map legend are closed disclosures, opened automatically while a facts filter is active.
+
+`/compare` accepts up to four IDs or slugs in `?sites=`; `static/data/slugs.json` maps public slugs to
+IDs only when a slug is present. The page loads the published index in the browser, keeps missing
+facts as "No public record" and shows pairwise straight-line distances without a score. Site pages
+and the record panel link to it.
+
+Measure mode draws a dashed line between two clicked map points or sites, labels the straight-line
+distance and bearing at the midpoint, and writes `measure=lat,lon;lat,lon` into the shared address.
+A restored line recomputes the result from the saved points. Nearby sites come from the loaded
+dataset with straight-line distance and precision, not a server request. Cluster inspection has a
+`Show in list` action that scopes the list through the `sites=` hash.
+
+On phones the masthead keeps only the site total, the timeline uses one row unless a year filter is
+active, and the six map buttons use two columns. Notices on very short screens float over the map
+instead of pushing the controls and attribution out of the viewport.
+
+## 2026-12-30: my location asks only on a click
+
+The map control for the visitor's location is off on every page load. Only a click calls
+`navigator.geolocation.getCurrentPosition`, once, with high accuracy and a 15-second timeout; no
+watcher starts and the position is not saved in the browser. A marker is one white dot with a
+cyan ring and a `You` label, and the camera moves to it at zoom 15 or closer. Clicking again hides
+the marker. A denied, timed-out or unavailable request leaves the control off and shows a notice
+with the next step. The camera move is written to the shared link like any other map movement,
+so a copied link carries that camera position.
+
 ## 2026-12-29: 1.0.0 accessibility audit
 
 The built site and its interactive states (map, filter, timeline, cluster inspector, performance

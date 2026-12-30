@@ -22,18 +22,8 @@
 		onfilter(filter: Filter): void;
 		/** Where the same sites are a list. Null on that page. */
 		listHref: string | null;
-		weighted?: boolean;
-		onweight?: (on: boolean) => void;
 	}
-	let {
-		meta,
-		sites,
-		filter,
-		onfilter,
-		listHref,
-		weighted = false,
-		onweight = undefined
-	}: Props = $props();
+	let { meta, sites, filter, onfilter, listHref }: Props = $props();
 
 	const PRECISION_NOTE: Record<Precision, string> = {
 		building: 'Exact building',
@@ -43,6 +33,13 @@
 	};
 
 	const filtered = $derived(isFiltered(filter));
+	const advanced = $derived(
+		filter.minCapacity !== null ||
+			filter.maxPue !== null ||
+			filter.built !== null ||
+			filter.tier !== null ||
+			filter.security
+	);
 	const total = $derived(sites?.length ?? meta.total);
 	const shown = $derived(sites && filtered ? applyFilter(sites, filter).length : null);
 	const counts = $derived(sites && choices(sites, filter));
@@ -202,139 +199,138 @@
 					</select>
 				</label>
 			</fieldset>
-			<fieldset class="selects" disabled={!sites}>
-				<legend>Facts: capacity, PUE and year</legend>
-				<label>
-					<span class="label">Capacity</span>
-					<select
-						value={filter.minCapacity === null ? '' : String(filter.minCapacity)}
-						onchange={({ currentTarget }) =>
-							onfilter({
-								...filter,
-								minCapacity: currentTarget.value ? Number(currentTarget.value) : null
-							})}
-					>
-						<option value="">Any capacity</option>
-						{#each CAPACITIES as mw (mw)}
-							<option value={String(mw)}>{mw}+ MW</option>
-						{/each}
-					</select>
-				</label>
-				<label>
-					<span class="label">PUE up to</span>
-					<select
-						value={filter.maxPue === null ? '' : String(filter.maxPue)}
-						onchange={({ currentTarget }) =>
-							onfilter({
-								...filter,
-								maxPue: currentTarget.value ? Number(currentTarget.value) : null
-							})}
-					>
-						<option value="">Any PUE</option>
-						{#each PUES as pue (pue)}
-							<option value={String(pue)}>PUE ≤ {pue}</option>
-						{/each}
-					</select>
-				</label>
-				<label>
-					<span class="label">Built by</span>
-					<select
-						value={filter.built === null ? '' : String(filter.built)}
-						onchange={({ currentTarget }) =>
-							onfilter({
-								...filter,
-								built: currentTarget.value ? Number(currentTarget.value) : null
-							})}
-					>
-						<option value="">Any year</option>
-						{#each years as year (year)}
-							<option value={String(year)}>{year} ({count(counts?.built.get(year) ?? 0)})</option>
-						{/each}
-					</select>
-				</label>
-				<label>
-					<span class="label">Tier</span>
-					<select
-						value={filter.tier ?? ''}
-						onchange={({ currentTarget }) =>
-							onfilter({ ...filter, tier: currentTarget.value || null })}
-					>
-						<option value="">Any tier</option>
-						{#each tiers as tier (tier)}
-							<option value={tier}>{tier} ({count(counts?.tier.get(tier) ?? 0)})</option>
-						{/each}
-					</select>
-				</label>
-				<label class="row">
-					<input
-						type="checkbox"
-						checked={filter.security}
-						onchange={({ currentTarget }) =>
-							onfilter({ ...filter, security: currentTarget.checked })}
-					>
-					<span class="label">Has security details</span>
-				</label>
-			</fieldset>
-			{#if onweight}
-				<fieldset class="selects">
-					<legend>Map: cluster weight</legend>
+			<details class="extra" open={advanced}>
+				<summary>
+					<span>Facts: capacity, PUE and year</span>
+					<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 8 4-4 4 4" /></svg>
+				</summary>
+				<fieldset class="selects" disabled={!sites}>
+					<legend class="unseen">Facts: capacity, PUE and year</legend>
+					<label>
+						<span class="label">Capacity</span>
+						<select
+							value={filter.minCapacity === null ? '' : String(filter.minCapacity)}
+							onchange={({ currentTarget }) =>
+								onfilter({
+									...filter,
+									minCapacity: currentTarget.value ? Number(currentTarget.value) : null
+								})}
+						>
+							<option value="">Any capacity</option>
+							{#each CAPACITIES as mw (mw)}
+								<option value={String(mw)}>{mw}+ MW</option>
+							{/each}
+						</select>
+					</label>
+					<label>
+						<span class="label">PUE up to</span>
+						<select
+							value={filter.maxPue === null ? '' : String(filter.maxPue)}
+							onchange={({ currentTarget }) =>
+								onfilter({
+									...filter,
+									maxPue: currentTarget.value ? Number(currentTarget.value) : null
+								})}
+						>
+							<option value="">Any PUE</option>
+							{#each PUES as pue (pue)}
+								<option value={String(pue)}>PUE ≤ {pue}</option>
+							{/each}
+						</select>
+					</label>
+					<label>
+						<span class="label">Built by</span>
+						<select
+							value={filter.built === null ? '' : String(filter.built)}
+							onchange={({ currentTarget }) =>
+								onfilter({
+									...filter,
+									built: currentTarget.value ? Number(currentTarget.value) : null
+								})}
+						>
+							<option value="">Any year</option>
+							{#each years as year (year)}
+								<option value={String(year)}>{year} ({count(counts?.built.get(year) ?? 0)})</option>
+							{/each}
+						</select>
+					</label>
+					<label>
+						<span class="label">Tier</span>
+						<select
+							value={filter.tier ?? ''}
+							onchange={({ currentTarget }) =>
+								onfilter({ ...filter, tier: currentTarget.value || null })}
+						>
+							<option value="">Any tier</option>
+							{#each tiers as tier (tier)}
+								<option value={tier}>{tier} ({count(counts?.tier.get(tier) ?? 0)})</option>
+							{/each}
+						</select>
+					</label>
 					<label class="row">
 						<input
 							type="checkbox"
-							checked={weighted}
-							onchange={({ currentTarget }) => onweight(currentTarget.checked)}
+							checked={filter.security}
+							onchange={({ currentTarget }) =>
+								onfilter({ ...filter, security: currentTarget.checked })}
 						>
-						<span class="label">Known capacity (MW)</span>
+						<span class="label">Has security details</span>
 					</label>
 				</fieldset>
-			{/if}
+			</details>
 			{#if listHref !== null}
-				<h3>Number: sites grouped</h3>
-				<ul>
-					<li>
-						<svg
-							viewBox="-13 -13 26 26"
-							class="operating"
-							role="img"
-							aria-label="Disc with a number"
-						>
-							<circle class="solid" r="9.5" />
-							<text class="on-core" y="4">N</text>
-						</svg>
-						Close together. Zoom in to split.
-					</li>
-					<li>
-						<svg
-							viewBox="-13 -13 26 26"
-							class="operating"
-							role="img"
-							aria-label="Square or disc with a number and a ring"
-						>
-							<!-- An odd width: half a pixel aside keeps its edges sharp. -->
-							<g transform="translate(0.5 0.5)">
-								<rect class="solid" x="-9.5" y="-9.5" width="19" height="19" />
-								<rect x="-12" y="-12" width="24" height="24" />
-							</g>
-							<text class="on-core" y="4">N</text>
-						</svg>
-						At one address or building.
-					</li>
-					{#if meta.precision.city + meta.precision.country > 0}
+				<details class="legend">
+					<summary>
+						<span>Legend: sites grouped</span>
+						<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 8 4-4 4 4" /></svg>
+					</summary>
+					<h3>Number: sites grouped</h3>
+					<ul>
 						<li>
 							<svg
 								viewBox="-13 -13 26 26"
 								class="operating"
 								role="img"
-								aria-label="Dashed circle with a number"
+								aria-label="Disc with a number"
 							>
-								<circle class="dashed" r="12.25" pathLength="8" />
-								<text y="4">N</text>
+								<circle class="solid" r="9.5" />
+								<text class="on-core" y="4">N</text>
 							</svg>
-							At one city or country point.
+							Close together. Zoom in to split.
 						</li>
-					{/if}
-				</ul>
-				<p class="note">Lime: selected. Dashed: area only.</p>
+						<li>
+							<svg
+								viewBox="-13 -13 26 26"
+								class="operating"
+								role="img"
+								aria-label="Square or disc with a number and a ring"
+							>
+								<!-- An odd width: half a pixel aside keeps its edges sharp. -->
+								<g transform="translate(0.5 0.5)">
+									<rect class="solid" x="-9.5" y="-9.5" width="19" height="19" />
+									<rect x="-12" y="-12" width="24" height="24" />
+								</g>
+								<text class="on-core" y="4">N</text>
+							</svg>
+							At one address or building.
+						</li>
+						{#if meta.precision.city + meta.precision.country > 0}
+							<li>
+								<svg
+									viewBox="-13 -13 26 26"
+									class="operating"
+									role="img"
+									aria-label="Dashed circle with a number"
+								>
+									<circle class="dashed" r="12.25" pathLength="8" />
+									<text y="4">N</text>
+								</svg>
+								At one city or country point.
+							</li>
+						{/if}
+					</ul>
+					<p class="note">Lime: selected. Dashed: area only.</p>
+				</details>
 			{/if}
 		</div>
 	</details>
@@ -349,7 +345,7 @@
 	}
 
 	/* Stays in reach while a short screen scrolls the content. */
-	summary {
+	section > details > summary {
 		position: sticky;
 		top: 0;
 		z-index: 1;
@@ -363,19 +359,23 @@
 		list-style: none;
 	}
 
-	summary::-webkit-details-marker {
+	section > details > summary::-webkit-details-marker,
+	.content > details > summary::-webkit-details-marker {
 		display: none;
 	}
 
-	summary:hover {
+	section > details > summary:hover,
+	.content > details > summary:hover {
 		color: var(--signal);
 	}
 
-	summary:focus-visible {
+	/* biome-ignore lint/style/noDescendingSpecificity: nested disclosures share the summary style */
+	section > details > summary:focus-visible,
+	.content > details > summary:focus-visible {
 		outline-offset: -2px;
 	}
 
-	summary svg {
+	section > details > summary svg {
 		flex: none;
 		width: 0.75rem;
 		height: 0.75rem;
@@ -395,8 +395,40 @@
 		stroke: currentColor;
 	}
 
-	[open] summary svg {
+	.content > details {
+		margin-bottom: 0.5rem;
+		border-top: 1px solid color-mix(in srgb, var(--line) 50%, transparent);
+	}
+
+	/* biome-ignore lint/style/noDescendingSpecificity: nested disclosure summary */
+	.content > details > summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		min-height: 2.75rem;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.content > details > summary svg {
+		flex: none;
+		width: 0.75rem;
+		height: 0.75rem;
+		margin-block: 0;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+		transition: rotate 150ms;
+	}
+
+	section > details[open] > summary svg,
+	.content > details[open] > summary svg {
 		rotate: 180deg;
+	}
+
+	.content > details > .selects {
+		margin-top: 0.25rem;
 	}
 
 	h2 {
@@ -522,6 +554,7 @@
 		height: 0.875rem;
 	}
 
+	/* biome-ignore lint/style/noDescendingSpecificity: nested details margin rule above */
 	.selects {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);

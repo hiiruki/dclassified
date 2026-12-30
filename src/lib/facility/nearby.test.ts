@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import type { Facility } from '#lib/data/schema.ts';
 import type { Site } from '#lib/data/sites.ts';
-import { distanceMeters, nearbyMap, nearbySites } from './nearby.ts';
+import { distanceMeters, formatMeters, nearbyMap, nearbySites, nearbySitesFrom } from './nearby.ts';
 
 const source = { source: 'https://example.com/listing', accessed: '2026-12-29' };
 const facility = (
@@ -84,6 +84,21 @@ test('nearby sites use exact positions only and keep the closest first', () => {
 	expect(found[1]?.meters).toBeGreaterThan(20);
 	expect(found[1]?.meters).toBeLessThan(25);
 	expect(nearbySites(sites, target, 2)).toHaveLength(2);
+});
+
+test('nearest sites from a position sort by straight-line distance and format cleanly', () => {
+	const sites = [
+		place(1, [0.01, 0]),
+		place(2, [0.001, 0]),
+		place(3, [0.02, 0], { precision: 'city' })
+	];
+	const near = nearbySitesFrom(sites, [0, 0], 2);
+	expect(near.map(({ site }) => site.id)).toEqual([2, 1]);
+	expect(near[0]?.meters).toBeGreaterThan(100);
+	expect(near[0]?.meters).toBeLessThan(120);
+	expect(formatMeters(420)).toBe('420 m');
+	expect(formatMeters(1_250)).toBe('1.3 km');
+	expect(formatMeters(125_000)).toBe('125 km');
 });
 
 test('a vague target never gets exact neighbour lines', () => {

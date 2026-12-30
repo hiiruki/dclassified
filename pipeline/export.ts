@@ -259,6 +259,10 @@ export function buildFiles(
 		files.set('data/changes.json', `${lines(changes)}\n`);
 		files.set('static/data/changes.json', `${lines(changes)}\n`);
 	}
+	files.set(
+		'static/data/slugs.json',
+		`${JSON.stringify(Object.fromEntries(ids.map(({ slug, id }) => [slug, id])))}\n`
+	);
 	files.set('data/ids.json', `${lines(ids)}\n`);
 	return files;
 }

@@ -43,6 +43,7 @@ export function summarizeCluster(
 					a.id - b.id
 			)
 			.slice(0, 5),
+		siteIds: sites.map(({ id }) => id),
 		center,
 		zoom
 	};

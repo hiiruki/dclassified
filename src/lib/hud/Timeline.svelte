@@ -69,7 +69,10 @@
 </script>
 
 {#if bounds}
-	<section class="timeline panel" aria-label="Year built timeline">
+	<section
+		class={['timeline panel', filter.built !== null && 'active']}
+		aria-label="Year built timeline"
+	>
 		<div class="controls">
 			<button
 				type="button"
@@ -95,6 +98,7 @@
 					max={bounds.max}
 					step="1"
 					value={current ?? bounds.max}
+					aria-label="Built by"
 					aria-valuetext={filter.built === null ? 'Any year' : `Built by ${filter.built}`}
 					oninput={({ currentTarget }) => setYear(Number(currentTarget.value))}
 				>
@@ -214,6 +218,20 @@
 	@media (max-width: 39.99em) {
 		.timeline {
 			margin: 0 0.5rem 0.5rem;
+			gap: 0;
+			padding-block: 0.25rem;
+		}
+
+		.slider .label {
+			display: none;
+		}
+
+		.summary {
+			display: none;
+		}
+
+		.timeline.active .summary {
+			display: flex;
 		}
 	}
 
