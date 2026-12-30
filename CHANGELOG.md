@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/hiiruki/dclassified/compare/v1.4.0...v1.5.0) (2026-12-30)
+
+
+### Features
+
+* **map:** add capacity, radius, campus and sources features ([d16aea7](https://github.com/hiiruki/dclassified/commit/d16aea75289dddd27e0c05c09d4ef7d87574d9c8b6f9ace1d50ecc1aa646d81c))
+
 ## [1.4.0](https://github.com/hiiruki/dclassified/compare/v1.3.0...v1.4.0) (2026-12-30)
 
 
