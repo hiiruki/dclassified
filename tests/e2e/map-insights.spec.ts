@@ -32,6 +32,7 @@ test('the year timeline filters cumulatively and keeps unknown years separate', 
 	await live(page);
 	const timeline = page.getByRole('region', { name: 'Year built timeline' });
 	await expect(timeline).toBeVisible();
+	await timeline.getByRole('button', { name: 'Show year timeline, any year' }).click();
 	const known = sites.filter(({ yearBuilt }) => yearBuilt != null).length;
 	const unknown = sites.length - known;
 	await expect(timeline).toContainText(`${count(unknown)} no year`);

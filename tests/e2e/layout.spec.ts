@@ -42,8 +42,7 @@ test('everything works by keyboard', async ({ page, isMobile }) => {
 		filter.getByRole('combobox', { name: 'Country' }),
 		filter.locator('details.extra > summary'),
 		filter.locator('details.legend > summary'),
-		button('Play year playback'),
-		page.getByRole('slider', { name: 'Built by' }),
+		button('Show year timeline, any year'),
 		button('Log'),
 		page.locator('.display > summary'),
 		button('Zoom in'),
@@ -59,7 +58,7 @@ test('everything works by keyboard', async ({ page, isMobile }) => {
 		link('About'),
 		link('changelog')
 	];
-	expect(stops).toHaveLength(36);
+	expect(stops).toHaveLength(35);
 	for (const stop of stops) {
 		await page.keyboard.press('Tab');
 		await expect(stop).toBeFocused();
@@ -205,7 +204,7 @@ for (const [width, height] of [
 		await expect(record).toBeVisible();
 		await expectToFit(page, width);
 		await expandRecord(record);
-		await expect(record.getByRole('link', { name: 'Name, source' })).toBeVisible();
+		await expect(record.getByRole('link', { name: 'Page of this site' })).toBeVisible();
 		await expectToFit(page, width);
 		expect(await record.evaluate((panel) => panel.scrollWidth - panel.clientWidth)).toBe(0);
 		await expectUsable(page.getByRole('group', { name: 'Map controls' }).getByRole('button'), 7);
@@ -254,7 +253,7 @@ test('on a phone the record is a sheet that peeks and opens', async ({ page, isM
 
 	const toggle = record.getByRole('button', { name: 'Record', exact: true });
 	await toggle.tap();
-	await expect(record.getByRole('link', { name: 'Name, source' })).toBeVisible();
+	await expect(record.getByRole('link', { name: 'Page of this site' })).toBeVisible();
 	expect(await share()).toBeGreaterThan(0.4);
 	expect(await share()).toBeLessThanOrEqual(0.601);
 	await expectUsable(controls, 7);

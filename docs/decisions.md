@@ -405,3 +405,25 @@ Quick-filter presets use `known=` and `missing=` facts beside the existing filte
 ## 2026-12-30: dataset statistics page
 
 `/stats` is a static Read surface built at prerender time from `meta.json`, `quality.json`, `index.json`, `profile.json` and `slugs.json`. It shows the dataset as it is published: key totals, field coverage, location precision and status distributions, leading countries and operators, published capacity totals and size buckets, leading countries and sites by published capacity, opening-year buckets and PUE buckets. Capacity totals are sums of published values only, never estimates; named notes say so and missing facts stay outside the charts. All charts are square bars with visible counts and shares beside inline SVG, and the page loads no JavaScript. The stats page is in the primary navigation, sitemap and llms links.
+
+## 2026-12-31: capacity circles, radius, campuses and provenance
+
+The map display gains published-capacity circles: only shown sites with a published capacity are drawn, sized by MW with a legend and a coverage count; missing values are never drawn as zero. The year playback timeline already existed and stays unchanged.
+
+`near=lat,lon,km` is a shareable straight-line radius filter for both the map and list. It uses the same haversine distance as nearby sites, draws a dashed `--notice` ring on the map, appears in the filter panel with a remove action, and stays in exports and links. Invalid or out-of-range values are ignored.
+
+`/campus/<slug>` groups active sites sharing one normalized exact address within 1.5 km or positions within 30 m in one building. Grouping ignores city and country precision, includes removed records for context, and uses the lowest permanent site ID in the group as its slug; a campus page is not an operator campus claim. Campus pages are static, no-script and linked from site pages and the sitemap. Only groups with at least two active sites get a page so the free file budget holds.
+
+`/sources` is a static provenance summary with no script: claims by source family and field, sites with multiple claims, top cited domains and latest access dates. It complements `/quality` (field and source coverage) and `/stats` (dataset distribution). Field-level source links and access dates remain on each site page.
+
+## 2026-12-31: compact map record, full sources on the site page
+
+The map record panel is a compact value-only summary in three boxes: Site, Place and Published facts. The operator logo sits inline beside the operator value; source citations, other claims, long detail lists and the correction block are not repeated there. A `Site page` action opens `/dc/<slug>`, which keeps the complete record with every claim, source URL and access date. On desktop the record column now takes the full height beside the map controls instead of sharing that column with the controls, so the summary is visible without a small inner scroll.
+
+## 2026-12-31: fuller map record, anchored map tools, compact timeline
+
+The map record keeps its no-citation rule while showing every value the facility record already has: Site, Place, Published facts and More details (description, certification, connectivity, technical, sustainability, conveniences, security and last checked). The panel scrolls independently; `Site page` remains the place for every source URL and access date.
+
+Map display and map buttons now share the bottom-right corner row and stack above that row on wide screens. They no longer sit beside the record panel, so they do not appear to float in the middle of the map when the panel is closed or open. On short wide screens the display menu becomes an icon-only control so the tools still fit one row.
+
+The year-built timeline starts closed. Its compact toggle shows `Any year` or the active year, and sits at top center on wide screens where that area was empty. Opening it reveals the play button, slider and dated summary.

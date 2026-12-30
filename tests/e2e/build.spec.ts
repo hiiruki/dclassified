@@ -96,6 +96,9 @@ test('the sitemap has every page for search engines, and only files that exist',
 	const countryCodes = readdirSync('static/data/countries')
 		.filter((file) => file.endsWith('.json'))
 		.map((file) => file.slice(0, -'.json'.length).toLowerCase());
+	const campusSlugs = readdirSync('build/campus')
+		.filter((file) => file.endsWith('.html'))
+		.map((file) => file.slice(0, -'.html'.length));
 	expect(urls.toSorted()).toEqual(
 		[
 			`${origin}/`,
@@ -104,7 +107,9 @@ test('the sitemap has every page for search engines, and only files that exist',
 			`${origin}/about`,
 			`${origin}/countries`,
 			`${origin}/stats`,
+			`${origin}/sources`,
 			...countryCodes.map((code) => `${origin}/country/${code}`),
+			...campusSlugs.map((slug) => `${origin}/campus/${slug}`),
 			...ids.filter(isIndexed).map(({ slug }) => `${origin}/dc/${slug}`)
 		].sort()
 	);

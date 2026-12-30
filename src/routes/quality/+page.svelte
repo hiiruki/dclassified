@@ -51,6 +51,7 @@
 			{count(quality.total)} active sites as of
 			<time datetime={quality.generated}>{quality.generated}</time>. Coverage counts are fields with
 			at least one public source. Unknown is never filled in by a guess.
+			<a href={resolve('/sources')}>Claims and sources</a> counts individual claims.
 		</p>
 	</div>
 

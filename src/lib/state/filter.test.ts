@@ -162,6 +162,25 @@ test('published and missing facts narrow and survive the address', () => {
 	expect(applyFilter(facts, FILTER_PRESETS[3].filter).map(({ id }) => id)).toEqual([2, 3]);
 });
 
+test('a straight-line radius filters sites and survives the address', () => {
+	const nearSites = [
+		site(1, { position: [13.405, 52.52] }),
+		site(2, { position: [13.5, 52.55] }),
+		site(3, { position: [2.35, 48.86] })
+	];
+	const near = { lat: 52.52, lon: 13.405, km: 10 };
+	expect(applyFilter(nearSites, { ...NO_FILTER, near }).map(({ id }) => id)).toEqual([1, 2]);
+	const filter: Filter = { ...NO_FILTER, near };
+	const params = new URLSearchParams();
+	writeFilter(params, filter);
+	expect(params.get('near')).toBe('52.52,13.405,10');
+	expect(readFilter(params)).toEqual(filter);
+	expect(describeFilter(filter)).toBe('Within 10 km straight-line of 52.52, 13.405');
+	for (const raw of ['1,2', '91,0,10', '0,181,10', '0,0,0', '0,0,20001', 'a,b,c']) {
+		expect(readFilter(new URLSearchParams(`near=${raw}`)).near).toBeNull();
+	}
+});
+
 test('year counts are cumulative up to each year', () => {
 	const facts = [
 		site(1, { yearBuilt: 2010 }),

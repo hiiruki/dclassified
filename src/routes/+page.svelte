@@ -65,6 +65,7 @@
 	let located = $state(false);
 	let locating = $state(false);
 	let heatmap = $state(false);
+	let capacity = $state(false);
 	let coverage = $state<CoverageMetric | null>(null);
 	let measuring = $state(false);
 	let nearbyPoint = $state.raw<[number, number] | null>(null);
@@ -81,6 +82,15 @@
 	}>();
 	const nearby = $derived(
 		nearbyPoint && dataset ? { origin: nearbyPoint, sites: dataset.sites } : null
+	);
+	const shownSites = $derived(dataset ? applyFilter(dataset.sites, filter) : null);
+	const capacityCoverage = $derived(
+		shownSites
+			? {
+					known: shownSites.filter(({ capacityMw }) => capacityMw != null).length,
+					total: shownSites.length
+				}
+			: null
 	);
 
 	const dataFolder = () => new URL('.', new URL(asset('data/index.json'), location.href));
@@ -177,6 +187,12 @@
 		heatmap = on;
 		map?.heatmap(on);
 		log.add('Heatmap', on ? 'On' : 'Off');
+	}
+
+	function setCapacity(on: boolean) {
+		capacity = on;
+		map?.capacity(on);
+		log.add('Published capacity', on ? 'On' : 'Off');
 	}
 
 	function setCoverage(metric: CoverageMetric | null) {
@@ -317,6 +333,7 @@
 	function showFilter(next: Filter) {
 		const changed = describeFilter(next) !== describeFilter(filter);
 		filter = next;
+		map?.radius(next.near);
 		// Before the sites arrive, the link is what they start with.
 		if (!dataset || !changed) return;
 		// Their list may hold sites that are no longer shown.
@@ -524,6 +541,7 @@
 				});
 				if (weighted) map.weight(true);
 				if (heatmap) map.heatmap(true);
+				if (capacity) map.capacity(true);
 				if (coverage) map.coverage(coverage);
 				/** Of several addresses while the sites load, the last one counts. */
 				const follow = () =>
@@ -624,6 +642,9 @@
 					onweight={setWeight}
 					{heatmap}
 					onheatmap={setHeatmap}
+					{capacity}
+					oncapacity={setCapacity}
+					{capacityCoverage}
 					{coverage}
 					oncoverage={setCoverage}
 				/>
@@ -844,69 +865,60 @@
 	@media (min-width: 60em), (min-width: 48em) and (max-height: 40em) {
 		.screen {
 			grid-template:
-				'masthead . . record' auto
-				'search . . record' auto
-				'status . . record' auto
-				'filter . . record' minmax(3.75rem, 1fr)
-				'filter . . controls' auto
-				'filter timeline timeline timeline' auto
-				'filter readout readout readout' auto
-				'filter attribution attribution attribution' auto / 19rem minmax(0, 1fr) 5rem 22rem;
+				'masthead timeline record' auto
+				'search . record' auto
+				'status . record' auto
+				'filter . record' minmax(3.75rem, 1fr)
+				'filter readout record' auto
+				'filter attribution corner' auto / 19rem minmax(0, 1fr) 22rem;
+		}
+
+		/* The timeline is a compact top-center control; it opens only when asked. */
+		.screen :global(.timeline) {
+			align-self: start;
+			justify-self: center;
+			margin: 0;
 		}
 
 		.screen :global(.readout) {
 			justify-self: start;
 		}
-	}
 
-	/* The readout is one line. */
-	@media (min-width: 64em) and (min-height: 40.01em) {
-		.screen {
-			grid-template-areas:
-				'masthead . . record'
-				'search . . record'
-				'status . . record'
-				'filter . . record'
-				'filter . . controls'
-				'filter timeline timeline timeline'
-				'filter readout readout readout'
-				'filter attribution attribution attribution';
-			grid-template-rows: auto auto auto minmax(3.75rem, 1fr) auto auto auto auto;
+		/* Map tools stay at the bottom-right corner, clear of the record panel. */
+		.corner {
+			grid-area: corner;
+			align-self: end;
+			justify-self: end;
+			flex-direction: column;
+			align-items: flex-end;
+			width: max-content;
+			max-width: 100%;
 		}
 	}
 
-	@media (min-width: 90em) and (min-height: 40.01em) {
-		.screen {
-			grid-template-areas:
-				'masthead . . record'
-				'search . . record'
-				'status . . record'
-				'filter . . record'
-				'filter . . controls'
-				'filter timeline timeline timeline'
-				'filter readout attribution attribution';
-			grid-template-rows: auto auto auto minmax(3.75rem, 1fr) auto auto auto;
-		}
-
-		.screen :global(.readout) {
-			margin-bottom: 0;
-		}
-	}
-
-	/* Short wide screens keep the original compact bottom rows and hide the timeline strip. */
+	/* Short wide screens: keep the timeline hidden and the map tools as a compact corner row. */
 	@media (min-width: 48em) and (max-height: 26em) {
 		.screen {
+			padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right))
+				max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
 			grid-template:
-				'masthead . . record' auto
-				'search . . record' auto
-				'status . . record' auto
-				'filter . . record' minmax(3.75rem, 1fr)
-				'filter readout readout controls' auto
-				'filter attribution attribution attribution' auto / 19rem minmax(0, 1fr) 5rem 22rem;
+				'masthead . record' auto
+				'search . record' auto
+				'status . record' auto
+				'filter . record' minmax(3.75rem, 1fr)
+				'filter readout record' auto
+				'filter . corner' auto
+				'filter attribution attribution' auto / 19rem minmax(0, 1fr) 22rem;
 		}
 
 		.screen :global(.timeline) {
 			display: none;
+		}
+
+		.corner {
+			flex-direction: row;
+			align-items: flex-end;
+			gap: 0.25rem;
 		}
 	}
 </style>

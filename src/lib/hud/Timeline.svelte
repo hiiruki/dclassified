@@ -31,6 +31,7 @@
 			: known.filter(({ yearBuilt }) => (yearBuilt as number) <= (filter.built as number)).length
 	);
 
+	let open = $state(false);
 	let playing = $state(false);
 	let timer: ReturnType<typeof setInterval> | undefined;
 
@@ -66,66 +67,95 @@
 	}
 
 	onDestroy(stop);
+
+	const id = $props.id();
 </script>
 
 {#if bounds}
 	<section
-		class={['timeline panel', filter.built !== null && 'active']}
+		class={['timeline panel', filter.built !== null && 'active', open && 'open']}
 		aria-label="Year built timeline"
 	>
-		<div class="controls">
-			<button
-				type="button"
-				class="play"
-				aria-label={playing ? 'Pause year playback' : 'Play year playback'}
-				aria-pressed={playing}
-				title={playing ? 'Pause year playback' : 'Play year playback'}
-				onclick={play}
-			>
-				{#if playing}
-					<svg viewBox="0 0 12 12" aria-hidden="true">
-						<path d="M2.5 2h2.5v8H2.5zM7 2h2.5v8H7z" />
-					</svg>
-				{:else}
-					<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2 10 6 3 10z" /></svg>
-				{/if}
-			</button>
-			<label class="slider">
-				<span class="label">Built by</span>
-				<input
-					type="range"
-					min={bounds.min}
-					max={bounds.max}
-					step="1"
-					value={current ?? bounds.max}
-					aria-label="Built by"
-					aria-valuetext={filter.built === null ? 'Any year' : `Built by ${filter.built}`}
-					oninput={({ currentTarget }) => setYear(Number(currentTarget.value))}
-				>
-			</label>
-			{#if filter.built !== null}
-				<button
-					type="button"
-					class="clear"
-					aria-label="Clear year filter"
-					onclick={() => {
-						stop();
-						onfilter({ ...filter, built: null });
-					}}
-				>
-					Any
-				</button>
-			{/if}
-		</div>
-		<p class="summary">
-			<span class="year">{filter.built === null ? 'Any year' : `Up to ${filter.built}`}</span>
-			{#if dated !== null}
-				<span>{count(dated)} sites</span>
-			{:else}
-				<span>{count(known.length)} with year</span>
-			{/if}
-			<span class="unknown">{count(unknown)} no year</span>
-		</p>
+		<button
+			type="button"
+			class="toggle"
+			aria-expanded={open}
+			aria-controls="{id}-body"
+			aria-label="{open ? 'Hide' : 'Show'} year timeline, {filter.built === null
+				? 'any year'
+				: `up to ${filter.built}`}"
+			onclick={() => {
+				open = !open;
+				if (!open) stop();
+			}}
+		>
+			<svg class="calendar" viewBox="0 0 20 20" aria-hidden="true">
+				<rect x="3" y="4.5" width="14" height="12.5" />
+				<path d="M3 8.5h14M7 2.5v4M13 2.5v4" />
+			</svg>
+			<span class="label">Built by</span>
+			<span class="state">{filter.built === null ? 'Any year' : `Up to ${filter.built}`}</span>
+			<svg class="chevron" viewBox="0 0 12 12" aria-hidden="true">
+				<path d="m2 4 4 4 4-4" />
+			</svg>
+		</button>
+		{#if open}
+			<div id="{id}-body" class="body">
+				<div class="controls">
+					<button
+						type="button"
+						class="play"
+						aria-label={playing ? 'Pause year playback' : 'Play year playback'}
+						aria-pressed={playing}
+						title={playing ? 'Pause year playback' : 'Play year playback'}
+						onclick={play}
+					>
+						{#if playing}
+							<svg viewBox="0 0 12 12" aria-hidden="true">
+								<path d="M2.5 2h2.5v8H2.5zM7 2h2.5v8H7z" />
+							</svg>
+						{:else}
+							<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2 10 6 3 10z" /></svg>
+						{/if}
+					</button>
+					<label class="slider">
+						<span class="label">Built by</span>
+						<input
+							type="range"
+							min={bounds.min}
+							max={bounds.max}
+							step="1"
+							value={current ?? bounds.max}
+							aria-label="Built by"
+							aria-valuetext={filter.built === null ? 'Any year' : `Built by ${filter.built}`}
+							oninput={({ currentTarget }) => setYear(Number(currentTarget.value))}
+						>
+					</label>
+					{#if filter.built !== null}
+						<button
+							type="button"
+							class="clear"
+							aria-label="Clear year filter"
+							onclick={() => {
+								stop();
+								onfilter({ ...filter, built: null });
+							}}
+						>
+							Any
+						</button>
+					{/if}
+				</div>
+				<p class="summary">
+					<span class="year">{filter.built === null ? 'Any year' : `Up to ${filter.built}`}</span>
+					{#if dated !== null}
+						<span>{count(dated)} sites</span>
+					{:else}
+						<span>{count(known.length)} with year</span>
+					{/if}
+					<span class="unknown">{count(unknown)} no year</span>
+				</p>
+			</div>
+		{/if}
 	</section>
 {/if}
 
@@ -133,9 +163,70 @@
 	.timeline {
 		grid-area: timeline;
 		display: grid;
-		gap: 0.25rem;
 		min-width: 0;
-		padding: 0.375rem 0.75rem;
+		padding: 0;
+	}
+
+	.toggle {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		width: 100%;
+		min-height: 2.75rem;
+		padding: 0.25rem 0.75rem;
+		color: var(--text);
+		cursor: pointer;
+		text-align: left;
+	}
+
+	.toggle:hover {
+		color: var(--signal);
+	}
+
+	.toggle:focus-visible {
+		outline-offset: -2px;
+	}
+
+	.toggle .label {
+		color: var(--muted);
+	}
+
+	.toggle .state {
+		flex: 1;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.calendar,
+	.chevron {
+		flex: none;
+		width: 1rem;
+		height: 1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+	}
+
+	.calendar {
+		width: 0.875rem;
+		height: 0.875rem;
+		color: var(--muted);
+	}
+
+	.chevron {
+		width: 0.75rem;
+		height: 0.75rem;
+		transition: rotate 150ms;
+	}
+
+	.toggle[aria-expanded='true'] .chevron {
+		rotate: 180deg;
+	}
+
+	.body {
+		display: grid;
+		gap: 0.25rem;
+		padding: 0 0.75rem 0.375rem;
 	}
 
 	.controls {
@@ -145,7 +236,7 @@
 		min-width: 0;
 	}
 
-	button {
+	.body button {
 		flex: none;
 		min-width: 2.75rem;
 		min-height: 2.75rem;
@@ -154,11 +245,11 @@
 		cursor: pointer;
 	}
 
-	button:hover {
+	.body button:hover {
 		color: var(--signal);
 	}
 
-	button:focus-visible {
+	.body button:focus-visible {
 		outline-offset: -2px;
 	}
 
@@ -217,29 +308,27 @@
 
 	@media (max-width: 39.99em) {
 		.timeline {
+			justify-self: start;
+			max-width: calc(100% - 1rem);
 			margin: 0 0.5rem 0.5rem;
-			gap: 0;
-			padding-block: 0.25rem;
 		}
 
 		.slider .label {
 			display: none;
-		}
-
-		.summary {
-			display: none;
-		}
-
-		.timeline.active .summary {
-			display: flex;
 		}
 	}
 
 	@media (min-width: 40em) {
 		.timeline {
 			align-self: end;
-			width: min(100%, 30rem);
+			justify-self: start;
+			width: fit-content;
+			max-width: min(100%, 30rem);
 			margin: 0 0 0.5rem;
+		}
+
+		.timeline.open {
+			width: min(100%, 30rem);
 		}
 	}
 

@@ -6,7 +6,6 @@ import {
 	expandRecord,
 	expect,
 	expectCameraOn,
-	facilityOf,
 	live,
 	mapLibraryFile,
 	mapOf,
@@ -153,14 +152,12 @@ test('a record that did not load can be asked for again', async ({ page }) => {
 	await expect(failure).toBeVisible();
 	// What the map knows stays, but nothing claims a source.
 	await expect(record.getByRole('definition').first()).toHaveText(building.name as string);
-	await expect(record.getByRole('link', { name: 'source' })).toHaveCount(0);
+	await expect(record.getByRole('link', { name: /, source$/ })).toHaveCount(0);
 
 	await page.unroute('**/data/details/*.json');
 	await record.getByRole('button', { name: 'Try again' }).click();
-	await expect(record.getByRole('link', { name: 'Name, source' }).first()).toHaveAttribute(
-		'href',
-		facilityOf(building).name[0]?.source as string
-	);
+	await expect(record.getByRole('link', { name: 'Page of this site' })).toBeVisible();
+	await expect(record.getByRole('link', { name: /, source$/ })).toHaveCount(0);
 	await expect(failure).toHaveCount(0);
 });
 
@@ -172,7 +169,7 @@ test('asking again by keyboard keeps the focus in the record', async ({ page }) 
 	await record.getByRole('button', { name: 'Try again' }).focus();
 	await page.unroute('**/data/details/*.json');
 	await page.keyboard.press('Enter');
-	await expect(record.getByRole('link', { name: 'Name, source' })).toBeVisible();
+	await expect(record.getByRole('link', { name: 'Page of this site' })).toBeVisible();
 	await expect(record.locator(':focus')).toHaveCount(1);
 });
 

@@ -81,13 +81,9 @@ test('a building is locked, orbited and released', async ({ page, isMobile }) =>
 		['Address', facility.address]
 	] as const) {
 		const row = record.locator('dl > div').filter({ has: page.getByText(label, { exact: true }) });
-		// Other claims of the same fact follow, folded away.
 		await expect(row.locator('.value').first()).toHaveText(claim?.value as string);
-		await expect(row.getByRole('link', { name: `${label}, source` }).first()).toHaveAttribute(
-			'href',
-			claim?.source as string
-		);
 	}
+	await expect(record.getByRole('link', { name: /, source$/ })).toHaveCount(0);
 	const bars = await barsOf(page);
 	expect(bars.length).toBeGreaterThan(3);
 	expect(Math.max(...bars)).toBeLessThanOrEqual(700);
@@ -133,7 +129,7 @@ test.describe('shared links', () => {
 		const record = recordOf(page, building);
 		await expandRecord(record);
 		// The outline of the building came with the record, and must not move the camera either.
-		await expect(record.getByRole('link', { name: 'Name, source' })).toBeVisible();
+		await expect(record.getByRole('link', { name: 'Page of this site' })).toBeVisible();
 		await expect(record.getByRole('button', { name: 'Start orbit' })).toBeVisible();
 		expect(linkOf(page).get('map')).toBe(view);
 		expect(lockId(page)).toBe(String(building.id));
@@ -396,7 +392,7 @@ test('a site is found, read and released by keyboard', async ({ page, isMobile }
 		await expect(record).toBeVisible({ timeout: 2000 });
 	}).toPass();
 	await expect(record.getByRole('heading', { level: 2 })).toBeFocused();
-	await expect(record.getByRole('link', { name: 'Name, source' })).toBeVisible();
+	await expect(record.getByRole('link', { name: 'Page of this site' })).toBeVisible();
 
 	const all = await page.evaluate(() => {
 		const elements = [
@@ -479,7 +475,7 @@ test.describe('with reduced motion', () => {
 		expect(await cut).toBeLessThan(1500);
 		const record = recordOf(page, building);
 		await expandRecord(record);
-		await expect(record.getByRole('link', { name: 'Name, source' })).toBeVisible();
+		await expect(record.getByRole('link', { name: 'Page of this site' })).toBeVisible();
 		await expectCameraOn(page, building, BUILDING_ZOOM);
 		await expect(record.getByRole('button', { name: 'Start orbit' })).toBeVisible();
 		expect(camera(page)?.bearing).toBe(0);

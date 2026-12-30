@@ -1,12 +1,16 @@
 <script lang="ts">
 	import { COVERAGE_LABEL } from '#lib/map/coverage.ts';
 	import type { CoverageMetric } from '#lib/map/types.ts';
+	import { count } from './count.ts';
 
 	interface Props {
 		weighted?: boolean;
 		onweight?: (on: boolean) => void;
 		heatmap?: boolean;
 		onheatmap?: (on: boolean) => void;
+		capacity?: boolean;
+		oncapacity?: (on: boolean) => void;
+		capacityCoverage?: { known: number; total: number } | null;
 		coverage?: CoverageMetric | null;
 		oncoverage?: (metric: CoverageMetric | null) => void;
 	}
@@ -15,13 +19,24 @@
 		onweight,
 		heatmap = false,
 		onheatmap,
+		capacity = false,
+		oncapacity,
+		capacityCoverage = null,
 		coverage = null,
 		oncoverage
 	}: Props = $props();
 </script>
 
 <details class="display panel">
-	<summary class="label">Map display</summary>
+	<summary class="label">
+		<svg class="display-icon" viewBox="0 0 20 20" aria-hidden="true">
+			<path d="M3 5h14M3 10h14M3 15h14" />
+			<circle cx="7" cy="5" r="1.5" />
+			<circle cx="13" cy="10" r="1.5" />
+			<circle cx="9" cy="15" r="1.5" />
+		</svg>
+		<span class="display-label">Map display</span>
+	</summary>
 	<div class="content">
 		<fieldset>
 			<legend class="label">Cluster labels</legend>
@@ -49,6 +64,32 @@
 				<p class="note">
 					Density of the shown sites, not capacity. Counts follow the active filters.
 				</p>
+			{/if}
+		</fieldset>
+		<fieldset>
+			<legend class="label">Published capacity</legend>
+			<label class="row">
+				<input
+					type="checkbox"
+					checked={capacity}
+					onchange={({ currentTarget }) => oncapacity?.(currentTarget.checked)}
+				>
+				<span class="label">Show capacity circles</span>
+			</label>
+			{#if capacity}
+				<ul class="legend capacity-legend">
+					<li><span class="dot c1" aria-hidden="true"></span>1 MW</li>
+					<li><span class="dot c2" aria-hidden="true"></span>10 MW</li>
+					<li><span class="dot c3" aria-hidden="true"></span>100 MW</li>
+					<li><span class="dot c4" aria-hidden="true"></span>1,000 MW</li>
+				</ul>
+				{#if capacityCoverage}
+					<p class="note">
+						Circle size is published capacity. {count(capacityCoverage.known)} of
+						{count(capacityCoverage.total)} shown sites publish a value; sites without a value are
+						not drawn.
+					</p>
+				{/if}
 			{/if}
 		</fieldset>
 		<fieldset>
@@ -100,6 +141,16 @@
 
 	summary::-webkit-details-marker {
 		display: none;
+	}
+
+	.display-icon {
+		display: none;
+		flex: none;
+		width: 0.875rem;
+		height: 0.875rem;
+		fill: var(--panel);
+		stroke: currentColor;
+		stroke-width: 1.5;
 	}
 
 	summary:hover {
@@ -198,10 +249,66 @@
 		background: linear-gradient(90deg, var(--panel), var(--signal), var(--notice), var(--fault));
 	}
 
+	.capacity-legend {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: end;
+	}
+
+	.capacity-legend li {
+		min-height: 1.25rem;
+	}
+
+	.dot {
+		display: inline-block;
+		flex: none;
+		border: 1px solid var(--signal);
+		border-radius: 50%;
+		background: color-mix(in srgb, var(--signal) 16%, transparent);
+	}
+
+	.c1 {
+		width: 0.35rem;
+		height: 0.35rem;
+	}
+
+	.c2 {
+		width: 0.5rem;
+		height: 0.5rem;
+	}
+
+	.c3 {
+		width: 0.75rem;
+		height: 0.75rem;
+	}
+
+	.c4 {
+		width: 1rem;
+		height: 1rem;
+	}
+
 	.note {
 		margin-top: 0.5rem;
 		color: var(--muted);
 		font-size: 0.75rem;
 		line-height: 1.4;
+	}
+
+	@media (min-width: 48em) and (max-height: 26em) {
+		.display-icon {
+			display: block;
+		}
+
+		summary {
+			gap: 0;
+			padding-inline: 0.5rem;
+		}
+
+		.display-label {
+			position: absolute;
+			overflow: hidden;
+			width: 1px;
+			height: 1px;
+			clip-path: inset(50%);
+		}
 	}
 </style>

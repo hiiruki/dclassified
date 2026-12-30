@@ -1,4 +1,6 @@
-import { expect, linkOf, live, mapOf, sites, test } from './fixtures.ts';
+import { distanceMeters } from '#lib/facility/nearby.ts';
+import { count } from '#lib/hud/count.ts';
+import { expect, filterResult, linkOf, live, mapOf, sites, test } from './fixtures.ts';
 
 test('map display toggles the coverage grid and cluster weight', async ({ page }) => {
 	await page.goto('/');
@@ -17,6 +19,40 @@ test('map display toggles the coverage grid and cluster weight', async ({ page }
 	await expect(weight).toBeChecked();
 	await weight.uncheck();
 	await expect(weight).not.toBeChecked();
+});
+
+test('map display shows published capacity circles with their coverage', async ({ page }) => {
+	await page.goto('/');
+	await live(page);
+	const display = page.locator('.display');
+	await display.locator('summary').click();
+	const capacity = display.getByRole('checkbox', { name: 'Show capacity circles' });
+	await expect(mapOf(page)).toHaveAttribute('data-capacity', 'false');
+	await capacity.check();
+	await expect(mapOf(page)).toHaveAttribute('data-capacity', 'true');
+	const known = sites.filter(({ capacityMw }) => capacityMw != null).length;
+	await expect(
+		display.getByText(`${count(known)} of ${count(sites.length)} shown sites publish a value`)
+	).toBeVisible();
+	await capacity.uncheck();
+	await expect(mapOf(page)).toHaveAttribute('data-capacity', 'false');
+});
+
+test('a radius in the address filters the map and list and draws a ring', async ({ page }) => {
+	const anchor = sites.find(({ precision }) => precision === 'building') ?? sites[0];
+	if (!anchor) throw new Error('No site');
+	const [lon, lat] = anchor.position;
+	const near = `${lat.toFixed(3)},${lon.toFixed(3)},25`;
+	const expected = sites.filter(
+		(site) =>
+			distanceMeters(site.position, [Number(lon.toFixed(3)), Number(lat.toFixed(3))]) <= 25_000
+	).length;
+	await page.goto(`/#near=${near}`);
+	await live(page);
+	await expect(mapOf(page)).toHaveAttribute('data-radius', 'true');
+	await expect(filterResult(page)).toHaveText(`${count(expected)} of ${count(sites.length)} sites`);
+	await page.goto(`/list#near=${near}`);
+	await expect(filterResult(page)).toHaveText(`${count(expected)} of ${count(sites.length)} sites`);
 });
 
 test('map display heatmap follows the shown sites', async ({ page }) => {
