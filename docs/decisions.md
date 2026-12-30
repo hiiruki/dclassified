@@ -401,3 +401,7 @@ The map control "Open visible sites in list" writes `bbox=west,south,east,north`
 `/countries` is a static, no-script index of the 195 country pages, sorted by site count, with capacity, PUE and year-built coverage shown as percentages. Site pages now show the access date of each source beside every claim, including capacity, PUE, year built and tier, instead of only listing general sources.
 
 Quick-filter presets use `known=` and `missing=` facts beside the existing filter fields: exact buildings, operating with capacity, under construction, PUE unknown and year unknown. Map controls now have seven buttons; the visible-sites button sits between World view and My location.
+
+## 2026-12-30: dataset statistics page
+
+`/stats` is a static Read surface built at prerender time from `meta.json`, `quality.json`, `index.json`, `profile.json` and `slugs.json`. It shows the dataset as it is published: key totals, field coverage, location precision and status distributions, leading countries and operators, published capacity totals and size buckets, leading countries and sites by published capacity, opening-year buckets and PUE buckets. Capacity totals are sums of published values only, never estimates; named notes say so and missing facts stay outside the charts. All charts are square bars with visible counts and shares beside inline SVG, and the page loads no JavaScript. The stats page is in the primary navigation, sitemap and llms links.

@@ -596,23 +596,20 @@
 	.list {
 		grid-area: list;
 		container-type: inline-size;
-		--bar: 3.75rem;
 	}
 
 	/* What stays at the top or bottom must not cover a row that has focus. */
 	.list :global(tbody button) {
-		scroll-margin-block: 7.5rem 2rem;
+		scroll-margin-block: 3.5rem 2rem;
 	}
 
 	.bar {
-		position: sticky;
-		top: 0;
-		z-index: 2;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		column-gap: 1rem;
-		padding-top: 0.5rem;
+		row-gap: 0.25rem;
+		padding-block: 0.5rem;
 		background: var(--ground);
 	}
 
@@ -750,29 +747,6 @@
 	.more:active {
 		background: var(--text);
 		color: var(--ground);
-	}
-
-	@container (min-width: 41rem) {
-		.bar {
-			height: var(--bar);
-			padding-block: 0.5rem;
-		}
-	}
-
-	/* Too short to spare the room. */
-	@media (max-height: 26em) {
-		.bar {
-			position: static;
-			height: auto;
-		}
-
-		.list {
-			--bar: 0;
-		}
-
-		.list :global(tbody button) {
-			scroll-margin-top: 3.5rem;
-		}
 	}
 
 	@media (scripting: none) {

@@ -103,6 +103,7 @@ test('the sitemap has every page for search engines, and only files that exist',
 			`${origin}/compare`,
 			`${origin}/about`,
 			`${origin}/countries`,
+			`${origin}/stats`,
 			...countryCodes.map((code) => `${origin}/country/${code}`),
 			...ids.filter(isIndexed).map(({ slug }) => `${origin}/dc/${slug}`)
 		].sort()

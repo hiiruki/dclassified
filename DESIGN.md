@@ -247,6 +247,8 @@ A site page says in one or two sentences what is known and how exactly, then sho
 
 `/countries` is a static Read surface without JavaScript, sorted by site count. It lists every country with its site and operator counts and the percentage coverage of capacity, PUE and year built, and links to each country page.
 
+`/stats` is a static Read surface without JavaScript. It describes the published dataset with real totals and coverage, not scores: key figures for sites, operators, countries and published capacity; coverage bars by field; location precision and status counts with their marker glyphs; leading countries and operators; published capacity totals, site-size distribution, country totals and largest sites; opening-year and PUE distributions. Every bar has a visible count and share, and missing values stay separate from zero.
+
 **The outline** is what no other map of data centers shows: the mapped building, north up, filling its frame at any size. A scale bar and a grid of the same step carry the size. It takes the color of its marker, not `--lock`, because nothing is selected here. Without an outline there is no such section: the sentence on the location already says what is not known.
 
 **Link previews** (1200x630) show the country, the real number of sites and the sites themselves, hollow where only the area is known. They are seen at a third of their size, so they carry four texts at most.

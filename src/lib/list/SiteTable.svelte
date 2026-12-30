@@ -270,7 +270,7 @@
 
 		thead th {
 			position: sticky;
-			top: var(--bar, 0);
+			top: 0;
 			z-index: 1;
 			padding-block: 0;
 			background: var(--ground);

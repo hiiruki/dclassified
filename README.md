@@ -55,6 +55,8 @@ Every site also has a page of its own at `/dc/<slug>`, with every fact, its own 
 
 Each country with active sites has an overview at `/country/<code>`: site and operator counts, precision distribution, coverage of capacity, PUE and year built, and the largest operators and cities. `/countries` lists every country with its coverage; both pages work without JavaScript.
 
+`/stats` is a static dataset summary without JavaScript: key totals, field coverage, location precision and status, leading countries and operators, published capacity totals and distribution, the largest published capacities, opening years and PUE. Missing values are counted separately and never treated as zero.
+
 `/compare` compares two to four sites side by side, with a search picker for adding sites. It loads the published dataset in the browser and needs JavaScript.
 
 ## Run it locally
