@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/hiiruki/dclassified/compare/v1.5.0...v1.5.1) (2026-12-31)
+
+
+### Bug fixes
+
+* **data:** correct status and enrich directory details ([ec785a7](https://github.com/hiiruki/dclassified/commit/ec785a711c3e8ddad34922177f2aae56c714c571ecd594e5cdd0e1c93cec3c3b))
+
 ## [1.5.0](https://github.com/hiiruki/dclassified/compare/v1.4.0...v1.5.0) (2026-12-30)
 
 
