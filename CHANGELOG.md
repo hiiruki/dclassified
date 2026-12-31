@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/hiiruki/dclassified/compare/v1.6.0...v1.7.0) (2026-12-31)
+
+
+### Features
+
+* **data:** enrich dataset, validate locations and refresh logos ([935c7f8](https://github.com/hiiruki/dclassified/commit/935c7f832dbb3d695a6098532885ae4d69e3bcd6dbc93788d433d1180155a6b6))
+
 ## [1.6.0](https://github.com/hiiruki/dclassified/compare/v1.5.1...v1.6.0) (2026-12-31)
 
 
