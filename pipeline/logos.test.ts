@@ -62,3 +62,49 @@ test('the logo credits the provider page and nothing is matched without a file',
 	);
 	expect(matchLogos(['Equinix'], null)).toEqual({});
 });
+
+const brands: LogoFile = {
+	source: 'https://www.datacenters.com/providers',
+	accessed: '2026-12-31',
+	entries: [
+		{
+			key: 'amazon-aws',
+			name: 'Amazon AWS',
+			page: 'https://www.datacenters.com/providers/amazon-aws',
+			logo: 'https://example.com/aws.png',
+			path: '/logos/operators/amazon-aws.webp'
+		},
+		{
+			key: 'qts-data-centers',
+			name: 'QTS Data Centers',
+			page: 'https://www.datacenters.com/providers/qts-data-centers',
+			logo: 'https://example.com/qts.png',
+			path: '/logos/operators/qts-data-centers.webp'
+		},
+		{
+			key: 'ovh-cloud',
+			name: 'OVH Cloud',
+			page: 'https://www.datacenters.com/providers/ovh-cloud',
+			logo: 'https://example.com/ovh.png',
+			path: '/logos/operators/ovh-cloud.webp'
+		},
+		{
+			key: 'noovle',
+			name: 'Noovle',
+			page: 'https://www.datacenters.com/providers/noovle',
+			logo: 'https://example.com/noovle.png',
+			path: '/logos/operators/noovle.webp'
+		}
+	]
+};
+
+test('brand aliases, spellings without spaces and dotted legal forms find the same logo', () => {
+	const logos = matchLogos(
+		['Amazon Web Services', 'Quality Technology Services', 'OVHcloud', 'Noovle S.p.A.'],
+		brands
+	);
+	expect(logos['Amazon Web Services']?.path).toBe('/logos/operators/amazon-aws.webp');
+	expect(logos['Quality Technology Services']?.path).toBe('/logos/operators/qts-data-centers.webp');
+	expect(logos.OVHcloud?.path).toBe('/logos/operators/ovh-cloud.webp');
+	expect(logos['Noovle S.p.A.']?.path).toBe('/logos/operators/noovle.webp');
+});

@@ -265,7 +265,7 @@
 					>
 						{#if resultLogo(result, site)}
 							<img
-								class="result-logo"
+								class="result-logo logo-mark"
 								src={resultLogo(result, site)?.path}
 								alt=""
 								loading="lazy"
@@ -374,7 +374,6 @@
 		width: 1.625rem;
 		height: 1.625rem;
 		object-fit: contain;
-		background: var(--text);
 	}
 
 	.field > svg {

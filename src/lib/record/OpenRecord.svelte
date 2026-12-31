@@ -290,7 +290,7 @@
 									<dd class="claim">
 										{#if row.label === 'Operator' && logo}
 											<img
-												class="record-logo"
+												class="record-logo logo-mark"
 												src={logo.path}
 												alt="Logo of {operatorName ?? 'the operator'}"
 												loading="lazy"
@@ -459,9 +459,6 @@
 		height: auto;
 		max-width: 5rem;
 		max-height: 1.75rem;
-		padding: 0.125rem 0.25rem;
-		border: 1px solid var(--line);
-		background: var(--text);
 		object-fit: contain;
 	}
 

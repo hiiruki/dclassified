@@ -25,6 +25,8 @@
 		"lhci": "pnpm dlx @lhci/cli@0.18.0 autorun",
 		"data": "node pipeline/run.ts",
 		"data:offline": "node pipeline/run.ts --offline",
+		"locations": "node scripts/validate-locations.ts",
+		"verify:data": "node scripts/verify-data.ts",
 		"assets": "node scripts/build-assets.ts",
 		"assets:local": "node scripts/sync-local-assets.ts"
 	},

@@ -266,8 +266,9 @@ export const DirectoryFileSchema = v.strictObject({
 export type DirectoryFile = v.InferOutput<typeof DirectoryFileSchema>;
 
 /**
- * `data/logos.json`: operator logos from a provider directory, mirrored under `/logos/` by
- * scripts/directories/logos.mjs. `path` is the copy the site shows; `logo` is the original.
+ * `data/logos.json` and `data/logos-baxtel.json`: operator logos from the provider directories,
+ * mirrored under `/logos/` by scripts/directories/logo-masks.mjs. `path` is the monochrome copy
+ * the site shows, `color` the same mark in its original colours, `logo` the original file.
  */
 export const LogoFileSchema = v.strictObject({
 	source: WebUrl,
@@ -279,7 +280,9 @@ export const LogoFileSchema = v.strictObject({
 			/** Page of the provider in the directory. */
 			page: WebUrl,
 			logo: WebUrl,
-			path: LogoPath
+			path: LogoPath,
+			/** The same mark in its original colours, on a transparent ground. */
+			color: v.optional(LogoPath)
 		})
 	)
 });
@@ -321,3 +324,66 @@ export const CuratedFileSchema = v.strictObject({
 	)
 });
 export type CuratedFile = v.InferOutput<typeof CuratedFileSchema>;
+
+/** Extra facts read on an operator's own site, keyed by the site's website URL. */
+export const OperatorDetailsSchema = v.array(
+	v.strictObject({
+		website: WebUrl,
+		source: WebUrl,
+		accessed: IsoDate,
+		capacityMw: v.optional(v.pipe(v.number(), v.gtValue(0))),
+		pue: v.optional(v.pipe(v.number(), v.gtValue(0), v.maxValue(10))),
+		yearBuilt: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1800), v.maxValue(2100))),
+		tier: v.optional(Text),
+		technicalSpace: v.optional(Text),
+		lotSize: v.optional(Text),
+		description: v.optional(Text),
+		certifications: v.optional(v.array(Text)),
+		security: v.optional(v.array(Text)),
+		datasheet: v.optional(WebUrl)
+	})
+);
+export type OperatorDetails = v.InferOutput<typeof OperatorDetailsSchema>;
+export type OperatorDetail = OperatorDetails[number];
+
+/** One geocoder's answer for a site's address. */
+const LocationCheck = v.strictObject({
+	source: v.picklist(['census', 'ban', 'postcodes', 'arcgis', 'nominatim', 'photon', 'google']),
+	url: WebUrl,
+	accessed: IsoDate,
+	matched: v.boolean(),
+	level: v.picklist(['address', 'postcode', 'city']),
+	position: v.optional(LonLat),
+	label: v.optional(Text),
+	score: v.optional(v.number()),
+	distanceM: v.optional(v.pipe(v.number(), v.minValue(0)))
+});
+
+/**
+ * `data/location-checks.json`: independent geocoders checked against a site's address and
+ * coordinates. A correction is only present when two independent address-level sources agree.
+ */
+export const LocationCheckFileSchema = v.strictObject({
+	generated: IsoDate,
+	entries: v.array(
+		v.strictObject({
+			id: Id,
+			address: Text,
+			position: LonLat,
+			precision: v.picklist(PRECISIONS),
+			locationSource: WebUrl,
+			verdict: v.picklist(['confirmed', 'corrected', 'mismatch', 'unverified']),
+			checks: v.array(LocationCheck),
+			correction: v.optional(
+				v.strictObject({
+					position: LonLat,
+					precision: v.picklist(PRECISIONS),
+					source: WebUrl,
+					accessed: IsoDate
+				})
+			)
+		})
+	)
+});
+export type LocationCheckFile = v.InferOutput<typeof LocationCheckFileSchema>;
+export type LocationCheckEntry = LocationCheckFile['entries'][number];

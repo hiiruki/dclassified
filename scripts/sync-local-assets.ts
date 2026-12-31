@@ -1,36 +1,74 @@
-// Copies cached logos and photos into static/ for local preview, or with `--remote` pulls missing
-// files from the deployed Worker (R2). Run: pnpm assets:local [-- --remote]
+// Copies cleaned logos and cached photos into static/ for local preview, or with `--remote`
+// pulls missing files from the deployed Worker (R2). Run: pnpm assets:local [-- --remote]
 import {
-	cpSync,
+	copyFileSync,
 	existsSync,
 	mkdirSync,
 	readdirSync,
 	readFileSync,
+	rmSync,
 	statSync,
 	writeFileSync
 } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { photoPath } from '../pipeline/photos.ts';
 
 const ORIGIN = process.env.SITE_URL || 'https://dclassified.hiiruki.moe';
 const remote = process.argv.includes('--remote');
-const pairs = [
-	['pipeline/.cache/directories/logos', 'static/logos'],
-	['pipeline/.cache/directories/photos', 'static/photos']
-] as const;
+const PHOTO_CACHE = 'pipeline/.cache/directories/photos';
 
-for (const [from, to] of pairs) {
-	if (!existsSync(from)) {
-		console.error(`Missing ${from}. Run the directory scripts first.`);
-		continue;
+function referencedPhotos(): string[] {
+	const paths = new Set<string>();
+	for (const name of readdirSync('static/data/details')) {
+		if (!name.endsWith('.json')) continue;
+		const list = JSON.parse(readFileSync(join('static/data/details', name), 'utf8')) as {
+			photos?: { value?: string }[];
+		}[];
+		for (const facility of list) {
+			for (const claim of facility.photos ?? []) {
+				if (claim.value) paths.add(claim.value);
+			}
+		}
 	}
-	mkdirSync(to, { recursive: true });
-	cpSync(from, to, { recursive: true });
-	const files = readdirSync(to, { recursive: true, withFileTypes: true }).filter((entry) =>
-		entry.isFile()
-	).length;
-	console.log(`${from} -> ${to}: ${files} files`);
+	return [...paths].sort();
 }
+
+rmSync('static/logos', { recursive: true, force: true });
+mkdirSync('static/logos/operators', { recursive: true });
+const logoMap = JSON.parse(readFileSync('static/data/logos.json', 'utf8')) as Record<
+	string,
+	{ path: string }
+>;
+let logos = 0;
+for (const { path } of Object.values(logoMap)) {
+	const file = join('data/logos/operators', path.split('/').pop() ?? '');
+	if (!existsSync(file)) continue;
+	copyFileSync(file, join('static', path));
+	logos++;
+}
+console.log(`data/logos/operators -> static/logos: ${logos} referenced logos`);
+
+const photos = referencedPhotos();
+rmSync('static/photos', { recursive: true, force: true });
+mkdirSync('static/photos', { recursive: true });
+let copiedPhotos = 0;
+let missingPhotos = 0;
+if (existsSync(PHOTO_CACHE)) {
+	for (const path of photos) {
+		const relative = path.replace(/^\/photos\//, '');
+		const source = join(PHOTO_CACHE, relative);
+		const target = join('static/photos', relative);
+		if (!existsSync(source)) {
+			missingPhotos++;
+			continue;
+		}
+		mkdirSync(dirname(target), { recursive: true });
+		copyFileSync(source, target);
+		copiedPhotos++;
+	}
+}
+console.log(
+	`${PHOTO_CACHE} -> static/photos: ${copiedPhotos} referenced photos copied, ${missingPhotos} missing`
+);
 
 if (remote) {
 	const targets = new Map<string, string>();
@@ -40,19 +78,7 @@ if (remote) {
 	for (const entry of logos.entries ?? []) {
 		if (typeof entry.path === 'string') targets.set(entry.path, `static${entry.path}`);
 	}
-	for (const name of readdirSync('data/directories')) {
-		if (!name.endsWith('.json')) continue;
-		const file = JSON.parse(readFileSync(join('data/directories', name), 'utf8')) as {
-			entries?: { key?: string; photos?: string[] }[];
-		};
-		for (const entry of file.entries ?? []) {
-			if (!entry.key) continue;
-			for (const source of entry.photos ?? []) {
-				const path = photoPath(source, entry.key);
-				if (path) targets.set(path, `static${path}`);
-			}
-		}
-	}
+	for (const path of photos) targets.set(path, `static${path}`);
 	let fetched = 0;
 	let failed = 0;
 	for (const [path, file] of targets) {

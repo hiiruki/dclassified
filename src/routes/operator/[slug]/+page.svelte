@@ -37,6 +37,7 @@
 	{#if page.logo}
 		<figure class="logo">
 			<img
+				class="logo-mark"
 				src={page.logo.path}
 				width={page.logo.width}
 				height={page.logo.height}
@@ -122,9 +123,6 @@
 		max-height: 3rem;
 		width: auto;
 		height: auto;
-		padding: 0.375rem;
-		border: 1px solid var(--line);
-		background: var(--text);
 		object-fit: contain;
 	}
 

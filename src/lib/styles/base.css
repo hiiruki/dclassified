@@ -73,6 +73,11 @@
 		outline-offset: 2px;
 	}
 
+	/* Operator logos are white masks, inverted where the surface is light (such as print). */
+	.logo-mark {
+		filter: invert(var(--logo-invert, 0));
+	}
+
 	::selection {
 		background: var(--signal);
 		color: var(--ground);

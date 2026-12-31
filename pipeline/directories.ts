@@ -5,6 +5,12 @@ import type { SourceRecord } from './normalize.ts';
 import { photoPath } from './photos.ts';
 import { type Street, streetOf } from './street.ts';
 
+/** Directory placeholders are not facts. A placeholder operator leaves the site without one. */
+const PLACEHOLDER_OPERATOR =
+	/^(?:page not found|unknown company|unknown|data cent(?:er|re)s?|n\/?a|none|null)$/i;
+const PLACEHOLDER_NAME =
+	/^(?:test\b|peeringdb example facility\b|example facility\b|untitled\b|placeholder\b)/i;
+
 /** First line of an address as a street with its house number, when it plainly is one. */
 function streetIn(address: string | undefined): Street | null {
 	const first = address?.split(',')[0]?.trim();
@@ -19,9 +25,22 @@ function streetIn(address: string | undefined): Street | null {
 export function readDirectory(name: string, { accessed, entries }: DirectoryFile): SourceRecord[] {
 	const keys = new Set(entries.map(({ key }) => key));
 	if (keys.size !== entries.length) throw new Error(`data/directories/${name}.json repeats a key`);
+	const listings = entries.filter(({ name: label }) => !PLACEHOLDER_NAME.test(label.trim()));
 
-	return entries.map((entry) => {
-		const { url, name: label, operator, address, city, website, status = 'operating' } = entry;
+	return listings.map((entry) => {
+		const {
+			url,
+			name: label,
+			operator: originalOperator,
+			address,
+			city,
+			website,
+			status = 'operating'
+		} = entry;
+		const operator =
+			originalOperator && !PLACEHOLDER_OPERATOR.test(originalOperator.trim())
+				? originalOperator
+				: undefined;
 		const claim = <T>(value: T | undefined) =>
 			value === undefined ? [] : [{ value, source: url, accessed }];
 		const photos = (entry.photos ?? [])

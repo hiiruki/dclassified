@@ -1,11 +1,14 @@
 // Pictures for link previews, made after `vite build`: `build/social/<CC>.png` for every country
 // with sites, `default.png`, and `build/og/<slug>.webp` for every indexed site.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { basename, join } from 'node:path';
 import { chromium } from '@playwright/test';
 import { countryName, PRECISION_LABEL, STATUS_LABEL } from '#lib/data/labels.ts';
 import {
 	type Facility,
 	IdMapSchema,
+	LogosSchema,
 	SiteIndexSchema,
 	SiteProfileSchema
 } from '#lib/data/schema.ts';
@@ -289,38 +292,83 @@ const placeOf = (site: Site) => {
 	const nation = countryName(site.country);
 	return site.city && site.city !== nation ? `${site.city}, ${nation}` : nation;
 };
+const operatorLogos = new Map(
+	Object.entries(
+		v.parse(LogosSchema, JSON.parse(read('../static/data/logos.json').toString()))
+	).flatMap(([operator, logo]) => {
+		const slug = basename(logo.path, '.webp');
+		return existsSync(`data/logos/operators/${slug}.webp`) ? [[operator, slug]] : [];
+	})
+);
 const cards = decodeSites(index, profile)
 	.filter((site) => named.has(site.id))
 	.flatMap((site) => {
 		const slug = slugs.get(site.id);
 		if (!slug) return [];
+		const title = site.name ?? site.operator ?? 'Unnamed site';
+		const repeatsOperator =
+			site.name && site.operator
+				? title.toLowerCase().startsWith(site.operator.toLowerCase())
+				: true;
+		const facts = [
+			site.yearBuilt ? `Built ${site.yearBuilt}` : '',
+			site.tier ?? '',
+			site.pue ? `PUE ${site.pue}` : ''
+		].filter(Boolean);
 		return [
 			{
 				slug,
-				name: site.name ?? site.operator ?? 'Unnamed site',
-				operator: site.name && site.operator ? site.operator : '',
+				name: title,
+				operator: site.operator && !repeatsOperator ? site.operator : '',
+				logo: site.operator ? (operatorLogos.get(site.operator) ?? '') : '',
 				place: placeOf(site),
 				status: STATUS_LABEL[site.status],
 				precision: `${PRECISION_LABEL[site.precision]} precision`,
 				fact: site.capacityMw ? `${number.format(site.capacityMw)} MW` : '',
+				facts: facts.join(' · '),
 				precisionKind: site.precision,
 				operating: site.status === 'operating'
 			}
 		];
 	});
-
 await page.close();
+const logoDir = 'data/logos/operators';
+const server = createServer((request, response) => {
+	const pathname = new URL(request.url ?? '/', 'http://localhost').pathname;
+	if (pathname === '/') {
+		response.setHeader('content-type', 'text/html; charset=utf-8');
+		response.end(
+			`<!doctype html><meta charset="utf-8"><style>${STYLE}</style><canvas id="og" width="1200" height="630"></canvas>`
+		);
+		return;
+	}
+	if (pathname.startsWith('/logos/operators/')) {
+		const file = join(logoDir, basename(pathname));
+		if (existsSync(file)) {
+			response.setHeader('content-type', 'image/webp');
+			response.setHeader('cache-control', 'public, max-age=3600');
+			response.end(readFileSync(file));
+			return;
+		}
+	}
+	response.statusCode = 404;
+	response.end('Not found');
+});
+await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+const address = server.address();
+const origin = `http://127.0.0.1:${typeof address === 'object' && address ? address.port : 0}`;
+const context = await browser.newContext({ viewport: { width: 1200, height: 630 } });
 const WORKERS = 6;
 const workers = await Promise.all(
 	Array.from({ length: WORKERS }, async () => {
-		const worker = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-		await worker.setContent(
-			`<style>${STYLE}</style><canvas id="og" width="1200" height="630"></canvas>`
-		);
+		const worker = await context.newPage();
+		await worker.goto(origin);
 		await worker.evaluate(() =>
 			Promise.all([
 				document.fonts.load('500 34px Mono'),
 				document.fonts.load('700 34px Mono'),
+				document.fonts.load('500 22px Mono'),
+				document.fonts.load('700 26px Mono'),
 				document.fonts.ready
 			])
 		);
@@ -329,10 +377,12 @@ const workers = await Promise.all(
 				slug: string;
 				name: string;
 				operator: string;
+				logo: string;
 				place: string;
 				status: string;
 				precision: string;
 				fact: string;
+				facts: string;
 				precisionKind: string;
 				operating: boolean;
 			};
@@ -341,6 +391,15 @@ const workers = await Promise.all(
 			if (!ctx) throw new Error('No 2D canvas');
 			const css = getComputedStyle(document.documentElement);
 			const color = (name: string) => css.getPropertyValue(name).trim();
+			const palette = {
+				ground: color('--ground'),
+				text: color('--text'),
+				muted: color('--muted'),
+				line: color('--line'),
+				signal: color('--signal'),
+				site: color('--site'),
+				notice: color('--notice')
+			};
 
 			const wrap = (text: string, maxWidth: number, maxLines: number) => {
 				const words = text.split(/\s+/).filter(Boolean);
@@ -367,8 +426,190 @@ const workers = await Promise.all(
 				return lines;
 			};
 
+			const fit = (text: string, maxWidth: number) => {
+				if (ctx.measureText(text).width <= maxWidth) return text;
+				let out = text;
+				while (out.length > 1 && ctx.measureText(`${out}…`).width > maxWidth) {
+					out = out.slice(0, -1);
+				}
+				return `${out.trimEnd()}…`;
+			};
+
+			const logoCache = new Map<string, ImageBitmap | null>();
+			const loadLogo = async (slug: string) => {
+				if (!logoCache.has(slug)) {
+					let bitmap: ImageBitmap | null = null;
+					try {
+						const response = await fetch(`/logos/operators/${encodeURIComponent(slug)}.webp`);
+						if (response.ok) bitmap = await createImageBitmap(await response.blob());
+					} catch {
+						bitmap = null;
+					}
+					logoCache.set(slug, bitmap);
+				}
+				return logoCache.get(slug) ?? null;
+			};
+
+			// Blueprint grid and a server rack elevation, drawn once per worker page.
+			const background = document.createElement('canvas');
+			background.width = 1200;
+			background.height = 630;
+			const b = background.getContext('2d');
+			if (!b) throw new Error('No background canvas');
+			b.fillStyle = palette.ground;
+			b.fillRect(0, 0, 1200, 630);
+			b.save();
+			b.strokeStyle = palette.line;
+			b.lineWidth = 1;
+			b.globalAlpha = 0.055;
+			b.beginPath();
+			for (let x = 0.5; x < 1200; x += 40) {
+				b.moveTo(x, 0);
+				b.lineTo(x, 630);
+			}
+			for (let y = 0.5; y < 630; y += 40) {
+				b.moveTo(0, y);
+				b.lineTo(1200, y);
+			}
+			b.stroke();
+			b.globalAlpha = 0.09;
+			b.beginPath();
+			for (let x = 0.5; x < 1200; x += 160) {
+				b.moveTo(x, 0);
+				b.lineTo(x, 630);
+			}
+			for (let y = 0.5; y < 630; y += 160) {
+				b.moveTo(0, y);
+				b.lineTo(1200, y);
+			}
+			b.stroke();
+			b.restore();
+
+			b.save();
+			const signal = palette.signal;
+			const rackA = 836;
+			const rackB = 990;
+			const rackY = 164;
+			const rackW = 128;
+			const rackH = 272;
+			b.strokeStyle = signal;
+			b.lineWidth = 1.5;
+			for (const [index, x] of [rackA, rackB].entries()) {
+				b.globalAlpha = 0.32;
+				b.strokeRect(x + 0.5, rackY + 0.5, rackW, rackH);
+				b.globalAlpha = 0.2;
+				b.strokeRect(x + 10.5, rackY + 10.5, rackW - 21, rackH - 21);
+				const padTop = 28;
+				const padBottom = 18;
+				const units = 10;
+				const unitH = (rackH - padTop - padBottom) / units;
+				for (let u = 0; u < units; u++) {
+					const uy = rackY + padTop + u * unitH;
+					if (u === 2 || u === 7) {
+						b.globalAlpha = 0.08;
+						b.fillStyle = signal;
+						b.fillRect(x + 16, uy + 3, rackW - 32, unitH - 6);
+					}
+					b.globalAlpha = 0.22;
+					b.strokeRect(x + 16.5, uy + 3.5, rackW - 33, unitH - 7);
+					b.globalAlpha = 0.15;
+					for (let v = 0; v < 4; v++) {
+						b.beginPath();
+						b.moveTo(x + rackW - 46 + v * 6 + 0.5, uy + 7.5);
+						b.lineTo(x + rackW - 46 + v * 6 + 0.5, uy + unitH - 7.5);
+						b.stroke();
+					}
+					b.globalAlpha = 0.75;
+					b.fillStyle = u === 2 ? palette.site : signal;
+					b.fillRect(x + 23, uy + unitH / 2 - 2, 3, 3);
+					b.globalAlpha = 0.4;
+					b.fillStyle = signal;
+					b.fillRect(x + 30, uy + unitH / 2 - 2, 3, 3);
+				}
+				b.globalAlpha = 0.55;
+				b.fillStyle = signal;
+				b.font = '500 11px Mono, sans-serif';
+				b.textAlign = 'center';
+				b.fillText(`R-0${index + 1}`, x + rackW / 2, rackY - 12);
+				b.textAlign = 'left';
+			}
+			b.strokeStyle = signal;
+			b.globalAlpha = 0.3;
+			b.lineWidth = 1;
+			b.beginPath();
+			b.moveTo(rackA + 0.5, rackY - 32.5);
+			b.lineTo(rackB + rackW + 0.5, rackY - 32.5);
+			for (const x of [rackA, rackA + rackW, rackB, rackB + rackW]) {
+				b.moveTo(x + 0.5, rackY - 38.5);
+				b.lineTo(x + 0.5, rackY - 26.5);
+			}
+			b.stroke();
+			b.beginPath();
+			b.moveTo(rackA - 24.5, rackY + 0.5);
+			b.lineTo(rackA - 24.5, rackY + rackH + 0.5);
+			for (const y of [rackY, rackY + rackH]) {
+				b.moveTo(rackA - 30.5, y + 0.5);
+				b.lineTo(rackA - 18.5, y + 0.5);
+			}
+			b.stroke();
+			const floorY = rackY + rackH + 12;
+			b.globalAlpha = 0.28;
+			b.beginPath();
+			b.moveTo(rackA - 24.5, floorY + 0.5);
+			b.lineTo(rackB + rackW + 22.5, floorY + 0.5);
+			b.stroke();
+			b.globalAlpha = 0.12;
+			b.beginPath();
+			for (let x = rackA - 20; x < rackB + rackW + 20; x += 12) {
+				b.moveTo(x + 0.5, floorY + 1);
+				b.lineTo(x - 10 + 0.5, floorY + 13);
+			}
+			b.stroke();
+			const cross = (x: number, y: number, size = 6) => {
+				b.beginPath();
+				b.moveTo(x - size, y + 0.5);
+				b.lineTo(x + size, y + 0.5);
+				b.moveTo(x + 0.5, y - size);
+				b.lineTo(x + 0.5, y + size);
+				b.stroke();
+			};
+			b.globalAlpha = 0.3;
+			cross(rackA - 24, rackY - 32);
+			cross(rackB + rackW + 22, rackY - 32);
+			cross(rackA - 24, floorY + 12);
+			cross(rackB + rackW + 22, floorY + 12);
+			b.restore();
+
+			b.save();
+			b.textBaseline = 'alphabetic';
+			b.fillStyle = palette.signal;
+			b.font = '700 27px Mono, sans-serif';
+			(b as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = '2px';
+			b.fillText('DCLASSIFIED', 64, 78);
+			const wordmarkWidth = b.measureText('DCLASSIFIED').width;
+			(b as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = '1px';
+			b.fillStyle = palette.muted;
+			b.globalAlpha = 0.75;
+			b.font = '500 14px Mono, sans-serif';
+			b.fillText('// DATA CENTER RECORD', 64 + wordmarkWidth + 14, 77);
+			b.globalAlpha = 1;
+			(b as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = '0px';
+			b.strokeStyle = palette.line;
+			b.lineWidth = 1;
+			b.globalAlpha = 0.45;
+			b.beginPath();
+			b.moveTo(64, 104.5);
+			b.lineTo(1136, 104.5);
+			b.stroke();
+			b.globalAlpha = 0.3;
+			b.beginPath();
+			b.moveTo(64, 480.5);
+			b.lineTo(1136, 480.5);
+			b.stroke();
+			b.restore();
+
 			const marker = (kind: string, x: number, y: number, operating: boolean) => {
-				const paint = operating ? color('--site') : color('--notice');
+				const paint = operating ? palette.site : palette.notice;
 				ctx.save();
 				ctx.strokeStyle = paint;
 				ctx.fillStyle = paint;
@@ -388,53 +629,96 @@ const workers = await Promise.all(
 				ctx.restore();
 			};
 
-			(window as unknown as { renderCards: (cards: Card[]) => string[] }).renderCards = (batch) => {
-				return batch.map((card) => {
-					ctx.fillStyle = color('--ground');
-					ctx.fillRect(0, 0, 1200, 630);
-					ctx.textBaseline = 'alphabetic';
+			const draw = (card: Card, logo: ImageBitmap | null) => {
+				ctx.drawImage(background, 0, 0);
+				ctx.textBaseline = 'alphabetic';
+				ctx.textAlign = 'left';
 
-					ctx.fillStyle = color('--signal');
-					ctx.font = '700 30px Mono, sans-serif';
-					ctx.fillText('DCLASSIFIED', 64, 86);
-					ctx.fillStyle = color('--muted');
-					ctx.font = '500 24px Mono, sans-serif';
-					ctx.textAlign = 'right';
-					ctx.fillText(card.place, 1136, 86);
-					ctx.textAlign = 'left';
+				ctx.fillStyle = palette.muted;
+				ctx.font = '500 22px Mono, sans-serif';
+				ctx.textAlign = 'right';
+				ctx.fillText(fit(card.place, 500), 1136, 78);
+				ctx.textAlign = 'left';
 
-					let size = 78;
-					let lines: string[] = [];
-					for (; size >= 42; size -= 4) {
-						ctx.font = `700 ${size}px Mono, sans-serif`;
-						lines = wrap(card.name, 1072, 3);
-						if (lines.length * size * 1.12 <= 290) break;
-					}
-					ctx.fillStyle = color('--text');
+				let size = 84;
+				let lines: string[] = [];
+				for (; size >= 44; size -= 2) {
 					ctx.font = `700 ${size}px Mono, sans-serif`;
-					const titleBottom = 190 + lines.length * size * 1.12;
-					lines.forEach((line, i) => ctx.fillText(line, 64, 190 + (i + 1) * size * 1.12));
+					lines = wrap(card.name, 740, 3);
+					if (lines.length * size * 1.06 <= 190) break;
+				}
+				const lineHeight = size * 1.06;
+				const titleHeight = lines.length * lineHeight;
+				const hasRow = Boolean(card.operator || logo);
+				const rowHeight = hasRow ? 44 : 0;
+				const factsHeight = card.facts ? 26 : 0;
+				const afterTitle = hasRow ? 26 : card.facts ? 18 : 0;
+				const afterRow = card.facts ? (hasRow ? 14 : 18) : 0;
+				const blockHeight = titleHeight + afterTitle + rowHeight + afterRow + factsHeight;
+				const startY = 126 + Math.max(0, (460 - 126 - blockHeight) / 2);
 
-					ctx.fillStyle = color('--muted');
-					ctx.font = '500 32px Mono, sans-serif';
-					ctx.fillText(card.operator, 64, titleBottom + 56);
-					ctx.fillText(card.place, 64, titleBottom + 100);
+				ctx.fillStyle = palette.text;
+				ctx.font = `700 ${size}px Mono, sans-serif`;
+				ctx.textBaseline = 'top';
+				lines.forEach((line, i) => ctx.fillText(line, 64, startY + i * lineHeight));
+				ctx.textBaseline = 'alphabetic';
 
-					const baseline = 546;
-					marker(card.precisionKind, 64, baseline, card.operating);
-					ctx.fillStyle = color('--text');
-					ctx.font = '700 34px Mono, sans-serif';
-					const status = card.fact ? `${card.status} · ${card.fact}` : card.status;
-					ctx.fillText(status, 104, baseline);
-					ctx.fillStyle = color('--muted');
-					ctx.font = '500 24px Mono, sans-serif';
-					ctx.fillText(card.precision, 64, 594);
-					ctx.textAlign = 'right';
-					ctx.fillText('dclassified.hiiruki.moe', 1136, 594);
-					ctx.textAlign = 'left';
-					return canvas.toDataURL('image/webp', 0.82);
-				});
+				let cursorY = startY + titleHeight;
+				if (hasRow) {
+					cursorY += afterTitle;
+					const rowCenter = cursorY + rowHeight / 2;
+					let x = 64;
+					if (logo) {
+						const scale = Math.min(220 / logo.width, 44 / logo.height);
+						const dw = logo.width * scale;
+						const dh = logo.height * scale;
+						ctx.save();
+						ctx.globalAlpha = 0.95;
+						ctx.drawImage(logo, x, rowCenter - dh / 2, dw, dh);
+						ctx.restore();
+						x += dw + 16;
+					}
+					if (card.operator) {
+						ctx.fillStyle = palette.text;
+						ctx.font = '500 26px Mono, sans-serif';
+						ctx.textBaseline = 'middle';
+						ctx.fillText(fit(card.operator, Math.max(120, 800 - x)), x, rowCenter + 1);
+						ctx.textBaseline = 'alphabetic';
+					}
+					cursorY += rowHeight;
+				}
+
+				if (card.facts) {
+					cursorY += afterRow;
+					ctx.fillStyle = palette.muted;
+					ctx.font = '500 22px Mono, sans-serif';
+					ctx.fillText(fit(card.facts, 700), 64, cursorY + 18);
+					cursorY += factsHeight;
+				}
+
+				const baseline = 540;
+				marker(card.precisionKind, 64, baseline, card.operating);
+				ctx.fillStyle = palette.text;
+				ctx.font = '700 30px Mono, sans-serif';
+				const status = card.fact ? `${card.status} · ${card.fact}` : card.status;
+				ctx.fillText(status, 104, baseline);
+				ctx.fillStyle = palette.muted;
+				ctx.font = '500 22px Mono, sans-serif';
+				ctx.fillText(card.precision, 64, 592);
+				ctx.textAlign = 'right';
+				ctx.fillText('dclassified.hiiruki.moe', 1136, 592);
+				ctx.textAlign = 'left';
+				return canvas.toDataURL('image/webp', 0.82);
 			};
+
+			(window as unknown as { renderCards: (cards: Card[]) => Promise<string[]> }).renderCards =
+				async (batch) => {
+					const needed = [...new Set(batch.map((card) => card.logo).filter(Boolean))];
+					await Promise.all(needed.map((slug) => loadLogo(slug)));
+					return batch.map((card) =>
+						draw(card, card.logo ? (logoCache.get(card.logo) ?? null) : null)
+					);
+				};
 		});
 		return worker;
 	})
@@ -461,10 +745,10 @@ await Promise.all(
 				.filter(({ slug }) => !existsSync(`${OG}/${slug}.webp`));
 			if (batch.length === 0) continue;
 			const urls = await worker.evaluate(
-				(items) =>
-					(window as unknown as { renderCards: (cards: typeof items) => string[] }).renderCards(
-						items
-					),
+				async (items) =>
+					(
+						window as unknown as { renderCards: (cards: typeof items) => Promise<string[]> }
+					).renderCards(items),
 				batch
 			);
 			urls.forEach((url, i) => {
@@ -478,4 +762,5 @@ await Promise.all(
 );
 
 await browser.close();
+server.close();
 console.log(`${byCountry.size + 1} social images, ${cards.length} site cards`);

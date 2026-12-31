@@ -462,3 +462,100 @@ dropping listings with a non-active lifecycle stage.
 - `/dataset` documents the published JSON files, schema, license and refresh date.
 - Site photos open in a `:target` lightbox with a close link and source credit; the pages still ship no JavaScript. The print stylesheet keeps every section, hides actions and the lightbox, gives the layout one column and prevents rows from breaking across pages.
 - `known` and `missing` support `tier` and `security` beside capacity, PUE and year; quick presets add `Tier recorded` and `Security recorded`.
+
+## 2026-12-31: adaptive operator logos and blueprint share cards
+
+Operator logos are now one uniform format: trimmed 512 px WebP with a transparent ground. The
+colour variant keeps the original artwork; the monochrome mask is white-on-transparent and is
+tinted with CSS so it sits on any surface, including inverted on paper. Both variants share one
+bounding box, so a style switch is a path change only. The old 160 px PNGs are archived outside
+git under `pipeline/.cache/directories/logos-original/`; the original high-resolution provider
+files are re-fetched from `data/logos.json` so blurry copies are replaced with HD renders.
+
+Site share cards keep their 1200×630 WebP size but are redrawn as a blueprint sheet: faint grid,
+dimensioned server rack elevation on the right, wordmark and record label at top, the site name
+and operator with its monochrome logo, then the status marker, published capacity, precision and
+domain. Cards are rendered in the same Chromium canvas workers; the logos are served from a
+local loopback HTTP server during the build, so the build still works without network access.
+
+## 2026-12-31: expanded logo catalog, adaptive variants and share-card details
+
+The logo catalog now merges two public sources: 2,367 Datacenters.com providers in
+`data/logos.json` and 1,873 Baxtel company pages in `data/logos-baxtel.json` (companies not yet
+matched to an operator in the dataset are kept too). The Baxtel crawler reads only company pages
+with a generic user agent, no referer and a low request rate; nothing points back to this domain.
+Every original is re-fetched at full resolution and written as two trimmed 512 px WebP variants
+with the same bounding box and transparent ground: the white monochrome mask under
+`/logos/operators/<slug>.webp` and the original colours under `/logos/color/<slug>.webp`.
+Faint masks are contrast-stretched so thin marks stay legible after downscaling. The original
+160 px PNGs remain archived outside git under `pipeline/.cache/directories/logos-original/`.
+
+Matching now handles dotted legal forms, joined spellings (`OVHcloud`), an explicit alias list and
+brands with parenthetical names; 3,734 operators match a logo (up from 2,006), leaving 4,461 sites
+under an operator without one (down from 9,184). On the site, operator pages, map record and
+search, logos use the mask directly with `.logo-mark`, tinted by CSS and inverted on light paper
+instead of sitting on a white box.
+
+Site share cards carry the operator logo larger (up to 200×40 px), omit the operator name when
+the site title already starts with it, and add a compact `Built`, `Tier`, `PUE` facts line when
+those facts are published. The blueprint rack drawing and grid are unchanged.
+
+## 2026-12-31: operator page facts
+
+Facility pages on operators' own sites carry facts that the directories often omit. These facts
+live in `data/operator-details.json`, keyed by the site's existing website URL, with the fetched
+page as source and the read date. The crawler only reads a page URL that belongs to one site and
+uses the operator's published values; the pipeline fills a field only when no earlier source has a
+claim, so operator facts never overwrite a curated or directory value. The crawler uses a common
+browser user agent, one request per host at a time with a short pause, and caches pages under
+`pipeline/.cache/operator-pages/`.
+
+## 2026-12-31: more operator pages, placeholder cleansing and data verification
+
+The operator page crawl now takes every host with a unique facility page in the dataset (790 hosts,
+2,743 pages on the last run; 711 pages with usable facts) rather than a short allowlist. It still
+reads only pages that already appear as a unique website claim, with one request per host at a
+time, a common browser user agent and a local cache; blocked sites are left empty rather than
+bypassed. Operator-published values are placed in front of directory claims for the same field;
+curated, OSM and other operator claims keep their place. The
+pipeline skips test/example listings and drops placeholder operators before dedupe, which removes
+three placeholder records and merges listings that were previously separated by placeholder names.
+`pnpm verify:data` validates all schemas, counts, IDs, withheld refs, claims, photo files and both
+logo variants; `scripts/sync-local-assets.ts` copies only referenced photos and logos into the
+preview tree.
+
+## 2026-12-31: operator page retries and datasheet facts
+
+`scripts/operator-pages.mjs` now discovers every host with a unique facility page in the dataset
+instead of a short allowlist, retries transient failures with backoff (`--retry-failed`) and
+places operator-published values in front of directory claims. `scripts/operator-datasheets.mjs`
+reads the datasheet PDFs linked from those operator pages, caches them and extracts only the
+fields that are still missing or held by a directory snapshot. The pipeline applies datasheet
+facts through the same precedence and `pnpm verify:data` validates both files.
+
+## 2026-12-31: directory conflict cleanup
+
+Fact fields (`capacityMw`, `pue`, `yearBuilt`, `tier`, `technicalSpace`, `lotSize`, `networks`,
+`carriers`, `ixs`) now keep a single claim. Claims arrive ordered by source trust (operator and
+curated first, then OpenStreetMap, then directories), so the first claim is kept and later
+disagreeing directory claims are removed. `scripts/verify-data.ts` now fails if any of these
+fields still carries conflicting claims.
+
+## 2026-12-31: location checks from independent geocoders
+
+`scripts/validate-locations.ts` checks site addresses against sources outside the directory
+snapshots and operator pages: the US Census geocoder, the French BAN, postcodes.io for the UK,
+the Esri ArcGIS World Geocoder, OpenStreetMap Nominatim and Photon/OSM; the official Google
+Geocoding API is used only
+when `GOOGLE_GEOCODING_API_KEY` is set. Google Maps itself is not scraped. Results and distances
+live in `data/location-checks.json`. A site is corrected only when two independent address-level
+geocoders agree within 100 m, the old position is a directory position or city/country precision,
+and it is more than 150 m away from that agreement; the pipeline applies such a correction only
+while the checked location is still the site's current one, and `pnpm verify:data` checks that a
+correction was applied or skipped consistently. Mismatches stay visible as a verdict instead of
+being silently overwritten. The current run covers all 16,774 address-bearing sites:
+confirmed 7,028, corrected 257, mismatch 1,893 and unverified 7,596. The official batch
+geocoders cover their countries, Esri ArcGIS (9,134 checks) and Nominatim (1,461 checks) cover
+the rest, and Photon was used where its public endpoint answered. A facility whose correction is
+already applied is checked against its recorded pre-correction position, so repeat runs do not
+lose corrections. The cache lives under `pipeline/.cache/location-checks/`.

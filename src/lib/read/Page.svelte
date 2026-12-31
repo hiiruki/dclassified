@@ -168,6 +168,7 @@
 			--signal: CanvasText;
 			--site: CanvasText;
 			--notice: CanvasText;
+			--logo-invert: 1;
 			color-scheme: light;
 		}
 

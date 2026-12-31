@@ -250,6 +250,7 @@
 					{#if logo}
 						<figure class="logo">
 							<img
+								class="logo-mark"
 								src={logo.path}
 								width={logo.width}
 								height={logo.height}
@@ -543,9 +544,6 @@
 		max-height: 2.5rem;
 		width: auto;
 		height: auto;
-		padding: 0.375rem;
-		border: 1px solid var(--line);
-		background: var(--text);
 		object-fit: contain;
 	}
 

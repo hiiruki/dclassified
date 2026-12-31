@@ -9,11 +9,14 @@ How `static/data/` is made. The code is in `pipeline/`, the schemas in `src/lib/
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) through Overpass | Position, outline, name, operator, address, status, website | ODbL 1.0 |
 | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) | Label and official website of an operator | CC0 |
 | `data/curated/*.json` | Facts operators publish themselves, each with a source link and a date | Facts, see the link on each |
+| `data/operator-details.json` | Extra facts read on the operator's own site for a facility that already has its website URL: capacity, PUE, year built, tier, technical space, lot size, description, certifications, security and datasheet | Facts operators publish themselves, each entry links to its page and read date |
+| `data/operator-datasheets.json` | Facts read from the datasheet PDFs linked on those operator pages: capacity, PUE, year built, tier, technical space, lot size and certifications | Facts operators publish themselves, each entry links to the PDF and read date |
+| `data/location-checks.json` | Independent geocoder checks for a site's address and position: source, result, distance, verdict and an agreed correction when two address-level sources agree | OpenStreetMap Nominatim/Photon, US Census Geocoder, BAN (France), postcodes.io (UK), Esri ArcGIS World Geocoder, optional Google Geocoding API via `GOOGLE_GEOCODING_API_KEY` |
 | `data/directories/peeringdb.json` | Interconnection facilities: position, operator, address, description, year built, counts of networks, carriers and exchanges | Public data from [PeeringDB](https://www.peeringdb.com/), each entry links to its page |
 | `data/directories/datacentermap.json` | Commercial sites: position, operator, address, status, description, capacity, PUE, year built, lot size, certifications, technical details, conveniences, security, a photograph | Public listings from [Data Center Map](https://www.datacentermap.com/), each entry links to its page |
 | `data/directories/baxtel.json` | Commercial sites: position, operator, city, status, year built, PUE, utility, lot size, photographs | Public listings from [Baxtel](https://baxtel.com/), each entry links to its page |
 | `data/directories/datacentreinfo.json` | Sites: address, city, capacity, PUE, tier, technical space, year opened, certifications, connectivity, technical details, sustainability, conveniences, security, description, datasheet. Position from OpenStreetMap's geocoder, at address or city precision; cities already in the dataset reuse their city centre | Public listings from [Data Centre Info](https://datacentreinfo.com/datacentres/), each entry links to its page |
-| `data/logos.json` | Operator logos, keyed by the provider pages of [Datacenters.com](https://www.datacenters.com/providers) | Public provider listing in `data/logos.json`; the published map is in `static/data/logos.json` |
+| `data/logos.json`, `data/logos-baxtel.json` | Operator logos, keyed by the provider pages of [Datacenters.com](https://www.datacenters.com/providers) and company pages of [Baxtel](https://baxtel.com/data-centers) | Public provider and company listings; the published map is in `static/data/logos.json` |
 | [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 5.1.2, 10m map units | Country of a position | Public domain |
 
 **The files in `static/data/` and `data/ids.json` are a database derived from OpenStreetMap and are
@@ -60,6 +63,52 @@ with everything to download took 18 seconds and 515 MB of memory.
  operator's page. The summary counts those older than 180 days. To renew one, read its `source`
  again, correct the entry and set `accessed`.
 
+**Operator pages.** `scripts/operator-pages.mjs` reads the facility pages that already appear in
+a site's `website` claims. It only crawls a URL when exactly one site lists it, so a homepage or
+campus page shared by several sites never lends its facts to one of them. The pages are fetched
+politely (a common browser user agent, one request per host at a time and a short pause), cached
+under `pipeline/.cache/operator-pages/`, and the facts found on each page go to
+`data/operator-details.json` with the fetched URL and the date read. The pipeline attaches those
+facts to the matching site where that field is still empty. Where a field holds only a directory
+claim (Datacenter Map, Data Centre Info, Baxtel or PeeringDB), the operator's value is placed in
+front and the directory claim stays after it; curated, OSM and other operator claims keep their
+place. Run `node scripts/operator-pages.mjs` (add `--force` to refresh the
+cache; `--dry-run` lists the targets) and then `node pipeline/run.ts --offline`.
+
+**Operator datasheets.** `scripts/operator-datasheets.mjs` follows the datasheet PDF links found on
+operator pages, caches the PDFs under `pipeline/.cache/operator-datasheets/` and writes the facts
+in `data/operator-datasheets.json`. It only asks for fields that are still empty or held only by a
+directory claim, and the pipeline applies the same precedence as operator page facts. Run
+`node scripts/operator-datasheets.mjs`, then `node scripts/operator-pages.mjs --prune` and
+`node pipeline/run.ts --offline`. `node scripts/operator-pages.mjs --retry-failed` retries only
+temporary failures (429/5xx/network), never blocked pages.
+
+**Location checks.** `pnpm locations` (`scripts/validate-locations.ts`) checks a site's address
+against independent geocoders and stores the result in `data/location-checks.json`. Country
+sources are preferred where they exist: the US Census Geocoder, the French BAN and postcodes.io
+for the UK; ArcGIS World Geocoder and Nominatim/OSM cover other countries and cross-check flagged
+results, and Photon/OSM is a further second opinion. A facility with an applied correction is
+checked against its recorded pre-correction position, so re-running the script is repeatable. The Google
+Geocoding API is used only when `GOOGLE_GEOCODING_API_KEY` (or `GOOGLE_MAPS_API_KEY`) is set;
+Google Maps is never scraped. Requests use a project user agent, are cached under
+`pipeline/.cache/location-checks/`, and are rate-limited. A location is corrected only when two
+independent address-level geocoders agree within 100 m, the old location came from a directory or
+only had city/country precision, and it differs by more than 150 m from their agreement. A
+corrected site is re-checked by `pnpm verify:data`; mismatches stay visible for review instead of
+silently overwriting OpenStreetMap or operator coordinates.
+
+**Validation and cleansing.** `pnpm verify:data` (`scripts/verify-data.ts`) checks every
+generated schema and the consistency between `meta`, `quality`, the index, the profile, IDs and
+withheld refs. Fact fields (`capacityMw`, `pue`, `yearBuilt`, `tier`, `technicalSpace`, `lotSize`,
+`networks`, `carriers`, `ixs`) keep one claim: the pipeline keeps the most trusted claim and drops
+older conflicting directory claims before validation, and the validator fails on any remaining
+conflict. It also checks claim URLs and dates, placeholder names and operators, cross-source
+conflicts, referenced photo files (local preview), and both logo variants against the catalog.
+Directory entries that are test/example listings or name a placeholder operator (`Page not found`,
+`Unknown Company`, `N/A`, `Data Center`) are skipped or left without an operator before dedupe.
+`scripts/sync-local-assets.ts` copies only photos and logos referenced by the published dataset
+into `static/` for local preview, so stale files do not linger.
+
 **Directory snapshots come from slow crawls, not from the refresh.** PeeringDB answers one API call;
 Data Center Map and Baxtel need a browser, paging and billions of requests that the weekly refresh
 must not make. Their listings live in `data/directories/*.json`, committed with the date they were
@@ -86,10 +135,20 @@ path, with the listing page as its source. The pages therefore show photos from 
 nothing from the directories.
 
 Operator logos work the same way. `scripts/directories/logos.mjs` crawls the Datacenters.com
-provider list, keeps each logo as a PNG at most 160px high under `/logos/datacenters/`, writes
-`data/logos.json` and uploads the copies to R2. The pipeline matches them to operator names and
-publishes `static/data/logos.json` (name to path and provider page); operators without a logo
-stay out of it. The pages load only `/logos/...`, never the provider site.
+provider list into `data/logos.json`; `scripts/directories/baxtel-logos.mjs` collects the company
+logos from Baxtel's company pages into `data/logos-baxtel.json`, skipping names already covered
+by the first catalog, including companies not yet matched to an operator in the dataset. Then
+`scripts/directories/logo-masks.mjs` fetches each original at full resolution and writes two
+cleaned 512 px WebP variants under `data/logos/`: a white-on-transparent mask in
+`data/logos/operators/` and the original colours on a transparent ground in
+`data/logos/color/`. Both are trimmed to the same bounding box, and the script uploads them to
+R2 under `/logos/operators/` and `/logos/color/`. The original 160 px copies are archived
+outside git under `pipeline/.cache/directories/logos-original/`. The pipeline matches both
+catalogs to operator names (legal forms, dotted abbreviations, tiny spelling differences and a
+small alias list for brand names) and publishes `static/data/logos.json` (name to path and
+source page); operators without a logo stay out of it. The pages load only `/logos/...`, never
+the provider sites. The mask is tinted by CSS (`--logo-invert` for light surfaces such as
+print), so one file works on any background.
 
 ## What a record says
 

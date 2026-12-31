@@ -10,6 +10,7 @@ const account = process.env.R2_ACCOUNT_ID || process.env.CLOUDFLARE_ACCOUNT_ID |
 const bucket = process.env.R2_BUCKET || 'dclassified-dc';
 const accessKeyId = process.env.R2_ACCESS_KEY_ID || '';
 const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY || '';
+const sessionToken = process.env.R2_SESSION_TOKEN || '';
 if (!account || !accessKeyId || !secretAccessKey) {
 	throw new Error('Set R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and CLOUDFLARE_ACCOUNT_ID.');
 }
@@ -47,7 +48,8 @@ function sign(
 		...headers,
 		host: `${account}.r2.cloudflarestorage.com`,
 		'x-amz-content-sha256': payloadHash,
-		'x-amz-date': amzDate
+		'x-amz-date': amzDate,
+		...(sessionToken ? { 'x-amz-security-token': sessionToken } : {})
 	};
 	const names = Object.keys(all)
 		.map((name) => name.toLowerCase())

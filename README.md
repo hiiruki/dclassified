@@ -80,7 +80,7 @@ pnpm dev
 
 `pnpm build` also draws the link previews with Chromium. Install it once with `pnpm exec playwright install chromium`.
 
-The dataset is in the repository, so the site runs without fetching it. For local preview with photographs and logos, copy the cached assets with `pnpm assets:local` (git keeps local copies under `static/logos` and `static/photos` out of the tree). Detailed map tiles come from OpenFreeMap over the network. To use another provider with the OpenMapTiles schema, set `TILES_URL` as shown in `.env.example`, and update the attribution on the map to match.
+The dataset is in the repository, so the site runs without fetching it. Cleaned operator logos live in `data/logos/` (monochrome masks in `data/logos/operators/`, original colours in `data/logos/color/`). For local preview with photographs and logos, copy the photos and logos into `static/` with `pnpm assets:local` (git keeps local copies under `static/logos` and `static/photos` out of the tree). Detailed map tiles come from OpenFreeMap over the network. To use another provider with the OpenMapTiles schema, set `TILES_URL` as shown in `.env.example`, and update the attribution on the map to match.
 
 Production build:
 
@@ -131,9 +131,9 @@ Built with SvelteKit, MapLibre GL JS, MiniSearch, Valibot and TypeScript.
 | Operators' own pages | Cloud regions and sites they publish, in `data/curated/` | Facts, each with its source URL and access date |
 | [PeeringDB](https://www.peeringdb.com/) | Interconnection facilities, in `data/directories/peeringdb.json` | Public data, each entry links to peeringdb.com |
 | [Data Center Map](https://www.datacentermap.com/datacenters/) | Commercial sites, in `data/directories/datacentermap.json` | Public listings, each entry links to datacentermap.com |
-| [Baxtel](https://baxtel.com/) | Commercial sites, in `data/directories/baxtel.json` | Public listings, each entry links to baxtel.com |
+| [Baxtel](https://baxtel.com/) | Commercial sites in `data/directories/baxtel.json`, company logos in `data/logos-baxtel.json` | Public listings and company pages, each entry links to baxtel.com |
 | [Data Centre Info](https://datacentreinfo.com/datacentres/) | Sites with capacity, technical space, tier, certifications and technical details, in `data/directories/datacentreinfo.json` | Public listings, each entry links to its page |
-| [Datacenters.com](https://www.datacenters.com/providers) | Operator logos, in `data/logos.json` | Public provider listing, each logo links to its provider page |
+| [Datacenters.com](https://www.datacenters.com/providers) | Operator logos, in `data/logos.json` and `data/logos/` | Public provider listing, each logo links to its provider page |
 | [Natural Earth](https://www.naturalearthdata.com/) | Coastlines, country lookup | Public domain |
 
 Map tiles are by [OpenFreeMap](https://openfreemap.org), in the [© OpenMapTiles](https://openmaptiles.org/) schema, with data from OpenStreetMap.

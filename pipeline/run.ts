@@ -8,9 +8,11 @@ import {
 	DetailsSchema,
 	DirectoryFileSchema,
 	IdMapSchema,
+	LocationCheckFileSchema,
 	LogoFileSchema,
 	LogosSchema,
 	MetaSchema,
+	OperatorDetailsSchema,
 	SearchIndexSchema,
 	SiteIndexSchema,
 	WithheldSchema
@@ -79,13 +81,33 @@ for (const name of await jsonFiles('data/directories/')) {
 	const file = await readData(`data/directories/${name}`, DirectoryFileSchema);
 	if (file) directories.set(basename(name, '.json'), file);
 }
+const operatorPages = (await readData('data/operator-details.json', OperatorDetailsSchema)) ?? [];
+const operatorDatasheets =
+	(await readData('data/operator-datasheets.json', OperatorDetailsSchema)) ?? [];
+const locationChecks = await readData('data/location-checks.json', LocationCheckFileSchema);
 
 const withheld = await readData('data/withheld.json', WithheldSchema);
 if (!withheld) {
 	throw new Error('data/withheld.json is missing. Withheld records would come back.');
 }
 
-const logoFile = await readData('data/logos.json', LogoFileSchema);
+const logoCatalogs = (
+	await Promise.all([
+		readData('data/logos.json', LogoFileSchema),
+		readData('data/logos-baxtel.json', LogoFileSchema)
+	])
+).filter((file) => file !== null);
+const firstLogoCatalog = logoCatalogs[0];
+const logoFile = firstLogoCatalog
+	? {
+			source: firstLogoCatalog.source,
+			accessed: logoCatalogs
+				.map((file) => file.accessed)
+				.sort()
+				.at(-1) as string,
+			entries: logoCatalogs.flatMap((file) => file.entries)
+		}
+	: null;
 
 const locate = createCountryLocator(await fetchCountries(offline));
 const osm = await fetchOsm(offline);
@@ -95,8 +117,32 @@ const wikidata = await fetchWikidata(
 	offline
 );
 
-const result = build({ osm, wikidata, curated, directories, withheld, locate }, previous);
-const { active, all, reviews, matched, merged, campuses, skipped } = result;
+const result = build(
+	{
+		osm,
+		wikidata,
+		curated,
+		directories,
+		operatorPages,
+		operatorDatasheets,
+		locationChecks,
+		withheld,
+		locate
+	},
+	previous
+);
+const {
+	active,
+	all,
+	reviews,
+	matched,
+	merged,
+	filled,
+	cleaned,
+	locationCorrected,
+	campuses,
+	skipped
+} = result;
 const meta = buildMeta(active, osm.fetched);
 const index = v.parse(SiteIndexSchema, buildIndex(active, result.ids, osm.fetched));
 const search = v.parse(SearchIndexSchema, buildSearch(active, index));
@@ -118,6 +164,9 @@ const summary = summarize(meta, metaBefore, diff(previous.details, all), result.
 	`${osm.data.length} OpenStreetMap elements, ${curated.size} curated files and ${[...directories.values()].reduce((sum, file) => sum + file.entries.length, 0)} directory listings read`,
 	`${Object.keys(logos).length} operator logos matched to ${logoFile?.entries.length ?? 0} provider logos`,
 	countOld(curated.values(), osm.fetched),
+	`${filled} sites filled from ${operatorPages.length} operator pages and ${operatorDatasheets.length} datasheets`,
+	`${cleaned} conflicting directory claims removed`,
+	`${locationCorrected} locations corrected by two independent geocoders`,
 	`${merged} records merged into another record of the same site`,
 	`listed sites found on the map: ${matched.code} by code or name, ${matched.street} by street address, ${matched.place} by place, ${matched.only} as the only one in the city`,
 	`${campuses.length} campuses represented by the sites inside them`,

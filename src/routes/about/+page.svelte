@@ -145,8 +145,11 @@
 			</div>
 			<div>
 				<dt><a href="https://baxtel.com/">Baxtel</a></dt>
-				<dd>Sites, their operators, cities, status, year built, PUE, utility and lot size</dd>
-				<dd>Public listings, each entry links to its page</dd>
+				<dd>
+					Sites, their operators, cities, status, year built, PUE, utility, lot size and company
+					logos
+				</dd>
+				<dd>Public listings and company pages, each entry links to its page</dd>
 			</div>
 			<div>
 				<dt><a href="https://datacentreinfo.com/datacentres/">Data Centre Info</a></dt>

@@ -1,16 +1,12 @@
-// Crawls datacenters.com's provider list and copies each provider's logo, resized to PNG, into
-// pipeline/.cache/directories/logos/datacenters/, writes data/logos.json and uploads them to R2
-// under logos/datacenters/. Run by hand, with R2 credentials:
-// node scripts/directories/logos.mjs
+// Crawls datacenters.com's provider list, writes data/logos.json with the original logo URLs,
+// then runs scripts/directories/logo-masks.mjs to fetch the originals, build the monochrome and
+// colour 512 px WebP copies and upload both sets to R2. Run: node scripts/directories/logos.mjs
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
-const CACHE = 'pipeline/.cache/directories/logos/datacenters';
 const UA =
 	'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
-mkdirSync(CACHE, { recursive: true });
 
 const browser = await chromium.launch({ channel: 'chromium', headless: true });
 const context = await browser.newContext({
@@ -74,82 +70,28 @@ for (let index = 2; index <= total; index++) {
 	await collect();
 }
 console.log('providers', providers.size);
+await browser.close();
 
-const resized = await context.newPage();
-await resized.setContent('<body></body>');
-const resize = (bytes, type) =>
-	resized.evaluate(
-		async ([data, mime]) => {
-			const blob = new Blob([new Uint8Array(data)], { type: mime });
-			const bitmap = await createImageBitmap(blob);
-			const scale = Math.min(1, 160 / Math.max(bitmap.width, bitmap.height));
-			const canvas = document.createElement('canvas');
-			canvas.width = Math.round(bitmap.width * scale);
-			canvas.height = Math.round(bitmap.height * scale);
-			canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-			const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-			const buffer = new Uint8Array(await png.arrayBuffer());
-			let binary = '';
-			for (const byte of buffer) binary += String.fromCharCode(byte);
-			return btoa(binary);
-		},
-		[bytes, type]
-	);
-
-const entries = [];
-let skipped = 0;
-const queue = [...providers.values()];
-const worker = async () => {
-	for (;;) {
-		const provider = queue.shift();
-		if (!provider) return;
-		if (/\/datacenters-logo(\?|$)/.test(provider.logo)) {
-			skipped++;
-			continue;
-		}
-		const path = `/logos/datacenters/${provider.slug}.png`;
-		const file = join(CACHE, `${provider.slug}.png`);
-		if (!existsSync(file)) {
-			try {
-				const response = await fetch(provider.logo, {
-					headers: { 'user-agent': UA },
-					signal: AbortSignal.timeout(30000)
-				});
-				const type = (response.headers.get('content-type') ?? '').split(';')[0];
-				if (!response.ok || type === 'image/svg+xml' || !type.startsWith('image/')) {
-					skipped++;
-					continue;
-				}
-				const bytes = Buffer.from(await response.arrayBuffer());
-				const base64 = await resize(bytes, type);
-				writeFileSync(file, Buffer.from(base64, 'base64'));
-			} catch (error) {
-				skipped++;
-				console.error('logo failed', provider.slug, String(error.message).slice(0, 80));
-				continue;
-			}
-		}
-		entries.push({
-			key: provider.slug,
-			name: provider.name,
-			page: `https://www.datacenters.com/providers/${provider.slug}`,
-			logo: provider.logo,
-			path
-		});
-	}
-};
-await Promise.all(Array.from({ length: 8 }, worker));
-entries.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+const entries = [...providers.values()]
+	.filter((provider) => !/\/datacenters-logo(\?|$)/.test(provider.logo))
+	.map((provider) => ({
+		key: provider.slug,
+		name: provider.name,
+		page: `https://www.datacenters.com/providers/${provider.slug}`,
+		logo: provider.logo,
+		path: `/logos/operators/${provider.slug}.webp`
+	}))
+	.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
 const accessed = new Date().toISOString().slice(0, 10);
 writeFileSync(
 	'data/logos.json',
 	`${JSON.stringify({ source: 'https://www.datacenters.com/providers', accessed, entries })}\n`
 );
-console.log('logos', entries.length, 'skipped', skipped);
-await browser.close();
+console.log('entries', entries.length);
 
-const upload = spawnSync(process.execPath, ['scripts/upload-dc-pages.ts', CACHE], {
-	stdio: 'inherit',
-	env: { ...process.env, R2_PREFIX: 'logos' }
-});
-process.exit(upload.status ?? 1);
+const result = spawnSync(
+	process.execPath,
+	['scripts/directories/logo-masks.mjs', ...process.argv.slice(2)],
+	{ stdio: 'inherit' }
+);
+process.exit(result.status ?? 1);

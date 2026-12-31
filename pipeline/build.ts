@@ -4,6 +4,8 @@ import {
 	type Facility,
 	FacilitySchema,
 	type IdMap,
+	type LocationCheckFile,
+	type OperatorDetails,
 	type Withheld
 } from '../src/lib/data/schema.ts';
 import type { LocateCountry } from './country.ts';
@@ -13,6 +15,9 @@ import { readDirectory } from './directories.ts';
 import { enrich, nameOperators, type WikidataItem } from './enrich.ts';
 import { assignIds, keepRemoved } from './ids.ts';
 import { normalize, type OsmElement } from './normalize.ts';
+import { cleanFactClaims } from './clean.ts';
+import { attachLocationChecks } from './location.ts';
+import { attachOperatorDetails } from './operator-details.ts';
 import { DraftSchema, validate } from './validate.ts';
 import { withhold } from './withheld.ts';
 
@@ -23,6 +28,9 @@ export interface Sources {
 	curated: Map<string, CuratedFile>;
 	/** File name without `.json` to content: one file per commercial directory. */
 	directories?: Map<string, DirectoryFile>;
+	operatorPages?: OperatorDetails;
+	operatorDatasheets?: OperatorDetails;
+	locationChecks?: LocationCheckFile | null;
 	withheld: Withheld;
 	locate: LocateCountry;
 }
@@ -34,7 +42,17 @@ export interface Previous {
 
 /** Every stage between fetch and export. Dates come from the sources, never from the clock. */
 export function build(
-	{ osm, wikidata, curated, directories = new Map(), withheld, locate }: Sources,
+	{
+		osm,
+		wikidata,
+		curated,
+		directories = new Map(),
+		operatorPages = [],
+		operatorDatasheets = [],
+		locationChecks = null,
+		withheld,
+		locate
+	}: Sources,
 	previous: Previous
 ) {
 	const { records, skipped, qids } = normalize(osm.data, osm.fetched, locate);
@@ -55,6 +73,11 @@ export function build(
 	const { facilities, ids, gone } = assignIds(enriched, open.ids, osm.fetched);
 	const left = gone.filter(({ id }) => !open.heldIds.has(id));
 	const all = [...facilities, ...keepRemoved(left, previous)].sort((a, b) => a.id - b.id);
+	const filledPages = attachOperatorDetails(facilities, operatorPages);
+	const filledSheets = attachOperatorDetails(facilities, operatorDatasheets);
+	const filled = filledPages + filledSheets;
+	const cleaned = cleanFactClaims(facilities);
+	const locationCorrected = attachLocationChecks(facilities, locationChecks);
 	validate(FacilitySchema, all);
 
 	const present = new Set([
@@ -84,6 +107,9 @@ export function build(
 		reviews: open.reviews,
 		matched,
 		merged,
+		filled,
+		cleaned,
+		locationCorrected,
 		campuses,
 		skipped: skippedOrHeld
 	};

@@ -12,18 +12,46 @@ const hasAll = (small: string[], big: string[]) => {
 	return small.length > 0 && small.every((word) => set.has(word));
 };
 
-/** 0: same name, 1: same brand words, 2: one brand contained in the other. */
+/** `S.p.A.` and `S.r.l.` write the dots as word breaks; join them so the legal form is recognised. */
+const tidy = (name: string) => name.replace(/\b([\p{L}])\.(?=[\p{L}]\.)/gu, '$1');
+
+/** Brand names the dataset spells differently from a provider entry, as provider keys. */
+const ALIASES: Record<string, string> = {
+	'amazon web services': 'amazon-aws',
+	'quality technology services': 'qts-data-centers',
+	'colt data centre services': 'colt-technologies',
+	'colt technology services': 'colt-technologies',
+	'chorus new zealand': 'chorus-nz',
+	edgecore: 'edgecore-internet-real-estate',
+	delska: 'delska-deac-european-data-center-operator',
+	'delska lithuania': 'delska-deac-european-data-center-operator',
+	'st telemedia': 'sttelemedia-global-data-centres',
+	'st telemedia global data centres stt gdc': 'sttelemedia-global-data-centres',
+	'stt gdc': 'sttelemedia-global-data-centres',
+	'stt gdc india': 'sttelemedia-global-data-centres',
+	sttgdc: 'sttelemedia-global-data-centres',
+	'vodacom business': 'vodacom-mocambique'
+};
+
+const keyOf = (name: string) => nameWithoutLegalForm(tidy(name));
+const initials = (parts: string[]) => parts.map((part) => part[0]).join('');
+
+/** 0: same name, 1: same brand words, 2: one brand contained in the other or an acronym. */
 function score(operator: { full: string[]; core: string[] }, entry: Candidate): number | null {
 	if (operator.full.join(' ') === entry.full.join(' ')) return 0;
 	const [a, b] = [operator.core, entry.core];
 	if (a.length === 0 || b.length === 0) return null;
 	if (a.join(' ') === b.join(' ')) return 1;
+	if (a.join('').length >= 3 && a.join('') === b.join('')) return 1;
 	const [small, big] = a.length <= b.length ? [a, b] : [b, a];
-	if (!hasAll(small, big) || big.length - small.length > 2) return null;
-	// A one-word brand only counts at the front of the longer name: NTT for NTT Global, not
-	// Internet for an operator whose name merely contains the word.
-	if (small.length === 1 && small[0] !== big[0]) return null;
-	return 2;
+	if (hasAll(small, big) && big.length - small.length <= 2) {
+		// A one-word brand only counts at the front of the longer name: NTT for NTT Global, not
+		// Internet for an operator whose name merely contains the word.
+		if (small.length !== 1 || small[0] === big[0]) return 2;
+	}
+	if (a.length >= 3 && b.length === 1 && initials(a) === b[0]) return 2;
+	if (b.length >= 3 && a.length === 1 && initials(b) === a[0]) return 2;
+	return null;
 }
 
 /**
@@ -33,31 +61,40 @@ function score(operator: { full: string[]; core: string[] }, entry: Candidate): 
  */
 export function matchLogos(operators: string[], file: LogoFile | null): Logos {
 	if (!file) return {};
-	const entries: Candidate[] = file.entries.map((entry) => ({
-		entry,
-		full: words(nameWithoutLegalForm(entry.name)),
-		core: coreWords(entry.name)
-	}));
+	const entries: Candidate[] = file.entries.flatMap((entry) => {
+		const names = [entry.name];
+		const bracket = entry.name.indexOf(' (');
+		if (bracket > 0) names.push(entry.name.slice(0, bracket));
+		return names.map((name) => ({
+			entry,
+			full: words(keyOf(name)),
+			core: coreWords(tidy(name))
+		}));
+	});
+	const byKey = new Map(file.entries.map((entry) => [entry.key, entry]));
 	const logos: Logos = {};
 	for (const operator of operators) {
-		const own = { full: words(nameWithoutLegalForm(operator)), core: coreWords(operator) };
-		if (own.full.length === 0) continue;
 		let best: { entry: Candidate; rank: number } | null = null;
-		for (const entry of entries) {
-			const rank = score(own, entry);
-			if (rank === null) continue;
-			if (
-				!best ||
-				rank < best.rank ||
-				(rank === best.rank &&
-					(entry.core.length > best.entry.core.length ||
-						(entry.core.length === best.entry.core.length &&
-							entry.entry.key < best.entry.entry.key)))
-			) {
-				best = { entry, rank };
+		for (const name of [operator]) {
+			const own = { full: words(keyOf(name)), core: coreWords(tidy(name)) };
+			if (own.full.length === 0) continue;
+			for (const entry of entries) {
+				const rank = score(own, entry);
+				if (rank === null) continue;
+				if (
+					!best ||
+					rank < best.rank ||
+					(rank === best.rank &&
+						(entry.core.length > best.entry.core.length ||
+							(entry.core.length === best.entry.core.length &&
+								entry.entry.key < best.entry.entry.key)))
+				) {
+					best = { entry, rank };
+				}
 			}
 		}
-		if (best) logos[operator] = { path: best.entry.entry.path, source: best.entry.entry.page };
+		const chosen = best?.entry.entry ?? byKey.get(ALIASES[keyOf(operator)] ?? '');
+		if (chosen) logos[operator] = { path: chosen.path, source: chosen.page };
 	}
 	return logos;
 }

@@ -46,6 +46,24 @@ test('directory entries keep position quality, position source and their facts',
 	expect(record?.draft.yearBuilt?.[0]?.value).toBe(2008);
 });
 
+test('placeholder operators are dropped and placeholder test listings are skipped', () => {
+	const record = readDirectory('datacentreinfo', {
+		...file,
+		entries: [
+			{
+				...file.entries[0]!,
+				key: 'unknown-operator',
+				name: 'Real Site',
+				operator: 'Unknown Company'
+			},
+			{ ...file.entries[0]!, key: 'test-site', name: 'TEST Site 1A3', operator: 'Example' }
+		]
+	});
+	expect(record).toHaveLength(1);
+	expect(record[0]?.draft.name?.[0]?.value).toBe('Real Site');
+	expect(record[0]?.draft.operator).toEqual([]);
+});
+
 test('a listing without its own coordinates names the source it was placed by', () => {
 	const [first] = file.entries;
 	if (!first) throw new Error('fixture entry missing');

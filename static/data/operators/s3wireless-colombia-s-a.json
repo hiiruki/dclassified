@@ -1,4 +1,4 @@
 [
 {"id":10128,"slug":"san-martin-10128","name":"San Martin","operator":"S3WIRELESS COLOMBIA S.A","city":"Bogota","country":"CO","status":"operating","precision":"address","position":[-74.065342,4.675713],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.s3.com.co"},
-{"id":10129,"slug":"bogota-barrio-colombia-10129","name":"Bogotá - Barrio Colombia","operator":"S3WIRELESS COLOMBIA S.A","city":"Bogota","country":"CO","status":"operating","precision":"address","position":[-74.066487,4.659731],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.s3.com.co/smart-technology/"}
+{"id":10129,"slug":"bogota-barrio-colombia-10129","name":"Bogotá - Barrio Colombia","operator":"S3WIRELESS COLOMBIA S.A","city":"Bogota","country":"CO","status":"operating","precision":"address","position":[-74.066487,4.659731],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":"Tier III","security":[],"description":null,"website":"http://www.s3.com.co/smart-technology/"}
 ]
