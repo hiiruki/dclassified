@@ -9,7 +9,7 @@ export { expect };
 const files = new Map<string, unknown>();
 function read(file: string) {
 	if (!files.has(file)) files.set(file, JSON.parse(readFileSync(`static/data/${file}`, 'utf8')));
-	// biome-ignore lint/suspicious/noExplicitAny: the callers name the type
+	// oxlint-disable-next-line typescript/no-explicit-any -- the callers name the type
 	return files.get(file) as any;
 }
 

@@ -14,8 +14,8 @@ Node 22.17 or newer, pnpm 12.
 |---|---|
 | `pnpm install` | Dependencies and Git hooks |
 | `pnpm dev` | Development server |
-| `pnpm check` | Svelte and TypeScript type check |
-| `pnpm lint` / `pnpm format` | Oxlint and Oxfmt check / fix |
+| `pnpm check` | Svelte and TypeScript type check: `svelte-check` and `tsrs` |
+| `pnpm lint` / `pnpm format` | Oxc toolchain: Oxlint and Oxfmt check / fix |
 | `pnpm test` | Unit tests (Vitest) |
 | `pnpm build` | Production build into `build/`, then the budget check |
 | `pnpm preview` | Serve the production build |
@@ -25,6 +25,13 @@ Node 22.17 or newer, pnpm 12.
 | `pnpm exec impeccable detect src/` | Design rule check |
 
 Before a commit: `pnpm check`, `pnpm lint`, `pnpm test`, `pnpm build`, and `pnpm test:e2e` for UI changes.
+
+## Toolchain
+
+- The default toolchain is Oxc through Vite 8 and Rolldown: Oxlint lints, Oxfmt formats, `tsrs` checks `tsconfig.node.json`, `svelte-check` checks the SvelteKit project, and Node runs TypeScript scripts with built-in type stripping. Vite and Rolldown already use Oxc's parser, transformer, minifier and resolver.
+- Keep `.oxlintrc.json`, `.oxfmtrc.json` and `lefthook.yml` as the only lint and format configuration. `pnpm format` runs `oxlint --fix` then `oxfmt`. Do not add Biome, ESLint, Prettier or a second linter, formatter or type checker.
+- Do not enable Oxlint type-aware checks or add the `oxc-node` runner. `svelte-check` remains the full project type check, and Node's built-in TypeScript stripping is faster; `BENCHMARK.md` has the measurements.
+- Mark deliberate exceptions with Oxc comments (`// oxlint-disable-next-line <rule> -- reason`), not Biome comments.
 
 ## Structure
 
