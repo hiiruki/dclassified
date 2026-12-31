@@ -23,7 +23,12 @@ const NAME: ExpressionSpecification = [
 ];
 
 type Anchor =
-	'center' | 'top' | 'bottom' | 'left' | 'right' | `${'top' | 'bottom'}-${'left' | 'right'}`;
+	| 'center'
+	| 'top'
+	| 'bottom'
+	| 'left'
+	| 'right'
+	| `${'top' | 'bottom'}-${'left' | 'right'}`;
 const ANCHORS: Anchor[] = [
 	'center',
 	'top',

@@ -15,7 +15,7 @@ Node 22.17 or newer, pnpm 12.
 | `pnpm install` | Dependencies and Git hooks |
 | `pnpm dev` | Development server |
 | `pnpm check` | Svelte and TypeScript type check |
-| `pnpm lint` / `pnpm format` | Biome check / check and fix |
+| `pnpm lint` / `pnpm format` | Oxlint and Oxfmt check / fix |
 | `pnpm test` | Unit tests (Vitest) |
 | `pnpm build` | Production build into `build/`, then the budget check |
 | `pnpm preview` | Serve the production build |

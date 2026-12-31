@@ -427,3 +427,14 @@ The map record keeps its no-citation rule while showing every value the facility
 Map display and map buttons now share the bottom-right corner row and stack above that row on wide screens. They no longer sit beside the record panel, so they do not appear to float in the middle of the map when the panel is closed or open. On short wide screens the display menu becomes an icon-only control so the tools still fit one row.
 
 The year-built timeline starts closed. Its compact toggle shows `Any year` or the active year, and sits at top center on wide screens where that area was empty. Opening it reveals the play button, slider and dated summary.
+
+## 2026-12-31: Oxc toolchain and one deploy per release
+
+Oxlint and Oxfmt replace Biome for linting and formatting, and `tsrs` checks
+`tsconfig.node.json`; `svelte-check` remains the `.svelte` type checker. Vite 8 already uses
+Oxc's parser, transformer, minifier and resolver through Rolldown. The experimental `oxc-node`
+runner was measured but not adopted because Node's built-in TypeScript support was faster. See
+`BENCHMARK.md` for the before and after numbers.
+
+Release pull requests skip the Cloudflare Pages preview job. Their checks still run, and merging
+them to `main` deploys production once instead of deploying a preview before the merge.

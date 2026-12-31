@@ -107,7 +107,7 @@
 			{#each domains as domain (domain.host)}
 				<li>
 					<External href={`https://${domain.host}`}>{domain.label}</External>
-					<span class="numbers"> {count(domain.claims)} claims · {count(domain.sites)} sites </span>
+					<span class="numbers">{count(domain.claims)} claims · {count(domain.sites)} sites</span>
 					<span class="date">
 						{#if domain.latest}
 							Latest access <time datetime={domain.latest}>{domain.latest}</time>

@@ -6,15 +6,15 @@
 </script>
 
 <footer class="panel">
-	<a href="https://www.openstreetmap.org/copyright"
-		>© OpenStreetMap<span class="unseen"> contributors</span></a
-	>
+	<a href="https://www.openstreetmap.org/copyright">
+		© OpenStreetMap<span class="unseen">{' '}contributors</span>
+	</a>
 	<a href="https://openmaptiles.org/">© OpenMapTiles</a>
 	<a href="https://openfreemap.org">OpenFreeMap</a>
 	<a href={resolve('/about')} data-sveltekit-reload>About</a>
-	<a class="version" href="{REPO_URL}/blob/main/CHANGELOG.md"
-		>v{version}<span class="unseen">, changelog</span></a
-	>
+	<a class="version" href="{REPO_URL}/blob/main/CHANGELOG.md">
+		v{version}<span class="unseen">, changelog</span>
+	</a>
 </footer>
 
 <style>

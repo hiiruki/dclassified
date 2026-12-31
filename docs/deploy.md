@@ -7,6 +7,7 @@ GitHub Actions builds once, tests that build, uploads `build/dc` to Cloudflare R
 - Push to `main`: production.
 - Pull request from this repository: preview at `pr-<number>.dclassified.pages.dev`. The exact URL is in the run summary.
 - Pull request from a fork: checks only, no preview.
+- Release pull request: checks only, no preview. Merging it to `main` deploys the release once.
 
 The repository uses SHA-256 object IDs, which GitHub offers as a preview. Git 2.30 or later is enough to clone it, but a tool that expects commit IDs of 40 characters can fail. The format cannot be changed later.
 

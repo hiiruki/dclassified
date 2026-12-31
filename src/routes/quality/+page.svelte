@@ -66,10 +66,9 @@
 				</tr>
 			</thead>
 			<tbody>
-				{#each Object.entries(quality.fields).toSorted(([, a], [, b]) => b - a) as [
-					field,
-					sites
-				] (field)}
+				{#each
+					Object.entries(quality.fields).toSorted(([, a], [, b]) => b - a) as [field, sites] (field)
+				}
 					<tr>
 						<th scope="row">{FIELD_LABEL[field] ?? field}</th>
 						<td>{count(sites)}</td>
@@ -91,10 +90,12 @@
 				</tr>
 			</thead>
 			<tbody>
-				{#each Object.entries(quality.sources).toSorted(([, a], [, b]) => b - a) as [
-					source,
-					sites
-				] (source)}
+				{#each
+					Object.entries(quality.sources).toSorted(([, a], [, b]) => b - a) as [
+						source,
+						sites
+					] (source)
+				}
 					<tr>
 						<th scope="row">{SOURCE_LABEL[source] ?? source}</th>
 						<td>{count(sites)}</td>
@@ -133,18 +134,18 @@
 						<tr>
 							<td>
 								{#if review.aSlug}
-									<a href={resolve('/dc/[slug]', { slug: review.aSlug })} data-sveltekit-reload
-										>{review.a}</a
-									>
+									<a href={resolve('/dc/[slug]', { slug: review.aSlug })} data-sveltekit-reload>
+										{review.a}
+									</a>
 								{:else}
 									{review.a}
 								{/if}
 							</td>
 							<td>
 								{#if review.bSlug}
-									<a href={resolve('/dc/[slug]', { slug: review.bSlug })} data-sveltekit-reload
-										>{review.b}</a
-									>
+									<a href={resolve('/dc/[slug]', { slug: review.bSlug })} data-sveltekit-reload>
+										{review.b}
+									</a>
 								{:else}
 									{review.b}
 								{/if}
@@ -159,9 +160,9 @@
 				<p class="note">
 					Showing the first {count(reviews.sample.length)} of {count(reviews.total)} pairs. The full
 					list is in
-					<a href="https://github.com/hiiruki/dclassified/blob/main/data/review.json"
-						>data/review.json</a
-					>.
+					<a href="https://github.com/hiiruki/dclassified/blob/main/data/review.json">
+						data/review.json
+					</a>.
 				</p>
 			{/if}
 		{/if}

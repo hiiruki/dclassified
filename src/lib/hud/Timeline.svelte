@@ -129,7 +129,7 @@
 							aria-label="Built by"
 							aria-valuetext={filter.built === null ? 'Any year' : `Built by ${filter.built}`}
 							oninput={({ currentTarget }) => setYear(Number(currentTarget.value))}
-						>
+						/>
 					</label>
 					{#if filter.built !== null}
 						<button

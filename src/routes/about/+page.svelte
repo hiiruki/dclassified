@@ -64,7 +64,9 @@
 
 <Head title="About the data and its sources · DCLASSIFIED" {description} {path} />
 
-<svelte:head>{@html jsonLd(dataset)}</svelte:head>
+<svelte:head>
+	{@html jsonLd(dataset)}
+</svelte:head>
 
 <Page about>
 	<h1>About DCLASSIFIED</h1>
@@ -326,9 +328,8 @@
 				</dd>
 				<dd>
 					Light JSON per <a href={asset('data/countries/US.json')}>country</a> and operator lives
-					under
-					<code>/data/countries/</code> and <code>/data/operators/</code>; the list page exports the
-					current view as CSV and GeoJSON.
+					under <code>/data/countries/</code> and <code>/data/operators/</code>; the list page
+					exports the current view as CSV and GeoJSON.
 				</dd>
 			</div>
 			<div>

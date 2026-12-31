@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 680" width="920" height="680" role="img" aria-labelledby="title desc">
+<title id="title">Oxc toolchain benchmark, before versus after</title>
+<desc id="desc">Grouped bar chart of local command medians in milliseconds and GitHub Actions job durations in seconds before and after migrating to Oxc. Lint and format check falls from 335 to 176 milliseconds; format check falls from 247 to 108 milliseconds; type check falls from 2269 to 2112 milliseconds; node type check falls from 215 to 142 milliseconds; tests are 2731 versus 2598 milliseconds. Build is 81.9 versus 78.9 seconds. GitHub deploy job is 133 versus 140 seconds; verify excluding Chromium install is 927 versus 762 seconds; release pull request preview deploy is 126 seconds before and skipped after.</desc>
+<rect width="920" height="680" rx="14" fill="#0b1114"/>
+<text x="32" y="42" fill="#e6eef1" font-size="20" font-weight="700">Oxc toolchain migration · before vs after</text>
+<text x="32" y="64" fill="#9fb0b8" font-size="12">Lower is better. Before: Biome 2.6.12 / tsc. After: Oxlint 1.100 + Oxfmt 0.85 / tsrs 7.1.</text>
+<g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect x="738" y="31" width="10" height="10" rx="2" fill="#5b6b75"/>
+  <text x="754" y="40" fill="#9fb0b8" font-size="12">Before</text>
+  <rect x="814" y="31" width="10" height="10" rx="2" fill="#7df9d1"/>
+  <text x="830" y="40" fill="#e6eef1" font-size="12">After</text>
+  <rect x="24" y="86" width="872" height="306" rx="10" fill="#10191e"/>
+  <text x="40" y="116" fill="#e6eef1" font-size="15" font-weight="700">Local commands · median milliseconds</text>
+<line x1="230" y1="136" x2="230" y2="374" stroke="#23323a" stroke-width="1"/>
+<text x="230" y="130" fill="#9fb0b8" font-size="10" text-anchor="middle">0</text>
+<line x1="378" y1="136" x2="378" y2="374" stroke="#23323a" stroke-width="1"/>
+<text x="378" y="130" fill="#9fb0b8" font-size="10" text-anchor="middle">700</text>
+<line x1="526" y1="136" x2="526" y2="374" stroke="#23323a" stroke-width="1"/>
+<text x="526" y="130" fill="#9fb0b8" font-size="10" text-anchor="middle">1400</text>
+<line x1="674" y1="136" x2="674" y2="374" stroke="#23323a" stroke-width="1"/>
+<text x="674" y="130" fill="#9fb0b8" font-size="10" text-anchor="middle">2100</text>
+<line x1="822" y1="136" x2="822" y2="374" stroke="#23323a" stroke-width="1"/>
+<text x="822" y="130" fill="#9fb0b8" font-size="10" text-anchor="middle">2800 ms</text>
+<text x="40" y="157" fill="#e6eef1" font-size="12">Lint + format check</text>
+<rect x="230" y="143" width="70.82857142857144" height="13" rx="2" fill="#5b6b75"/>
+<text x="306.8285714285714" y="153" fill="#9fb0b8" font-size="11">335</text>
+<rect x="230" y="159" width="37.21142857142858" height="13" rx="2" fill="#7df9d1"/>
+<text x="273.2114285714286" y="169" fill="#e6eef1" font-size="11">176</text>
+<text x="40" y="205" fill="#e6eef1" font-size="12">Format check</text>
+<rect x="230" y="191" width="52.222857142857144" height="13" rx="2" fill="#5b6b75"/>
+<text x="288.22285714285715" y="201" fill="#9fb0b8" font-size="11">247</text>
+<rect x="230" y="207" width="22.834285714285713" height="13" rx="2" fill="#7df9d1"/>
+<text x="258.8342857142857" y="217" fill="#e6eef1" font-size="11">108</text>
+<text x="40" y="253" fill="#e6eef1" font-size="12">Type check (all)</text>
+<rect x="230" y="239" width="479.7314285714286" height="13" rx="2" fill="#5b6b75"/>
+<text x="715.7314285714285" y="249" fill="#9fb0b8" font-size="11">2269</text>
+<rect x="230" y="255" width="446.5371428571429" height="13" rx="2" fill="#7df9d1"/>
+<text x="682.537142857143" y="265" fill="#e6eef1" font-size="11">2112</text>
+<text x="40" y="301" fill="#e6eef1" font-size="12">Node type check</text>
+<rect x="230" y="287" width="45.45714285714286" height="13" rx="2" fill="#5b6b75"/>
+<text x="281.45714285714286" y="297" fill="#9fb0b8" font-size="11">215</text>
+<rect x="230" y="303" width="30.02285714285714" height="13" rx="2" fill="#7df9d1"/>
+<text x="266.02285714285716" y="313" fill="#e6eef1" font-size="11">142</text>
+<text x="40" y="349" fill="#e6eef1" font-size="12">Unit tests</text>
+<rect x="230" y="335" width="577.4114285714286" height="13" rx="2" fill="#5b6b75"/>
+<text x="813.4114285714286" y="345" fill="#9fb0b8" font-size="11">2731</text>
+<rect x="230" y="351" width="549.2914285714286" height="13" rx="2" fill="#7df9d1"/>
+<text x="785.2914285714286" y="361" fill="#e6eef1" font-size="11">2598</text>
+  <rect x="24" y="410" width="872" height="200" rx="10" fill="#10191e"/>
+  <text x="40" y="440" fill="#e6eef1" font-size="15" font-weight="700">GitHub Actions · job seconds</text>
+<line x1="230" y1="460" x2="230" y2="602" stroke="#23323a" stroke-width="1"/>
+<text x="230" y="454" fill="#9fb0b8" font-size="10" text-anchor="middle">0</text>
+<line x1="378" y1="460" x2="378" y2="602" stroke="#23323a" stroke-width="1"/>
+<text x="378" y="454" fill="#9fb0b8" font-size="10" text-anchor="middle">250</text>
+<line x1="526" y1="460" x2="526" y2="602" stroke="#23323a" stroke-width="1"/>
+<text x="526" y="454" fill="#9fb0b8" font-size="10" text-anchor="middle">500</text>
+<line x1="674" y1="460" x2="674" y2="602" stroke="#23323a" stroke-width="1"/>
+<text x="674" y="454" fill="#9fb0b8" font-size="10" text-anchor="middle">750</text>
+<line x1="822" y1="460" x2="822" y2="602" stroke="#23323a" stroke-width="1"/>
+<text x="822" y="454" fill="#9fb0b8" font-size="10" text-anchor="middle">1000 s</text>
+<text x="40" y="481" fill="#e6eef1" font-size="12">Verify (excl. Chromium)</text>
+<rect x="230" y="467" width="548.784" height="13" rx="2" fill="#5b6b75"/>
+<text x="784.784" y="477" fill="#9fb0b8" font-size="11">927</text>
+<rect x="230" y="483" width="451.104" height="13" rx="2" fill="#7df9d1"/>
+<text x="687.104" y="493" fill="#e6eef1" font-size="11">762</text>
+<text x="40" y="529" fill="#e6eef1" font-size="12">Deploy job</text>
+<rect x="230" y="515" width="78.736" height="13" rx="2" fill="#5b6b75"/>
+<text x="314.736" y="525" fill="#9fb0b8" font-size="11">133</text>
+<rect x="230" y="531" width="82.88000000000001" height="13" rx="2" fill="#7df9d1"/>
+<text x="318.88" y="541" fill="#e6eef1" font-size="11">140</text>
+<text x="40" y="577" fill="#e6eef1" font-size="12">Release PR preview deploy</text>
+<rect x="230" y="563" width="74.592" height="13" rx="2" fill="#5b6b75"/>
+<text x="310.592" y="573" fill="#9fb0b8" font-size="11">126</text>
+<text x="236" y="589" fill="#7df9d1" font-size="11">skipped</text>
+  <text x="32" y="642" fill="#9fb0b8" font-size="11">Build (2 runs): 81.9 s → 78.9 s. Final after run: 14 s Chromium download vs 16 s before; verify 927 s → 762 s.</text>
+  <text x="32" y="660" fill="#9fb0b8" font-size="11">Oxc-node trial rejected: check-budget 304 → 393 ms, social images 11.26 → 11.52 s with Node 26 built-in TypeScript.</text>
+</g>
+</svg>

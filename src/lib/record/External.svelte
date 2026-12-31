@@ -7,11 +7,11 @@
 
 <!-- Source text is untrusted: anything but a web address stays plain text. -->
 {#if /^https?:\/\//i.test(href)}
-	<a {href} rel="noreferrer"
-		>{#if about}
-			<span class="unseen">{about}: </span>
-		{/if}{@render children()}<span class="unseen">, external site</span></a
-	>
+	<a {href} rel="noreferrer">
+		{#if about}
+			<span class="unseen">{about}:{' '}</span>
+		{/if}{@render children()}<span class="unseen">, external site</span>
+	</a>
 {:else}
 	{@render children()}
 {/if}

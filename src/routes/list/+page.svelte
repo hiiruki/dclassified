@@ -380,7 +380,7 @@
 								event.preventDefault();
 								find('');
 							}}
-						>
+						/>
 					</label>
 				{/if}
 				{#if dataset}
@@ -403,7 +403,8 @@
 						<button
 							type="button"
 							onclick={() =>
-								download('dclassified-sites.csv', toCsv(rows), 'text/csv;charset=utf-8')}
+								download('dclassified-sites.csv', toCsv(rows), 'text/csv;charset=utf-8')
+							}
 						>
 							Download CSV
 						</button>
@@ -414,7 +415,8 @@
 									'dclassified-sites.geojson',
 									JSON.stringify(toGeoJson(rows)),
 									'application/geo+json'
-								)}
+								)
+							}
 						>
 							Download GeoJSON
 						</button>
@@ -429,8 +431,9 @@
 							filter,
 							camera
 						})}
-						>Open on map</a
 					>
+						Open on map
+					</a>
 				{/if}
 			</div>
 			<div role="status">
@@ -456,9 +459,9 @@
 				{:else if rows.length === 0}
 					<Message
 						headline="No site matches."
-						detail={query && isFiltered(filter)
-							? `“${query}” is searched within the filter.`
-							: undefined}
+						detail={
+							query && isFiltered(filter) ? `“${query}” is searched within the filter.` : undefined
+						}
 						actions={[
 							...(query ? [{ label: 'Clear search', run: () => clear(() => find('')) }] : []),
 							...(bounds ? [{ label: 'Clear bounds', run: () => clear(clearBounds) }] : []),

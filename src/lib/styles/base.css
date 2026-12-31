@@ -104,11 +104,10 @@
 		*,
 		::before,
 		::after {
-			/* biome-ignore-start lint/complexity/noImportantStyles: has to win over every component */
+			/* Has to win over every component. */
 			animation-duration: 1ms !important;
 			animation-iteration-count: 1 !important;
 			transition: none !important;
-			/* biome-ignore-end lint/complexity/noImportantStyles: end */
 		}
 	}
 }

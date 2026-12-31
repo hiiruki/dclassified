@@ -67,8 +67,12 @@ jobs:
 
   deploy:
     needs: verify
-    # Pull requests from forks have no secrets.
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    # Fork pull requests have no secrets. Release pull requests only change the version and
+    # changelog; their merge to main deploys once, so skip their preview deploy.
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      !startsWith(github.head_ref, 'release-please--'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions: {}

@@ -1,6 +1,6 @@
 name: Correct a site
 description: Something on the page of a data center is wrong, or a site is missing.
-title: "Correction: "
+title: 'Correction: '
 labels: [correction]
 body:
   - type: markdown

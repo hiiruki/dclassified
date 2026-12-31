@@ -214,14 +214,14 @@
 			maxlength="100"
 			oninput={ask}
 			onkeydown={onInputKey}
-		>
+		/>
 		<button type="button" class="close" aria-label="Close search" onclick={() => dialog.close()}>
 			<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" /></svg>
 		</button>
 	</div>
 
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<!-- biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable results need focus to scroll by keyboard -->
+	<!-- Scrollable results need focus to scroll by keyboard. -->
 	<section bind:this={list} class="found" aria-label="Search results" tabindex="0">
 		{#if failed}
 			<p class="fault">Search did not load.</p>
@@ -252,7 +252,7 @@
 			>
 				{#each rows as { result, site, title, detail }, i (result)}
 					<!-- svelte-ignore a11y_click_events_have_key_events -->
-					<!-- biome-ignore lint/a11y/useKeyWithClickEvents: the field handles the keys -->
+					<!-- The field handles the keys. -->
 					<div
 						id="search-{i}"
 						role="option"
@@ -270,7 +270,7 @@
 								alt=""
 								loading="lazy"
 								decoding="async"
-							>
+							/>
 						{:else if site}
 							<Glyph precision={site.precision} status={site.status} />
 						{:else if result.kind === 'coordinates'}
@@ -320,7 +320,7 @@
 		<span><kbd>Enter</kbd> open</span>
 		<span><kbd>Esc</kbd> close</span>
 		<label>
-			<input type="checkbox" bind:checked={singleKeys} onchange={() => useSingleKeys(singleKeys)}>
+			<input type="checkbox" bind:checked={singleKeys} onchange={() => useSingleKeys(singleKeys)} />
 			Open with <kbd>/</kbd>
 		</label>
 	</div>
