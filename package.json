@@ -1,6 +1,6 @@
 {
 	"name": "dclassified",
-	"version": "1.6.0",
+	"version": "1.7.0",
 	"private": true,
 	"description": "The cloud has an address. A hacker-style map of the world's data centers, built on public data.",
 	"license": "MIT",
