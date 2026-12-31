@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/hiiruki/dclassified/compare/v1.5.1...v1.6.0) (2026-12-31)
+
+
+### Features
+
+* add site share cards, city pages, feed and print styles ([#25](https://github.com/hiiruki/dclassified/issues/25)) ([6a4c2f9](https://github.com/hiiruki/dclassified/commit/6a4c2f907f59d557ec424c8e2ac54a917d4c1d8fea3083f218132c4f9200ca30))
+
 ## [1.5.1](https://github.com/hiiruki/dclassified/compare/v1.5.0...v1.5.1) (2026-12-31)
 
 
