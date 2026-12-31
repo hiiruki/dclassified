@@ -109,8 +109,9 @@
 						onclick={({ currentTarget }) => {
 							currentTarget.hash = location.hash;
 						}}
-						>Open the list</a
 					>
+						Open the list
+					</a>
 				{/if}
 			</div>
 		{/if}
@@ -132,7 +133,7 @@
 		{@render body(message)}
 	{/if}
 </div>
-<noscript class="block"> {@render body(NO_SCRIPT)} </noscript>
+<noscript class="block">{@render body(NO_SCRIPT)}</noscript>
 
 <style>
 	.status,

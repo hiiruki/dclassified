@@ -268,17 +268,15 @@
 					<li>
 						<div class="row-head">
 							{#if site.slug}
-								<a href={resolve('/dc/[slug]', { slug: site.slug })} data-sveltekit-reload
-									><bdi>{site.name ?? 'Unnamed data center'}</bdi></a
-								>
+								<a href={resolve('/dc/[slug]', { slug: site.slug })} data-sveltekit-reload>
+									<bdi>{site.name ?? 'Unnamed data center'}</bdi>
+								</a>
 							{:else}
 								<bdi>{site.name ?? 'Unnamed data center'}</bdi>
 							{/if}
 							<span class="number">{megawatts(site.capacityMw)}</span>
 						</div>
-						<span class="sub">
-							{site.operator ?? 'No operator on record'} · {site.countryName}
-						</span>
+						<span class="sub">{site.operator ?? 'No operator on record'} · {site.countryName}</span>
 					</li>
 				{/each}
 			</ol>

@@ -159,7 +159,7 @@
 			spellcheck="false"
 			disabled={!allSites || selected.length >= MAX_COMPARE}
 			bind:value={query}
-		>
+		/>
 		{#if selected.length >= MAX_COMPARE}
 			<p class="note">Four sites selected. Remove one to add another.</p>
 		{:else if query.trim() && allSites}
@@ -361,7 +361,6 @@
 		line-height: 2.75rem;
 	}
 
-	/* biome-ignore lint/style/noDescendingSpecificity: chip controls after match buttons */
 	.chip button {
 		min-height: 2.75rem;
 		padding-inline: 0.5rem;
@@ -435,7 +434,6 @@
 		max-width: 42rem;
 	}
 
-	/* biome-ignore lint/style/noDescendingSpecificity: distance rows after match rows */
 	.distances li {
 		display: flex;
 		flex-wrap: wrap;

@@ -35,12 +35,12 @@
 							{/if}
 							{#each claim.sources as source (source.url)}
 								<span class="citation">
-									<External href={source.url} about="{row.label}, source"
-										>{sourceLabel(source.url)}</External
-									>
-									<time class="accessed" datetime={source.accessed}
-										>accessed {source.accessed}</time
-									>
+									<External href={source.url} about="{row.label}, source">
+										{sourceLabel(source.url)}
+									</External>
+									<time class="accessed" datetime={source.accessed}>
+										accessed {source.accessed}
+									</time>
 								</span>
 							{/each}
 						</span>

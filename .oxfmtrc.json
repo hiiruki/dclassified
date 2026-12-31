@@ -1,0 +1,31 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"useTabs": true,
+	"tabWidth": 2,
+	"printWidth": 100,
+	"singleQuote": true,
+	"trailingComma": "none",
+	"semi": true,
+	"sortPackageJson": false,
+	"sortImports": false,
+	"svelte": {
+		"allowShorthand": true,
+		"indentScriptAndStyle": true,
+		"sortOrder": "none"
+	},
+	"ignorePatterns": [
+		".claude",
+		".impeccable",
+		"static",
+		"data/ids.json",
+		"data/review.json",
+		"data/logos.json",
+		"data/changes.json",
+		"data/directories",
+		"pipeline/fixtures",
+		"pnpm-lock.yaml",
+		"skills-lock.json",
+		"**/*.md",
+		".release-please-manifest.json"
+	]
+}

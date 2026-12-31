@@ -1,11 +1,14 @@
 pre-commit:
   parallel: true
   commands:
-    biome:
-      glob: "*.{ts,js,json,jsonc,svelte,css,html}"
-      run: pnpm exec biome check --no-errors-on-unmatched {staged_files}
+    oxlint:
+      glob: '*.{ts,js,mjs,json,jsonc,svelte,css,html}'
+      run: pnpm exec oxlint --no-error-on-unmatched-pattern {staged_files}
+    oxfmt:
+      glob: '*.{ts,js,mjs,json,jsonc,svelte,css,html,yml,yaml}'
+      run: pnpm exec oxfmt --check --no-error-on-unmatched-pattern {staged_files}
     types:
-      glob: "*.{ts,svelte}"
+      glob: '*.{ts,svelte}'
       run: pnpm check
 commit-msg:
   commands:

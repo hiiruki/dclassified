@@ -4,7 +4,8 @@ export const LOCATION_TIMEOUT = 15_000;
 export type LocationFailure = 'unsupported' | 'denied' | 'unavailable' | 'timeout';
 
 export type LocationResult =
-	{ ok: true; lon: number; lat: number } | { ok: false; reason: LocationFailure };
+	| { ok: true; lon: number; lat: number }
+	| { ok: false; reason: LocationFailure };
 
 type Locator = Pick<Geolocation, 'getCurrentPosition'>;
 

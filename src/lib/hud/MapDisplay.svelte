@@ -45,7 +45,7 @@
 					type="checkbox"
 					checked={weighted}
 					onchange={({ currentTarget }) => onweight?.(currentTarget.checked)}
-				>
+				/>
 				<span class="label">Known capacity (MW)</span>
 			</label>
 		</fieldset>
@@ -56,7 +56,7 @@
 					type="checkbox"
 					checked={heatmap}
 					onchange={({ currentTarget }) => onheatmap?.(currentTarget.checked)}
-				>
+				/>
 				<span class="label">Show site density</span>
 			</label>
 			{#if heatmap}
@@ -73,7 +73,7 @@
 					type="checkbox"
 					checked={capacity}
 					onchange={({ currentTarget }) => oncapacity?.(currentTarget.checked)}
-				>
+				/>
 				<span class="label">Show capacity circles</span>
 			</label>
 			{#if capacity}
@@ -99,7 +99,8 @@
 				<select
 					value={coverage ?? ''}
 					onchange={({ currentTarget }) =>
-						oncoverage?.((currentTarget.value || null) as CoverageMetric | null)}
+						oncoverage?.((currentTarget.value || null) as CoverageMetric | null)
+					}
 				>
 					<option value="">Off</option>
 					<option value="capacity">Known capacity</option>

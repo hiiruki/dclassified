@@ -17,9 +17,9 @@
 		"build": "vite build && node scripts/social-images.ts && node scripts/check-budget.ts",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync && (lefthook install || echo \"Git hooks were not installed. See the message above.\")",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc --noEmit -p tsconfig.node.json",
-		"lint": "biome check .",
-		"format": "biome check --write .",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsrs --noEmit -p tsconfig.node.json --fast",
+		"lint": "oxlint . && oxfmt --check .",
+		"format": "oxlint --fix . && oxfmt .",
 		"test": "vitest run",
 		"test:e2e": "playwright test",
 		"lhci": "pnpm dlx @lhci/cli@0.18.0 autorun",
@@ -29,7 +29,6 @@
 		"assets:local": "node scripts/sync-local-assets.ts"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.12",
 		"@commitlint/cli": "^21.3.0",
 		"@commitlint/config-conventional": "^21.3.0",
 		"@fontsource/b612": "^6.0.0",
@@ -47,9 +46,12 @@
 		"fontkit": "^3.1.1",
 		"impeccable": "^4.13.21",
 		"lefthook": "^2.3.3",
+		"oxfmt": "0.85.0",
+		"oxlint": "1.100.0",
 		"pbf": "^5.2.1",
 		"svelte": "^5.63.0",
 		"svelte-check": "^4.8.2",
+		"tsrs": "7.1.0",
 		"typescript": "^7.1.2",
 		"vite": "^8.4.6",
 		"vitest": "^5.1.2"

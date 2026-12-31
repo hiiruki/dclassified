@@ -31,7 +31,6 @@
 </script>
 
 <!-- The roles last where the styles below take the table apart. -->
-<!-- biome-ignore-start lint/a11y/noRedundantRoles: see above -->
 {#snippet fact(label: string, value: string | null)}
 	<td role="cell" class={{ missing: value === null }} data-label={label}>
 		{value ?? 'No public record'}
@@ -86,7 +85,6 @@
 		{/each}
 	</tbody>
 </table>
-<!-- biome-ignore-end lint/a11y/noRedundantRoles: end -->
 
 <style>
 	/* Narrow: every row is a block of its own, and the header is where the order is set. */

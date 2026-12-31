@@ -43,7 +43,7 @@
 				alt="Logo of {operator}"
 				loading="lazy"
 				decoding="async"
-			>
+			/>
 			<figcaption>
 				Operator logo from
 				<External href={page.logo.source}>{sourceLabel(page.logo.source)}</External>
@@ -52,7 +52,7 @@
 	{/if}
 
 	<p class="actions">
-		<a href={linkTo(resolve('/list'), { filter: { ...NO_FILTER, operator } })}> Open as list </a>
+		<a href={linkTo(resolve('/list'), { filter: { ...NO_FILTER, operator } })}>Open as list</a>
 		<a href={linkTo(resolve('/'), { filter: { ...NO_FILTER, operator } })}>Open on the map</a>
 	</p>
 
@@ -75,9 +75,11 @@
 		{#each page.countries as [code, sites] (code)}
 			<h3>{countryName(code)} <span class="muted">{count(sites.length)}</span></h3>
 			<ul class="sites">
-				{#each sites.toSorted((a, b) =>
-					(a.name[0]?.value ?? '').localeCompare(b.name[0]?.value ?? '')
-				) as site (site.id)}
+				{#each
+					sites.toSorted((a, b) =>
+						(a.name[0]?.value ?? '').localeCompare(b.name[0]?.value ?? '')
+					) as site (site.id)
+				}
 					<li>
 						<a href={resolve('/dc/[slug]', { slug: site.slug })} data-sveltekit-reload>
 							{site.name[0]?.value ?? operator}

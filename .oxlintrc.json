@@ -1,0 +1,29 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"categories": {
+		"correctness": "error"
+	},
+	"rules": {
+		"unicorn/no-useless-spread": "off"
+	},
+	"options": {
+		"maxWarnings": 0
+	},
+	"ignorePatterns": [
+		".claude",
+		".impeccable",
+		"static",
+		"build",
+		".svelte-kit",
+		"data/ids.json",
+		"data/review.json",
+		"data/logos.json",
+		"data/changes.json",
+		"data/directories",
+		"pipeline/fixtures",
+		"pnpm-lock.yaml",
+		"skills-lock.json",
+		"**/*.md",
+		".release-please-manifest.json"
+	]
+}

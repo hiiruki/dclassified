@@ -5,7 +5,7 @@ import type { Draft } from './normalize.ts';
 /** Every ref that shares a site with one of the given, now or in an earlier run. */
 function spread(refs: Iterable<string>, groups: string[][]): Set<string> {
 	const reached = new Set(refs);
-	for (let size = -1; size !== reached.size; ) {
+	for (let size = -1; size !== reached.size;) {
 		size = reached.size;
 		for (const group of groups) {
 			if (group.some((ref) => reached.has(ref))) for (const ref of group) reached.add(ref);

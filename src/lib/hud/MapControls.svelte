@@ -25,7 +25,6 @@
 	} = $props();
 </script>
 
-<!-- biome-ignore lint/a11y/useSemanticElements: a fieldset is for form fields -->
 <div class="controls panel" role="group" aria-label="Map controls">
 	<button
 		type="button"

@@ -161,8 +161,9 @@
 								onfilter({
 									...filter,
 									precision: toggled(PRECISIONS, filter.precision, precision)
-								})}
-						>
+								})
+							}
+						/>
 						<Glyph {precision} status="operating" />
 						<span class="label name">{PRECISION_LABEL[precision]}</span>
 						<span class="note">{PRECISION_NOTE[precision]}</span>
@@ -180,8 +181,9 @@
 							type="checkbox"
 							checked={filter.status.includes(status)}
 							onchange={() =>
-								onfilter({ ...filter, status: toggled(STATUSES, filter.status, status) })}
-						>
+								onfilter({ ...filter, status: toggled(STATUSES, filter.status, status) })
+							}
+						/>
 						<Glyph precision="address" {status} />
 						<span class="label">{STATUS_LABEL[status]}</span>
 						<span class="count">
@@ -197,7 +199,8 @@
 					<select
 						value={filter.operator ?? ''}
 						onchange={({ currentTarget }) =>
-							onfilter({ ...filter, operator: currentTarget.value || null })}
+							onfilter({ ...filter, operator: currentTarget.value || null })
+						}
 					>
 						<option value="">Any operator</option>
 						{#each operators as { value, label, sites } (value)}
@@ -210,7 +213,8 @@
 					<select
 						value={filter.country ?? ''}
 						onchange={({ currentTarget }) =>
-							onfilter({ ...filter, country: currentTarget.value || null })}
+							onfilter({ ...filter, country: currentTarget.value || null })
+						}
 					>
 						<option value="">Any country</option>
 						{#each countries as { value, label, sites } (value)}
@@ -234,7 +238,8 @@
 								onfilter({
 									...filter,
 									minCapacity: currentTarget.value ? Number(currentTarget.value) : null
-								})}
+								})
+							}
 						>
 							<option value="">Any capacity</option>
 							{#each CAPACITIES as mw (mw)}
@@ -250,7 +255,8 @@
 								onfilter({
 									...filter,
 									maxPue: currentTarget.value ? Number(currentTarget.value) : null
-								})}
+								})
+							}
 						>
 							<option value="">Any PUE</option>
 							{#each PUES as pue (pue)}
@@ -266,7 +272,8 @@
 								onfilter({
 									...filter,
 									built: currentTarget.value ? Number(currentTarget.value) : null
-								})}
+								})
+							}
 						>
 							<option value="">Any year</option>
 							{#each years as year (year)}
@@ -279,7 +286,8 @@
 						<select
 							value={filter.tier ?? ''}
 							onchange={({ currentTarget }) =>
-								onfilter({ ...filter, tier: currentTarget.value || null })}
+								onfilter({ ...filter, tier: currentTarget.value || null })
+							}
 						>
 							<option value="">Any tier</option>
 							{#each tiers as tier (tier)}
@@ -292,8 +300,9 @@
 							type="checkbox"
 							checked={filter.security}
 							onchange={({ currentTarget }) =>
-								onfilter({ ...filter, security: currentTarget.checked })}
-						>
+								onfilter({ ...filter, security: currentTarget.checked })
+							}
+						/>
 						<span class="label">Has security details</span>
 					</label>
 				</fieldset>
@@ -389,7 +398,6 @@
 		color: var(--signal);
 	}
 
-	/* biome-ignore lint/style/noDescendingSpecificity: nested disclosures share the summary style */
 	section > details > summary:focus-visible,
 	.content > details > summary:focus-visible {
 		outline-offset: -2px;
@@ -420,7 +428,6 @@
 		border-top: 1px solid color-mix(in srgb, var(--line) 50%, transparent);
 	}
 
-	/* biome-ignore lint/style/noDescendingSpecificity: nested disclosure summary */
 	.content > details > summary {
 		display: flex;
 		align-items: center;
@@ -625,7 +632,6 @@
 		height: 0.875rem;
 	}
 
-	/* biome-ignore lint/style/noDescendingSpecificity: nested details margin rule above */
 	.selects {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);

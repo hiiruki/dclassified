@@ -142,9 +142,9 @@
 			<p>
 				Two records turned out to be one site. Since <time datetime={removed}>{removed}</time> it is
 				listed as
-				<a href={resolve('/dc/[slug]', { slug: context.merged.slug })}
-					><bdi>{context.merged.heading}</bdi></a
-				>.
+				<a href={resolve('/dc/[slug]', { slug: context.merged.slug })}>
+					<bdi>{context.merged.heading}</bdi>
+				</a>.
 			</p>
 		</div>
 	{:else if !facility}
@@ -214,7 +214,7 @@
 									alt={`Photograph of ${context.heading}${photos.length > 1 ? `, image ${i + 1} of ${photos.length}` : ''}`}
 									loading="lazy"
 									decoding="async"
-								>
+								/>
 							{/each}
 						</div>
 						<figcaption>
@@ -239,7 +239,7 @@
 								alt="Logo of {facility.operator[0]?.value ?? 'the operator'}"
 								loading="lazy"
 								decoding="async"
-							>
+							/>
 							<figcaption>
 								Operator logo from
 								<External href={logo.source}>{sourceLabel(logo.source)}</External>
@@ -272,11 +272,11 @@
 							{#each context.changes as change (change)}
 								<li>
 									<time datetime={change.date}>{change.date}</time>
-									<span
-										>{change.kind === 'changed'
+									<span>
+										{change.kind === 'changed'
 											? `Changed: ${(change.fields ?? []).join(', ')}`
-											: change.kind}</span
-									>
+											: change.kind}
+									</span>
 								</li>
 							{/each}
 						</ol>
@@ -317,9 +317,9 @@
 						{#if osmEdit}
 							<External href={osmEdit}>Edit OpenStreetMap</External>
 						{/if}
-						<External href={correctionUrl(REPO_URL, context.heading, url)}
-							>Report a correction</External
-						>
+						<External href={correctionUrl(REPO_URL, context.heading, url)}>
+							Report a correction
+						</External>
 					</p>
 				</section>
 				{@render more()}
