@@ -85,14 +85,20 @@ async function put({ key, file }: { key: string; file: string }) {
 	const headersIn: Record<string, string> = gzipped
 		? { 'content-type': 'text/html; charset=utf-8', 'content-encoding': 'gzip' }
 		: { 'content-type': 'application/octet-stream' };
-	const { authorization, headers } = sign('PUT', path, '', headersIn, body);
-	const response = await fetch(`${origin}${path}`, {
-		method: 'PUT',
-		headers: { ...headers, authorization },
-		body
-	});
-	if (!response.ok) {
-		throw new Error(`${key}: ${response.status} ${(await response.text()).slice(0, 200)}`);
+	for (let attempt = 0; ; attempt++) {
+		const { authorization, headers } = sign('PUT', path, '', headersIn, body);
+		const response = await fetch(`${origin}${path}`, {
+			method: 'PUT',
+			headers: { ...headers, authorization },
+			body
+		});
+		if (response.ok) return;
+		const detail = (await response.text()).slice(0, 200);
+		if (attempt >= 4 || (response.status < 500 && response.status !== 429)) {
+			throw new Error(`${key}: ${response.status} ${detail}`);
+		}
+		// R2 occasionally returns 500 InternalError under this fan-out; retry with a fresh signature.
+		await new Promise((resolve) => setTimeout(resolve, 250 * 2 ** attempt + Math.random() * 250));
 	}
 }
 
