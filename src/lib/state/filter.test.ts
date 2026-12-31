@@ -25,6 +25,8 @@ const sites = [
 ];
 const ids = (filter: Partial<Filter>) =>
 	applyFilter(sites, { ...NO_FILTER, ...filter }).map(({ id }) => id);
+const idsFrom = (some: Site[], filter: Partial<Filter>) =>
+	applyFilter(some, { ...NO_FILTER, ...filter }).map(({ id }) => id);
 
 test('parts narrow each other, values of one part widen it', () => {
 	expect(ids({})).toEqual([1, 2, 3, 4]);
@@ -155,11 +157,40 @@ test('published and missing facts narrow and survive the address', () => {
 		'Operating with capacity',
 		'Under construction',
 		'PUE unknown',
-		'Year unknown'
+		'Year unknown',
+		'Tier recorded',
+		'Security recorded'
 	]);
 	expect(applyFilter(facts, FILTER_PRESETS[0].filter)).toHaveLength(3);
 	expect(applyFilter(facts, FILTER_PRESETS[1].filter).map(({ id }) => id)).toEqual([1, 2]);
 	expect(applyFilter(facts, FILTER_PRESETS[3].filter).map(({ id }) => id)).toEqual([2, 3]);
+});
+
+test('tier and security count as published and missing facts', () => {
+	const facts = [
+		site(1, { capacityMw: 12, tier: 'Tier III', securityCount: 2 }),
+		site(2, { capacityMw: 2, tier: null, securityCount: null }),
+		site(3, {})
+	];
+	expect(idsFrom(facts, { known: ['tier'] })).toEqual([1]);
+	expect(idsFrom(facts, { missing: ['tier'] })).toEqual([2, 3]);
+	expect(idsFrom(facts, { known: ['security'] })).toEqual([1]);
+	expect(idsFrom(facts, { missing: ['security'] })).toEqual([2, 3]);
+});
+
+test('a city narrows and survives the address', () => {
+	const facts = [
+		site(1, { city: 'Ashburn', country: 'US' }),
+		site(2, { city: 'Frankfurt', country: 'DE' }),
+		site(3, { city: 'Ashburn', country: 'CA' })
+	];
+	expect(idsFrom(facts, { country: 'US', city: 'Ashburn' })).toEqual([1]);
+	const filter: Filter = { ...NO_FILTER, country: 'US', city: 'Ashburn' };
+	const params = new URLSearchParams();
+	writeFilter(params, filter);
+	expect(params.get('city')).toBe('Ashburn');
+	expect(readFilter(params)).toEqual(filter);
+	expect(describeFilter(filter)).toBe('United States, Ashburn');
 });
 
 test('a straight-line radius filters sites and survives the address', () => {

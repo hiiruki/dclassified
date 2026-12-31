@@ -11,6 +11,7 @@
 
 	let { data } = $props();
 	const page = $derived(data.page);
+	const citySlugs = $derived(data.citySlugs ?? {});
 	const nation = $derived(inCountry(page.code));
 	const path = $derived(resolve('/country/[code]', { code: page.slug }));
 	const filter = $derived({ ...NO_FILTER, country: page.code });
@@ -118,7 +119,18 @@
 			<ul class="named">
 				{#each page.topCities as [city, sites] (city)}
 					<li>
-						<bdi>{city}</bdi>
+						{#if citySlugs[city]}
+							<a
+								href={resolve('/city/[country]/[slug]', {
+									country: page.slug,
+									slug: citySlugs[city]
+								})}
+							>
+								<bdi>{city}</bdi>
+							</a>
+						{:else}
+							<bdi>{city}</bdi>
+						{/if}
 						<span class="muted">{count(sites)}</span>
 					</li>
 				{/each}

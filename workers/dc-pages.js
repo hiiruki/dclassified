@@ -1,7 +1,10 @@
-// Serves /dc/<slug>, /photos/... and /logos/... from the dclassified-dc R2 bucket. Cloudflare Pages
-// Free holds 20,000 files, and one prerendered page per site outgrows that. Routes:
-// dclassified.hiiruki.moe/dc/*, dclassified.hiiruki.moe/photos/*, dclassified.hiiruki.moe/logos/*
+// Serves /dc/<slug>, /city/<country>/<city>, /og/<slug>.webp, /photos/... and /logos/... from the
+// dclassified-dc R2 bucket. Cloudflare Pages Free holds 20,000 files, and one prerendered page per
+// site outgrows that. Routes:
+// dclassified.hiiruki.moe/dc/*, /city/*, /og/*, /photos/*, /logos/*
 const SLUG = /^\/dc\/([a-z0-9-]+)\/?$/;
+const CITY = /^\/city\/([a-z]{2})\/([a-z0-9-]+)\/?$/;
+const CARD = /^\/og\/([a-z0-9-]+\.webp)$/;
 const ASSET = /^\/(?:photos|logos)\/([a-z0-9][a-z0-9/_-]*\.(jpg|jpeg|png|webp|gif|avif))$/;
 const TYPES = {
 	jpg: 'image/jpeg',
@@ -58,13 +61,31 @@ export default {
 				}
 			});
 		}
-		const match = SLUG.exec(url.pathname);
-		if (!match) return notFound(env);
-		if (url.pathname.endsWith('/')) {
-			url.pathname = url.pathname.slice(0, -1);
-			return Response.redirect(url.toString(), 308);
+		const card = CARD.exec(url.pathname);
+		if (card) {
+			const object = await env.PAGES.get(`og/${card[1]}`);
+			if (!object) return notFound(env);
+			return new Response(request.method === 'HEAD' ? null : object.body, {
+				headers: {
+					...HEADERS,
+					'cache-control': 'public, max-age=2592000',
+					'content-type': 'image/webp',
+					etag: object.httpEtag
+				}
+			});
 		}
-		const object = await env.PAGES.get(`dc/${match[1]}.html`);
+		if (url.pathname.endsWith('/')) {
+			const next = new URL(url);
+			next.pathname = url.pathname.slice(0, -1);
+			if (SLUG.test(next.pathname) || CITY.test(next.pathname))
+				return Response.redirect(next.toString(), 308);
+		}
+		const slug = SLUG.exec(url.pathname);
+		const city = CITY.exec(url.pathname);
+		if (!slug && !city) return notFound(env);
+		const object = await env.PAGES.get(
+			slug ? `dc/${slug[1]}.html` : `city/${city[1]}/${city[2]}.html`
+		);
 		if (!object) return notFound(env);
 		const headers = new Headers(HEADERS);
 		headers.set('etag', object.httpEtag);

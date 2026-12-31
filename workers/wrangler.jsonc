@@ -1,0 +1,30 @@
+{
+	"name": "dc-pages",
+	"main": "dc-pages.js",
+	"compatibility_date": "2026-12-28",
+	"observability": {
+		"logs": {
+			"enabled": true,
+			"invocation_logs": true,
+			"persist": true
+		},
+		"traces": {
+			"enabled": true,
+			"head_sampling_rate": 1,
+			"persist": true
+		}
+	},
+	"routes": [
+		{ "pattern": "dclassified.hiiruki.moe/dc/*", "zone_name": "hiiruki.moe" },
+		{ "pattern": "dclassified.hiiruki.moe/city/*", "zone_name": "hiiruki.moe" },
+		{ "pattern": "dclassified.hiiruki.moe/og/*", "zone_name": "hiiruki.moe" },
+		{ "pattern": "dclassified.hiiruki.moe/photos/*", "zone_name": "hiiruki.moe" },
+		{ "pattern": "dclassified.hiiruki.moe/logos/*", "zone_name": "hiiruki.moe" }
+	],
+	"r2_buckets": [
+		{
+			"binding": "PAGES",
+			"bucket_name": "dclassified-dc"
+		}
+	]
+}

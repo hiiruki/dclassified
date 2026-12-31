@@ -66,3 +66,14 @@ test('refuses to pass without a page for any site', () => {
 	rmSync(join(dir, 'dc'), { recursive: true });
 	expect(() => measure(dir)).toThrow('no page under dc/');
 });
+
+test('counts city pages and social cards as uploads outside the Pages file limit', () => {
+	put('city/us/ashburn.html', '');
+	put('og/site-1.webp', 'RIFF');
+	expect(overBudget()).toEqual([]);
+	const rows = measure(dir);
+	expect(rows.find((row) => row.name === 'City pages')?.value).toBe(1);
+	expect(rows.find((row) => row.name === 'Social cards')?.value).toBe(1);
+	put('city/us/extra.txt', 'x');
+	expect(overBudget()).toEqual(['Other files under city/ and og/']);
+});

@@ -2,7 +2,7 @@
 
 The site is at <https://dclassified.hiiruki.moe>. The other files are at <https://dclassified.pages.dev>, with canonical links to the first address. The pages of the sites (`/dc/<slug>`) exist only at the first address.
 
-GitHub Actions builds once, tests that build, uploads `build/dc` to Cloudflare R2, drops it from `build/`, and deploys the rest to Cloudflare Pages. Do not connect the repository to Cloudflare's own Git integration, because that would build it a second time.
+GitHub Actions builds once, tests that build, uploads `build/dc`, `build/city` and `build/og` to Cloudflare R2, drops them from `build/`, and deploys the rest to Cloudflare Pages. Do not connect the repository to Cloudflare's own Git integration, because that would build it a second time.
 
 - Push to `main`: production.
 - Pull request from this repository: preview at `pr-<number>.dclassified.pages.dev`. The exact URL is in the run summary.
@@ -18,14 +18,15 @@ Set up once:
 - A Pages project `dclassified` without a Git connection, production branch `main`.
 - The custom domain `dclassified.hiiruki.moe` on that project, and a proxied `CNAME` record from it to `dclassified.pages.dev` in the zone `hiiruki.moe`.
 - A configuration rule in the zone that turns Web Analytics off for `dclassified.hiiruki.moe` only. The zone adds it to every other host, and the about page promises no tracking.
-- An R2 bucket `dclassified-dc`. The deploy job copies `build/dc` and `build/404.html` there with `scripts/upload-dc-pages.ts`.
-- A Worker `dc-pages`, from `workers/dc-pages.js`, with an R2 binding `PAGES` to that bucket and the routes `dclassified.hiiruki.moe/dc/*`, `dclassified.hiiruki.moe/photos/*` and `dclassified.hiiruki.moe/logos/*`. It serves `/dc/<slug>` from the bucket, `404.html` for a slug that is not there, a 308 from a trailing slash, the site photographs under `/photos/` that `scripts/directories/photos.mjs` puts in the bucket, and the operator logos under `/logos/` that `scripts/directories/logos.mjs` puts there. Cloudflare Pages Free holds 20,000 files, which one HTML file per site outgrows. Uploading the script with the Workers API creates a version; send a deployment of that version at 100% or the routes keep serving the previous one.
+- An R2 bucket `dclassified-dc`. The deploy job copies `build/dc`, `build/404.html`, `build/city` and `build/og` there with `scripts/upload-dc-pages.ts`. City pages use `R2_PREFIX=city` and site social cards `R2_PREFIX=og`, so the Pages deployment stays under its file limit.
+- A Worker `dc-pages`, from `workers/dc-pages.js`, with an R2 binding `PAGES` to that bucket and the routes `dclassified.hiiruki.moe/dc/*`, `dclassified.hiiruki.moe/city/*`, `dclassified.hiiruki.moe/og/*`, `dclassified.hiiruki.moe/photos/*` and `dclassified.hiiruki.moe/logos/*`. It serves `/dc/<slug>` and `/city/<country>/<city>` from the bucket, `404.html` for a slug that is not there, a 308 from a trailing slash, the site social cards under `/og/<slug>.webp`, the site photographs under `/photos/` that `scripts/directories/photos.mjs` puts in the bucket, and the operator logos under `/logos/` that `scripts/directories/logos.mjs` puts there. Cloudflare Pages Free holds 20,000 files, which one HTML file per site and one per city outgrows. The Worker's configuration is `workers/wrangler.jsonc`, including the R2 binding, routes, Workers Logs and Workers Traces observability; deploy it with `cd workers && wrangler deploy`. Uploading the script with the Workers API creates a version; send a deployment of that version at 100% or the routes keep serving the previous one.
 - An account API token named `dclassified site pages (R2)` with **Workers R2 Storage Bucket Item > Read and Write** for this account. Its access key id is the token id and its secret access key is the SHA-256 hex digest of the token value. Both go in the secrets below.
 - An account API token named `dclassified GitHub Actions` with one permission, **Cloudflare Pages > Edit**, for this account only. Cloudflare cannot limit it to one project, so it could also deploy to the other Pages projects of the account. To replace it, roll it under **Manage Account > Account API Tokens** and save the new value as the secret below.
 
 What the zone does to `dclassified.hiiruki.moe`, and not to `dclassified.pages.dev`:
 
 - **Bot Fight Mode** adds an inline script to every page. The Content Security Policy blocks it, which leaves an error in the console and changes nothing else. On the Free plan it can only be turned off for the whole zone.
+-
 - **Speed Brain** makes browsers fetch a page before a click. Cloudflare answers 503 to such a request when the page is not in its cache. The visit itself gets a 200.
 - **Managed robots.txt** puts rules against crawlers for AI training in front of ours.
 

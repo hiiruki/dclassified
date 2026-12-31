@@ -1,10 +1,16 @@
 // Pictures for link previews, made after `vite build`: `build/social/<CC>.png` for every country
-// with sites, and `default.png`.
-import { mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+// with sites, `default.png`, and `build/og/<slug>.webp` for every indexed site.
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { countryName } from '#lib/data/labels.ts';
-import type { Facility } from '#lib/data/schema.ts';
+import { countryName, PRECISION_LABEL, STATUS_LABEL } from '#lib/data/labels.ts';
+import {
+	type Facility,
+	IdMapSchema,
+	SiteIndexSchema,
+	SiteProfileSchema
+} from '#lib/data/schema.ts';
 import { decodeSites, type Site } from '#lib/data/sites.ts';
+import * as v from 'valibot';
 import {
 	type Borders,
 	createFrame,
@@ -16,6 +22,7 @@ import {
 } from './social/geo.ts';
 
 const OUT = 'build/social';
+const OG = 'build/og';
 /** Width of the text left of the map, and the advance of its font in em. */
 const COLUMN = 450;
 const ADVANCE = 0.58;
@@ -202,13 +209,15 @@ const STYLE = `
 const land = readLand();
 const sites = decodeSites(JSON.parse(read('../static/data/index.json').toString()));
 const byCountry = Map.groupBy(sites, ({ country }) => country);
-const regions = new Set(
-	readdirSync(new URL('../static/data/details', import.meta.url))
-		.filter((name) => name.endsWith('.json'))
-		.flatMap((file) => {
-			const details: Facility[] = JSON.parse(read(`../static/data/details/${file}`).toString());
-			return details.filter(({ kind }) => kind === 'region').map(({ id }) => id);
-		})
+const details: Facility[] = readdirSync(new URL('../static/data/details', import.meta.url))
+	.filter((name) => name.endsWith('.json'))
+	.flatMap((file) => JSON.parse(read(`../static/data/details/${file}`).toString()));
+const regions = new Set(details.filter(({ kind }) => kind === 'region').map(({ id }) => id));
+/** Same rule as `isIndexed` on a site page: a name and no removal. */
+const named = new Set(
+	details
+		.filter(({ removed, name, operator }) => removed === null && name.length + operator.length > 0)
+		.map(({ id }) => id)
 );
 const describe = (some: Site[]) =>
 	unit(some.length, some.filter(({ id }) => regions.has(id)).length);
@@ -263,5 +272,210 @@ await shoot(
 		`<circle class="sea" cx="${STAGE.x + STAGE.width / 2}" cy="${STAGE.y + radius}" r="${radius}"/>${map(land, sites, globe, null)}`
 	)
 );
+// One card per indexed site. Typographic on purpose: the map of a country is already a picture,
+// and a card of one site needs to be fast to draw for every site.
+const index = v.parse(SiteIndexSchema, JSON.parse(read('../static/data/index.json').toString()));
+const profile = v.parse(
+	SiteProfileSchema,
+	JSON.parse(read('../static/data/profile.json').toString())
+);
+const slugs = new Map(
+	v
+		.parse(IdMapSchema, JSON.parse(read('../data/ids.json').toString()))
+		.map(({ id, slug }) => [id, slug])
+);
+const number = new Intl.NumberFormat('en');
+const placeOf = (site: Site) => {
+	const nation = countryName(site.country);
+	return site.city && site.city !== nation ? `${site.city}, ${nation}` : nation;
+};
+const cards = decodeSites(index, profile)
+	.filter((site) => named.has(site.id))
+	.flatMap((site) => {
+		const slug = slugs.get(site.id);
+		if (!slug) return [];
+		return [
+			{
+				slug,
+				name: site.name ?? site.operator ?? 'Unnamed site',
+				operator: site.name && site.operator ? site.operator : '',
+				place: placeOf(site),
+				status: STATUS_LABEL[site.status],
+				precision: `${PRECISION_LABEL[site.precision]} precision`,
+				fact: site.capacityMw ? `${number.format(site.capacityMw)} MW` : '',
+				precisionKind: site.precision,
+				operating: site.status === 'operating'
+			}
+		];
+	});
+
+await page.close();
+const WORKERS = 6;
+const workers = await Promise.all(
+	Array.from({ length: WORKERS }, async () => {
+		const worker = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+		await worker.setContent(
+			`<style>${STYLE}</style><canvas id="og" width="1200" height="630"></canvas>`
+		);
+		await worker.evaluate(() =>
+			Promise.all([
+				document.fonts.load('500 34px Mono'),
+				document.fonts.load('700 34px Mono'),
+				document.fonts.ready
+			])
+		);
+		await worker.evaluate(() => {
+			type Card = {
+				slug: string;
+				name: string;
+				operator: string;
+				place: string;
+				status: string;
+				precision: string;
+				fact: string;
+				precisionKind: string;
+				operating: boolean;
+			};
+			const canvas = document.getElementById('og') as HTMLCanvasElement;
+			const ctx = canvas.getContext('2d');
+			if (!ctx) throw new Error('No 2D canvas');
+			const css = getComputedStyle(document.documentElement);
+			const color = (name: string) => css.getPropertyValue(name).trim();
+
+			const wrap = (text: string, maxWidth: number, maxLines: number) => {
+				const words = text.split(/\s+/).filter(Boolean);
+				const lines: string[] = [];
+				let line = '';
+				for (const word of words) {
+					const next = line ? `${line} ${word}` : word;
+					if (line && ctx.measureText(next).width > maxWidth) {
+						lines.push(line);
+						line = word;
+					} else {
+						line = next;
+					}
+				}
+				if (line) lines.push(line);
+				if (lines.length > maxLines) {
+					lines.length = maxLines;
+					let last = lines[maxLines - 1] ?? '';
+					while (last.length > 1 && ctx.measureText(`${last}…`).width > maxWidth) {
+						last = last.slice(0, -1);
+					}
+					lines[maxLines - 1] = `${last.trimEnd()}…`;
+				}
+				return lines;
+			};
+
+			const marker = (kind: string, x: number, y: number, operating: boolean) => {
+				const paint = operating ? color('--site') : color('--notice');
+				ctx.save();
+				ctx.strokeStyle = paint;
+				ctx.fillStyle = paint;
+				ctx.lineWidth = 4;
+				if (kind === 'building') {
+					ctx.fillRect(x, y - 15, 18, 18);
+				} else if (kind === 'address') {
+					ctx.beginPath();
+					ctx.arc(x + 9, y - 6, 9, 0, Math.PI * 2);
+					ctx.fill();
+				} else {
+					ctx.setLineDash(kind === 'city' ? [8, 5] : [4, 5]);
+					ctx.beginPath();
+					ctx.arc(x + 9, y - 6, 11, 0, Math.PI * 2);
+					ctx.stroke();
+				}
+				ctx.restore();
+			};
+
+			(window as unknown as { renderCards: (cards: Card[]) => string[] }).renderCards = (batch) => {
+				return batch.map((card) => {
+					ctx.fillStyle = color('--ground');
+					ctx.fillRect(0, 0, 1200, 630);
+					ctx.textBaseline = 'alphabetic';
+
+					ctx.fillStyle = color('--signal');
+					ctx.font = '700 30px Mono, sans-serif';
+					ctx.fillText('DCLASSIFIED', 64, 86);
+					ctx.fillStyle = color('--muted');
+					ctx.font = '500 24px Mono, sans-serif';
+					ctx.textAlign = 'right';
+					ctx.fillText(card.place, 1136, 86);
+					ctx.textAlign = 'left';
+
+					let size = 78;
+					let lines: string[] = [];
+					for (; size >= 42; size -= 4) {
+						ctx.font = `700 ${size}px Mono, sans-serif`;
+						lines = wrap(card.name, 1072, 3);
+						if (lines.length * size * 1.12 <= 290) break;
+					}
+					ctx.fillStyle = color('--text');
+					ctx.font = `700 ${size}px Mono, sans-serif`;
+					const titleBottom = 190 + lines.length * size * 1.12;
+					lines.forEach((line, i) => ctx.fillText(line, 64, 190 + (i + 1) * size * 1.12));
+
+					ctx.fillStyle = color('--muted');
+					ctx.font = '500 32px Mono, sans-serif';
+					ctx.fillText(card.operator, 64, titleBottom + 56);
+					ctx.fillText(card.place, 64, titleBottom + 100);
+
+					const baseline = 546;
+					marker(card.precisionKind, 64, baseline, card.operating);
+					ctx.fillStyle = color('--text');
+					ctx.font = '700 34px Mono, sans-serif';
+					const status = card.fact ? `${card.status} · ${card.fact}` : card.status;
+					ctx.fillText(status, 104, baseline);
+					ctx.fillStyle = color('--muted');
+					ctx.font = '500 24px Mono, sans-serif';
+					ctx.fillText(card.precision, 64, 594);
+					ctx.textAlign = 'right';
+					ctx.fillText('dclassified.hiiruki.moe', 1136, 594);
+					ctx.textAlign = 'left';
+					return canvas.toDataURL('image/webp', 0.82);
+				});
+			};
+		});
+		return worker;
+	})
+);
+
+// Cards are deterministic for the same data, so a local rebuild keeps what is already there.
+const wanted = new Set(cards.map(({ slug }) => `${slug}.webp`));
+if (existsSync(OG)) {
+	for (const file of readdirSync(OG)) {
+		if (!wanted.has(file)) rmSync(`${OG}/${file}`, { recursive: true, force: true });
+	}
+}
+mkdirSync(OG, { recursive: true });
+const BATCH = 100;
+let cursor = 0;
+await Promise.all(
+	workers.map(async (worker) => {
+		for (;;) {
+			const start = cursor;
+			cursor += BATCH;
+			if (start >= cards.length) return;
+			const batch = cards
+				.slice(start, start + BATCH)
+				.filter(({ slug }) => !existsSync(`${OG}/${slug}.webp`));
+			if (batch.length === 0) continue;
+			const urls = await worker.evaluate(
+				(items) =>
+					(window as unknown as { renderCards: (cards: typeof items) => string[] }).renderCards(
+						items
+					),
+				batch
+			);
+			urls.forEach((url, i) => {
+				const slug = batch[i]?.slug;
+				if (!slug) return;
+				const base64 = url.slice(url.indexOf(',') + 1);
+				writeFileSync(`${OG}/${slug}.webp`, Buffer.from(base64, 'base64'));
+			});
+		}
+	})
+);
+
 await browser.close();
-console.log(`${byCountry.size + 1} social images`);
+console.log(`${byCountry.size + 1} social images, ${cards.length} site cards`);

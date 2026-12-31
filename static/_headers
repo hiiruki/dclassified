@@ -41,3 +41,9 @@
 # Named so that Cloudflare compresses the glyphs: 72 KB becomes 42 KB.
 /map/glyphs/*
   Content-Type: application/x-protobuf
+
+# Served as XML, announced as Atom.
+/changes.xml
+  Content-Type: application/atom+xml; charset=utf-8
+  ! Cache-Control
+  Cache-Control: public, max-age=300
