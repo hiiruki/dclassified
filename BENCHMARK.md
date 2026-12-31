@@ -10,6 +10,8 @@ median. Build timings are two full runs each because every run copies the local
 `static/` preview assets and regenerates the static site. GitHub Actions timings are
 from the repository's own successful workflow runs.
 
+![Local command and GitHub Actions timings before and after the Oxc migration](docs/benchmark.svg)
+
 ## What changed
 
 | Area | Before | After |
@@ -19,7 +21,7 @@ from the repository's own successful workflow runs.
 | `.svelte` type check | `svelte-check` `4.8.2` | unchanged |
 | Parser, transformer, minifier, resolver | Vite `8.4.6` / Rolldown `1.6.0` (Oxc already in use) | unchanged |
 | TypeScript script runner | Node `v26.14.0` built-in type stripping | Node built-in; `oxc-node` trialled and rejected |
-| Released dependency count | `@biomejs/biome` in devDependencies | removed; `oxlint`, `oxfmt`, `tsrs` added |
+| Dependencies | `@biomejs/biome` in devDependencies | removed; `oxlint`, `oxfmt`, `tsrs` added |
 
 ## Local commands
 
@@ -77,11 +79,27 @@ lint/check steps; most of the CI wall time is Playwright and Lighthouse.
 
 ### After Oxc
 
-GitHub Actions result for this branch:
+Run `52873626521` for pull request #23 preview (commit `ec353f4`):
 
-| Run | Event | Verify job | Deploy job | Workflow wall time |
-|---|---:|---:|---:|---:|
-| _pending_ | PR preview | _pending_ | _pending_ | _pending_ |
+| Job | Before | After | Change |
+|---|---:|---:|---:|
+| Verify job | 943 s (15m43s) | 1,511 s (25m11s) | +568 s (+60%) |
+| Verify minus Chromium install | 927 s | 957 s | +30 s (+3%) |
+| Deploy job | 133 s (2m13s) | 145 s (2m25s) | +12 s (+9%) |
+| Release PR preview deploy | 126 s (2m06s) | skipped | -126 s per release |
+| Workflow wall time | 1,091 s (18m11s) | 1,669 s (27m49s) | +578 s (+53%) |
+
+The after run's "Install the browser" step took 554 s versus 16 s in the baseline;
+that single Chromium download explains almost all of the wall-time increase.
+Excluding it, verify is 957 s versus 927 s (+3%), and the deploy job is 145 s
+versus 133 s (+9%, within R2 upload variance). Oxc does not materially shorten CI:
+lint and check were already seconds, while Playwright and Lighthouse dominate.
+What it does remove is the release PR preview deployment (126 s and a Pages
+deployment per release).
+
+After CI verification details: lint 0 s, check 4 s, tests 8 s (380 unit tests),
+build 78 s, Playwright 689 s (183 passed, 11 skipped), Lighthouse 118 s, artifact
+upload 37 s, R2 site-page upload 113 s, Pages deploy 12 s.
 
 ## Release deploy fix
 
@@ -94,5 +112,6 @@ change production deploy time and does not skip any checks.
 ## Notes
 
 - Nothing in this migration was applied to production from this branch.
-- The Oxc toolchain is local to this branch and still needs the pull-request CI
-  result after it is pushed.
+- `pnpm check` still runs `svelte-check` for `.svelte` files and now runs `tsrs`
+  for `tsconfig.node.json`.
+- The Oxc toolchain is local to this branch and has passed pull-request CI.
