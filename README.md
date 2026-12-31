@@ -53,7 +53,11 @@ The address holds the view, so a copied link opens the same one:
 
 Every site also has a page of its own at `/dc/<slug>`, with every fact, its own source and access date, and the outline of the building. That address never changes, also when the site is renamed or leaves the map. The map record is a compact value-only summary in Site, Place and Published facts boxes; sources, other claims and long detail lists live on the site page, linked as `Site page`.
 
-Each country with active sites has an overview at `/country/<code>`: site and operator counts, precision distribution, coverage of capacity, PUE and year built, and the largest operators and cities. `/countries` lists every country with its coverage; both pages work without JavaScript.
+Each country with active sites has an overview at `/country/<code>`: site and operator counts, precision distribution, coverage of capacity, PUE and year built, and the largest operators and cities. `/countries` lists every country with its coverage; both pages work without JavaScript. Named cities also have a page at `/city/<country>/<city>`: sites sorted by published capacity, precision mix, coverage and top operators, with map and list links.
+
+Every indexed site has its own link preview card at `/og/<slug>.webp`, drawn at build time with its name, operator, place, status, published capacity and precision. Sharing `/dc/<slug>` shows that card; other pages share the map of their country or the world. The site pages also link a lightbox for each photograph, opened with a fragment and closed by its link, so the pages keep shipping no JavaScript.
+
+`/new` lists sites added by the latest dataset refreshes, with an Atom feed of additions and other changes at `/changes.xml`. Both work without JavaScript and every page advertises the feed. `/dataset` lists the published JSON files, schema, license and refresh date.
 
 Campus pages group active sites that share one exact normalized address within 1.5 km or sit within 30 m in one building: `/campus/<slug>` lists the sites, operators and published capacity total. Slugs use the lowest permanent site ID in the group; the grouping is not an operator's campus claim.
 
@@ -62,6 +66,8 @@ Campus pages group active sites that share one exact normalized address within 1
 `/sources` is a static provenance summary without JavaScript: claims by source family and field, sites with multiple claims, the most cited domains and latest access dates. Each claim keeps its source URL and access date; disagreements keep every claim.
 
 `/compare` compares two to four sites side by side, with a search picker for adding sites. It loads the published dataset in the browser and needs JavaScript.
+
+Site pages have a print stylesheet: the layout becomes one column, actions and the lightbox are hidden, every section prints, facts keep their source addresses, and rows avoid breaking across pages. Printing to PDF from the browser gives the full record.
 
 ## Run it locally
 

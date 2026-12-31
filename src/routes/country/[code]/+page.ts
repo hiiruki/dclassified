@@ -12,7 +12,19 @@ export const entries: EntryGenerator = async () =>
 export const load: PageLoad = async ({ params }) => {
 	if (import.meta.env.SSR) {
 		const page = (await read()).get(params.code.toUpperCase());
-		if (page) return { page };
+		if (page) {
+			const { cityKey, cityPages } = await import('#lib/facility/city.ts');
+			const cities = new Map(
+				[...(await cityPages()).values()].map((city) => [cityKey(city.country, city.name), city])
+			);
+			const citySlugs = Object.fromEntries(
+				page.topCities.flatMap(([name]) => {
+					const city = cities.get(cityKey(page.code, name));
+					return city ? [[name, city.slug]] : [];
+				})
+			);
+			return { page, citySlugs };
+		}
 	}
 	error(404);
 };

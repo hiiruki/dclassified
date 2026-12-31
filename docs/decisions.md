@@ -453,3 +453,12 @@ Capacity remains a source-published figure, not an operational measure: planned 
 sites can publish fully built-out capacity. `/stats` therefore labels capacity by status and adds
 status to the largest published capacities list. The dataset totals are 25,904 active sites after
 dropping listings with a non-active lifecycle stage.
+
+## 2026-12-31: city pages, share cards, feed, lightbox and print
+
+- City pages live at `/city/<country>/<city>` and group active sites by the city on record. The slug is lowercase ASCII of the city name; collisions inside one country get a numeric suffix. Pages show precision, coverage, top operators and up to 50 largest published capacities, and link a `city=` filter on the map and list. City pages are uploaded to R2 with the site pages because 5,000 of them would exceed the Pages file budget; the Worker route `/city/*` serves them.
+- Indexed site pages point `og:image` at their own 1200×630 WebP card under `/og/<slug>.webp`, drawn at build time from the site's name, operator, place, status, published capacity and precision. Other pages keep the per-country PNG map. Cards and city pages are R2 uploads and excluded from the Pages file count; the Worker routes `/og/*` and `/city/*` serve them.
+- `/new` lists sites recorded as added by a dataset refresh, and `/changes.xml` serves the latest 100 changes as Atom. Every page advertises the feed with `<link rel="alternate" type="application/atom+xml">`. When there are no additions yet, the page says so and points at the baseline date.
+- `/dataset` documents the published JSON files, schema, license and refresh date.
+- Site photos open in a `:target` lightbox with a close link and source credit; the pages still ship no JavaScript. The print stylesheet keeps every section, hides actions and the lightbox, gives the layout one column and prevents rows from breaking across pages.
+- `known` and `missing` support `tier` and `security` beside capacity, PUE and year; quick presets add `Tier recorded` and `Security recorded`.

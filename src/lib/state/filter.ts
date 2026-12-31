@@ -3,26 +3,33 @@ import { PRECISIONS, type Precision, STATUSES, type Status } from '#lib/data/sch
 import type { Site } from '#lib/data/sites.ts';
 import { distanceMeters } from '#lib/facility/nearby.ts';
 
-export const FACT_KEYS = ['capacity', 'pue', 'year'] as const;
+export const FACT_KEYS = ['capacity', 'pue', 'year', 'tier', 'security'] as const;
 export type FactKey = (typeof FACT_KEYS)[number];
 
 const FACT_LABEL: Record<FactKey, string> = {
 	capacity: 'Capacity',
 	pue: 'PUE',
-	year: 'Year built'
+	year: 'Year built',
+	tier: 'Tier',
+	security: 'Security'
 };
 
 const FACT_VALUE = {
 	capacity: (site: Site) => site.capacityMw,
 	pue: (site: Site) => site.pue,
-	year: (site: Site) => site.yearBuilt
-} satisfies Record<FactKey, (site: Site) => number | null | undefined>;
+	year: (site: Site) => site.yearBuilt,
+	tier: (site: Site) => site.tier,
+	security: (site: Site) =>
+		site.securityCount && site.securityCount > 0 ? site.securityCount : null
+} satisfies Record<FactKey, (site: Site) => number | string | null | undefined>;
 
 /** Null or empty: any. A site has to match every part. */
 export interface Filter {
 	readonly operator: string | null;
 	/** ISO 3166-1 alpha-2 */
 	readonly country: string | null;
+	/** City name as the sources write it. */
+	readonly city: string | null;
 	readonly status: readonly Status[];
 	readonly precision: readonly Precision[];
 	/** MW or more. Sites without a published capacity do not match. */
@@ -50,6 +57,7 @@ export interface Near {
 export const NO_FILTER: Filter = {
 	operator: null,
 	country: null,
+	city: null,
 	status: [],
 	precision: [],
 	minCapacity: null,
@@ -65,6 +73,7 @@ export const NO_FILTER: Filter = {
 export const isFiltered = (filter: Filter): boolean =>
 	filter.operator !== null ||
 	filter.country !== null ||
+	filter.city !== null ||
 	filter.status.length > 0 ||
 	filter.precision.length > 0 ||
 	filter.minCapacity !== null ||
@@ -83,6 +92,7 @@ const hasFact = (site: Site, key: FactKey) => FACT_VALUE[key](site) != null;
 const matches = (site: Site, filter: Filter) =>
 	(filter.operator === null || site.operator === filter.operator) &&
 	(filter.country === null || site.country === filter.country) &&
+	(filter.city === null || site.city === filter.city) &&
 	allows(filter.status, site.status) &&
 	allows(filter.precision, site.precision) &&
 	(filter.minCapacity === null ||
@@ -152,6 +162,7 @@ export function choices(sites: Site[], filter: Filter): Choices {
 export const describeFilter = ({
 	operator,
 	country,
+	city,
 	status,
 	precision,
 	minCapacity,
@@ -166,6 +177,7 @@ export const describeFilter = ({
 	[
 		operator,
 		country && countryName(country),
+		city,
 		status.map((value) => STATUS_LABEL[value]).join(' or '),
 		precision.length > 0 &&
 			`${precision.map((value) => PRECISION_LABEL[value]).join(' or ')} precision`,
@@ -211,6 +223,7 @@ export const writeNear = ({ lat, lon, km }: Near): string =>
 export const readFilter = (params: URLSearchParams): Filter => ({
 	operator: params.get('operator') || null,
 	country: params.get('country')?.toUpperCase() || null,
+	city: params.get('city') || null,
 	status: listed(params.get('status'), STATUSES),
 	precision: listed(params.get('precision'), PRECISIONS),
 	minCapacity: numberIn(params.get('capacity'), 0.01, 100_000),
@@ -227,6 +240,7 @@ export function writeFilter(params: URLSearchParams, filter: Filter): void {
 	const values = {
 		operator: filter.operator,
 		country: filter.country,
+		city: filter.city,
 		status: filter.status.join(','),
 		precision: filter.precision.join(','),
 		capacity: filter.minCapacity === null ? null : String(filter.minCapacity),
@@ -252,5 +266,7 @@ export const FILTER_PRESETS = [
 	},
 	{ label: 'Under construction', filter: { ...NO_FILTER, status: ['construction'] } },
 	{ label: 'PUE unknown', filter: { ...NO_FILTER, missing: ['pue'] } },
-	{ label: 'Year unknown', filter: { ...NO_FILTER, missing: ['year'] } }
+	{ label: 'Year unknown', filter: { ...NO_FILTER, missing: ['year'] } },
+	{ label: 'Tier recorded', filter: { ...NO_FILTER, known: ['tier'] } },
+	{ label: 'Security recorded', filter: { ...NO_FILTER, known: ['security'] } }
 ] as const satisfies readonly { label: string; filter: Filter }[];

@@ -58,7 +58,7 @@ test('everything works by keyboard', async ({ page, isMobile }) => {
 		link('About'),
 		link('changelog')
 	];
-	expect(stops).toHaveLength(35);
+	expect(stops).toHaveLength(37);
 	for (const stop of stops) {
 		await page.keyboard.press('Tab');
 		await expect(stop).toBeFocused();

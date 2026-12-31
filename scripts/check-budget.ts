@@ -47,21 +47,37 @@ export function measure(dir: string): Row[] {
 	if (scripts.length === 0) throw new Error('index.html loads no script, the check would be void');
 	const styles = assets.filter((path) => path.endsWith('.css'));
 
-	const underDc = files
-		.map((file) => relative(dir, file.path))
-		.filter((path) => /^dc[\\/]/.test(path));
+	const relativeTo = files.map((file) => relative(dir, file.path));
+	const underDc = relativeTo.filter((path) => /^dc[\\/]/.test(path));
+	const underCity = relativeTo.filter((path) => /^city[\\/].+\.html$/.test(path));
+	const underOg = relativeTo.filter((path) => /^og[\\/].+\.webp$/.test(path));
 	const pages = underDc.filter((path) => /^dc[\\/][^\\/]+\.html$/.test(path));
 	if (pages.length === 0) throw new Error('there is no page under dc/, the check would be void');
+	const uploads = pages.length + underCity.length + underOg.length;
 
 	return [
-		// Site pages are uploads to R2, served by the Worker in workers/dc-pages.js, so the Pages
-		// deployment holds every file but those. Cloudflare Pages Free allows 20,000 files.
-		{ name: 'File count', value: files.length - pages.length, limit: 15_000, unit: 'files' },
+		// Site pages, city pages and social cards are uploads to R2, served by the Worker in
+		// workers/dc-pages.js, so the Pages deployment holds every file but those.
+		// Cloudflare Pages Free allows 20,000 files.
+		{ name: 'File count', value: files.length - uploads, limit: 15_000, unit: 'files' },
 		{ name: 'Site pages', value: pages.length, unit: 'files' },
+		{ name: 'City pages', value: underCity.length, unit: 'files' },
+		{ name: 'Social cards', value: underOg.length, unit: 'files' },
 		// One HTML file per site. A server `load` would add a `__data.json` to each.
 		{
 			name: 'Other files under dc/',
 			value: underDc.length - pages.length,
+			limit: 0,
+			unit: 'files'
+		},
+		// City pages are one HTML file each and social cards one image each.
+		{
+			name: 'Other files under city/ and og/',
+			value: relativeTo.filter(
+				(path) =>
+					(/^city[\\/]/.test(path) && !/^city[\\/].+\.html$/.test(path)) ||
+					(/^og[\\/]/.test(path) && !/^og[\\/].+\.webp$/.test(path))
+			).length,
 			limit: 0,
 			unit: 'files'
 		},

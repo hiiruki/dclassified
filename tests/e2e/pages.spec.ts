@@ -260,6 +260,86 @@ test('key facts show their own source and access date', async ({ page }) => {
 	await expect(date).toHaveAttribute('datetime', claim.accessed);
 });
 
+test('photos open in a no-script lightbox and print keeps every section', async ({ page }) => {
+	const withPhotos = sites.find((site) => {
+		const facility = facilityOf(site);
+		return facility.removed === null && (facility.photos?.length ?? 0) > 0;
+	});
+	if (!withPhotos) throw new Error('No site with a photo');
+	const facility = facilityOf(withPhotos);
+	const total = facility.photos?.length ?? 0;
+	await page.goto(pathOf(withPhotos));
+	const enlarge = page.getByRole('link', { name: `Enlarge photograph 1 of ${total}` });
+	await expect(enlarge).toBeVisible();
+	await enlarge.click();
+	await expect(page).toHaveURL(/#photo-1$/);
+	const dialog = page.getByRole('dialog', { name: `Photograph 1 of ${total}` });
+	await expect(dialog).toBeVisible();
+	await expect(dialog.getByRole('link')).toHaveCount(2);
+	await expect(dialog.getByText('Photo from')).toBeVisible();
+	await page.getByRole('link', { name: 'Close photograph' }).click();
+	await expect(dialog).toBeHidden();
+
+	await page.emulateMedia({ media: 'print' });
+	await expect(page.getByRole('main').getByRole('heading', { name: 'Sources' })).toBeVisible();
+	await expect(
+		page.getByRole('main').getByRole('heading', { name: 'Public record' })
+	).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Open on the map' })).toBeHidden();
+	await expect(page.locator('.lightbox').first()).toBeHidden();
+});
+
+test('a city page lists sites and links a filtered map and list', async ({ page }) => {
+	await page.goto('/country/us');
+	const cityLink = page
+		.getByRole('main')
+		.locator('section')
+		.filter({ has: page.getByRole('heading', { name: 'Cities' }) })
+		.getByRole('link')
+		.first();
+	const href = new URL((await cityLink.getAttribute('href')) ?? '', page.url());
+	expect(href.pathname).toMatch(/^\/city\/us\/[a-z0-9-]+$/);
+	await page.goto(href.href);
+	await expect(heading(page)).toHaveText(/^Data centers in /);
+	const main = page.getByRole('main');
+	await expect(main.getByRole('heading', { name: 'Coverage' })).toBeVisible();
+	await expect(main.getByRole('heading', { name: 'Sites' })).toBeVisible();
+	const firstSite = main.locator('.sites').getByRole('link').first();
+	await expect(firstSite).toBeVisible();
+	const firstSiteHref = new URL((await firstSite.getAttribute('href')) ?? '', page.url());
+	expect(firstSiteHref.pathname).toMatch(/^\/dc\/[a-z0-9-]+$/);
+	const map = new URL(
+		(await main.getByRole('link', { name: 'Open on the map' }).getAttribute('href')) ?? '',
+		page.url()
+	);
+	const list = new URL(
+		(await main.getByRole('link', { name: 'Open as list' }).getAttribute('href')) ?? '',
+		page.url()
+	);
+	expect(new URLSearchParams(map.hash.slice(1)).get('city')).toBeTruthy();
+	expect(new URLSearchParams(list.hash.slice(1)).get('city')).toBeTruthy();
+	await expect(main.getByRole('link', { name: /^Country page for/ })).toBeVisible();
+});
+
+test('new, dataset and the Atom feed are reachable without script', async ({ page }) => {
+	await page.goto('/new');
+	await expect(heading(page)).toHaveText('New in the dataset');
+	await expect(page.getByRole('contentinfo').getByRole('link', { name: 'New' })).toBeVisible();
+	await page.goto('/dataset');
+	await expect(heading(page)).toHaveText('Dataset files');
+	const main = page.getByRole('main');
+	await expect(main.getByRole('link', { name: '/data/index.json' })).toBeVisible();
+	await expect(main.getByRole('link', { name: '/data/profile.json' })).toBeVisible();
+	const feed = await page.request.get('/changes.xml');
+	expect(feed.status()).toBe(200);
+	expect(feed.headers()['content-type']).toMatch(/^(application\/atom\+xml|text\/xml)/);
+	const text = await feed.text();
+	expect(text).toContain('<feed xmlns="http://www.w3.org/2005/Atom">');
+	expect(text).toContain('DCLASSIFIED dataset changes');
+	const alternate = page.locator('link[rel="alternate"][type="application/atom+xml"]');
+	await expect(alternate).toHaveAttribute('href', /\/changes\.xml$/);
+});
+
 test('the country page has its overview, links and no script', async ({ page }) => {
 	const scripts: string[] = [];
 	page.on('request', (request) => {

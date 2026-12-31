@@ -63,6 +63,9 @@
 	{description}
 	{path}
 	country={removed ? undefined : facility?.country}
+	image={facility && context.indexed ? `/og/${page.slug}.webp` : undefined}
+	imageType="image/webp"
+	imageAlt={facility && context.indexed ? `Record card for ${context.title}` : undefined}
 	hidden={!context.indexed}
 />
 
@@ -87,7 +90,7 @@
 {/snippet}
 
 {#snippet more()}
-	{#if context.operator || context.country || context.campus}
+	{#if context.operator || context.country || context.campus || context.city}
 		<section>
 			<h2>More sites</h2>
 			<ul>
@@ -118,6 +121,14 @@
 					<li>
 						<a href={resolve('/country/[code]', { code: code.toLowerCase() })}>
 							Country page for {inCountry(code)}
+						</a>
+					</li>
+				{/if}
+				{#if context.city}
+					{const { name, slug, sites, country } = $derived(context.city)}
+					<li>
+						<a href={resolve('/city/[country]/[slug]', { country, slug })}>
+							City page for <bdi>{name}</bdi> ({count(sites)} {sites === 1 ? 'site' : 'sites'})
 						</a>
 					</li>
 				{/if}
@@ -204,17 +215,23 @@
 			{/if}
 			<div class="rest">
 				{#if photos.length > 0}
-					<figure class="photos">
+					<figure class="photos" id="photos">
 						<div class="shots">
 							{#each photos as photo, i (photo.value)}
-								<img
-									src={photo.value}
-									width={context.photoSizes[photo.value]?.[0]}
-									height={context.photoSizes[photo.value]?.[1]}
-									alt={`Photograph of ${context.heading}${photos.length > 1 ? `, image ${i + 1} of ${photos.length}` : ''}`}
-									loading="lazy"
-									decoding="async"
-								/>
+								<a
+									class="shot"
+									href={`#photo-${i + 1}`}
+									aria-label={`Enlarge photograph ${i + 1} of ${photos.length}`}
+								>
+									<img
+										src={photo.value}
+										width={context.photoSizes[photo.value]?.[0]}
+										height={context.photoSizes[photo.value]?.[1]}
+										alt={`Photograph of ${context.heading}${photos.length > 1 ? `, image ${i + 1} of ${photos.length}` : ''}`}
+										loading="lazy"
+										decoding="async"
+									/>
+								</a>
 							{/each}
 						</div>
 						<figcaption>
@@ -325,6 +342,30 @@
 				{@render more()}
 			</div>
 		</div>
+		{#if photos.length > 0}
+			{#each photos as photo, i (photo.value)}
+				<div
+					class="lightbox"
+					id={`photo-${i + 1}`}
+					role="dialog"
+					aria-modal="true"
+					aria-label={`Photograph ${i + 1} of ${photos.length}`}
+				>
+					<div class="frame">
+						<a class="close" href="#photos">Close photograph</a>
+						<img
+							src={photo.value}
+							alt={`Photograph of ${context.heading}${photos.length > 1 ? `, image ${i + 1} of ${photos.length}` : ''}`}
+							decoding="async"
+						/>
+						<p class="credit">
+							Photo from
+							<External href={photo.source}>{sourceLabel(photo.source)}</External>
+						</p>
+					</div>
+				</div>
+			{/each}
+		{/if}
 	{/if}
 </Page>
 
@@ -417,6 +458,57 @@
 
 	.photos {
 		margin: 0 0 2.5rem;
+	}
+
+	.shot {
+		display: block;
+	}
+
+	.lightbox {
+		display: none;
+		position: fixed;
+		inset: 0;
+		z-index: 20;
+		place-items: center;
+		padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+			max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+		background: color-mix(in srgb, var(--ground) 94%, transparent);
+	}
+
+	.lightbox:target {
+		display: grid;
+	}
+
+	.lightbox .frame {
+		display: grid;
+		gap: 0.5rem;
+		max-width: min(92vw, 70rem);
+	}
+
+	.lightbox img {
+		display: block;
+		max-width: 100%;
+		max-height: 78dvh;
+		width: auto;
+		height: auto;
+		margin-inline: auto;
+		border: 1px solid var(--line);
+		background: var(--panel);
+	}
+
+	.lightbox .close {
+		justify-self: end;
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		padding-inline: 1rem;
+		border: 1px solid var(--line);
+		text-decoration: none;
+	}
+
+	.lightbox .credit {
+		color: var(--muted);
+		font-size: 0.75rem;
 	}
 
 	.photos .shots {
@@ -555,10 +647,24 @@
 	}
 
 	@media print {
+		.layout {
+			display: block;
+		}
+
 		.actions,
-		section + section,
-		.photos figcaption {
+		.lightbox {
 			display: none;
+		}
+
+		section,
+		figure,
+		li {
+			break-inside: avoid;
+		}
+
+		.photos img {
+			max-height: 60vh;
+			width: auto;
 		}
 	}
 </style>

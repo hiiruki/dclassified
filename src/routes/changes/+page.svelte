@@ -24,6 +24,8 @@
 	<div class="prose">
 		<p>
 			Every run compares its result with the previous published dataset and records what changed.
+			See <a href={resolve('/new')}>New in the dataset</a> for additions only, or subscribe to the
+			<a href={resolve('/changes.xml')}>Atom feed</a>.
 		</p>
 	</div>
 	{#if data.changes.length === 0}

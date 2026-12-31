@@ -111,7 +111,9 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: |
           node scripts/upload-dc-pages.ts build/dc build/404.html
-          rm -rf build/dc
+          R2_PREFIX=og node scripts/upload-dc-pages.ts build/og
+          R2_PREFIX=city node scripts/upload-dc-pages.ts build/city
+          rm -rf build/dc build/og build/city
       # Separate from the deploy step so package code never runs next to the token during install.
       - name: Install wrangler
         if: steps.token.outputs.present

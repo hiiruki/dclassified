@@ -10,6 +10,7 @@ import {
 } from '#lib/data/schema.ts';
 import { decodeSites } from '#lib/data/sites.ts';
 import { campusBySite } from './campus.ts';
+import { cityKey, cityPages } from './city.ts';
 import { type ImageSize, imageSizes } from './image-sizes.ts';
 import { type Neighbor, nearbyMap } from './nearby.ts';
 import { type FacilityPage, facilityPages, isIndexed } from './records.ts';
@@ -35,6 +36,8 @@ export interface PageContext {
 	nearby: Neighbor[];
 	/** The exact-address or same-building group this site belongs to. */
 	campus: { slug: string; sites: number } | null;
+	/** Its city page, when a city is on record. */
+	city: { name: string; slug: string; sites: number; country: string } | null;
 	/** Recorded changes for this site, newest first. */
 	changes: ChangeEntry[];
 }
@@ -72,6 +75,7 @@ async function read() {
 		pages,
 		titles: tally(Array.from(pages.values(), pageTitle)),
 		operatorOf: new Map(sites.map(({ id, operator }) => [id, operator])),
+		cityOf: new Map(sites.map(({ id, city }) => [id, city])),
 		operators: tally(sites.map(({ operator }) => operator)),
 		countries: tally(sites.map(({ country }) => country)),
 		logos,
@@ -82,6 +86,9 @@ async function read() {
 			)
 		),
 		campus: await campusBySite(),
+		cities: new Map(
+			[...(await cityPages()).values()].map((page) => [cityKey(page.country, page.name), page])
+		),
 		changes
 	};
 }
@@ -95,12 +102,14 @@ export async function pageContext(page: FacilityPage): Promise<PageContext> {
 		pages,
 		titles,
 		operatorOf,
+		cityOf,
 		operators,
 		countries,
 		logos,
 		imageSizes,
 		nearby,
 		campus,
+		cities,
 		changes
 	} = await known;
 	const { id, removed, facility, mergedInto } = page;
@@ -138,6 +147,13 @@ export async function pageContext(page: FacilityPage): Promise<PageContext> {
 		campus: (() => {
 			const group = campus.get(id);
 			return group ? { slug: group.slug, sites: group.active } : null;
+		})(),
+		city: (() => {
+			const name = cityOf.get(id);
+			const page = name && facility ? cities.get(cityKey(facility.country, name)) : undefined;
+			return page
+				? { name: page.name, slug: page.slug, sites: page.total, country: page.countrySlug }
+				: null;
 		})(),
 		changes: (changes.get(id) ?? []).toReversed()
 	};
