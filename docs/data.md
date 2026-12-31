@@ -10,7 +10,7 @@ How `static/data/` is made. The code is in `pipeline/`, the schemas in `src/lib/
 | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) | Label and official website of an operator | CC0 |
 | `data/curated/*.json` | Facts operators publish themselves, each with a source link and a date | Facts, see the link on each |
 | `data/directories/peeringdb.json` | Interconnection facilities: position, operator, address, description, year built, counts of networks, carriers and exchanges | Public data from [PeeringDB](https://www.peeringdb.com/), each entry links to its page |
-| `data/directories/datacentermap.json` | Commercial sites: position, operator, address, description, capacity, PUE, year built, security, a photograph | Public listings from [Data Center Map](https://www.datacentermap.com/), each entry links to its page |
+| `data/directories/datacentermap.json` | Commercial sites: position, operator, address, status, description, capacity, PUE, year built, lot size, certifications, technical details, conveniences, security, a photograph | Public listings from [Data Center Map](https://www.datacentermap.com/), each entry links to its page |
 | `data/directories/baxtel.json` | Commercial sites: position, operator, city, status, year built, PUE, utility, lot size, photographs | Public listings from [Baxtel](https://baxtel.com/), each entry links to its page |
 | `data/directories/datacentreinfo.json` | Sites: address, city, capacity, PUE, tier, technical space, year opened, certifications, connectivity, technical details, sustainability, conveniences, security, description, datasheet. Position from OpenStreetMap's geocoder, at address or city precision; cities already in the dataset reuse their city centre | Public listings from [Data Centre Info](https://datacentreinfo.com/datacentres/), each entry links to its page |
 | `data/logos.json` | Operator logos, keyed by the provider pages of [Datacenters.com](https://www.datacenters.com/providers) | Public provider listing in `data/logos.json`; the published map is in `static/data/logos.json` |
@@ -104,6 +104,11 @@ all of it is. Everything else is `operating`. Free text is never read for the st
 `disused=yes`, `demolished=yes` and the like, or with an `end_date` in the past, are left out and
 listed in the summary.
 
+Directories keep their published status. Data Center Map lifecycle stage `0` is `planned`, `1` is
+`construction` and `2` is `operating`; listings marked uncertain, canceled or decommissioned are
+left out. Baxtel's own status labels map operational to `operating`, construction to
+`construction`, and planned or proposed to `planned`; listings without a known status are left out.
+
 **Precision.**
 
 | Value | Meaning |
@@ -125,8 +130,10 @@ to it when the center falls outside.
 **Name.** From `name`. When that is not in Latin script, `name:en` or `int_name` is displayed and
 the local name is kept as a second claim.
 
-**Capacity.** Only from curated files. The power tags in use on data centers (`it_power`,
-`input:electricity`, `data_center:power`) are not defined on the OpenStreetMap wiki.
+**Capacity.** A published value from curated operator lists or directories, with its source and
+status. It can include built-out or planned capacity for sites that are planned or under
+construction. The power tags in use on data centers (`it_power`, `input:electricity`,
+`data_center:power`) are not defined on the OpenStreetMap wiki and are never used.
 
 **Country.** From the position. A point off the coast takes the nearest country within 20 km. An
 `addr:country` tag wins within 2 km of the border of the country it names, because the drawn borders

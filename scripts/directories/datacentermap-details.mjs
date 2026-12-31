@@ -2,6 +2,7 @@
 // The profile crawl lives in pipeline/.cache/directories/datacentermap-details.jsonl.
 // Run by hand: node scripts/directories/datacentermap-details.mjs
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dcmArea, dcmLotSize, dcmStatus } from './datacentermap-shared.mjs';
 
 const SNAP = 'data/directories/datacentermap.json';
 const DETAILS = 'pipeline/.cache/directories/datacentermap-details.jsonl';
@@ -40,9 +41,11 @@ const addIf = (list, value) => {
 
 const STANDARDS = {
 	breeam: 'BREEAM',
+	diacap: 'DIACAP',
 	ehnac: 'EHNAC',
 	en50600: 'EN 50600',
 	fedramp: 'FedRAMP',
+	fips140: 'FIPS 140',
 	fisma: 'FISMA',
 	hipaa: 'HIPAA',
 	hitech: 'HITECH',
@@ -88,9 +91,27 @@ let technicalCount = 0;
 let convenienceCount = 0;
 let securityCount = 0;
 let descriptionCount = 0;
+let lotSizeCount = 0;
+let skipped = 0;
+const entries = [];
 for (const entry of snapshot.entries) {
 	const dc = details.get(entry.key);
-	if (!dc) continue;
+	if (!dc) {
+		entries.push(entry);
+		continue;
+	}
+	const status = dcmStatus(dc.stage);
+	if (status === null) {
+		skipped++;
+		continue;
+	}
+	if (status && status !== 'operating') entry.status = status;
+	else delete entry.status;
+	const lotSize = dcmLotSize(dc);
+	if (lotSize) {
+		entry.lotSize = lotSize;
+		lotSizeCount++;
+	} else delete entry.lotSize;
 	const cap =
 		num(dc.meta_capacity?.mw_builtout) ??
 		num(dc.meta_capacity?.mw_live) ??
@@ -150,6 +171,17 @@ for (const entry of snapshot.entries) {
 		addIf(technical, `Ceiling height: ${clean(building.ceiling_height)}`);
 	if (has(building.rooftop_access)) addIf(technical, 'Rooftop access');
 	if (has(building.expandable)) addIf(technical, 'Expandable');
+	for (const [key, label] of [
+		['footprint_building', 'Building footprint'],
+		['area_building', 'Building area'],
+		['area_whitespace', 'Whitespace area']
+	]) {
+		const area = dcmArea(building[key], dc.metaunits);
+		if (area) addIf(technical, `${label}: ${area}`);
+	}
+	if (clean(building.year_upgraded))
+		addIf(technical, `Year upgraded: ${clean(building.year_upgraded)}`);
+	if (has(power.wue)) addIf(technical, `WUE: ${clean(String(power.wue))}`);
 	if (technical.length) {
 		entry.technical = technical;
 		technicalCount++;
@@ -204,12 +236,16 @@ for (const entry of snapshot.entries) {
 		entry.description = description;
 		descriptionCount++;
 	}
+	entries.push(entry);
 }
+snapshot.entries = entries;
 writeFileSync(SNAP, `${JSON.stringify(snapshot)}\n`);
 console.log({
 	entries: snapshot.entries.length,
 	matched: snapshot.entries.filter((e) => details.has(e.key)).length,
+	skipped,
 	capacity,
+	lotSize: lotSizeCount,
 	pue: pueCount,
 	yearBuilt: yearCount,
 	tier: tierCount,

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { STATUS_LABEL } from '#lib/data/labels.ts';
 	import { count } from '#lib/hud/count.ts';
 	import Glyph from '#lib/hud/Glyph.svelte';
 	import Page from '#lib/read/Page.svelte';
@@ -197,8 +198,9 @@
 		<h2>Published capacity</h2>
 		<div class="prose">
 			<p>
-				The total is the sum of the capacity each source publishes. It is not the total capacity of
-				the world or of every site in this dataset. Missing values stay empty.
+				The total is the sum of the capacity each source publishes, including sites listed as
+				planned or under construction. It is not the total capacity of the world or of every site in
+				this dataset. Missing values stay empty.
 			</p>
 		</div>
 
@@ -223,6 +225,22 @@
 					</dd>
 				</div>
 			</dl>
+
+			<h3>By status</h3>
+			<ul class="measures">
+				{#each stats.capacity.byStatus as row (row.key)}
+					<li>
+						<div class="row-head">
+							<span>{row.label}</span>
+							<span class="number">
+								{megawatts(row.totalMw)}
+								<span class="muted">{sites(row.sites)} · {formatShare(row.share)}</span>
+							</span>
+						</div>
+						<Bar value={row.totalMw} max={stats.capacity.totalMw} />
+					</li>
+				{/each}
+			</ul>
 
 			<div class="pair">
 				<div class="part">
@@ -276,7 +294,10 @@
 							{/if}
 							<span class="number">{megawatts(site.capacityMw)}</span>
 						</div>
-						<span class="sub">{site.operator ?? 'No operator on record'} · {site.countryName}</span>
+						<span class="sub">
+							{STATUS_LABEL[site.status]} · {site.operator ?? 'No operator on record'} ·
+							{site.countryName}
+						</span>
 					</li>
 				{/each}
 			</ol>

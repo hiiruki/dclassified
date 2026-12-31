@@ -56,7 +56,16 @@ export interface LargestSite {
 	operator: string | null;
 	country: string;
 	countryName: string;
+	status: Status;
 	capacityMw: number;
+}
+
+export interface CapacityStatus {
+	key: Status;
+	label: string;
+	sites: number;
+	totalMw: number;
+	share: number;
 }
 
 export interface DatasetStats {
@@ -73,6 +82,7 @@ export interface DatasetStats {
 		totalMw: number;
 		medianMw: number | null;
 		maxMw: number | null;
+		byStatus: CapacityStatus[];
 		buckets: Measure[];
 	};
 	pue: {
@@ -186,13 +196,15 @@ export function summarizeDataset({
 	const countries = new Map<string, number>();
 	const operators = new Map<string, number>();
 	const capacityCountries = new Map<string, { capacityMw: number; sites: number }>();
+	const capacityByStatus = new Map<Status, { sites: number; totalMw: number }>();
 	const largest: LargestSite[] = [];
 	let totalMw = 0;
 
 	for (const site of index.sites) {
-		const [id, name, operatorIndex, countryIndex] = site;
+		const [id, name, operatorIndex, countryIndex, statusIndex] = site;
 		const code = index.countries[countryIndex];
 		if (!code) continue;
+		const status = STATUSES[statusIndex] ?? 'operating';
 		countries.set(code, (countries.get(code) ?? 0) + 1);
 		const operator = operatorIndex >= 0 ? index.operators[operatorIndex] : undefined;
 		if (operator) operators.set(operator, (operators.get(operator) ?? 0) + 1);
@@ -207,6 +219,10 @@ export function summarizeDataset({
 			country.capacityMw += capacityMw;
 			country.sites++;
 			capacityCountries.set(code, country);
+			const statusTotal = capacityByStatus.get(status) ?? { sites: 0, totalMw: 0 };
+			statusTotal.sites++;
+			statusTotal.totalMw += capacityMw;
+			capacityByStatus.set(status, statusTotal);
 			largest.push({
 				id,
 				slug: slugs?.get(id) ?? null,
@@ -214,6 +230,7 @@ export function summarizeDataset({
 				operator: operator ?? null,
 				country: code,
 				countryName: countryName(code),
+				status,
 				capacityMw
 			});
 		}
@@ -258,6 +275,16 @@ export function summarizeDataset({
 			totalMw,
 			medianMw: median(capacities),
 			maxMw: capacities.at(-1) ?? null,
+			byStatus: STATUSES.map((status) => {
+				const row = capacityByStatus.get(status) ?? { sites: 0, totalMw: 0 };
+				return {
+					key: status,
+					label: STATUS_LABEL[status],
+					sites: row.sites,
+					totalMw: row.totalMw,
+					share: totalMw === 0 ? 0 : row.totalMw / totalMw
+				};
+			}),
 			buckets: bucketMeasures(capacities, CAPACITY_BUCKETS)
 		},
 		pue: {

@@ -81,6 +81,11 @@ test('dataset statistics count published facts and keep missing values apart', (
 		medianMw: 60,
 		maxMw: 100
 	});
+	expect(stats.capacity.byStatus).toEqual([
+		{ key: 'operating', label: 'Operating', sites: 2, totalMw: 120, share: 1 },
+		{ key: 'construction', label: 'Under construction', sites: 0, totalMw: 0, share: 0 },
+		{ key: 'planned', label: 'Planned', sites: 0, totalMw: 0, share: 0 }
+	]);
 	expect(stats.capacity.buckets.map((row) => [row.label, row.value])).toEqual([
 		['Under 1 MW', 0],
 		['1 to under 10 MW', 0],
@@ -104,9 +109,9 @@ test('dataset statistics count published facts and keep missing values apart', (
 			share: 1
 		}
 	]);
-	expect(stats.topSites.map((row) => [row.id, row.slug, row.capacityMw])).toEqual([
-		[1, 'alpha-1', 100],
-		[2, null, 20]
+	expect(stats.topSites.map((row) => [row.id, row.slug, row.status, row.capacityMw])).toEqual([
+		[1, 'alpha-1', 'operating', 100],
+		[2, null, 'operating', 20]
 	]);
 });
 
@@ -132,6 +137,7 @@ test('dataset statistics stay empty without published facts', () => {
 	});
 
 	expect(stats.capacity).toMatchObject({ known: 0, totalMw: 0, medianMw: null, maxMw: null });
+	expect(stats.capacity.byStatus.every((row) => row.sites === 0 && row.totalMw === 0)).toBe(true);
 	expect(stats.pue).toMatchObject({ known: 0, median: null, p90: null });
 	expect(stats.years).toMatchObject({ known: 0, median: null });
 	expect(stats.topOperators).toEqual([]);

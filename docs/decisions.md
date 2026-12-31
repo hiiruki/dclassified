@@ -438,3 +438,18 @@ runner was measured but not adopted because Node's built-in TypeScript support w
 
 Release pull requests skip the Cloudflare Pages preview job. Their checks still run, and merging
 them to `main` deploys production once instead of deploying a preview before the merge.
+
+## 2026-12-31: Data Center Map status, details and capacity by status
+
+Data Center Map profile pages publish a lifecycle stage, but the crawl had not imported it, so
+every listing defaulted to operating. The detail apply script now maps stage `0` to planned, `1`
+to construction and `2` to operating, and drops uncertain, canceled and decommissioned listings
+instead of showing them as active sites. The current snapshot keeps 13,038 entries; New Era Energy
+Lea County is planned with its 7,000 MW figure. The snapshot also imports published lot size, area
+details, WUE and the remaining standards, so the site page has the same building and compliance
+facts as the directory page where those fields exist.
+
+Capacity remains a source-published figure, not an operational measure: planned and under-construction
+sites can publish fully built-out capacity. `/stats` therefore labels capacity by status and adds
+status to the largest published capacities list. The dataset totals are 25,904 active sites after
+dropping listings with a non-active lifecycle stage.

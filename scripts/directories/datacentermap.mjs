@@ -5,6 +5,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { chromium } from '@playwright/test';
 import { createCountryLocator } from '../../pipeline/country.ts';
 import { fetchCountries } from '../../pipeline/fetch.ts';
+import { dcmLotSize, dcmStatus } from './datacentermap-shared.mjs';
 
 const CACHE = 'pipeline/.cache/directories/';
 const OUT = `${CACHE}datacentermap.jsonl`;
@@ -184,6 +185,8 @@ for (const f of feats.values()) {
 	const city = clean(p.city) || undefined;
 	const address = [clean(p.address), city, clean(p.postal)].filter(Boolean).join(', ') || undefined;
 	const detail = details.get(String(p.id));
+	const stageStatus = dcmStatus(detail?.stage ?? p.stage);
+	if (stageStatus === null) continue;
 	const detailDescription = clean(detail?.description);
 	const description =
 		detailDescription && detailDescription.length > (clean(p.oneliner)?.length ?? 0)
@@ -203,6 +206,7 @@ for (const f of feats.values()) {
 	const pue = num(detail?.meta_power?.pue);
 	const yearText = String(detail?.meta_building?.year_operational ?? '');
 	const yearBuilt = /^(19|20)\d{2}$/.test(yearText) ? Number(yearText) : undefined;
+	const lotSize = dcmLotSize(detail);
 	const sec = detail?.meta_security;
 	const security = [];
 	if (sec && typeof sec === 'object') {
@@ -249,6 +253,8 @@ for (const f of feats.values()) {
 		...(capacity && { capacityMw: Number(capacity.toFixed(2)) }),
 		...(pue && pue <= 10 && { pue }),
 		...(yearBuilt && { yearBuilt }),
+		...(lotSize && { lotSize }),
+		...(stageStatus && stageStatus !== 'operating' && { status: stageStatus }),
 		...(security.length > 0 && { security }),
 		...(photo && { photos: [photo] })
 	});

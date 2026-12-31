@@ -57,7 +57,7 @@ Each country with active sites has an overview at `/country/<code>`: site and op
 
 Campus pages group active sites that share one exact normalized address within 1.5 km or sit within 30 m in one building: `/campus/<slug>` lists the sites, operators and published capacity total. Slugs use the lowest permanent site ID in the group; the grouping is not an operator's campus claim.
 
-`/stats` is a static dataset summary without JavaScript: key totals, field coverage, location precision and status, leading countries and operators, published capacity totals and distribution, the largest published capacities, opening years and PUE. Missing values are counted separately and never treated as zero.
+`/stats` is a static dataset summary without JavaScript: key totals, field coverage, location precision and status, leading countries and operators, published capacity totals and distribution, capacity by status, the largest published capacities with their status, opening years and PUE. Missing values are counted separately and never treated as zero.
 
 `/sources` is a static provenance summary without JavaScript: claims by source family and field, sites with multiple claims, the most cited domains and latest access dates. Each claim keeps its source URL and access date; disagreements keep every claim.
 
