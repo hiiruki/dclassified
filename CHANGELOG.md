@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.8.0](https://github.com/hiiruki/dclassified/compare/v1.7.0...v1.8.0) (2027-01-01)
+
+
+### Features
+
+* **data:** enrich operator details, dedupe sites and mirror datasheets ([1a120f0](https://github.com/hiiruki/dclassified/commit/1a120f00f3b15de235964e568e6ec09af0ad91198ae7dec62b183e1bf5824107))
+* **data:** fill and audit the operator logos ([5881d87](https://github.com/hiiruki/dclassified/commit/5881d87af280f968201001112f3785f288f0545e8fd370ddd291db595968b826))
+* **map:** add a flat map and links that carry the site card ([44ed0f3](https://github.com/hiiruki/dclassified/commit/44ed0f3c67703d09c3f6f7631232665a227cef6f1eaf75982f0c64e077d79acf))
+* **record:** link the archived copy of a datasheet ([71fdad6](https://github.com/hiiruki/dclassified/commit/71fdad6e126800925c7fffaf5685a34fdd1b03ced497ba98c116c0cf9837a62e))
+
+
+### Bug fixes
+
+* **data:** drop expired domains and placeholder operators ([b28cfb0](https://github.com/hiiruki/dclassified/commit/b28cfb0e5beac053be77708b0e1a0a51811bcece2f15a64cd848469bcf0b0d57))
+
 ## [1.7.0](https://github.com/hiiruki/dclassified/compare/v1.6.0...v1.7.0) (2026-12-31)
 
 
