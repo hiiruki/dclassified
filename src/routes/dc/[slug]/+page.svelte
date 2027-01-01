@@ -264,7 +264,7 @@
 							</figcaption>
 						</figure>
 					{/if}
-					<Facts rows={facts(site, facility)} />
+					<Facts rows={facts(site, facility, context.datasheets)} />
 				</section>
 				{#if securityGroups.length > 0}
 					<section>

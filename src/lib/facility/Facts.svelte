@@ -21,13 +21,18 @@
 								{/each}
 							</ul>
 						{:else}
-							<bdi class="value">
-								{#if claim.href}
-									<External href={claim.href}>{claim.text}</External>
-								{:else}
-									{claim.text}
+							<span class="value">
+								<bdi>
+									{#if claim.href}
+										<External href={claim.href}>{claim.text}</External>
+									{:else}
+										{claim.text}
+									{/if}
+								</bdi>
+								{#if claim.mirror}
+									<a class="mirror" href={claim.mirror}>Local copy (PDF)</a>
 								{/if}
-							</bdi>
+							</span>
 						{/if}
 						<span class="sources">
 							{#if position}
@@ -77,6 +82,12 @@
 	.value {
 		min-width: 0;
 		text-align: left;
+	}
+
+	.mirror {
+		display: inline-block;
+		margin-left: 0.75rem;
+		white-space: nowrap;
 	}
 
 	.claim + .claim {

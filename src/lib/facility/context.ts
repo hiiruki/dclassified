@@ -4,6 +4,7 @@ import { operatorSlug } from '#lib/data/operator.ts';
 import {
 	type ChangeEntry,
 	ChangeLogSchema,
+	DatasheetArchiveSchema,
 	type Logos,
 	LogosSchema,
 	SiteIndexSchema
@@ -40,6 +41,8 @@ export interface PageContext {
 	city: { name: string; slug: string; sites: number; country: string } | null;
 	/** Recorded changes for this site, newest first. */
 	changes: ChangeEntry[];
+	/** Local R2 mirror paths for this site's datasheet URLs. */
+	datasheets: Record<string, string>;
 }
 
 const WITHHELD = 'Record withheld';
@@ -63,6 +66,15 @@ async function read() {
 	const changeLog = v.parse(
 		ChangeLogSchema,
 		JSON.parse(await readFile('static/data/changes.json', 'utf8').catch(() => '[]'))
+	);
+	const datasheetArchive = v.parse(
+		DatasheetArchiveSchema,
+		JSON.parse(await readFile('data/datasheets.json', 'utf8'))
+	);
+	const datasheetMirrors = new Map(
+		datasheetArchive.entries.flatMap((entry) =>
+			entry.status === 'downloaded' && entry.file ? [[entry.url, entry.file] as const] : []
+		)
 	);
 	const changes = new Map<number, ChangeEntry[]>();
 	for (const change of changeLog) {
@@ -89,7 +101,8 @@ async function read() {
 		cities: new Map(
 			[...(await cityPages()).values()].map((page) => [cityKey(page.country, page.name), page])
 		),
-		changes
+		changes,
+		datasheetMirrors
 	};
 }
 
@@ -110,7 +123,8 @@ export async function pageContext(page: FacilityPage): Promise<PageContext> {
 		nearby,
 		campus,
 		cities,
-		changes
+		changes,
+		datasheetMirrors
 	} = await known;
 	const { id, removed, facility, mergedInto } = page;
 	/** A removed site is not in the list itself, so one other is enough. */
@@ -155,6 +169,12 @@ export async function pageContext(page: FacilityPage): Promise<PageContext> {
 				? { name: page.name, slug: page.slug, sites: page.total, country: page.countrySlug }
 				: null;
 		})(),
-		changes: (changes.get(id) ?? []).toReversed()
+		changes: (changes.get(id) ?? []).toReversed(),
+		datasheets: Object.fromEntries(
+			(facility?.datasheet ?? []).flatMap(({ value }) => {
+				const file = datasheetMirrors.get(value);
+				return file ? [[value, file] as const] : [];
+			})
+		)
 	};
 }

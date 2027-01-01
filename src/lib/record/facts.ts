@@ -99,6 +99,8 @@ interface Claim {
 	text: string;
 	/** Only a website is a link itself. */
 	href?: string;
+	/** Local mirror path for a linked document. */
+	mirror?: string;
 	/** The values when a fact is a list, so a page can show one line each. */
 	items?: string[];
 	sources: Citation[];
@@ -112,7 +114,11 @@ export interface Fact extends Claim {
 export type Row = Fact | { label: string; missing: 'loading' | 'none' };
 
 /** Every row in reading order. Without the record, those the site index can fill. */
-export function facts(site: Site, record: Facility | null): Row[] {
+export function facts(
+	site: Site,
+	record: Facility | null,
+	mirrors: Record<string, string> = {}
+): Row[] {
 	function row<T>(
 		label: string,
 		claims: { value: T; source: string; accessed: string }[] | undefined,
@@ -196,10 +202,10 @@ export function facts(site: Site, record: Facility | null): Row[] {
 		...extra('Conveniences', record?.conveniences, list),
 		...extra('Security', record?.security, list),
 		row('Website', record?.website, (value) => ({ text: shortUrl(value), href: value })),
-		...extra('Datasheet', record?.datasheet, (value) => ({
-			text: shortUrl(value),
-			href: value
-		})),
+		...extra('Datasheet', record?.datasheet, (value) => {
+			const mirror = mirrors[value];
+			return { text: shortUrl(value), href: value, ...(mirror ? { mirror } : {}) };
+		}),
 		...extra('Description', record?.description, text),
 		record
 			? { label: 'Last checked', text: record.checked, sources: [], others: [] }

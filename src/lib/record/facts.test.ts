@@ -169,6 +169,22 @@ test("a directory's extra facts show only when it has them", () => {
 	expect(rowOf(facts(site, record), 'Tier')).toBeUndefined();
 });
 
+test('a mirrored datasheet adds its local R2 copy link', () => {
+	const datasheet = [{ value: 'https://example.com/factsheet.pdf', ...list }];
+	const mirrored = facts(
+		site,
+		{ ...record, datasheet },
+		{
+			'https://example.com/factsheet.pdf': '/datasheets/abc-factsheet.pdf'
+		}
+	);
+	expect(rowOf(mirrored, 'Datasheet')).toMatchObject({
+		href: 'https://example.com/factsheet.pdf',
+		mirror: '/datasheets/abc-factsheet.pdf'
+	});
+	expect(rowOf(facts(site, { ...record, datasheet }), 'Datasheet')).not.toHaveProperty('mirror');
+});
+
 test('key facts keep the access date of each source', () => {
 	const later = {
 		source: 'https://datacentreinfo.com/neutradc-surabaya/',
