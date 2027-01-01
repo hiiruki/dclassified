@@ -4,9 +4,11 @@
 // an object the bucket already holds with the same content is skipped.
 // `R2_PREFIX` changes the key prefix (default `dc`); `scripts/directories/photos.mjs` uses `photos`.
 import { createHash, createHmac } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { promisify } from 'node:util';
+import { gzip } from 'node:zlib';
 import { PACKED, PACKS, pack, packKey, packOf } from '../workers/packs.js';
 
 const account = process.env.R2_ACCOUNT_ID || process.env.CLOUDFLARE_ACCOUNT_ID || '';
@@ -26,7 +28,7 @@ const isPacked = PACKED.includes(prefix);
 interface Item {
 	key: string;
 	headers: Record<string, string>;
-	body: () => Uint8Array;
+	body: () => Promise<Uint8Array>;
 }
 
 const names = readdirSync(pagesDir, { recursive: true, withFileTypes: true })
@@ -34,10 +36,15 @@ const names = readdirSync(pagesDir, { recursive: true, withFileTypes: true })
 	.map((entry) => relative(pagesDir, join(entry.parentPath, entry.name)).split(sep).join('/'))
 	.sort();
 
-/** HTML is stored gzipped, in a pack and on its own. */
-const content = (file: string): Buffer => {
-	const raw = readFileSync(file);
-	return file.endsWith('.html') ? gzipSync(raw) : raw;
+const compress = promisify(gzip);
+
+/**
+ * HTML is stored gzipped, in a pack and on its own. Reading and compressing on the main thread would
+ * hold up the connections that are being opened until they time out.
+ */
+const content = async (file: string): Promise<Uint8Array> => {
+	const raw = await readFile(file);
+	return file.endsWith('.html') ? compress(raw) : raw;
 };
 
 const single = (key: string, file: string): Item => ({
@@ -55,8 +62,15 @@ const items = [
 			Array.from({ length: PACKS }, (_, number): Item => ({
 				key: packKey(prefix, number),
 				headers: { 'content-type': 'application/octet-stream' },
-				body: () =>
-					pack((byPack.get(number) ?? []).map((name) => [name, content(join(pagesDir, name))]))
+				body: async () =>
+					pack(
+						await Promise.all(
+							(byPack.get(number) ?? []).map(async (name): Promise<[string, Uint8Array]> => [
+								name,
+								await content(join(pagesDir, name))
+							])
+						)
+					)
 			}))
 		: names.map((name) => single(`${prefix}/${name}`, join(pagesDir, name)))),
 	...extra.map((file) => single(relative('build', file).split(sep).join('/'), file))
@@ -121,17 +135,24 @@ async function send(
 ): Promise<string> {
 	for (let attempt = 0; ; attempt++) {
 		const { authorization, headers } = sign(method, path, query, headersIn, body);
-		const response = await fetch(`${origin}${path}${query && `?${query}`}`, {
-			method,
-			headers: { ...headers, authorization },
-			...(method === 'PUT' ? { body } : {})
-		});
-		const text = await response.text();
-		if (response.ok) return text;
-		if (attempt >= 4 || (response.status < 500 && response.status !== 429)) {
-			throw new Error(`${method} ${path}: ${response.status} ${text.slice(0, 200)}`);
+		let problem: string;
+		let canRetry = true;
+		try {
+			const response = await fetch(`${origin}${path}${query && `?${query}`}`, {
+				method,
+				headers: { ...headers, authorization },
+				...(method === 'PUT' ? { body } : {})
+			});
+			const text = await response.text();
+			if (response.ok) return text;
+			problem = `${response.status} ${text.slice(0, 200)}`;
+			canRetry = response.status >= 500 || response.status === 429;
+		} catch (error) {
+			problem = String(error instanceof Error ? (error.cause ?? error) : error);
 		}
-		// R2 occasionally returns 500 InternalError under this fan-out; retry with a fresh signature.
+		if (!canRetry || attempt >= 4) throw new Error(`${method} ${path}: ${problem}`);
+		// R2 occasionally returns 500 InternalError or refuses a connection under this fan-out; retry
+		// with a fresh signature.
 		await new Promise((resolve) => setTimeout(resolve, 250 * 2 ** attempt + Math.random() * 250));
 	}
 }
@@ -161,7 +182,7 @@ const before = await stored();
 
 /** Whether the object had to be sent. */
 async function put({ key, headers, body }: Item): Promise<boolean> {
-	const bytes = new Uint8Array(body());
+	const bytes = new Uint8Array(await body());
 	if (before.get(key) === createHash('md5').update(bytes).digest('hex')) return false;
 	await send(
 		'PUT',
