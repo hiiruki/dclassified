@@ -669,3 +669,13 @@ things were repeated, and each now happens once:
 Two things went wrong before and are fixed by the same change: the preview of a pull request wrote
 its site pages to the one R2 bucket, which is production, and a local build never kept its cards,
 because the adapter empties `build/` first.
+
+## 2027-01-01: site pages and cards are stored in packs
+
+R2 is free up to a million writes a month, and the deploys of 30 and 31 December wrote 1.16 million
+objects. Skipping unchanged files was not enough, because a change of the shared styles changes all
+29,000 site pages. They now go into 1,024 packs for each of site pages, city pages and cards, so a
+deploy writes 3,072 objects at most instead of 58,732. The Worker reads a whole pack for one page,
+which costs one read as before. Reading a part of a larger pack would need two reads that have to
+agree while a deploy replaces it. Another host was not worth a second account. [r2.md](r2.md) has the
+numbers, the format and how to watch the usage.

@@ -1,11 +1,13 @@
 // Uploads the prerendered site pages to R2, where the Worker in workers/dc-pages.js serves them.
 // Cloudflare Pages on the free plan holds 20,000 files, and one page per site outgrows that.
-// A file the bucket already holds with the same content is skipped.
+// R2 is free up to a million writes a month, so site pages, city pages and cards go into packs, and
+// an object the bucket already holds with the same content is skipped.
 // `R2_PREFIX` changes the key prefix (default `dc`); `scripts/directories/photos.mjs` uses `photos`.
 import { createHash, createHmac } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { PACKED, PACKS, pack, packKey, packOf } from '../workers/packs.js';
 
 const account = process.env.R2_ACCOUNT_ID || process.env.CLOUDFLARE_ACCOUNT_ID || '';
 const bucket = process.env.R2_BUCKET || 'dclassified-dc';
@@ -19,16 +21,46 @@ if (!account || !accessKeyId || !secretAccessKey) {
 const pagesDir = process.argv[2] || 'build/dc';
 const prefix = process.env.R2_PREFIX || 'dc';
 const extra = process.argv.slice(3);
-const files: { key: string; file: string }[] = readdirSync(pagesDir, {
-	recursive: true,
-	withFileTypes: true
-})
+const isPacked = PACKED.includes(prefix);
+
+interface Item {
+	key: string;
+	headers: Record<string, string>;
+	body: () => Uint8Array;
+}
+
+const names = readdirSync(pagesDir, { recursive: true, withFileTypes: true })
 	.filter((entry) => entry.isFile() && !entry.name.startsWith('.'))
-	.map((entry) => {
-		const file = join(entry.parentPath, entry.name);
-		return { key: `${prefix}/${relative(pagesDir, file).split(sep).join('/')}`, file };
-	});
-for (const file of extra) files.push({ key: relative('build', file).split(sep).join('/'), file });
+	.map((entry) => relative(pagesDir, join(entry.parentPath, entry.name)).split(sep).join('/'))
+	.sort();
+
+/** HTML is stored gzipped, in a pack and on its own. */
+const content = (file: string): Buffer => {
+	const raw = readFileSync(file);
+	return file.endsWith('.html') ? gzipSync(raw) : raw;
+};
+
+const single = (key: string, file: string): Item => ({
+	key,
+	headers: file.endsWith('.html')
+		? { 'content-type': 'text/html; charset=utf-8', 'content-encoding': 'gzip' }
+		: { 'content-type': 'application/octet-stream' },
+	body: () => content(file)
+});
+
+const byPack = Map.groupBy(isPacked ? names : [], packOf);
+const items = [
+	...(isPacked
+		? // Empty packs too, so that one that lost its last file does not keep serving it.
+			Array.from({ length: PACKS }, (_, number): Item => ({
+				key: packKey(prefix, number),
+				headers: { 'content-type': 'application/octet-stream' },
+				body: () =>
+					pack((byPack.get(number) ?? []).map((name) => [name, content(join(pagesDir, name))]))
+			}))
+		: names.map((name) => single(`${prefix}/${name}`, join(pagesDir, name)))),
+	...extra.map((file) => single(relative('build', file).split(sep).join('/'), file))
+];
 
 const origin = `https://${account}.r2.cloudflarestorage.com`;
 const region = 'auto';
@@ -39,7 +71,7 @@ function sign(
 	path: string,
 	query: string,
 	headers: Record<string, string>,
-	body: Buffer
+	body: Uint8Array
 ) {
 	const now = new Date();
 	const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, '');
@@ -85,7 +117,7 @@ async function send(
 	path: string,
 	query = '',
 	headersIn: Record<string, string> = {},
-	body = Buffer.alloc(0)
+	body: Uint8Array<ArrayBuffer> = new Uint8Array()
 ): Promise<string> {
 	for (let attempt = 0; ; attempt++) {
 		const { authorization, headers } = sign(method, path, query, headersIn, body);
@@ -112,7 +144,7 @@ async function stored(): Promise<Map<string, string>> {
 		const query = [
 			...(token ? [`continuation-token=${encodeURIComponent(token)}`] : []),
 			'list-type=2',
-			`prefix=${encodeURIComponent(`${prefix}/`)}`
+			`prefix=${encodeURIComponent(isPacked ? `packs/${prefix}/` : `${prefix}/`)}`
 		].join('&');
 		const xml = await send('GET', `/${bucket}`, query);
 		for (const [, item = ''] of xml.matchAll(/<Contents>(.*?)<\/Contents>/gs)) {
@@ -127,21 +159,16 @@ async function stored(): Promise<Map<string, string>> {
 
 const before = await stored();
 
-/** Whether the file had to be sent. */
-async function put({ key, file }: { key: string; file: string }): Promise<boolean> {
-	const raw = readFileSync(file);
-	const gzipped = key.endsWith('.html');
-	const body = gzipped ? gzipSync(raw) : raw;
-	if (before.get(key) === createHash('md5').update(body).digest('hex')) return false;
-	const path = `/${bucket}/${key.split('/').map(encodeURIComponent).join('/')}`;
+/** Whether the object had to be sent. */
+async function put({ key, headers, body }: Item): Promise<boolean> {
+	const bytes = new Uint8Array(body());
+	if (before.get(key) === createHash('md5').update(bytes).digest('hex')) return false;
 	await send(
 		'PUT',
-		path,
+		`/${bucket}/${key.split('/').map(encodeURIComponent).join('/')}`,
 		'',
-		gzipped
-			? { 'content-type': 'text/html; charset=utf-8', 'content-encoding': 'gzip' }
-			: { 'content-type': 'application/octet-stream' },
-		body
+		headers,
+		bytes
 	);
 	return true;
 }
@@ -149,14 +176,14 @@ async function put({ key, file }: { key: string; file: string }): Promise<boolea
 let index = 0;
 let sent = 0;
 const workers = Array.from({ length: Number(process.env.R2_CONCURRENCY) || 192 }, async () => {
-	while (index < files.length) {
-		const file = files[index++];
-		if (!file || !(await put(file))) continue;
+	while (index < items.length) {
+		const item = items[index++];
+		if (!item || !(await put(item))) continue;
 		sent++;
 		if (sent % 1000 === 0) console.log(`${sent} uploaded`);
 	}
 });
 await Promise.all(workers);
 console.log(
-	`${prefix}/: ${sent} of ${files.length} files uploaded to ${bucket}, the rest is unchanged`
+	`${prefix}/: ${names.length} files, ${sent} of ${items.length} objects written to ${bucket}`
 );

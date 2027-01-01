@@ -1,7 +1,9 @@
 // Serves /dc/<slug>, /city/<country>/<city>, /og/<slug>.webp, /photos/... and /logos/... from the
 // dclassified-dc R2 bucket. Cloudflare Pages Free holds 20,000 files, and one prerendered page per
-// site outgrows that. Routes:
+// site outgrows that. The first three are stored in packs, see packs.js. Routes:
 // dclassified.hiiruki.moe/dc/*, /city/*, /og/*, /photos/*, /logos/*
+import { packKey, packOf, unpack } from './packs.js';
+
 const SLUG = /^\/dc\/([a-z0-9-]+)\/?$/;
 const CITY = /^\/city\/([a-z]{2})\/([a-z0-9-]+)\/?$/;
 const CARD = /^\/og\/([a-z0-9-]+\.webp)$/;
@@ -31,18 +33,28 @@ const HEADERS = {
 };
 
 /**
- * @typedef {{ body: ReadableStream | null, httpEtag: string }} Stored
+ * @typedef {{ body: ReadableStream | null, httpEtag: string, arrayBuffer(): Promise<ArrayBuffer> }} Stored
  * @typedef {{ PAGES: { get(key: string): Promise<Stored | null> } }} Env
  */
 
 /**
  * The deploy script stores every HTML file gzipped; Cloudflare's edge compresses again if sent as is.
- * @param {Stored} object
+ * @param {BodyInit | null} gzipped
  */
-const html = (object) =>
-	object.body
-		? object.body.pipeThrough(new DecompressionStream('gzip'))
-		: new ReadableStream({ start: (controller) => controller.close() });
+const html = (gzipped) =>
+	new Response(gzipped).body?.pipeThrough(new DecompressionStream('gzip')) ?? null;
+
+/**
+ * One file out of its pack, or null.
+ * @param {Env} env
+ * @param {string} prefix
+ * @param {string} name
+ */
+async function packed(env, prefix, name) {
+	const object = await env.PAGES.get(packKey(prefix, packOf(name)));
+	const content = object && unpack(await object.arrayBuffer(), name);
+	return content && { content, etag: object.httpEtag };
+}
 
 /**
  * `/dc/<slug>?map#map=…&lock=…` is the link the map copies. Chat programs never see what follows the
@@ -61,7 +73,7 @@ const opensMap = (url, headers) =>
 async function notFound(env) {
 	const object = await env.PAGES.get('404.html');
 	const headers = { ...HEADERS, 'content-type': 'text/html; charset=utf-8' };
-	return new Response(object ? html(object) : 'Not found', { status: 404, headers });
+	return new Response(object ? html(object.body) : 'Not found', { status: 404, headers });
 }
 
 export default {
@@ -92,14 +104,14 @@ export default {
 		}
 		const card = CARD.exec(url.pathname);
 		if (card) {
-			const object = await env.PAGES.get(`og/${card[1]}`);
-			if (!object) return notFound(env);
-			return new Response(request.method === 'HEAD' ? null : object.body, {
+			const file = await packed(env, 'og', card[1] ?? '');
+			if (!file) return notFound(env);
+			return new Response(request.method === 'HEAD' ? null : file.content, {
 				headers: {
 					...HEADERS,
 					'cache-control': 'public, max-age=2592000',
 					'content-type': 'image/webp',
-					etag: object.httpEtag
+					etag: file.etag
 				}
 			});
 		}
@@ -111,17 +123,18 @@ export default {
 		}
 		const slug = SLUG.exec(url.pathname);
 		const city = CITY.exec(url.pathname);
-		const key = slug ? `dc/${slug[1]}.html` : city && `city/${city[1]}/${city[2]}.html`;
-		if (!key) return notFound(env);
+		if (!slug && !city) return notFound(env);
 		if (slug && opensMap(url, request.headers)) {
 			return new Response(null, { status: 302, headers: { ...HEADERS, location: '/' } });
 		}
-		const object = await env.PAGES.get(key);
-		if (!object) return notFound(env);
+		const file = slug
+			? await packed(env, 'dc', `${slug[1]}.html`)
+			: await packed(env, 'city', `${city?.[1]}/${city?.[2]}.html`);
+		if (!file) return notFound(env);
 		const headers = new Headers(HEADERS);
-		headers.set('etag', object.httpEtag);
+		headers.set('etag', file.etag);
 		headers.set('content-type', 'text/html; charset=utf-8');
 		headers.set('cache-control', HEADERS['cache-control']);
-		return new Response(request.method === 'HEAD' ? null : html(object), { headers });
+		return new Response(request.method === 'HEAD' ? null : html(file.content), { headers });
 	}
 };
