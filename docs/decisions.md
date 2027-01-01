@@ -714,3 +714,17 @@ proposed. It ran only by hand before, which is how the errors stayed.
 
 A wrong merge hides a site and mixes two sets of facts, while a duplicate is only untidy. In doubt
 two records stay apart and go to `data/review.json`.
+
+## 2027-01-02: a missing footprint on a 404
+
+A wrong address now shows two data center blocks and a hollow zero, like a missing building on the
+plan, instead of a plain line of text. The 0 is dashed in `--fault`; the map and list links stay
+next to the heading. Other errors keep the plain fallback.
+
+## 2027-01-02: D / Site is the icon
+
+The old favicon was two thin map lines and a redaction bar, and the lines vanished at 16px. The
+icon is now a square D around the building marker, built on a 16px grid with the `ground`,
+`signal` and `site` tokens. The favicon fills the tile, while home screen icons leave 10% for
+corner masks. The same mark is the kit in `docs/brand/dclassified-logo-kit.zip`; `pnpm assets`
+draws the PNG icons with Chromium.

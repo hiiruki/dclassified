@@ -79,7 +79,7 @@ pnpm install
 pnpm dev
 ```
 
-`pnpm build` also draws the link previews with Chromium. Install it once with `pnpm exec playwright install chromium`.
+`pnpm build` draws the link previews and `pnpm assets` draws the PNG icons with Chromium. Install it once with `pnpm exec playwright install chromium`.
 
 The dataset is in the repository, so the site runs without fetching it. Cleaned operator logos live in `data/logos/` (monochrome masks in `data/logos/operators/`, original colours in `data/logos/color/`). For local preview with photographs and logos, copy the photos and logos into `static/` with `pnpm assets:local` (git keeps local copies under `static/logos` and `static/photos` out of the tree). Detailed map tiles come from OpenFreeMap over the network. To use another provider with the OpenMapTiles schema, set `TILES_URL` as shown in `.env.example`, and update the attribution on the map to match.
 
@@ -159,4 +159,4 @@ Code and data have different licenses.
 - **Security details** from public sources are allowed and kept, because this project is also used by law enforcement.
 - **Code:** branch from `main`, use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and run `pnpm check`, `pnpm lint`, `pnpm test` and `pnpm build` before opening a pull request.
 
-`AGENTS.md` has the architecture rules, `DESIGN.md` the design system.
+`AGENTS.md` has the architecture rules, `DESIGN.md` the design system. The logo kit, with SVG, PNG, PDF, ICO and the usage guide, is in [`docs/brand/dclassified-logo-kit.zip`](docs/brand/dclassified-logo-kit.zip).
