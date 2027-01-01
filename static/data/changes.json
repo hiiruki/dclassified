@@ -1,11 +1,5 @@
 [
 {"date":"2026-12-27","kind":"baseline","count":26004},
-{"date":"2026-12-27","kind":"changed","id":16894,"slug":"amazon-aws-ulsan-16894","name":"Amazon AWS - Ulsan","fields":["status"]},
-{"date":"2026-12-27","kind":"changed","id":16895,"slug":"amazon-aws-incheon-16895","name":"Amazon AWS - Incheon","fields":["status"]},
-{"date":"2026-12-27","kind":"changed","id":16897,"slug":"edgemode-marviken-16897","name":"EdgeMode Marviken","fields":["status"]},
-{"date":"2026-12-27","kind":"changed","id":16898,"slug":"arcem-rautalampi-16898","name":"Arcem Rautalampi","fields":["status"]},
-{"date":"2026-12-27","kind":"changed","id":16899,"slug":"arcem-kuhmo-16899","name":"Arcem Kuhmo","fields":["status"]},
-{"date":"2026-12-27","kind":"changed","id":16900,"slug":"arcem-oulu-16900","name":"Arcem Oulu","fields":["status"]},
 {"date":"2026-12-27","kind":"changed","id":16901,"slug":"keuruu-data-center-16901","name":"Keuruu Data Center","fields":["status"]},
 {"date":"2026-12-27","kind":"changed","id":16903,"slug":"edged-council-bluffs-building-1-16903","name":"Edged Council Bluffs - Building 1","fields":["status"]},
 {"date":"2026-12-27","kind":"changed","id":16904,"slug":"edged-council-bluffs-building-2-16904","name":"Edged Council Bluffs - Building 2","fields":["status"]},
@@ -4999,5 +4993,11 @@
 {"date":"2026-12-27","kind":"changed","id":10345,"slug":"datacenter-services-libreville-10345","name":"Datacenter Services Libreville","fields":["description","security"]},
 {"date":"2026-12-27","kind":"changed","id":1800,"slug":"qu-data-centres-1800","name":"Qu DC: Calgary CGY2","fields":["capacityMw","tier","technicalSpace"]},
 {"date":"2026-12-27","kind":"changed","id":2486,"slug":"it-und-data-center-urfahr-2486","name":"IT- und Data Center Urfahr","fields":["description"]},
-{"date":"2026-12-27","kind":"changed","id":3208,"slug":"qts-data-center-hillsboro-1-3208","name":"QTS Data Center - Hillsboro 1","fields":["capacityMw","description"]}
+{"date":"2026-12-27","kind":"changed","id":3208,"slug":"qts-data-center-hillsboro-1-3208","name":"QTS Data Center - Hillsboro 1","fields":["capacityMw","description"]},
+{"date":"2026-12-27","kind":"changed","id":1407,"slug":"rostelecom-data-centre-1407","name":"Rostelecom Data Centre","fields":["description","website"]},
+{"date":"2026-12-27","kind":"changed","id":7092,"slug":"datasite-boise-7092","name":"DataSite, Boise","fields":["website"]},
+{"date":"2026-12-27","kind":"changed","id":8992,"slug":"graha-teknologi-bekasi-8992","name":"Graha Teknologi Bekasi","fields":["website"]},
+{"date":"2026-12-27","kind":"changed","id":6612,"slug":"np-rochester-6612","name":"NP Rochester","fields":["website"]},
+{"date":"2026-12-27","kind":"changed","id":7200,"slug":"np-belle-plaine-msp1-7200","name":"NP Belle Plaine (MSP1)","fields":["description","website"]},
+{"date":"2026-12-27","kind":"changed","id":10456,"slug":"olfe-veri-merkezi-izmir-10456","name":"OLFE VERİ MERKEZİ - İZMİR","fields":["operator","capacityMw","yearBuilt","description"]}
 ]

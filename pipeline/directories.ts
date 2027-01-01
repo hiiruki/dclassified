@@ -1,15 +1,18 @@
 import type { DirectoryFile } from '../src/lib/data/schema.ts';
 import { round } from './geo.ts';
 import { operatorKeys } from './identity.ts';
-import type { SourceRecord } from './normalize.ts';
+import { isHijacked, type SourceRecord } from './normalize.ts';
 import { photoPath } from './photos.ts';
 import { type Street, streetOf } from './street.ts';
 
 /** Directory placeholders are not facts. A placeholder operator leaves the site without one. */
 const PLACEHOLDER_OPERATOR =
-	/^(?:page not found|unknown company|unknown|data cent(?:er|re)s?|n\/?a|none|null)$/i;
+	/^(?:page not found|unknown company|unknown|data cent(?:er|re)s?|n\/?a|none|null|dummy organi[sz]ation\b.*)$/i;
 const PLACEHOLDER_NAME =
 	/^(?:test\b|peeringdb example facility\b|example facility\b|untitled\b|placeholder\b)/i;
+
+export const isPlaceholderOperator = (name: string): boolean =>
+	PLACEHOLDER_OPERATOR.test(name.trim());
 
 /** First line of an address as a street with its house number, when it plainly is one. */
 function streetIn(address: string | undefined): Street | null {
@@ -38,9 +41,7 @@ export function readDirectory(name: string, { accessed, entries }: DirectoryFile
 			status = 'operating'
 		} = entry;
 		const operator =
-			originalOperator && !PLACEHOLDER_OPERATOR.test(originalOperator.trim())
-				? originalOperator
-				: undefined;
+			originalOperator && !isPlaceholderOperator(originalOperator) ? originalOperator : undefined;
 		const claim = <T>(value: T | undefined) =>
 			value === undefined ? [] : [{ value, source: url, accessed }];
 		const photos = (entry.photos ?? [])
@@ -85,7 +86,7 @@ export function readDirectory(name: string, { accessed, entries }: DirectoryFile
 				country: entry.country,
 				status: claim(status),
 				capacityMw: claim(entry.capacityMw),
-				website: claim(website),
+				website: claim(website && isHijacked(website) ? undefined : website),
 				...extra,
 				location: {
 					position: round(entry.position, 6),

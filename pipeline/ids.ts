@@ -1,4 +1,5 @@
 import type { Facility, IdMap } from '../src/lib/data/schema.ts';
+import { isPlaceholderOperator } from './directories.ts';
 import type { Draft } from './normalize.ts';
 
 type Entry = IdMap[number];
@@ -91,7 +92,8 @@ export function assignIds(sites: Draft[], previous: IdMap, today: string) {
 
 /**
  * The last known record of every site that left, taken from the previous export. A site that was
- * withheld after it had left has none any more, also when it is no longer withheld.
+ * withheld after it had left has none any more, also when it is no longer withheld. No source is
+ * read for it again, so a placeholder recognised since then is dropped here.
  */
 export function keepRemoved(
 	gone: IdMap,
@@ -100,7 +102,10 @@ export function keepRemoved(
 	const wasActive = new Set(previous.ids.filter(({ removed }) => !removed).map(({ id }) => id));
 	return gone.flatMap(({ id, removed }) => {
 		const last = previous.details.get(id);
-		if (last) return [{ ...last, removed }];
+		if (last) {
+			const operator = last.operator.filter(({ value }) => !isPlaceholderOperator(value));
+			return [{ ...last, operator, removed }];
+		}
 		if (!wasActive.has(id)) return [];
 		throw new Error(`Site ${id} is in data/ids.json but has no last known record`);
 	});

@@ -114,6 +114,17 @@ test('a site that leaves keeps its page, leaves the map, and gets its ID back on
 	expect(fourth.site('osm:way/68167898')).toMatchObject({ id, removed: null });
 });
 
+test('a removed site loses an operator that turned out to be a placeholder', () => {
+	const gone = elements.filter(({ id }) => id !== 68167898);
+	const site = first.site('osm:way/68167898')!;
+	const details = new Map(first.next.details).set(site.id, {
+		...site,
+		operator: [{ value: 'Page not found', source: 'https://baxtel.com/', accessed: '2026-12-27' }]
+	});
+	const second = run(gone, { ...first.next, details }, '2027-01-03');
+	expect(second.site('osm:way/68167898')?.operator).toEqual([]);
+});
+
 test('a new site never takes the number of a removed one', () => {
 	const last = Math.max(...first.ids.map(({ id }) => id));
 	const refs = first.ids.find(({ id }) => id === last)?.refs ?? [];

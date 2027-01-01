@@ -56,12 +56,20 @@ test('placeholder operators are dropped and placeholder test listings are skippe
 				name: 'Real Site',
 				operator: 'Unknown Company'
 			},
+			{
+				...file.entries[0]!,
+				key: 'suggested',
+				name: 'Suggested Site',
+				operator: 'Dummy Organisation to hold Suggested Entities'
+			},
 			{ ...file.entries[0]!, key: 'test-site', name: 'TEST Site 1A3', operator: 'Example' }
 		]
 	});
-	expect(record).toHaveLength(1);
-	expect(record[0]?.draft.name?.[0]?.value).toBe('Real Site');
-	expect(record[0]?.draft.operator).toEqual([]);
+	expect(record.map(({ draft }) => draft.name?.[0]?.value)).toEqual([
+		'Real Site',
+		'Suggested Site'
+	]);
+	expect(record.map(({ draft }) => draft.operator)).toEqual([[], []]);
 });
 
 test('a listing without its own coordinates names the source it was placed by', () => {

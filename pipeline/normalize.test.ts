@@ -36,6 +36,7 @@ test.each([
 	['data:text/html,x', null],
 	['www,microsoft.com/es-pr', null],
 	['https://bank.example@evil.example/', null],
+	['http://www.datasitecolo.com', null],
 	['https://example.com/a b', 'https://example.com/a%20b'],
 	['HTTP://Example.com', 'http://example.com/']
 ])('url %j', (raw, expected) => {

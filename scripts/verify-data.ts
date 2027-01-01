@@ -296,6 +296,11 @@ for (const [name, list] of [
 		if (!validDate(entry.accessed) || entry.accessed > today) {
 			fail(`${name} ${entry.website}: invalid accessed date ${entry.accessed}`);
 		}
+		// An expired domain answers with gambling or a sales page. Add its host to HIJACKED in
+		// pipeline/normalize.ts and remove the entry.
+		if (/casino|казино|slot gacor|buy this domain/i.test(entry.description ?? '')) {
+			fail(`${name} ${entry.website}: the description is not about a data center`);
+		}
 		if (!detailWebsites.has(entry.website)) {
 			warn(`${name} ${entry.website} is not a current website claim`);
 		}

@@ -266275,27 +266275,6 @@
 			]
 		},
 		{
-			"id": 18503,
-			"address": "Egemenlik Mah. 6147/1 Sk., Izmir, 35000",
-			"position": [27.2418, 38.433979],
-			"precision": "address",
-			"locationSource": "https://www.datacentermap.com/turkey/izmir/olfe-izm01-data-center/",
-			"verdict": "mismatch",
-			"checks": [
-				{
-					"source": "arcgis",
-					"url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=Egemenlik+Mah.+6147%2F1+Sk.%2C+Izmir%2C+35000%2C+T%C3%BCrkiye&f=json&maxLocations=3&outFields=Match_addr%2CAddr_type%2CPlace_addr",
-					"accessed": "2026-12-31",
-					"matched": true,
-					"level": "address",
-					"position": [27.236449796351, 38.43202878648],
-					"label": "Egemenlik, 6147. Sokak 1, 35070, Bornova, İzmir",
-					"score": 85.2,
-					"distanceM": 514
-				}
-			]
-		},
-		{
 			"id": 18504,
 			"address": "100 Bigelow St, Holyoke, 01040",
 			"position": [-72.607847, 42.202523],

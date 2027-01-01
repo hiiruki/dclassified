@@ -61,12 +61,23 @@ export function cleanText(raw: string | undefined): string | null {
 	return text || null;
 }
 
+/** Expired domains that now show gambling or are for sale. Sources still give them as a website. */
+const HIJACKED = new Set([
+	'datasitecolo.com',
+	'dcnetwork.ru',
+	'gtndatacenter.com',
+	'neutralpath.net'
+]);
+
+export const isHijacked = (url: string) =>
+	URL.canParse(url) && HIJACKED.has(new URL(url).hostname.replace(/^www\./, ''));
+
 export function cleanUrl(raw: string | null | undefined): string | null {
 	const text = cleanText(raw ?? undefined);
 	if (!text || !URL.canParse(text)) return null;
 	const url = new URL(text);
 	const isWeb = url.protocol === 'https:' || url.protocol === 'http:';
-	return isWeb && !url.username && !url.password ? url.href : null;
+	return isWeb && !url.username && !url.password && !isHijacked(text) ? url.href : null;
 }
 
 const isSet = (value: string | undefined) => value !== undefined && value !== 'no';
