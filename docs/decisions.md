@@ -721,6 +721,17 @@ A wrong address now shows two data center blocks and a hollow zero, like a missi
 plan, instead of a plain line of text. The 0 is dashed in `--fault`; the map and list links stay
 next to the heading. Other errors keep the plain fallback.
 
+## 2027-01-02: a lone OpenStreetMap point is not a data center
+
+R74n Vault came from one anonymous OpenStreetMap node created in 2021 at 77.47°N 23.47°E, in
+Svalbard waters inside a nature reserve, with only `name` and `telecom=data_center`. It has no
+building, operator, address, website or independent source. The same audit found 184 such bare
+points, including internet cafés, computer shops, school labs and offices, and 17 more elements
+tagged as a shop, internet café, library, parking, mast, tower, school, house or shed. Those are
+skipped or, for bare points, kept only when another source confirms the same site; 20 reviewed
+exceptions are in `data/osm-rejected.json`. 221 sites left the map, and IDs stay in `data/ids.json`
+with a removal date.
+
 ## 2027-01-02: D / Site is the icon
 
 The old favicon was two thin map lines and a redaction bar, and the lines vanished at 16px. The

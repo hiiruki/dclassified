@@ -1,4 +1,3 @@
 [
-{"id":663,"slug":"data-center-do-estado-663","name":"Data Center do Estado","operator":null,"city":null,"country":"CV","status":"operating","precision":"address","position":[-23.495967,14.926322],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
 {"id":20104,"slug":"alou-praia-data-center-20104","name":"Alou Praia Data Center","operator":"Alou","city":"Praia","country":"CV","status":"operating","precision":"address","position":[-23.510863,14.915886],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Alou Praia is a data center facility situated in the Varzem neighborhood of Praia, Cape Verde. The data center is operated by Alou, a company previously known as Cabo Verde Telecom (CVTelecom). This facility serves the Praia market, providing essential data center infrastructure and services within the country.","website":null}
 ]

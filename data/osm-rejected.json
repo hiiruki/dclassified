@@ -1,0 +1,85 @@
+{
+	"checked": "2027-01-02",
+	"entries": [
+		{
+			"ref": "osm:node/6519075547",
+			"reason": "telecom fibre node"
+		},
+		{
+			"ref": "osm:node/7034753291",
+			"reason": "telecom fibre node"
+		},
+		{
+			"ref": "osm:node/9782477368",
+			"reason": "college computer lab"
+		},
+		{
+			"ref": "osm:node/14103032048",
+			"reason": "estamp and stamp-paper office"
+		},
+		{
+			"ref": "osm:way/943060836",
+			"reason": "creative studio"
+		},
+		{
+			"ref": "osm:way/800207361",
+			"reason": "computer shop"
+		},
+		{
+			"ref": "osm:way/905807631",
+			"reason": "computer shop"
+		},
+		{
+			"ref": "osm:node/11274525973",
+			"reason": "university computer lab"
+		},
+		{
+			"ref": "osm:way/1216786642",
+			"reason": "university computer lab"
+		},
+		{
+			"ref": "osm:way/455411492",
+			"reason": "computer lab"
+		},
+		{
+			"ref": "osm:node/13286215475",
+			"reason": "university laboratory complex"
+		},
+		{
+			"ref": "osm:node/13354931908",
+			"reason": "computer training room"
+		},
+		{
+			"ref": "osm:node/10567817971",
+			"reason": "university library lab"
+		},
+		{
+			"ref": "osm:way/903642490",
+			"reason": "genealogy centre"
+		},
+		{
+			"ref": "osm:way/1030546688",
+			"reason": "university building"
+		},
+		{
+			"ref": "osm:way/1259474436",
+			"reason": "medical college building"
+		},
+		{
+			"ref": "osm:way/1280193715",
+			"reason": "computer lab and server room"
+		},
+		{
+			"ref": "osm:node/9234227182",
+			"reason": "university computer room"
+		},
+		{
+			"ref": "osm:way/429900764",
+			"reason": "television station"
+		},
+		{
+			"ref": "osm:way/1551029155",
+			"reason": "housing company"
+		}
+	]
+}

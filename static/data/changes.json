@@ -1,7 +1,5 @@
 [
 {"date":"2026-12-27","kind":"baseline","count":26004},
-{"date":"2026-12-27","kind":"changed","id":19657,"slug":"logix-i-campus-building-2-19657","name":"Logix I Campus - Building 2","fields":["location"]},
-{"date":"2026-12-27","kind":"changed","id":19658,"slug":"logix-i-campus-building-3-19658","name":"Logix I Campus - Building 3","fields":["location"]},
 {"date":"2026-12-27","kind":"changed","id":19659,"slug":"logix-i-campus-building-4-19659","name":"Logix I Campus - Building 4","fields":["location"]},
 {"date":"2026-12-27","kind":"changed","id":19660,"slug":"logix-i-campus-building-5-19660","name":"Logix I Campus - Building 5","fields":["location"]},
 {"date":"2026-12-27","kind":"changed","id":19661,"slug":"logix-i-campus-building-6-19661","name":"Logix I Campus - Building 6","fields":["location"]},
@@ -4999,5 +4997,7 @@
 {"date":"2026-12-27","kind":"added","id":29400,"slug":"ntt-amsterdam-1-data-center-ams-1-29400","name":"NTT Amsterdam 1 Data Center (AMS 1)"},
 {"date":"2026-12-27","kind":"added","id":29401,"slug":"ntt-docomo-business-tk1-tokyo-ntt-otemachi-29401","name":"NTT DOCOMO BUSINESS TK1 - Tokyo (NTT Otemachi)"},
 {"date":"2026-12-27","kind":"added","id":29402,"slug":"sofia-data-center-sdc-stolnik-29402","name":"Sofia Data Center (SDC) Stolnik"},
-{"date":"2026-12-27","kind":"added","id":29403,"slug":"edgecore-silicon-valley-29403","name":"EdgeCore Silicon Valley"}
+{"date":"2026-12-27","kind":"added","id":29403,"slug":"edgecore-silicon-valley-29403","name":"EdgeCore Silicon Valley"},
+{"date":"2026-12-27","kind":"changed","id":494,"slug":"cellnex-494","name":"Cellnex Ugchelen","fields":["name","location"]},
+{"date":"2026-12-27","kind":"changed","id":1469,"slug":"telus-1469","name":"TELUS Laird Data Centre","fields":["name","address","location"]}
 ]

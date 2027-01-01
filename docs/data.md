@@ -30,6 +30,11 @@ contributors.** The code is under its own license.
 OpenStreetMap elements read: `telecom=data_center`, `building=data_center`,
 `industrial=data_centre`, `construction:telecom=data_center`, `proposed:telecom=data_center`.
 
+A lone OpenStreetMap point whose only tags are a data-center tag and a name is kept only when another
+source lists the same site. Elements explicitly mapped as a shop, internet café, library, parking,
+mast, tower, school, house or shed are skipped. Reviewed mis-tags are listed with their reason in
+`data/osm-rejected.json`; `pnpm verify:data` checks that those references are not published.
+
 ## Running it
 
 ```sh
@@ -432,7 +437,8 @@ What this cannot do:
 - Fewer than half of the sites name their city. The others are not found by it, neither in search nor in
   the list. The city is not derived from the position, because that would be a guess.
 - OpenStreetMap is uneven. A country with few sites here may just have few mappers. Wrongly tagged
-  elements come through as they are.
+  elements whose tags do not name another feature still come through. Bare points need another
+  source or they are left out.
 - About one record in five has no name and about one in three no operator.
 - City and country records can repeat sites that are also mapped. They count in the totals.
 - Redrawing a point as a building gives it a new reference in OpenStreetMap. The site then gets a new

@@ -74,8 +74,21 @@ export function build(
 		nameOperators(records, wikidata.data),
 		new Set(withheld.map(({ ref }) => ref))
 	);
+	const bareRefs = new Set(
+		records.filter((record) => record.bare).map((record) => record.draft.refs[0] as string)
+	);
+	const bareSites = deduped.sites.filter((site) => site.refs.every((ref) => bareRefs.has(ref)));
+	const keptSites = deduped.sites.filter((site) => !site.refs.every((ref) => bareRefs.has(ref)));
+	const keptRefs = new Set(keptSites.flatMap((site) => site.refs));
 	const { matched, merged, campuses } = deduped;
-	const open = withhold(withheld, deduped, previous.ids);
+	const open = withhold(
+		withheld,
+		{
+			sites: keptSites,
+			reviews: deduped.reviews.filter(({ a, b }) => keptRefs.has(a) && keptRefs.has(b))
+		},
+		previous.ids
+	);
 	const enriched = enrich(open.sites, wikidata.data, wikidata.fetched);
 	const { facilities, ids, gone } = assignIds(enriched, open.ids, osm.fetched);
 	const left = gone.filter(({ id }) => !open.heldIds.has(id));
@@ -105,8 +118,15 @@ export function build(
 			? 'withheld on request, no longer in its source: look for a new element at the same place'
 			: 'withheld on request, but found nowhere';
 	};
+	const bareSkipped = bareSites.flatMap(({ refs }) =>
+		refs.map((ref) => ({
+			ref,
+			reason: 'point with no building, operator, address or website'
+		}))
+	);
 	const skippedOrHeld = [
 		...skipped.filter(({ ref }) => !open.refs.includes(ref)),
+		...bareSkipped.filter(({ ref }) => !open.refs.includes(ref)),
 		...open.refs.map((ref) => ({ ref, reason: whyHeld(ref) })),
 		...open.twins.map(({ ref, twin }) => ({
 			ref,

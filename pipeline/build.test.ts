@@ -135,10 +135,29 @@ test('a new site never takes the number of a removed one', () => {
 		id: 9,
 		lat: 1,
 		lon: 1,
-		tags: { telecom: 'data_center' }
+		tags: { telecom: 'data_center', website: 'https://example.org/' }
 	};
 	const third = run([...gone, added], second.next);
 	expect(third.site('osm:node/9')).toMatchObject({ id: last + 1, slug: `data-center-${last + 1}` });
+});
+
+test('a bare OpenStreetMap point is published only when another source confirms it', () => {
+	const bare: OsmElement = {
+		type: 'node',
+		id: 9,
+		lat: 52.2853219,
+		lon: 4.7659822,
+		tags: { telecom: 'data_center', name: 'Digital Realty AMS6' }
+	};
+	const alone = run([bare], nothing);
+	expect(alone.site('osm:node/9')).toBeUndefined();
+	expect(alone.active).toEqual([]);
+	expect(alone.skipped).toContainEqual({
+		ref: 'osm:node/9',
+		reason: 'point with no building, operator, address or website'
+	});
+	const confirmed = run([...elements, bare], first.next);
+	expect(confirmed.site('osm:node/9')).toBeDefined();
 });
 
 test('a site that splits leaves its ID with the half it was made for', () => {

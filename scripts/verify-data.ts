@@ -24,6 +24,7 @@ import {
 	LogosSchema,
 	MetaSchema,
 	OperatorDetailsSchema,
+	OsmRejectedSchema,
 	QualitySchema,
 	SearchIndexSchema,
 	SiteIndexSchema,
@@ -95,6 +96,7 @@ const operatorDetails = readSchema('data/operator-details.json', OperatorDetails
 const operatorDatasheets = readSchema('data/operator-datasheets.json', OperatorDetailsSchema) ?? [];
 const datasheetArchive = readSchema('data/datasheets.json', DatasheetArchiveSchema);
 const locationChecks = readSchema('data/location-checks.json', LocationCheckFileSchema);
+const osmRejected = readSchema('data/osm-rejected.json', OsmRejectedSchema);
 const logoCatalogs = [
 	readSchema('data/logos.json', LogoFileSchema),
 	readSchema('data/logos-baxtel.json', LogoFileSchema),
@@ -168,9 +170,14 @@ for (const facility of all) {
 	if (!idSet.has(facility.id)) fail(`facility ${facility.id} is missing from data/ids.json`);
 }
 const withheldRefs = new Set((withheld ?? []).map((entry) => entry.ref));
+const rejectedRefs = new Set((osmRejected?.entries ?? []).map((entry) => entry.ref));
 const publishedRefs = new Set(all.flatMap((facility) => facility.refs));
 for (const ref of withheldRefs) {
 	if (publishedRefs.has(ref)) fail(`withheld ref ${ref} is published`);
+}
+for (const ref of rejectedRefs) {
+	if (active.some((facility) => facility.refs.includes(ref)))
+		fail(`rejected OpenStreetMap element ${ref} is published`);
 }
 
 // 2. Field quality and cleansing checks.

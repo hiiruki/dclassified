@@ -227,9 +227,9 @@
 		{
 			"id": 494,
 			"address": "Otterloseweg 110, Ugchelen, 7339 GZ",
-			"position": [5.896548, 52.168085],
+			"position": [5.896546, 52.168082],
 			"precision": "address",
-			"locationSource": "https://www.openstreetmap.org/node/599587508",
+			"locationSource": "https://www.datacentermap.com/the-netherlands/apeldoorn/cellnex-ugchelen/",
 			"verdict": "mismatch",
 			"checks": [
 				{
@@ -1205,27 +1205,6 @@
 					"label": "40 Rue Jean-Marie Huchet 35000 Rennes",
 					"score": 0.92,
 					"distanceM": 78
-				}
-			]
-		},
-		{
-			"id": 565,
-			"address": "Pasaje Patrullero Campos pasaje 1, Viña del Mar",
-			"position": [-71.507912, -32.996325],
-			"precision": "address",
-			"locationSource": "https://www.openstreetmap.org/node/5321056354",
-			"verdict": "mismatch",
-			"checks": [
-				{
-					"source": "arcgis",
-					"url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=Pasaje+Patrullero+Campos+pasaje+1%2C+Vi%C3%B1a+del+Mar%2C+Chile&f=json&maxLocations=3&outFields=Match_addr%2CAddr_type%2CPlace_addr",
-					"accessed": "2026-12-31",
-					"matched": true,
-					"level": "address",
-					"position": [-71.504403576397, -33.022648699974],
-					"label": "Pasaje 1, Viña del Mar, Valparaíso, 2550000",
-					"score": 82.5,
-					"distanceM": 2945
 				}
 			]
 		},
@@ -7027,27 +7006,6 @@
 			]
 		},
 		{
-			"id": 1190,
-			"address": "Via Apua 25, 54011 Aulla",
-			"position": [9.969069, 44.20802],
-			"precision": "address",
-			"locationSource": "https://www.openstreetmap.org/node/13604079390",
-			"verdict": "confirmed",
-			"checks": [
-				{
-					"source": "arcgis",
-					"url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=Via+Apua+25%2C+54011+Aulla%2C+Italy&f=json&maxLocations=3&outFields=Match_addr%2CAddr_type%2CPlace_addr",
-					"accessed": "2026-12-31",
-					"matched": true,
-					"level": "address",
-					"position": [9.96905400882, 44.208059704028],
-					"label": "Via Apua 25, 54011, Aulla, Massa-Carrara",
-					"score": 100,
-					"distanceM": 5
-				}
-			]
-		},
-		{
 			"id": 1191,
 			"address": "1050 West Pender Street, Vancouver, British Columbia",
 			"position": [-123.119472, 49.286962],
@@ -10141,27 +10099,6 @@
 					"position": [-96.823828979066, 32.801540301514],
 					"label": "1950 N STEMMONS FWY, DALLAS, TX, 75207",
 					"distanceM": 409
-				}
-			]
-		},
-		{
-			"id": 1469,
-			"address": "73 Laird Drive, East York",
-			"position": [-79.360484, 43.70498],
-			"precision": "building",
-			"locationSource": "https://www.openstreetmap.org/way/28596260",
-			"verdict": "confirmed",
-			"checks": [
-				{
-					"source": "arcgis",
-					"url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=73+Laird+Drive%2C+East+York%2C+Canada&f=json&maxLocations=3&outFields=Match_addr%2CAddr_type%2CPlace_addr",
-					"accessed": "2026-12-31",
-					"matched": true,
-					"level": "address",
-					"position": [-79.360993839503, 43.705039314788],
-					"label": "73 Laird Dr, East York, Ontario, M4G 3T4",
-					"score": 100,
-					"distanceM": 42
 				}
 			]
 		},
@@ -26554,27 +26491,6 @@
 			]
 		},
 		{
-			"id": 2601,
-			"address": "Avenida de las Américas, Guayaquil",
-			"position": [-79.888259, -2.15726],
-			"precision": "building",
-			"locationSource": "https://www.openstreetmap.org/way/429900764",
-			"verdict": "mismatch",
-			"checks": [
-				{
-					"source": "arcgis",
-					"url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=Avenida+de+las+Am%C3%A9ricas%2C+Guayaquil%2C+Ecuador&f=json&maxLocations=3&outFields=Match_addr%2CAddr_type%2CPlace_addr",
-					"accessed": "2026-12-31",
-					"matched": true,
-					"level": "address",
-					"position": [-79.891838503771, -2.176346920313],
-					"label": "Avenida de las Americas, Guayaquil",
-					"score": 100,
-					"distanceM": 2159
-				}
-			]
-		},
-		{
 			"id": 2603,
 			"address": "66 Molesworth Street, London, SE13 7EX",
 			"position": [-0.013803, 51.461154],
@@ -29372,27 +29288,6 @@
 					"position": [-96.661340955944, 33.137144271482],
 					"label": "820 ALLEN COMMERCE PKWY, ALLEN, TX, 75013",
 					"distanceM": 377
-				}
-			]
-		},
-		{
-			"id": 2783,
-			"address": "جادة الأفرنسيين",
-			"position": [35.502125, 33.900759],
-			"precision": "building",
-			"locationSource": "https://www.openstreetmap.org/way/484728612",
-			"verdict": "confirmed",
-			"checks": [
-				{
-					"source": "nominatim",
-					"url": "https://nominatim.openstreetmap.org/search?q=%D8%AC%D8%A7%D8%AF%D8%A9+%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D9%8A%D9%86%2C+Lebanon&format=jsonv2&limit=3&addressdetails=1&accept-language=en",
-					"accessed": "2026-12-31",
-					"matched": true,
-					"level": "address",
-					"position": [35.5033293, 33.9002507],
-					"label": "Avenue des Français, Majidiyeh, Port of Beirut, Beirut Governorate, 2033 9105, Lebanon",
-					"score": 0.04007671244373235,
-					"distanceM": 125
 				}
 			]
 		},
@@ -40406,23 +40301,6 @@
 			]
 		},
 		{
-			"id": 3613,
-			"address": "444 Jalvayu, Jalvayu Tower, 140301",
-			"position": [76.67321, 30.754622],
-			"precision": "building",
-			"locationSource": "https://www.openstreetmap.org/way/943060836",
-			"verdict": "unverified",
-			"checks": [
-				{
-					"source": "arcgis",
-					"url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=444+Jalvayu%2C+Jalvayu+Tower%2C+140301%2C+India&f=json&maxLocations=3&outFields=Match_addr%2CAddr_type%2CPlace_addr",
-					"accessed": "2026-12-31",
-					"matched": false,
-					"level": "address"
-				}
-			]
-		},
-		{
 			"id": 3614,
 			"address": "8851 South Sandy Parkway, Sandy City, UT 84070",
 			"position": [-111.903786, 40.590814],
@@ -42471,69 +42349,6 @@
 					"accessed": "2026-12-31",
 					"matched": false,
 					"level": "address"
-				}
-			]
-		},
-		{
-			"id": 3786,
-			"address": "Rua Dona Rosa Miguel 526, 19600-000 Rancharia",
-			"position": [-50.891686, -22.22872],
-			"precision": "address",
-			"locationSource": "https://www.openstreetmap.org/way/1022097165",
-			"verdict": "unverified",
-			"checks": [
-				{
-					"source": "arcgis",
-					"url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=Rua+Dona+Rosa+Miguel+526%2C+19600-000+Rancharia%2C+Brazil&f=json&maxLocations=3&outFields=Match_addr%2CAddr_type%2CPlace_addr",
-					"accessed": "2026-12-31",
-					"matched": false,
-					"level": "address",
-					"position": [-50.891458965322, -22.228702992307],
-					"label": "Rua Dona Rosa Miguel 526, Rancharia, São Paulo, 19600-126",
-					"score": 100,
-					"distanceM": 23
-				}
-			]
-		},
-		{
-			"id": 3788,
-			"address": "Avenida Dom Pedro II 831, 19600-000 Rancharia",
-			"position": [-50.89147, -22.229421],
-			"precision": "address",
-			"locationSource": "https://www.openstreetmap.org/way/1023441556",
-			"verdict": "confirmed",
-			"checks": [
-				{
-					"source": "arcgis",
-					"url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=Avenida+Dom+Pedro+II+831%2C+19600-000+Rancharia%2C+Brazil&f=json&maxLocations=3&outFields=Match_addr%2CAddr_type%2CPlace_addr",
-					"accessed": "2026-12-31",
-					"matched": true,
-					"level": "address",
-					"position": [-50.891572959205, -22.229141994486],
-					"label": "Avenida Dom Pedro Ii 831, Rancharia, São Paulo, 19600-029",
-					"score": 100,
-					"distanceM": 33
-				}
-			]
-		},
-		{
-			"id": 3789,
-			"address": "Rua Expedicionários Brasileiros 118, 19600-000 Rancharia",
-			"position": [-50.89411, -22.227898],
-			"precision": "address",
-			"locationSource": "https://www.openstreetmap.org/way/1023441558",
-			"verdict": "confirmed",
-			"checks": [
-				{
-					"source": "arcgis",
-					"url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=Rua+Expedicion%C3%A1rios+Brasileiros+118%2C+19600-000+Rancharia&f=json&maxLocations=3&outFields=Match_addr%2CAddr_type%2CPlace_addr",
-					"accessed": "2026-12-31",
-					"matched": true,
-					"level": "address",
-					"position": [-50.893931962035, -22.227938981833],
-					"label": "Rua Expedicionarios Brasileiros 118, Rancharia, São Paulo, 19600-000",
-					"score": 100,
-					"distanceM": 19
 				}
 			]
 		},
@@ -46941,27 +46756,6 @@
 					"position": [-98.681508657437, 29.473182459994],
 					"label": "3545 WISEMAN BLVD, SAN ANTONIO, TX, 78251",
 					"distanceM": 275
-				}
-			]
-		},
-		{
-			"id": 4212,
-			"address": "دانشگاه, تهران",
-			"position": [51.563701, 35.750488],
-			"precision": "building",
-			"locationSource": "https://www.openstreetmap.org/way/1216786642",
-			"verdict": "mismatch",
-			"checks": [
-				{
-					"source": "arcgis",
-					"url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=%D8%AF%D8%A7%D9%86%D8%B4%DA%AF%D8%A7%D9%87%2C+%D8%AA%D9%87%D8%B1%D8%A7%D9%86%2C+Iran&f=json&maxLocations=3&outFields=Match_addr%2CAddr_type%2CPlace_addr",
-					"accessed": "2026-12-31",
-					"matched": true,
-					"level": "address",
-					"position": [51.39897, 35.70539],
-					"label": "دانشگاه تهران, استان تهران",
-					"score": 100,
-					"distanceM": 15689
 				}
 			]
 		},

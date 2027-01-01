@@ -217,6 +217,18 @@ export const WithheldSchema = v.array(
 );
 export type Withheld = v.InferOutput<typeof WithheldSchema>;
 
+/** `data/osm-rejected.json`: OpenStreetMap elements reviewed as something other than a data center. */
+export const OsmRejectedSchema = v.strictObject({
+	checked: IsoDate,
+	entries: v.array(
+		v.strictObject({
+			ref: v.pipe(v.string(), v.regex(/^osm:(node|way|relation)\/\d+$/)),
+			reason: Text
+		})
+	)
+});
+export type OsmRejected = v.InferOutput<typeof OsmRejectedSchema>;
+
 /**
  * `data/directories/<file>.json`: one commercial directory's listings, pulled by
  * scripts/directories. Its name is the source of every `refs` entry there.

@@ -1,4 +1,5 @@
 import lostHosts from '../data/lost-hosts.json' with { type: 'json' };
+import rejectedOsm from '../data/osm-rejected.json' with { type: 'json' };
 import type { Facility, Status } from '../src/lib/data/schema.ts';
 import type { LocateCountry } from './country.ts';
 import {
@@ -43,6 +44,11 @@ export interface SourceRecord {
 	operatorKeys: string[];
 	/** Null when the source gives no house number, or gives it in free text only. */
 	street: Street | null;
+	/**
+	 * A point whose only evidence is the data-center tag and a name. Kept only when another source
+	 * publishes the same site.
+	 */
+	bare?: boolean;
 }
 
 export interface Skipped {
@@ -110,6 +116,26 @@ export function statusOf(tags: OsmElement['tags'], today: string): Status | null
 		return isSet(tags.building) ? 'construction' : 'planned';
 	}
 	return 'operating';
+}
+
+const REJECTED_OSM = new Map(rejectedOsm.entries.map(({ ref, reason }) => [ref, reason]));
+const BARE_POINT_TAGS = new Set(['telecom', 'construction:telecom', 'proposed:telecom']);
+const NAME_TAG = /^(?:name(?::.*)?|int_name(?::.*)?|alt_name(?::.*)?|official_name(?::.*)?)$/;
+const OTHER_AMENITY = new Set(['internet_cafe', 'library', 'parking']);
+const OTHER_MAN_MADE = new Set(['mast', 'tower']);
+const OTHER_BUILDING = new Set(['school', 'house', 'shed']);
+
+/** Why an OpenStreetMap element is not a data center, before matching against other sources. */
+export function osmIssue(element: OsmElement): string | null {
+	const { tags } = element;
+	const reviewed = REJECTED_OSM.get(`osm:${element.type}/${element.id}`);
+	if (reviewed) return `reviewed as not a data center (${reviewed})`;
+	if (tags.shop) return `mapped as a shop (${tags.shop})`;
+	if (tags.amenity && OTHER_AMENITY.has(tags.amenity))
+		return `mapped as ${tags.amenity.replace('_', ' ')}`;
+	if (tags.man_made && OTHER_MAN_MADE.has(tags.man_made)) return `mapped as a ${tags.man_made}`;
+	if (tags.building && OTHER_BUILDING.has(tags.building)) return `mapped as a ${tags.building}`;
+	return null;
 }
 
 const VAGUE_LOCATION =
@@ -218,6 +244,8 @@ function toRecord(
 	const { type, id, tags } = element;
 	const status = statusOf(tags, accessed);
 	if (!status) return 'mapped as no longer in use';
+	const issue = osmIssue(element);
+	if (issue) return issue;
 	const shape = type === 'node' ? null : shapeOf(element);
 	if (type !== 'node' && !shape) return 'outline does not close';
 
@@ -279,7 +307,11 @@ function toRecord(
 		street: streetOf(
 			cleanText(tags['addr:street'] ?? tags['addr:place']),
 			cleanText(tags['addr:housenumber'])
-		)
+		),
+		...(type === 'node' &&
+		Object.keys(tags).every((key) => BARE_POINT_TAGS.has(key) || NAME_TAG.test(key))
+			? { bare: true }
+			: {})
 	};
 }
 

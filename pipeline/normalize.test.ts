@@ -47,6 +47,58 @@ test('a rejected website is an empty claim, not a broken one', () => {
 	expect(one({ telecom: 'data_center', website: 'javascript:alert(1)' })?.website).toEqual([]);
 });
 
+test('an element mapped as another place is not a data center', () => {
+	const reason = (tags: OsmElement['tags']) =>
+		normalize([{ type: 'node', id: 1, lat: 52, lon: 5, tags }], DAY, () => 'NL').skipped[0]?.reason;
+	expect(reason({ telecom: 'data_center', shop: 'computer' })).toBe('mapped as a shop (computer)');
+	expect(reason({ telecom: 'data_center', amenity: 'internet_cafe' })).toBe(
+		'mapped as internet cafe'
+	);
+	expect(reason({ telecom: 'data_center', man_made: 'mast' })).toBe('mapped as a mast');
+	expect(reason({ telecom: 'data_center', building: 'school' })).toBe('mapped as a school');
+	expect(reason({ telecom: 'data_center', building: 'yes' })).toBeUndefined();
+	expect(
+		normalize(
+			[
+				{
+					type: 'node',
+					id: 9782477368,
+					lat: 25,
+					lon: 88,
+					tags: { telecom: 'data_center', name: 'Central Computer Lab' }
+				}
+			],
+			DAY,
+			() => 'IN'
+		).skipped[0]?.reason
+	).toContain('reviewed as not a data center');
+});
+
+test('a bare point is marked for the build to keep only when confirmed', () => {
+	const { records, skipped } = normalize(
+		[{ type: 'node', id: 1, lat: 52, lon: 5, tags: { telecom: 'data_center', name: 'Vault' } }],
+		DAY,
+		() => 'NL'
+	);
+	expect(skipped).toEqual([]);
+	expect(records[0]?.bare).toBe(true);
+	expect(
+		normalize(
+			[
+				{
+					type: 'node',
+					id: 2,
+					lat: 52,
+					lon: 5,
+					tags: { telecom: 'data_center', name: 'Vault', website: 'https://example.org/' }
+				}
+			],
+			DAY,
+			() => 'NL'
+		).records[0]?.bare
+	).toBeUndefined();
+});
+
 test.each<[OsmElement['tags'], string | null]>([
 	[{ telecom: 'data_center' }, 'operating'],
 	[{ 'construction:telecom': 'data_center' }, 'construction'],
