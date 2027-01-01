@@ -593,3 +593,79 @@ archive copies. The Worker route `/datasheets/*` serves the PDFs as `application
 `scripts/datasheets.mjs`, `scripts/datasheets-browser.mjs` and `scripts/datasheets-wayback.mjs`
 fill the ignored `pipeline/.cache/datasheets/` cache; browser retries use a normal session and
 archive lookups use public Wayback snapshots, with no WAF bypass, proxy or identity rotation.
+
+## 2027-01-01: 2D flat map
+
+The globe can be replaced by a flat map. It uses the Mercator projection, the one the tiles are cut
+in, and repeats the world sideways, so every site is on one screen and panning never ends at the
+antimeridian. Framing, the count of sites in view and the world view use flat geometry in this mode,
+because the rules of the globe would hide its far side. Switching while the whole world is in view
+keeps the whole world in view, although the two maps need different zooms for that. Mercator
+enlarges areas near the poles; that is accepted for a view that is about finding sites.
+
+The camera looks straight down, north up, with
+rotation, pitch and automatic orbit off. The 3D building extrusions and the locked building volume
+are hidden; tile building footprints and their edges are drawn instead. Markers, labels, lock
+framing, measuring, filters, search, timeline and panels keep working. The mode is a view state,
+not a stored preference: `flat=1` in the address carries it, wins over any heading and pitch in
+`map`, and survives the round trip to the list. Turning it off restores the globe and its automatic
+3D pitch.
+
+## 2027-01-01: a copied link shows the card of its site
+
+"Copy link" in a record copies `/dc/<slug>?map#map=…&lock=…` instead of `/#map=…&lock=…`. A chat
+program never receives what follows the `#`, so the old form always showed the card of the home
+page. The Worker answers `?map` with a 302 to `/` for a browser, which carries the part after the
+`#` along, and with the page of the site and its card for everybody else. It tells them apart by
+`Sec-Fetch-Dest: document`, not by a list of bots; iMessage is the one exception by name. A browser
+too old for that header stays on the page, which links to the map. The pages keep shipping no
+JavaScript. The development and preview servers run the same Worker code. An address copied from the
+address bar keeps the old form and the general card.
+
+## 2027-01-01: a logo needs more than a shared word
+
+Telin-1 showed the logo of neuCentrIX, and a check of the 746 logos matched by part of a name found
+more than a hundred others that belonged to somebody else: the United States Postal Service had the mark
+of Datacenter United. Initials no longer match, a shared part needs at least one word that is not
+common to many companies, and an alias or an entry with the exact name always wins over a guess. A
+wrong logo is worse than none, so a doubtful pair is left empty.
+
+The same day the catalog gained about 1,200 logos, from PeeringDB organisations, official websites,
+Data Center Map company pages and Wikidata. Then every published logo was looked at, old ones
+included: about 160 showed a customer of the operator or could not be read, and were replaced or
+removed. 5,152 of 6,603 operators have a logo.
+The websites are now read in a rendered page, because most header marks are SVG, which the earlier
+collector skipped. The mark of a new owner, a product or a landlord is not used for the operator.
+Most of what is left has no public logo: property companies, project names and closed websites.
+
+Masks are no longer made from transparency alone. A disc or tile came out as a blank shape, Ford and
+NASA among them, so a sign enclosed by a filled shape is now cut out of it, and a mark on its own
+tile is taken off the tile and cropped to itself. `READ_AS` and `CROPS` in `logo-masks.mjs` hold the
+few marks these rules read wrong.
+
+## 2027-01-01: expired domains are not a website
+
+Four domains that sources still give as a site's website now show gambling or a sales page:
+datasitecolo.com, dcnetwork.ru, gtndatacenter.com and neutralpath.net. For two of them the collector
+had stored the new owner's text as the description of a site. The hosts are listed in `HIJACKED` in
+`pipeline/normalize.ts`, which drops the link whatever source gives it, and `pnpm verify:data` fails
+on such a description.
+
+## 2027-01-01: one deploy does not do the same work twice
+
+A push took 29 minutes, and merging its release, which only changes the version, took 29 more. Four
+things were repeated, and each now happens once:
+
+- All 24,681 site cards were drawn in every build, seven of its eight minutes. `social-images.ts`
+  now names a card after everything that shapes it and keeps it in `node_modules/.cache/site-cards`,
+  which CI caches. Only cards whose facts or logo changed are drawn.
+- Every site page, city page and card was sent to R2 in every deploy. `upload-dc-pages.ts` now lists
+  the bucket first and skips what it already holds, by MD5. This also lets the deploy job upload the
+  operator logos, which was a manual step.
+- The browser tests ran one after the other, and again for a release. They now run in four parts
+  beside Lighthouse, and a release whose parent passed them skips them.
+- A newer push waited for the older one. It now replaces it, unless its tests have already started.
+
+Two things went wrong before and are fixed by the same change: the preview of a pull request wrote
+its site pages to the one R2 bucket, which is production, and a local build never kept its cards,
+because the adapter empties `build/` first.
