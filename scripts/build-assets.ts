@@ -1,6 +1,7 @@
 // Builds the committed map and icon assets: `pnpm assets`. Only Natural Earth needs the network.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { crc32, deflateSync, gzipSync } from 'node:zlib';
+import { gzipSync } from 'node:zlib';
+import { chromium } from '@playwright/test';
 import { create, type Font } from 'fontkit';
 import type { FeatureCollection, LineString, MultiLineString, Position } from 'geojson';
 import { PbfWriter } from 'pbf';
@@ -266,72 +267,47 @@ function token(name: string): string {
 	return value;
 }
 
-// The mark on a 16 unit grid: two map lines cross, and a redaction bar covers where they meet.
-const ICON: [x: number, y: number, width: number, height: number, color: string][] = [
-	[0, 0, 16, 16, token('ground')],
-	[7, 0, 2, 16, token('signal')],
-	[0, 7, 16, 2, token('signal')],
-	[2, 5, 12, 6, token('ground')],
-	[3, 6, 10, 4, token('site')]
-];
+async function buildIcons(): Promise<void> {
+	// D / Site: a building marker inside the D, snapped to the browser's 16px grid.
+	const ground = token('ground');
+	const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+	<path fill="${ground}" d="M0 0h16v16H0z"/>
+	<path fill="${token('signal')}" fill-rule="evenodd" d="M1 1h10l4 4v6l-4 4H1zM4 4v8h5.75L12 9.75v-3.5L9.75 4z"/>
+	<path fill="${token('site')}" d="M6 6h4v4H6z"/>
+</svg>`;
+	writeFileSync('static/favicon.svg', `${icon}\n`);
 
-function pngChunk(type: string, data: Uint8Array): Buffer {
-	const chunk = Buffer.alloc(data.length + 12);
-	chunk.writeUInt32BE(data.length, 0);
-	chunk.write(type, 4, 'latin1');
-	chunk.set(data, 8);
-	chunk.writeUInt32BE(crc32(chunk.subarray(4, -4)), data.length + 8);
-	return chunk;
-}
-
-function buildIcons(): void {
-	const rects = ICON.map(
-		([x, y, w, h, fill]) => `<path fill="${fill}" d="M${x} ${y}h${w}v${h}h-${w}z"/>`
-	);
-	writeFileSync(
-		'static/favicon.svg',
-		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">${rects.join('')}</svg>\n`
-	);
-
-	// Whole pixels per grid unit keep every edge sharp; the outermost units take the remainder.
-	const size = 180;
-	const unit = Math.floor(size / 16);
-	const margin = (size - unit * 16) / 2;
-	const toUnit = (pixel: number) => Math.min(15, Math.max(0, Math.floor((pixel - margin) / unit)));
-	const rows = Buffer.alloc(size * (1 + size * 3));
-	for (let y = 0; y < size; y++) {
-		const v = toUnit(y);
-		for (let x = 0; x < size; x++) {
-			const u = toUnit(x);
-			const hit = ICON.findLast(([l, t, w, h]) => u >= l && u < l + w && v >= t && v < t + h);
-			const color = hit?.[4] ?? '';
-			rows.write(color.slice(1), y * (1 + size * 3) + 1 + x * 3, 'hex');
+	// Leave room for home-screen corner masks without shrinking the tab icon.
+	const sizes = [180, 192, 512];
+	const filename = (size: number) => (size === 180 ? 'apple-touch-icon.png' : `icon-${size}.png`);
+	const browser = await chromium.launch({ channel: 'chromium' });
+	try {
+		const page = await browser.newPage();
+		await page.setContent(
+			`<style>body{margin:0;background:${ground};padding:10%}svg{display:block}</style>${icon}`
+		);
+		for (const size of sizes) {
+			await page.setViewportSize({ width: size, height: size });
+			await page.screenshot({ path: `static/${filename(size)}` });
 		}
+	} finally {
+		await browser.close();
 	}
-	const header = Buffer.alloc(13);
-	header.writeUInt32BE(size, 0);
-	header.writeUInt32BE(size, 4);
-	header.set([8, 2], 8);
-	writeFileSync(
-		'static/apple-touch-icon.png',
-		Buffer.concat([
-			Buffer.from('\x89PNG\r\n\x1a\n', 'latin1'),
-			pngChunk('IHDR', header),
-			pngChunk('IDAT', deflateSync(rows, { level: 9 })),
-			pngChunk('IEND', Buffer.alloc(0))
-		])
-	);
 
 	const manifest = {
 		name: 'DCLASSIFIED',
 		short_name: 'DCLASSIFIED',
 		start_url: './',
 		display: 'standalone',
-		background_color: token('ground'),
-		theme_color: token('ground'),
+		background_color: ground,
+		theme_color: ground,
 		icons: [
 			{ src: 'favicon.svg', type: 'image/svg+xml', sizes: 'any' },
-			{ src: 'apple-touch-icon.png', type: 'image/png', sizes: '180x180' }
+			...sizes.map((size) => ({
+				src: filename(size),
+				type: 'image/png',
+				sizes: `${size}x${size}`
+			}))
 		]
 	};
 	writeFileSync('static/manifest.webmanifest', `${JSON.stringify(manifest, null, '\t')}\n`);
@@ -353,4 +329,4 @@ writeFileSync(
 		.concat('\n')
 );
 await buildCoastline();
-buildIcons();
+await buildIcons();
