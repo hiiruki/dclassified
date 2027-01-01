@@ -37,8 +37,8 @@ test.each([
 	['www,microsoft.com/es-pr', null],
 	['https://bank.example@evil.example/', null],
 	['http://www.datasitecolo.com', null],
-	['https://example.com/a b', 'https://example.com/a%20b'],
-	['HTTP://Example.com', 'http://example.com/']
+	['https://site.test/a b', 'https://site.test/a%20b'],
+	['HTTP://Site.test', 'http://site.test/']
 ])('url %j', (raw, expected) => {
 	expect(cleanUrl(raw)).toBe(expected);
 });

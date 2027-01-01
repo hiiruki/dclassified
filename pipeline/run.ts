@@ -141,6 +141,7 @@ const {
 	filled,
 	cleaned,
 	locationCorrected,
+	outvoted,
 	campuses,
 	skipped
 } = result;
@@ -168,6 +169,7 @@ const summary = summarize(meta, metaBefore, diff(previous.details, all), result.
 	`${filled} sites filled from ${operatorPages.length} operator pages and ${operatorDatasheets.length} datasheets`,
 	`${cleaned} conflicting directory claims removed`,
 	`${locationCorrected} locations corrected by two independent geocoders`,
+	`${outvoted} locations moved to where two other directories agree`,
 	`${merged} records merged into another record of the same site`,
 	`listed sites found on the map: ${matched.code} by code or name, ${matched.street} by street address, ${matched.place} by place, ${matched.only} as the only one in the city`,
 	`${campuses.length} campuses represented by the sites inside them`,

@@ -15,8 +15,14 @@ import { readDirectory } from './directories.ts';
 import { enrich, nameOperators, type WikidataItem } from './enrich.ts';
 import { assignIds, keepRemoved } from './ids.ts';
 import { normalize, type OsmElement } from './normalize.ts';
-import { cleanFactClaims } from './clean.ts';
-import { attachLocationChecks } from './location.ts';
+import {
+	cleanFactClaims,
+	dropImpossible,
+	preferOwnCapacity,
+	repairClaims,
+	unifyCities
+} from './clean.ts';
+import { attachLocationChecks, outvotePositions } from './location.ts';
 import { attachOperatorDetails } from './operator-details.ts';
 import { DraftSchema, validate } from './validate.ts';
 import { withhold } from './withheld.ts';
@@ -57,7 +63,8 @@ export function build(
 ) {
 	const { records, skipped, qids } = normalize(osm.data, osm.fetched, locate);
 	for (const [name, file] of curated) records.push(...readCurated(name, file, qids));
-	for (const [name, file] of directories) records.push(...readDirectory(name, file));
+	const listings = [...directories].flatMap(([name, file]) => readDirectory(name, file));
+	records.push(...listings);
 	validate(
 		DraftSchema,
 		records.map(({ draft }) => draft)
@@ -76,8 +83,14 @@ export function build(
 	const filledPages = attachOperatorDetails(facilities, operatorPages);
 	const filledSheets = attachOperatorDetails(facilities, operatorDatasheets);
 	const filled = filledPages + filledSheets;
-	const cleaned = cleanFactClaims(facilities);
+	repairClaims(all);
+	// After the repair: the checks were made with the published text of an address.
+	const outvoted = outvotePositions(facilities, listings, locationChecks);
 	const locationCorrected = attachLocationChecks(facilities, locationChecks);
+	dropImpossible(facilities, Number(osm.fetched.slice(0, 4)));
+	unifyCities(facilities);
+	preferOwnCapacity(facilities);
+	const cleaned = cleanFactClaims(facilities);
 	validate(FacilitySchema, all);
 
 	const present = new Set([
@@ -110,6 +123,7 @@ export function build(
 		filled,
 		cleaned,
 		locationCorrected,
+		outvoted,
 		campuses,
 		skipped: skippedOrHeld
 	};

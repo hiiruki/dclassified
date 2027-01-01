@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import type { Facility, LocationCheckFile } from '../src/lib/data/schema.ts';
-import { attachLocationChecks } from './location.ts';
+import { attachLocationChecks, outvotePositions } from './location.ts';
+import type { SourceRecord } from './normalize.ts';
 
 const source = { source: 'https://www.datacentermap.com/x/', accessed: '2026-12-20' };
 const corrected = {
@@ -72,4 +73,24 @@ test('no location check file leaves the site untouched', () => {
 	const facility = site({ id: 1 });
 	expect(attachLocationChecks([facility], null)).toBe(0);
 	expect(facility.location.position).toEqual([4.75, 52.28]);
+});
+
+test('two directories that agree outvote a third, but not a geocoder', () => {
+	const at = (directory: string, lat: number) => {
+		const location = {
+			position: [4.75, lat],
+			precision: 'address',
+			source: `https://${directory}`
+		};
+		return { draft: { refs: [`${directory}:1`], location } } as unknown as SourceRecord;
+	};
+	const listings = [at('peeringdb', 52.28), at('datacentermap', 52.4), at('baxtel', 52.401)];
+	const refs = listings.flatMap(({ draft }) => draft.refs);
+	const outvoted = () => site({ id: 1, refs, location: listings[0]?.draft.location });
+
+	const moved = outvoted();
+	expect(outvotePositions([moved], listings, null)).toBe(1);
+	expect(moved.location.position).toEqual([4.75, 52.4]);
+	expect(outvotePositions([outvoted()], listings.slice(0, 2), null)).toBe(0);
+	expect(outvotePositions([outvoted()], listings, file({ verdict: 'confirmed' }))).toBe(0);
 });

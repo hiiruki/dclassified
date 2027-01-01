@@ -18,7 +18,7 @@ const USER_AGENT = 'dclassified-pipeline (+https://github.com/hiiruki/dclassifie
 const TODAY = new Date().toISOString().slice(0, 10);
 const GOOGLE_KEY = process.env.GOOGLE_GEOCODING_API_KEY ?? process.env.GOOGLE_MAPS_API_KEY;
 
-type Source = 'census' | 'ban' | 'postcodes' | 'arcgis' | 'nominatim' | 'photon' | 'google';
+type Source = 'census' | 'ban' | 'postcodes' | 'arcgis' | 'nominatim' | 'google';
 type Level = 'address' | 'postcode' | 'city';
 
 interface Check {
@@ -35,6 +35,7 @@ interface Check {
 interface Facility {
 	id: number;
 	name: string;
+	operator: string;
 	address: string;
 	city?: string;
 	country: string;
@@ -62,19 +63,12 @@ const option = (name: string) => {
 };
 const force = flag('force');
 const reportOnly = flag('report-only');
-const photonOnly = flag('photon-only');
 const limit = Number(option('limit') ?? 0);
 const concurrency = Number(option('concurrency') ?? 2);
 
-const SOURCE_ORDER: Source[] = [
-	'census',
-	'ban',
-	'postcodes',
-	'arcgis',
-	'nominatim',
-	'photon',
-	'google'
-];
+const SOURCE_ORDER: Source[] = ['census', 'ban', 'postcodes', 'arcgis', 'nominatim', 'google'];
+/** How far the buildings of one campus can be from the point of its address. */
+const CAMPUS_M = 2000;
 const SPECIAL_COUNTRIES = new Set(['US', 'FR', 'GB']);
 const DIRECTORY_HOST =
 	/(?:^|\.)(?:datacentermap\.com|datacentreinfo\.com|baxtel\.com|peeringdb\.com)$/i;
@@ -247,6 +241,7 @@ function loadFacilities(): Facility[] {
 		const list = JSON.parse(readFileSync(`${DETAILS}/${file}`, 'utf8')) as {
 			id: number;
 			name: { value: string }[];
+			operator?: { value: string }[];
 			address?: { value: string }[];
 			city?: { value: string }[];
 			country: string;
@@ -274,6 +269,7 @@ function loadFacilities(): Facility[] {
 			facilities.push({
 				id: facility.id,
 				name: facility.name[0]?.value ?? '',
+				operator: facility.operator?.[0]?.value ?? '',
 				address,
 				city: facility.city?.[0]?.value,
 				country: facility.country,
@@ -304,6 +300,24 @@ function saveCache(source: Source, checks: Map<number, Check>) {
 	const partial = `${cacheFile(source)}.partial`;
 	writeFileSync(partial, JSON.stringify({ accessed: TODAY, checks: Object.fromEntries(checks) }));
 	renameSync(partial, cacheFile(source));
+}
+
+/** A site that got another address since it was asked about is asked about again. */
+function forgetOldAddresses(facilities: Facility[]) {
+	for (const source of SOURCE_ORDER) {
+		const cache = loadCache(source);
+		const old = facilities.filter((facility) => {
+			const check = cache.get(facility.id);
+			if (!check) return false;
+			const asked = decodeURIComponent(check.url.replaceAll('+', ' '));
+			const { address } = facility;
+			return !asked.includes(source === 'postcodes' ? (ukPostcode(address) ?? address) : address);
+		});
+		if (old.length === 0) continue;
+		for (const { id } of old) cache.delete(id);
+		saveCache(source, cache);
+		console.log(`${source}: ${old.length} sites have another address now`);
+	}
 }
 
 async function fetchWithRetry(
@@ -585,69 +599,6 @@ async function arcgisCheck(facility: Facility): Promise<Check> {
 	};
 }
 
-interface PhotonFeature {
-	geometry?: { coordinates?: [number, number] };
-	properties?: {
-		name?: string;
-		street?: string;
-		housenumber?: string;
-		city?: string;
-		postcode?: string;
-		country?: string;
-		countrycode?: string;
-	};
-}
-
-async function photonCheck(facility: Facility): Promise<Check> {
-	const query = queryText(facility);
-	const url =
-		'https://photon.komoot.io/api/?' + new URLSearchParams({ q: query, limit: '5', lang: 'en' });
-	const response = await fetchWithRetry(url);
-	const data = (await response.json()) as { features?: PhotonFeature[] };
-	let best: PhotonFeature | undefined;
-	let bestLabel = '';
-	for (const feature of data.features ?? []) {
-		const props = feature.properties ?? {};
-		const coords = feature.geometry?.coordinates;
-		if (!coords || coords.length !== 2) continue;
-		if (props.countrycode && props.countrycode.toLowerCase() !== facility.country.toLowerCase()) {
-			continue;
-		}
-		const label = [
-			props.name,
-			[props.housenumber, props.street].filter(Boolean).join(' '),
-			props.city,
-			props.postcode,
-			props.country
-		]
-			.filter(Boolean)
-			.join(', ');
-		if (!label || (!props.street && !props.name)) continue;
-		if (
-			!addressMatches(facility.address, label, facility.city, facility.position, [
-				coords[0],
-				coords[1]
-			])
-		)
-			continue;
-		best = feature;
-		bestLabel = label;
-		break;
-	}
-	if (!best?.geometry?.coordinates) {
-		return { source: 'photon', url, accessed: TODAY, matched: false, level: 'address' };
-	}
-	return {
-		source: 'photon',
-		url,
-		accessed: TODAY,
-		matched: true,
-		level: 'address',
-		position: [best.geometry.coordinates[0], best.geometry.coordinates[1]],
-		label: bestLabel
-	};
-}
-
 interface NominatimResult {
 	lat?: string;
 	lon?: string;
@@ -764,15 +715,13 @@ function hasConfirmedCheck(facility: Facility, checks: Check[]): boolean {
 	});
 }
 
-function needsGlobalCheck(facility: Facility, checks: Check[]): boolean {
-	if (!SPECIAL_COUNTRIES.has(facility.country)) return true;
-	if (facility.precision === 'city' || facility.precision === 'country') return true;
-	if (checks.length === 0) return true;
-	if (!checks.some((check) => check.matched)) return true;
-	return checks.some(
-		(check) => check.matched && check.position && distance(facility.position, check.position) > 200
+/** No address check is near, and at least one is far: the source or the geocoder is wrong. */
+const isFarOff = (facility: Facility, checks: Check[]) =>
+	!hasConfirmedCheck(facility, checks) &&
+	checks.some(
+		({ matched, position }) =>
+			matched && position !== undefined && distance(facility.position, position) > 500
 	);
-}
 
 async function runPending(targets: Facility[]) {
 	const arcgisCache = force ? new Map<number, Check>() : loadCache('arcgis');
@@ -817,7 +766,9 @@ async function runPending(targets: Facility[]) {
 	console.log(`resolved ${completed}/${selected.length}`);
 }
 
-async function runPerSite(source: 'arcgis' | 'photon' | 'google', targets: Facility[]) {
+const ASK = { arcgis: arcgisCheck, nominatim: nominatimCheck, google: googleCheck };
+
+async function runPerSite(source: keyof typeof ASK, targets: Facility[]) {
 	const cache = force ? new Map<number, Check>() : loadCache(source);
 	const queue = targets.filter((facility) => !cache.has(facility.id));
 	const selected = limit > 0 ? queue.slice(0, limit) : queue;
@@ -829,14 +780,10 @@ async function runPerSite(source: 'arcgis' | 'photon' | 'google', targets: Facil
 		while (index < selected.length) {
 			const facility = selected[index++];
 			if (!facility) break;
+			// Nominatim allows one request a second, counted from start to start.
+			const pause = sleep(source === 'nominatim' ? 1100 : 120);
 			try {
-				const check =
-					source === 'arcgis'
-						? await arcgisCheck(facility)
-						: source === 'photon'
-							? await photonCheck(facility)
-							: await googleCheck(facility);
-				cache.set(facility.id, check);
+				cache.set(facility.id, await ASK[source](facility));
 			} catch (error) {
 				failed++;
 				console.error(
@@ -848,10 +795,11 @@ async function runPerSite(source: 'arcgis' | 'photon' | 'google', targets: Facil
 				saveCache(source, cache);
 				console.log(`${source}: ${completed}/${selected.length} processed (${failed} failed)`);
 			}
-			await sleep(120);
+			await pause;
 		}
 	};
-	await Promise.all(Array.from({ length: concurrency }, () => worker()));
+	const workers = source === 'nominatim' ? 1 : concurrency;
+	await Promise.all(Array.from({ length: workers }, () => worker()));
 	saveCache(source, cache);
 	console.log(`${source}: ${cache.size} checked (${failed} failed)`);
 }
@@ -861,7 +809,21 @@ function summarize(
 	caches: Map<Source, Map<number, Check>>
 ): LocationEntry[] {
 	const entries: LocationEntry[] = [];
+	const buildings = new Map<string, LonLat[]>();
+	const campusKey = ({ country, operator, address }: Facility) =>
+		`${country} ${operator} ${normalizeText(address)}`;
 	for (const facility of facilities) {
+		const key = campusKey(facility);
+		buildings.set(key, [...(buildings.get(key) ?? []), facility.position]);
+	}
+	for (const facility of facilities) {
+		// Two geocoders may put one address at both ends of a plot, still far better than a city.
+		const isVague = facility.precision === 'city' || facility.precision === 'country';
+		const agreeWithinM = isVague ? 300 : 100;
+		// One address for a campus would put all of its buildings on the point of its gate.
+		const isCampus = (buildings.get(campusKey(facility)) ?? []).some(
+			(other) => distance(facility.position, other) > 50
+		);
 		const rawChecks = SOURCE_ORDER.map((source) => caches.get(source)?.get(facility.id))
 			.filter((check): check is Check => Boolean(check))
 			.map((check) => ({
@@ -892,7 +854,7 @@ function summarize(
 		let cluster: (Check & { distanceM?: number; position: LonLat })[] = [];
 		for (const candidate of addressChecks) {
 			const group = addressChecks.filter(
-				(other) => distance(candidate.position, other.position) <= 100
+				(other) => distance(candidate.position, other.position) <= agreeWithinM
 			);
 			if (new Set(group.map((check) => check.source)).size > 1 && group.length > cluster.length) {
 				cluster = group;
@@ -926,7 +888,9 @@ function summarize(
 			consensusPosition &&
 			consensusDistance !== undefined &&
 			isReplaceable(facility) &&
-			consensusDistance > 150
+			// Without a number two geocoders agree on the middle of a street or a district.
+			requiredNumbers(facility.address).length > 0 &&
+			consensusDistance > (isCampus && !isVague ? CAMPUS_M : 150)
 		) {
 			verdict = 'corrected';
 		} else if (
@@ -974,6 +938,7 @@ function summarize(
 
 async function main() {
 	const facilities = loadFacilities();
+	forgetOldAddresses(facilities);
 	if (!reportOnly) {
 		await runCensus(facilities);
 		await runBan(facilities);
@@ -982,14 +947,6 @@ async function main() {
 
 	const caches = new Map<Source, Map<number, Check>>();
 	for (const source of SOURCE_ORDER) caches.set(source, loadCache(source));
-
-	if (!reportOnly && !flag('no-photon')) {
-		const photonTargets = facilities.filter((facility) =>
-			needsGlobalCheck(facility, batchChecksFor(facility, caches))
-		);
-		await runPerSite('photon', photonTargets);
-		caches.set('photon', loadCache('photon'));
-	}
 
 	const lowPrecision = (facility: Facility) =>
 		facility.precision === 'city' || facility.precision === 'country';
@@ -1008,13 +965,25 @@ async function main() {
 	const arcgisTargets = facilities
 		.filter((facility) => allChecksFor(facility, caches).length === 0)
 		.sort((a, b) => priority(a) - priority(b) || a.country.localeCompare(b.country) || a.id - b.id);
-	if (!reportOnly && !photonOnly) {
+	if (!reportOnly) {
 		await runPending(arcgisTargets);
 		caches.set('arcgis', loadCache('arcgis'));
 		caches.set('nominatim', loadCache('nominatim'));
 	}
 
-	if (GOOGLE_KEY && !reportOnly && !photonOnly) {
+	// A second opinion where it can decide something: a correction takes two geocoders that agree.
+	if (!reportOnly) {
+		const undecided = facilities.filter(
+			(facility) =>
+				lowPrecision(facility) ||
+				(isReplaceable(facility) && isFarOff(facility, allChecksFor(facility, caches)))
+		);
+		await Promise.all([runPerSite('arcgis', undecided), runPerSite('nominatim', undecided)]);
+		caches.set('arcgis', loadCache('arcgis'));
+		caches.set('nominatim', loadCache('nominatim'));
+	}
+
+	if (GOOGLE_KEY && !reportOnly) {
 		const googleTargets = facilities.filter(
 			(facility) =>
 				!hasConfirmedCheck(facility, allChecksFor(facility, caches)) &&

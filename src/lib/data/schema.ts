@@ -350,7 +350,7 @@ export type OperatorDetail = OperatorDetails[number];
 
 /** One geocoder's answer for a site's address. */
 const LocationCheck = v.strictObject({
-	source: v.picklist(['census', 'ban', 'postcodes', 'arcgis', 'nominatim', 'photon', 'google']),
+	source: v.picklist(['census', 'ban', 'postcodes', 'arcgis', 'nominatim', 'google']),
 	url: WebUrl,
 	accessed: IsoDate,
 	matched: v.boolean(),

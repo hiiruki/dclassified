@@ -1,3 +1,4 @@
+import lostHosts from '../data/lost-hosts.json' with { type: 'json' };
 import type { Facility, Status } from '../src/lib/data/schema.ts';
 import type { LocateCountry } from './country.ts';
 import {
@@ -61,23 +62,21 @@ export function cleanText(raw: string | undefined): string | null {
 	return text || null;
 }
 
-/** Expired domains that now show gambling or are for sale. Sources still give them as a website. */
-const HIJACKED = new Set([
-	'datasitecolo.com',
-	'dcnetwork.ru',
-	'gtndatacenter.com',
-	'neutralpath.net'
-]);
+/**
+ * Domains that sources still give as a website: `taken` now show gambling, a shop or a sales page,
+ * and `gone` no longer exist, so the next owner can show anything.
+ */
+const LOST = new Set([...lostHosts.taken, ...lostHosts.gone]);
 
-export const isHijacked = (url: string) =>
-	URL.canParse(url) && HIJACKED.has(new URL(url).hostname.replace(/^www\./, ''));
+export const isLostHost = (url: string) =>
+	URL.canParse(url) && LOST.has(new URL(url).hostname.replace(/^www\./, ''));
 
 export function cleanUrl(raw: string | null | undefined): string | null {
 	const text = cleanText(raw ?? undefined);
 	if (!text || !URL.canParse(text)) return null;
 	const url = new URL(text);
 	const isWeb = url.protocol === 'https:' || url.protocol === 'http:';
-	return isWeb && !url.username && !url.password && !isHijacked(text) ? url.href : null;
+	return isWeb && !url.username && !url.password && !isLostHost(text) ? url.href : null;
 }
 
 const isSet = (value: string | undefined) => value !== undefined && value !== 'no';

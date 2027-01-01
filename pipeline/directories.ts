@@ -1,13 +1,13 @@
 import type { DirectoryFile } from '../src/lib/data/schema.ts';
 import { round } from './geo.ts';
 import { operatorKeys } from './identity.ts';
-import { isHijacked, type SourceRecord } from './normalize.ts';
+import { isLostHost, type SourceRecord } from './normalize.ts';
 import { photoPath } from './photos.ts';
 import { type Street, streetOf } from './street.ts';
 
 /** Directory placeholders are not facts. A placeholder operator leaves the site without one. */
 const PLACEHOLDER_OPERATOR =
-	/^(?:page not found|unknown company|unknown|data cent(?:er|re)s?|n\/?a|none|null|dummy organi[sz]ation\b.*)$/i;
+	/^(?:page not found|unknown company|unknown|data cent(?:er|re)s?|n\/?a|none|null|dummy organi[sz]ation\b.*|\S+@\S+\.\S+)$/i;
 const PLACEHOLDER_NAME =
 	/^(?:test\b|peeringdb example facility\b|example facility\b|untitled\b|placeholder\b)/i;
 
@@ -38,7 +38,8 @@ export function readDirectory(name: string, { accessed, entries }: DirectoryFile
 			address,
 			city,
 			website,
-			status = 'operating'
+			// A listing without a status is a data center, unless it is still to be built.
+			status = (entry.yearBuilt ?? 0) > Number(accessed.slice(0, 4)) ? 'planned' : 'operating'
 		} = entry;
 		const operator =
 			originalOperator && !isPlaceholderOperator(originalOperator) ? originalOperator : undefined;
@@ -86,7 +87,7 @@ export function readDirectory(name: string, { accessed, entries }: DirectoryFile
 				country: entry.country,
 				status: claim(status),
 				capacityMw: claim(entry.capacityMw),
-				website: claim(website && isHijacked(website) ? undefined : website),
+				website: claim(website && isLostHost(website) ? undefined : website),
 				...extra,
 				location: {
 					position: round(entry.position, 6),
