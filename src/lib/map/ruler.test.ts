@@ -30,6 +30,20 @@ test('ruler data has points and one labelled line', () => {
 	expect(rulerData([]).features).toEqual([]);
 });
 
+test('the line crosses the antimeridian instead of the whole map', () => {
+	const data = rulerData([
+		{ lat: 0, lon: 170 },
+		{ lat: 0, lon: -170 }
+	]);
+	const of = (kind: string) =>
+		data.features.find(({ properties }) => properties?.kind === kind)?.geometry.coordinates;
+	expect(of('line')).toEqual([
+		[170, 0],
+		[190, 0]
+	]);
+	expect(of('label')).toEqual([180, 0]);
+});
+
 test('measure URL state round-trips and rejects bad values', () => {
 	const line: [typeof a, typeof b] = [a, b];
 	expect(parseMeasure(formatMeasure(line))).toEqual(line);

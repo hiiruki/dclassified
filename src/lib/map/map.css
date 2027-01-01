@@ -46,6 +46,10 @@
 	stroke: var(--ground);
 }
 
+[data-flat='true'] .map-reticle .heading {
+	display: none;
+}
+
 /* Where Enter looks for a site. Only for visitors who move the map by keyboard. */
 .map-cross {
 	position: absolute;

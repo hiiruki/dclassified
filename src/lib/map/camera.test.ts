@@ -13,6 +13,9 @@ import {
 	orbitStep,
 	placeAt,
 	placeZoom,
+	createPlanEye,
+	planPose,
+	planWorldZoom,
 	pose,
 	worldZoom
 } from './camera.ts';
@@ -137,6 +140,50 @@ describe('pose', () => {
 	it('stays level enough on a globe seen from above', () => {
 		const posed = pose({ ...view, zoom: 5, pitch: 0 }, { x: 0, y: -210 }, height);
 		expect(posed.pitch).toBe(0);
+	});
+});
+
+describe('planPose', () => {
+	const view = { center: { lng: 139.78, lat: 35.69 }, zoom: 17, bearing: 0, pitch: 0 };
+	const [x = 0, y = 0, z = 0] = directions([[139.78, 35.69]]);
+
+	it.each([
+		['a side panel', { x: -190, y: 0 }],
+		['a small sheet', { x: 0, y: -80 }],
+		['an open sheet', { x: 0, y: -210 }]
+	])('puts the site beside the center for %s without tilting', (_, shift) => {
+		for (const zoom of [3, 17]) {
+			const posed = planPose({ ...view, zoom }, shift);
+			expect(posed).toMatchObject({ zoom, bearing: 0, pitch: 0 });
+			const site = createPlanEye(posed)(x, y, z);
+			expect(site.x).toBeCloseTo(shift.x, 3);
+			expect(site.y).toBeCloseTo(shift.y, 3);
+		}
+	});
+});
+
+describe('the flat map', () => {
+	const screen = { width: 1440, height: 900 };
+	const world = { center: { lng: -30, lat: 30 }, bearing: 0, pitch: 0 };
+	// Seattle, Sydney, Tokyo and Auckland are never on one side of a globe seen from the Atlantic.
+	const places = directions([
+		[-122.3, 47.6],
+		[151.2, -33.9],
+		[139.7, 35.7],
+		[174.8, -36.9]
+	]);
+
+	it('has every place on the screen at once', () => {
+		const zoom = planWorldZoom(screen.width, screen.height);
+		expect(countInView(places, { ...world, zoom }, screen, true)).toBe(4);
+		expect(countInView(places, { ...world, zoom }, screen)).toBeLessThan(4);
+	});
+
+	it('goes on past the antimeridian', () => {
+		const see = createPlanEye({ center: { lng: 179, lat: 0 }, zoom: 5 });
+		const [x = 0, y = 0, z = 0] = directions([[-179, 0]]);
+		expect(see(x, y, z).x).toBeCloseTo((2 / 360) * 512 * 2 ** 5, 3);
+		expect(see(x, y, z).y).toBeCloseTo(0, 3);
 	});
 });
 

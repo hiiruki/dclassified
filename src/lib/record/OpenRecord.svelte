@@ -173,6 +173,12 @@
 		});
 	};
 
+	/** What follows the `#` never reaches a chat program, so its preview needs the site before that. */
+	function sharedLink(): string {
+		const view = new URL(link());
+		return page ? new URL(`${page}?map${view.hash}`, view).href : view.href;
+	}
+
 	let message = $state('');
 	async function copy(what: 'Link' | typeof point, text: string) {
 		message = '';
@@ -238,7 +244,9 @@
 				</a>
 			{/if}
 			<a class="action" href="{resolve('/compare')}?sites={record?.slug ?? site.id}">Compare</a>
-			<button type="button" class="action" onclick={() => copy('Link', link())}>Copy link</button>
+			<button type="button" class="action" onclick={() => copy('Link', sharedLink())}>
+				Copy link
+			</button>
 			<button
 				type="button"
 				class="action"

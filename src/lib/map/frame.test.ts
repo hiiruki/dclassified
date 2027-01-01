@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import type { Precision } from '#lib/data/schema.ts';
 import type { Site } from '#lib/data/sites.ts';
-import { autoPitch, createEye, directions, pose, type View, worldZoom } from './camera.ts';
+import {
+	autoPitch,
+	createEye,
+	createPlanEye,
+	directions,
+	planPose,
+	pose,
+	type View,
+	worldZoom
+} from './camera.ts';
 import { frameView } from './frame.ts';
 
 const sites = (precision: Precision, ...positions: [number, number][]): Site[] =>
@@ -70,6 +79,42 @@ describe('frameView', () => {
 			expect(outside).toBe(true);
 		});
 	}
+
+	for (const [name, list] of Object.entries(spread)) {
+		it.each([
+			['desktop', desktop],
+			['phone', phone],
+			['open panel', withPanel]
+		])(`shows all of ${name} on the flat map: %s`, (_, screen) => {
+			const { covered, width, height } = screen;
+			const framed = frameView(list, screen, true) as View;
+			const shift = {
+				x: (covered.left - covered.right) / 2,
+				y: (covered.top - covered.bottom) / 2
+			};
+			const inside = (view: View) => {
+				const see = createPlanEye(planPose(view, shift));
+				return list.every(({ position }) => {
+					const [x = 0, y = 0, z = 0] = directions([position]);
+					const at = see(x, y, z);
+					return (
+						at.x > covered.left - width / 2 &&
+						at.x < width / 2 - covered.right &&
+						at.y > covered.top - height / 2 &&
+						at.y < height / 2 - covered.bottom
+					);
+				});
+			};
+			expect(Math.abs(framed.center.lng)).toBeLessThanOrEqual(180);
+			expect(inside(framed)).toBe(true);
+			expect(inside({ ...framed, zoom: framed.zoom + 1 })).toBe(false);
+		});
+	}
+
+	it('goes no farther out on the flat map than it is high', () => {
+		const list = sites('city', [103.8, 1.3], [-46.6, -23.5], [8.7, 50.1], [-122.3, 47.6]);
+		expect(frameView(list, phone, true)?.zoom).toBeCloseTo(Math.log2(phone.height / 512));
+	});
 
 	it('keeps the Pacific in the middle for sites around it', () => {
 		const { center } = view(spread['across the antimeridian'], desktop);

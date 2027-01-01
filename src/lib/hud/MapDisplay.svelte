@@ -4,6 +4,8 @@
 	import { count } from './count.ts';
 
 	interface Props {
+		flat?: boolean;
+		onflat?: (on: boolean) => void;
 		weighted?: boolean;
 		onweight?: (on: boolean) => void;
 		heatmap?: boolean;
@@ -15,6 +17,8 @@
 		oncoverage?: (metric: CoverageMetric | null) => void;
 	}
 	let {
+		flat = false,
+		onflat,
 		weighted = false,
 		onweight,
 		heatmap = false,
@@ -38,6 +42,20 @@
 		<span class="display-label">Map display</span>
 	</summary>
 	<div class="content">
+		<fieldset>
+			<legend class="label">View</legend>
+			<label class="row">
+				<input
+					type="checkbox"
+					checked={flat}
+					onchange={({ currentTarget }) => onflat?.(currentTarget.checked)}
+				/>
+				<span class="label">2D flat map</span>
+			</label>
+			{#if flat}
+				<p class="note">No globe. North up, seen from above. Tilt and orbit are off.</p>
+			{/if}
+		</fieldset>
 		<fieldset>
 			<legend class="label">Cluster labels</legend>
 			<label class="row">
@@ -170,9 +188,18 @@
 		display: grid;
 		gap: 0.75rem;
 		width: min(17rem, calc(100vw - 1rem));
+		max-height: calc(100dvh - 14rem);
 		padding: 0.75rem;
 		border: 1px solid var(--line);
 		background: var(--panel);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+
+	@media (max-width: 47.99em) {
+		:global(.selected) .content {
+			max-height: 38dvh;
+		}
 	}
 
 	fieldset {

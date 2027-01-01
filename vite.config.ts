@@ -1,8 +1,34 @@
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { loadEnv } from 'vite';
+import { type Connect, loadEnv, type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { DEFAULT_TILES_URL } from './src/lib/map/tiles-url.ts';
+import worker from './workers/dc-pages.js';
+
+/** Copied links to a site reach the map through a redirect of the Worker, so it answers here too. */
+function mapLinks(): Plugin {
+	const answer: Connect.NextHandleFunction = async (request, response, next) => {
+		if (!request.url?.startsWith('/dc/')) return next();
+		const { status, headers } = await worker.fetch(
+			new Request(new URL(request.url, 'http://localhost'), {
+				headers: {
+					'sec-fetch-dest': String(request.headers['sec-fetch-dest']),
+					'user-agent': request.headers['user-agent'] ?? ''
+				}
+			}),
+			// The pages themselves come from the build.
+			{ PAGES: { get: async () => null } }
+		);
+		const location = headers.get('location');
+		if (!location) return next();
+		response.writeHead(status, { location }).end();
+	};
+	return {
+		name: 'map-links',
+		configureServer: ({ middlewares }) => void middlewares.use(answer),
+		configurePreviewServer: ({ middlewares }) => void middlewares.use(answer)
+	};
+}
 
 export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, process.cwd(), '');
@@ -11,6 +37,7 @@ export default defineConfig(({ mode }) => {
 
 	return {
 		plugins: [
+			mapLinks(),
 			sveltekit({
 				compilerOptions: { runes: true },
 				// Small component styles are cheaper in the document than in blocking requests.
@@ -22,9 +49,13 @@ export default defineConfig(({ mode }) => {
 						// `#lock=…` and `#operator=…` are state for the map and the list, not places on them.
 						if (!id.includes('=')) throw new Error(message);
 					},
-					// Photographs and logos are served from R2 by the Worker, not from files in this build.
+					// Photographs, logos and datasheets are served from R2 by the Worker, not from files in this build.
 					handleHttpError: ({ path, message }) => {
-						if (!path.startsWith('/photos/') && !path.startsWith('/logos/')) {
+						if (
+							!path.startsWith('/photos/') &&
+							!path.startsWith('/logos/') &&
+							!path.startsWith('/datasheets/')
+						) {
 							throw new Error(message);
 						}
 					}

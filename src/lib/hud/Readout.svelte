@@ -303,6 +303,16 @@
 			border: 1px solid var(--line);
 			background: var(--panel);
 		}
+
+		/* FPS adds a seventh value; tighten the row so it still fits beside the filter. */
+		.performance dl {
+			gap: 0.5rem;
+			padding-inline: 0.5rem;
+		}
+
+		.performance button {
+			padding-inline: 0.5rem;
+		}
 	}
 
 	@media (min-width: 64em) and (min-height: 40.01em) and (pointer: coarse) {

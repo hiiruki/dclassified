@@ -46,4 +46,5 @@ test('another page gets the state without the camera', () => {
 	expect(linkTo('/list', { lock: 7, filter: { ...NO_FILTER, country: 'SG' } })).toBe(
 		'/list#lock=7&country=SG'
 	);
+	expect(linkTo('/list', { camera: '3/50/10', flat: true })).toBe('/list#map=3/50/10&flat=1');
 });

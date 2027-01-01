@@ -7,10 +7,14 @@ import {
 	flightDuration,
 	holdAnchor,
 	orbitStep,
+	planLeastZoom,
+	planPose,
+	planWorldZoom,
 	pose,
-	type View
+	type View,
+	worldZoom
 } from './camera.ts';
-import { createCameraLink, linkedCamera } from './link.ts';
+import { createCameraLink, linkedCamera, linkedFlat, writeFlat } from './link.ts';
 import type { SiteMap } from './types.ts';
 
 /** Milliseconds a press of a zoom button takes. */
@@ -43,9 +47,15 @@ interface Movement {
  * camera of MapLibre is always that of the whole container, so gestures and a closed panel need no
  * special care. A selected site is put in the free part of the screen by aiming beside it.
  */
-export function createMotion(container: HTMLElement, reducedMotion: boolean) {
+export function createMotion(
+	container: HTMLElement,
+	reducedMotion: boolean,
+	initialFlat = false,
+	onFlatChange?: (on: boolean) => void
+) {
 	const tilt = createTilt();
 	const link = createCameraLink();
+	let flat = initialFlat;
 	let map: MapLibreMap;
 
 	/** Screen point the running gesture keeps in place, in pixels from the center. */
@@ -76,12 +86,23 @@ export function createMotion(container: HTMLElement, reducedMotion: boolean) {
 
 	const time = (ms: number) => (reducedMotion ? 0 : ms);
 
+	/** The zoom that shows the whole globe, or all of the flat map. */
+	function wholeWorld(latitude: number): number {
+		const { clientWidth: width, clientHeight: height } = container;
+		return flat ? planWorldZoom(width, height) : worldZoom(width, height, latitude);
+	}
+	const withinZoom = (zoom: number): number => {
+		const least = flat ? planLeastZoom(container.clientHeight) : map.getMinZoom();
+		return Math.min(map.getMaxZoom(), Math.max(least, zoom));
+	};
+
 	/** @param settled where a running correction of the zoom ends */
 	function heldView(
 		{ center, zoom, bearing, pitch }: NonNullable<typeof held>,
 		settled = false
 	): View {
 		const now = settled ? zoom.target() : zoom.now();
+		if (flat) return { center, zoom: now, bearing: 0, pitch: 0 };
 		return {
 			center,
 			zoom: now,
@@ -92,6 +113,15 @@ export function createMotion(container: HTMLElement, reducedMotion: boolean) {
 
 	function posed(view: View, share: number): ReturnType<CameraUpdateTransformFunction> {
 		const shift = { x: shiftX.now() * share, y: shiftY.now() * share };
+		if (flat) {
+			const next = planPose(view, shift);
+			return {
+				center: new LngLat(next.center.lng, next.center.lat),
+				zoom: next.zoom,
+				bearing: 0,
+				pitch: 0
+			};
+		}
 		const { center, zoom, pitch } = pose(view, shift, container.clientHeight);
 		return { center: new LngLat(center.lng, center.lat), zoom, bearing: view.bearing, pitch };
 	}
@@ -105,6 +135,11 @@ export function createMotion(container: HTMLElement, reducedMotion: boolean) {
 		}
 		if (held && movement?.kind === 'held') return posed(heldView(held), 1);
 		const zoom = next.zoom + trim.now();
+		if (flat) {
+			asked = { center: next.center, zoom, bearing: 0, pitch: 0 };
+			if (movement?.kind === 'framed') return posed(asked, easeOut(movement.progress));
+			return { center: next.center, zoom, bearing: 0, pitch: 0 };
+		}
 		const pitch = tilt.draw(next.pitch, zoom);
 		asked = { center: next.center, zoom, bearing: next.bearing, pitch };
 		if (movement?.kind === 'framed') return posed(asked, easeOut(movement.progress));
@@ -194,17 +229,19 @@ export function createMotion(container: HTMLElement, reducedMotion: boolean) {
 		map.stop();
 		held = null;
 		const from = actual();
-		const zoom = Math.min(map.getMaxZoom(), Math.max(map.getMinZoom(), to.zoom));
+		const zoom = withinZoom(to.zoom);
 		const [lng, lat] = to.center ?? [from.center.lng, from.center.lat];
 		anchor = null;
-		const target = { ...to, center: { lng, lat }, zoom };
+		const target = {
+			...to,
+			center: { lng, lat },
+			zoom,
+			bearing: flat ? 0 : (to.bearing ?? from.bearing),
+			pitch: flat ? 0 : (to.pitch ?? (tilt.isManual() ? from.pitch : autoPitch(zoom)))
+		};
 		const started: Movement = {
 			kind: framed ? 'framed' : 'plain',
-			to: {
-				...target,
-				bearing: to.bearing ?? from.bearing,
-				pitch: to.pitch ?? (tilt.isManual() ? from.pitch : autoPitch(zoom))
-			},
+			to: target,
 			fitted,
 			progress: reducedMotion ? 1 : 0,
 			done
@@ -275,13 +312,78 @@ export function createMotion(container: HTMLElement, reducedMotion: boolean) {
 		cutting = false;
 	}
 	const onHash = ({ newURL }: HashChangeEvent) => {
-		const view = linkedCamera(new URL(newURL).hash);
+		const hash = new URL(newURL).hash;
+		const view = linkedCamera(hash);
+		const nextFlat = linkedFlat(hash);
+		if (nextFlat !== flat) {
+			if (view) {
+				cut();
+				held = null;
+			}
+			setFlat(nextFlat, { write: false, restore: !view, camera: !view });
+		}
 		if (!view) return;
 		cut();
 		held = null;
-		tilt.adopt(view.pitch, view.zoom);
-		map.jumpTo(view);
+		const target = nextFlat ? { ...view, bearing: 0, pitch: 0 } : view;
+		tilt.adopt(target.pitch, target.zoom);
+		map.jumpTo(target);
 	};
+
+	/** Goes to the flat map, without tilt and rotation, or back to the globe and its automatic tilt. */
+	function setFlat(
+		on: boolean,
+		{
+			write = true,
+			restore = true,
+			camera = true
+		}: { write?: boolean; restore?: boolean; camera?: boolean } = {}
+	) {
+		if (flat === on) return;
+		// A view of the whole world stays one. Each of the two maps has its own zoom for that.
+		const { lat } = map.getCenter();
+		const whole = map.getZoom() <= wholeWorld(lat) + 0.5;
+		flat = on;
+		const zoom = whole ? wholeWorld(lat) : map.getZoom();
+		if (write) writeFlat(on);
+		onFlatChange?.(on);
+		if (!camera) {
+			if (on) tilt.reset();
+			return;
+		}
+		if (on) {
+			tilt.reset();
+			if (held) {
+				held = { ...held, bearing: 0, pitch: 0 };
+				adjust();
+				if (write) writeLink(true);
+			} else if (movement && movement.kind !== 'held') {
+				movement.to = { ...movement.to, bearing: 0, pitch: 0 };
+			} else {
+				map.jumpTo({ zoom, pitch: 0, bearing: 0 });
+				if (write) writeLink(true);
+			}
+			return;
+		}
+		if (held) {
+			const zoom = held.zoom.target();
+			const pitch = autoPitch(zoom);
+			held = { ...held, bearing: 0, pitch };
+			tilt.adopt(pitch, zoom);
+			adjust();
+			if (write) writeLink();
+		} else if (movement && movement.kind !== 'held') {
+			const zoom = movement.to.zoom;
+			const pitch = autoPitch(zoom);
+			tilt.adopt(pitch, zoom);
+			movement.to = { ...movement.to, bearing: 0, pitch };
+		} else if (!movement && restore) {
+			const pitch = autoPitch(zoom);
+			tilt.adopt(pitch, zoom);
+			map.easeTo({ zoom, pitch, duration: reducedMotion ? 0 : 350 });
+			if (write) writeLink();
+		}
+	}
 
 	return {
 		transform,
@@ -311,7 +413,7 @@ export function createMotion(container: HTMLElement, reducedMotion: boolean) {
 			if (held) {
 				const zoom = held.zoom.target() + by;
 				map.stop();
-				held.zoom.to(Math.min(map.getMaxZoom(), Math.max(map.getMinZoom(), zoom)), time(ZOOM_STEP));
+				held.zoom.to(withinZoom(zoom), time(ZOOM_STEP));
 				held.fitted = false;
 				adjust();
 				return;
@@ -328,6 +430,8 @@ export function createMotion(container: HTMLElement, reducedMotion: boolean) {
 		freeze(on: boolean) {
 			frozen = on;
 		},
+		setFlat,
+		wholeWorld,
 		isTilted: () => tilt.isManual(),
 		stop: () => map.stop(),
 		cut,

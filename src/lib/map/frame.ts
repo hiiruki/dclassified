@@ -6,6 +6,9 @@ import {
 	type LngLat,
 	placeAt,
 	placeOf,
+	planLatitude,
+	planLeastZoom,
+	planShare,
 	pose,
 	rad,
 	type View,
@@ -73,12 +76,41 @@ function busiestSide(places: Float64Array): LngLat {
 	return best;
 }
 
+/** The view of the flat map that fits these places into a part of the screen. */
+function planOf(
+	positions: [lng: number, lat: number][],
+	free: { width: number; height: number },
+	closest: number
+): View {
+	const lngs = positions.map(([lng]) => lng).sort((a, b) => a - b);
+	// They start east of the widest gap between them, which can hold the antimeridian or not.
+	let west = lngs[0] as number;
+	let gap = west + 360 - (lngs.at(-1) as number);
+	lngs.forEach((lng, i) => {
+		const before = lngs[i - 1];
+		if (before === undefined || lng - before <= gap) return;
+		gap = lng - before;
+		west = lng;
+	});
+	const shares = positions.map(([, lat]) => planShare(lat));
+	const north = Math.min(...shares);
+	const south = Math.max(...shares);
+	const size = Math.min((free.width * 360) / (360 - gap), free.height / (south - north));
+	const lng = west + (360 - gap) / 2;
+	return {
+		center: { lng: lng > 180 ? lng - 360 : lng, lat: planLatitude((north + south) / 2) },
+		zoom: Math.min(closest, Math.log2(size / 512)),
+		bearing: 0,
+		pitch: 0
+	};
+}
+
 /**
  * The view, before its pose, in which all of these sites are in the free part of the screen, as
  * close as their locations are known. The whole globe when they are spread too far for that. Null
  * without sites.
  */
-function viewOf(sites: Site[], { width, height, covered }: Screen): View | null {
+function viewOf(sites: Site[], { width, height, covered }: Screen, flat: boolean): View | null {
 	const points = new Map<string, Site>();
 	for (const site of sites) {
 		const key = site.position.join();
@@ -97,9 +129,17 @@ function viewOf(sites: Site[], { width, height, covered }: Screen): View | null 
 		y: (covered.top - covered.bottom) / 2
 	};
 	const margin = Math.min(56, Math.min(free.width, free.height) * 0.12);
-	const places = directions([...points.values()].map(({ position }) => position));
-	const middle = middleOf(places);
+	const positions = [...points.values()].map(({ position }) => position);
+	const places = directions(positions);
 	const closest = Math.max(...[...points.values()].map(({ precision }) => zoomOfPlace(precision)));
+	const busiest = () => busiestSide(directions(sites.map(({ position }) => position)));
+	if (flat) {
+		const inner = { width: free.width - 2 * margin, height: free.height - 2 * margin };
+		const view = planOf(positions, inner, closest);
+		const least = planLeastZoom(height);
+		return view.zoom < least ? { ...view, center: busiest(), zoom: least } : view;
+	}
+	const middle = middleOf(places);
 
 	/** The view at a zoom that centers what the camera sees of the places, null if they do not fit. */
 	function viewAt(zoom: number, start: LngLat): View | null {
@@ -155,7 +195,7 @@ function viewOf(sites: Site[], { width, height, covered }: Screen): View | null 
 			best = viewAt(zoom, start);
 		}
 	}
-	if (!best) return world(busiestSide(directions(sites.map(({ position }) => position))));
+	if (!best) return world(busiest());
 
 	let far = best.zoom;
 	let near = Math.max(far, closest);
@@ -211,9 +251,9 @@ function withoutFar(sites: Site[]): Site[] {
  * The view, before its pose, that shows these sites in the free part of the screen. Of many sites it
  * leaves out the few that lie far away, if that brings the others clearly closer.
  */
-export function frameView(sites: Site[], screen: Screen): View | null {
-	const all = viewOf(sites, screen);
+export function frameView(sites: Site[], screen: Screen, flat = false): View | null {
+	const all = viewOf(sites, screen, flat);
 	if (!all || sites.length < MANY) return all;
-	const most = viewOf(withoutFar(sites), screen);
+	const most = viewOf(withoutFar(sites), screen, flat);
 	return most && most.zoom - all.zoom >= CLEARLY_CLOSER ? most : all;
 }

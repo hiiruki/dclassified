@@ -77,11 +77,13 @@ export const linkTo = (
 		lock = null,
 		filter = NO_FILTER,
 		bounds = null,
-		camera = null
-	}: Partial<Link> & { bounds?: Bounds | null; camera?: string | null }
+		camera = null,
+		flat = false
+	}: Partial<Link> & { bounds?: Bounds | null; camera?: string | null; flat?: boolean }
 ): string => {
 	const params = write(new URLSearchParams(), { lock, filter });
 	writeBounds(params, bounds);
 	if (camera) params.set('map', camera);
+	if (flat) params.set('flat', '1');
 	return path + formatHash(params);
 };

@@ -11,6 +11,7 @@ import {
 	expect,
 	expectCameraOn,
 	facilityOf,
+	pathOf,
 	linkOf,
 	live,
 	lockId,
@@ -246,6 +247,50 @@ test.describe('shared links', () => {
 		await expect.poll(copy).toBeGreaterThan(first + 1);
 		await expect(record.getByRole('button', { name: 'Pause orbit' })).toBeVisible();
 	});
+});
+
+test('a copied link shows the card of the site in a chat and opens the map in a browser', async ({
+	page,
+	request
+}) => {
+	await page.addInitScript(() => {
+		Object.defineProperty(navigator.clipboard, 'writeText', {
+			value: async (text: string) => Object.assign(window, { copied: text })
+		});
+	});
+	const [lon, lat] = building.position;
+	const state = `#map=16.5/${lat}/${lon}/43.9/62&lock=${building.id}`;
+	await page.goto(`/${state}`);
+	const record = recordOf(page, building);
+	await expandRecord(record);
+	await record.getByRole('button', { name: 'Copy link' }).click();
+	await expect(record.getByText('Link to this view copied.')).toBeVisible();
+	const copied = await page.evaluate(() => (window as unknown as { copied: string }).copied);
+	const { pathname, search, hash } = new URL(copied);
+	expect(pathname + search).toBe(`${pathOf(building)}?map`);
+
+	const card = `/og/${facilityOf(building).slug}.webp`;
+	const imessage = {
+		'sec-fetch-dest': 'document',
+		'user-agent': 'Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0'
+	};
+	for (const headers of [{ 'user-agent': 'WhatsApp/2.23.20.0' }, imessage]) {
+		const answer = await request.get(pathname + search, { headers, maxRedirects: 0 });
+		expect(answer.status()).toBe(200);
+		expect(await answer.text()).toMatch(
+			new RegExp(`<meta property="og:image" content="[^"]*${card}"`)
+		);
+	}
+
+	await page.goto(copied);
+	expect(new URL(page.url()).pathname).toBe('/');
+	expect(new URL(page.url()).hash).toBe(hash);
+	await live(page);
+	await expect(recordOf(page, building)).toBeVisible();
+
+	// Without the mark it is the address of the page.
+	await page.goto(pathname);
+	expect(new URL(page.url()).pathname).toBe(pathname);
 });
 
 test('a city-level site is marked, not locked', async ({ page, isMobile }) => {

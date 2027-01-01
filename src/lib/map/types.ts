@@ -70,6 +70,8 @@ export interface SiteMapOptions {
 	onFps?(fps: number | null): void;
 	/** The orbit started or stopped, by command or because the visitor took over the camera. */
 	onOrbit(orbiting: boolean): void;
+	/** The flat map replaced the globe or the other way around, by its control or by the address. */
+	onFlat?(flat: boolean): void;
 	/** The view changed. At most 10 times a second, for text written straight to the page. */
 	onView(view: MapView): void;
 }
@@ -80,6 +82,8 @@ export interface SiteMap {
 	zoomOut(): void;
 	/** Back to the whole globe. */
 	world(): void;
+	/** Shows the world as a flat map, seen straight from above, instead of as a globe. */
+	flat(on: boolean): void;
 	/** Draws these sites and no others. A selected site keeps its mark even when it is not among them. */
 	show(sites: Site[]): void;
 	/** Draws cluster numbers as sites or as the known capacity in MW. */

@@ -30,12 +30,34 @@ const HEADERS = {
 		'accelerometer=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=()'
 };
 
-/** The deploy script stores every HTML file gzipped; Cloudflare's edge compresses again if sent as is. */
+/**
+ * @typedef {{ body: ReadableStream | null, httpEtag: string }} Stored
+ * @typedef {{ PAGES: { get(key: string): Promise<Stored | null> } }} Env
+ */
+
+/**
+ * The deploy script stores every HTML file gzipped; Cloudflare's edge compresses again if sent as is.
+ * @param {Stored} object
+ */
 const html = (object) =>
 	object.body
 		? object.body.pipeThrough(new DecompressionStream('gzip'))
 		: new ReadableStream({ start: (controller) => controller.close() });
 
+/**
+ * `/dc/<slug>?map#map=…&lock=…` is the link the map copies. Chat programs never see what follows the
+ * `#`, so they read the page of the site, with its card. A browser goes on to the map and takes that
+ * part along. Only browsers say that they open a document; any other reader keeps the page.
+ * @param {URL} url
+ * @param {Headers} headers
+ */
+const opensMap = (url, headers) =>
+	url.searchParams.has('map') &&
+	headers.get('sec-fetch-dest') === 'document' &&
+	// iMessage draws its previews with WebKit, under this name.
+	!/facebookexternalhit/i.test(headers.get('user-agent') ?? '');
+
+/** @param {Env} env */
 async function notFound(env) {
 	const object = await env.PAGES.get('404.html');
 	const headers = { ...HEADERS, 'content-type': 'text/html; charset=utf-8' };
@@ -43,6 +65,10 @@ async function notFound(env) {
 }
 
 export default {
+	/**
+	 * @param {Request} request
+	 * @param {Env} env
+	 */
 	async fetch(request, env) {
 		const url = new URL(request.url);
 		if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -59,7 +85,7 @@ export default {
 						url.pathname.startsWith('/logos/') || url.pathname.startsWith('/datasheets/')
 							? 'public, max-age=2592000'
 							: 'public, max-age=604800',
-					'content-type': TYPES[asset[2]],
+					'content-type': TYPES[/** @type {keyof typeof TYPES} */ (asset[2])],
 					etag: object.httpEtag
 				}
 			});
@@ -85,10 +111,12 @@ export default {
 		}
 		const slug = SLUG.exec(url.pathname);
 		const city = CITY.exec(url.pathname);
-		if (!slug && !city) return notFound(env);
-		const object = await env.PAGES.get(
-			slug ? `dc/${slug[1]}.html` : `city/${city[1]}/${city[2]}.html`
-		);
+		const key = slug ? `dc/${slug[1]}.html` : city && `city/${city[1]}/${city[2]}.html`;
+		if (!key) return notFound(env);
+		if (slug && opensMap(url, request.headers)) {
+			return new Response(null, { status: 302, headers: { ...HEADERS, location: '/' } });
+		}
+		const object = await env.PAGES.get(key);
 		if (!object) return notFound(env);
 		const headers = new Headers(HEADERS);
 		headers.set('etag', object.httpEtag);

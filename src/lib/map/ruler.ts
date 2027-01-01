@@ -1,6 +1,7 @@
 import type { FeatureCollection, LineString, Point } from 'geojson';
 import type { GeoJSONSourceSpecification, LayerSpecification } from 'maplibre-gl';
 import { measureLabel, measureResult } from '#lib/state/measure.ts';
+import { nearestLng } from './camera.ts';
 import { colors } from './colors.ts';
 import type { MeasurePoint } from './types.ts';
 
@@ -81,13 +82,15 @@ export function rulerData(
 	const [from, to] = points;
 	if (from && to) {
 		const label = measureLabel(measureResult(from, to));
+		// Across the antimeridian, not the long way around.
+		const end = nearestLng(to.lon, from.lon);
 		features.push({
 			type: 'Feature',
 			geometry: {
 				type: 'LineString',
 				coordinates: [
 					[from.lon, from.lat],
-					[to.lon, to.lat]
+					[end, to.lat]
 				]
 			},
 			properties: { kind: 'line', label }
@@ -96,7 +99,7 @@ export function rulerData(
 			type: 'Feature',
 			geometry: {
 				type: 'Point',
-				coordinates: [(from.lon + to.lon) / 2, (from.lat + to.lat) / 2]
+				coordinates: [(from.lon + end) / 2, (from.lat + to.lat) / 2]
 			},
 			properties: { kind: 'label', label }
 		});

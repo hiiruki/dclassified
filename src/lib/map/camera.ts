@@ -55,6 +55,11 @@ export function createTilt() {
 					? null
 					: { pitch, zoom: Math.min(zoom, FLAT_ZOOM), adopted: off < 0 };
 		},
+		/** Forget any later manual tilt; the flat mode uses this when leaving its own camera. */
+		reset(): void {
+			manual = null;
+			last = null;
+		},
 		isManual: () => manual !== null
 	};
 }
@@ -175,6 +180,50 @@ export function pose(view: View, shift: { x: number; y: number }, height: number
 	};
 }
 
+/** Width and height of the flat map in pixels */
+const planSize = (zoom: number): number => 512 * 2 ** zoom;
+
+/** Share of the flat map above a latitude, given as its sine, and the latitude below such a share. */
+const shareAbove = (sine: number): number =>
+	0.5 - Math.log((1 + sine) / (1 - sine)) / (4 * Math.PI);
+export const planShare = (latitude: number): number => shareAbove(Math.sin(latitude * RAD));
+export const planLatitude = (share: number): number =>
+	Math.atan(Math.sinh(Math.PI * (1 - 2 * share))) / RAD;
+
+/** The same meridian, counted so that it is at most half a turn from another one. */
+export const nearestLng = (lng: number, to: number): number =>
+	lng + 360 * Math.round((to - lng) / 360);
+
+/** `pose` on the flat map, which only has to move. */
+export function planPose({ center, zoom }: View, shift: { x: number; y: number }): View {
+	const size = planSize(zoom);
+	return {
+		center: {
+			lng: center.lng - (shift.x / size) * 360,
+			lat: planLatitude(planShare(center.lat) - shift.y / size)
+		},
+		zoom,
+		bearing: 0,
+		pitch: 0
+	};
+}
+
+/** `createEye` on the flat map, which hides nothing. Of its repeated worlds it sees the nearest. */
+export function createPlanEye({ center, zoom }: Pick<View, 'center' | 'zoom'>) {
+	const size = planSize(zoom);
+	const middle = planShare(center.lat);
+	return (x: number, y: number, z: number): { x: number; y: number } => {
+		const turns = (Math.atan2(y, x) / RAD - center.lng) / 360;
+		return { x: (turns - Math.round(turns)) * size, y: (shareAbove(z) - middle) * size };
+	};
+}
+
+/** The zoom at which the flat map spans the longer side of the screen: every place, once. */
+export const planWorldZoom = (width: number, height: number): number =>
+	Math.log2(Math.max(width, height) / 512);
+
+/** MapLibre shows nothing above and below the flat map, so it goes no farther out than this. */
+export const planLeastZoom = (height: number): number => Math.log2(height / 512);
 /** The globe grows toward the poles so that its center matches the Mercator scale of the zoom. */
 const globeRadius = (zoom: number, latitude: number) =>
 	(512 * 2 ** zoom) / (2 * Math.PI * Math.cos(latitude * RAD));
@@ -306,9 +355,12 @@ export function createEye({ center, zoom, bearing, height }: Globe, pitch: numbe
 export function countInView(
 	places: Float64Array,
 	view: View,
-	screen: { width: number; height: number }
+	screen: { width: number; height: number },
+	flat = false
 ): number {
-	const see = createEye({ ...view, height: screen.height }, view.pitch);
+	const see = flat
+		? createPlanEye(view)
+		: createEye({ ...view, height: screen.height }, view.pitch);
 	let count = 0;
 	for (let i = 0; i < places.length; i += 3) {
 		const at = see(places[i] as number, places[i + 1] as number, places[i + 2] as number);

@@ -28,7 +28,7 @@
 		isFiltered,
 		NO_FILTER
 	} from '#lib/state/filter.ts';
-	import { hashParams } from '#lib/state/hash.ts';
+	import { hashParams, linkedFlat, writeFlat } from '#lib/state/hash.ts';
 	import { linkTo, readLink, resolveLink, writeLink } from '#lib/state/link.ts';
 	import { type LocationFailure, requestMyLocation } from '#lib/state/location.ts';
 	import { Log } from '#lib/state/log.svelte.ts';
@@ -60,6 +60,7 @@
 	/** The list the target was picked from. */
 	let origin = $state.raw<Site[] | null>(null);
 	let orbiting = $state(false);
+	let flat = $state(false);
 	let weighted = $state(false);
 	let performance = $state(false);
 	let located = $state(false);
@@ -95,9 +96,18 @@
 
 	const dataFolder = () => new URL('.', new URL(asset('data/index.json'), location.href));
 	onMount(() => {
+		flat = linkedFlat();
 		performance = usesPerformanceMode();
 		if (performance) map?.performance(true);
 	});
+
+	function setFlat(on: boolean) {
+		flat = on;
+		if (map) map.flat(on);
+		else writeFlat(on);
+		log.add('Flat map', on ? 'On' : 'Off');
+		announcement = on ? 'Flat map.' : '3D globe.';
+	}
 
 	function setPerformance(on: boolean) {
 		performance = on;
@@ -318,7 +328,8 @@
 				lock: target?.site.id ?? null,
 				filter,
 				bounds,
-				camera: hashParams().get('map')
+				camera: hashParams().get('map'),
+				flat
 			})
 		);
 	}
@@ -534,6 +545,9 @@
 					onOrbit: (on) => {
 						orbiting = on;
 					},
+					onFlat: (on) => {
+						flat = on;
+					},
 					onFps: (value) => {
 						if (performance) fps = value;
 					},
@@ -603,7 +617,7 @@
 			<panels.Record
 				site={target.site}
 				facility={target.facility}
-				orbiting={isLockable(target.site) && status !== 'no-webgl' ? orbiting : null}
+				orbiting={isLockable(target.site) && status !== 'no-webgl' && !flat ? orbiting : null}
 				onorbit={(on: boolean) => map?.orbit(on)}
 				onrelease={release}
 				onretry={retry}
@@ -638,6 +652,8 @@
 		{#if status !== 'no-webgl' && status !== 'failed'}
 			<div class="corner">
 				<MapDisplay
+					{flat}
+					onflat={setFlat}
 					{weighted}
 					onweight={setWeight}
 					{heatmap}
@@ -865,12 +881,13 @@
 	@media (min-width: 60em), (min-width: 48em) and (max-height: 40em) {
 		.screen {
 			grid-template:
-				'masthead timeline record' auto
-				'search . record' auto
-				'status . record' auto
-				'filter . record' minmax(3.75rem, 1fr)
-				'filter readout record' auto
-				'filter attribution corner' auto / 19rem minmax(0, 1fr) 22rem;
+				'masthead timeline timeline record' auto
+				'search . . record' auto
+				'status . . record' auto
+				'filter . . record' minmax(3.75rem, 1fr)
+				'filter . . corner' auto
+				'filter readout readout readout' auto
+				'filter attribution attribution attribution' auto / 19rem minmax(0, 1fr) 5rem 22rem;
 		}
 
 		/* The timeline is a compact top-center control; it opens only when asked. */
@@ -893,6 +910,23 @@
 			align-items: flex-end;
 			width: max-content;
 			max-width: 100%;
+		}
+	}
+
+	/* From 90em the readout sits on the bottom line between the filter and the attribution. */
+	@media (min-width: 90em) and (min-height: 40.01em) {
+		.screen {
+			grid-template:
+				'masthead timeline timeline record' auto
+				'search . . record' auto
+				'status . . record' auto
+				'filter . . record' minmax(3.75rem, 1fr)
+				'filter . . corner' auto
+				'filter readout attribution attribution' auto / 19rem minmax(0, 1fr) 5rem 22rem;
+		}
+
+		.screen :global(.readout) {
+			margin-bottom: 0;
 		}
 	}
 

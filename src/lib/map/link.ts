@@ -1,6 +1,8 @@
 import { hashParams, replaceHash } from '#lib/state/hash.ts';
 import { MAX_PITCH, type View } from './camera.ts';
 
+export { linkedFlat, writeFlat } from '#lib/state/hash.ts';
+
 /** The camera in the address: `#map=zoom/latitude/longitude/bearing/pitch`. */
 const PARAM = 'map';
 /** Browsers refuse more than about 100 changes of the address in 30 seconds. */

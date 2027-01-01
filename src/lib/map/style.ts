@@ -12,6 +12,11 @@ export const COASTLINE_LAYER = 'coastline';
 /** Wide blurred lines under the major roads. The only part of the style that is pure decoration. */
 export const GLOW_LAYERS = ['glow-major', 'glow-motorway'] as const;
 
+export const COUNTRY_LAYER = 'place-country';
+
+/** Building footprints used instead of extrusions on the flat map. */
+export const PLAN_LAYERS = ['building-plan', 'building-plan-edge'] as const;
+
 const TILES = 'tiles';
 const COASTLINE = 'coastline';
 
@@ -292,6 +297,31 @@ function layers(): LayerSpecification[] {
 			}
 		},
 		{
+			id: 'building-plan',
+			type: 'fill',
+			source: TILES,
+			'source-layer': 'building',
+			minzoom: 14,
+			layout: { visibility: 'none' },
+			paint: {
+				'fill-color': colors.mass,
+				'fill-opacity': byZoom(14, 0, 15.5, 0.6)
+			}
+		},
+		{
+			id: 'building-plan-edge',
+			type: 'line',
+			source: TILES,
+			'source-layer': 'building',
+			minzoom: 14,
+			layout: { visibility: 'none' },
+			paint: {
+				'line-color': colors.signal,
+				'line-width': 0.8,
+				'line-opacity': byZoom(14, 0, 16, 0.45)
+			}
+		},
+		{
 			id: 'building',
 			type: 'fill-extrusion',
 			source: TILES,
@@ -337,23 +367,44 @@ function layers(): LayerSpecification[] {
 			color: colors.text,
 			rank: ['step', ['zoom'], 3, 5, 99]
 		}),
-		// Grows with the globe: names near its edge would hang into space.
-		place(
-			'place-country',
-			'country',
-			['interpolate', ['exponential', 2], ['zoom'], 0, 1.037, 5, 2.17],
-			{
-				minzoom: 1,
-				font: BOLD,
-				size: byZoom(1, 12, 6, 17),
-				color: colors.muted,
-				maxzoom: 8,
-				// The names of small countries cover their neighbors until there is room.
-				rank: ['step', ['zoom'], 2, 6, 6]
-			}
-		)
+		place(COUNTRY_LAYER, 'country', GLOBE_REACH, {
+			minzoom: 1,
+			font: BOLD,
+			size: byZoom(1, 12, 6, 17),
+			color: colors.muted,
+			maxzoom: 8,
+			rank: COUNTRY_RANK
+		})
 	];
 }
+
+/** Grows with the globe: names near its edge would hang into space. */
+const GLOBE_REACH: ExpressionSpecification = [
+	'interpolate',
+	['exponential', 2],
+	['zoom'],
+	0,
+	1.037,
+	5,
+	2.17
+];
+/** The names of small countries cover their neighbors until there is room. */
+const COUNTRY_RANK: ExpressionSpecification = ['step', ['zoom'], 2, 6, 6];
+
+/** The flat map has no edge to keep the names away from. */
+export const countryFilter = (flat: boolean): FilterSpecification =>
+	placeFilter('country', flat ? 3 : GLOBE_REACH, COUNTRY_RANK);
+
+const placeFilter = (
+	placeClass: string,
+	farthest: number | ExpressionSpecification,
+	rank?: ExpressionSpecification
+): FilterSpecification => [
+	'all',
+	['==', ['get', 'class'], placeClass],
+	['<', ['distance-from-camera'], farthest],
+	...(rank ? [['<=', ['get', 'rank'], rank] as ExpressionSpecification] : [])
+];
 
 /**
  * Labels shrink with distance on a pitched map. `farthest` (1 is the map center) hides them before
@@ -381,12 +432,7 @@ function place(
 		'source-layer': 'place',
 		minzoom: look.minzoom,
 		maxzoom: look.maxzoom ?? 24,
-		filter: [
-			'all',
-			['==', ['get', 'class'], placeClass],
-			['<', ['distance-from-camera'], farthest],
-			...(look.rank ? [['<=', ['get', 'rank'], look.rank] as ExpressionSpecification] : [])
-		],
+		filter: placeFilter(placeClass, farthest, look.rank),
 		layout: {
 			// The interface is English, so countries are too. Smaller places keep the name on their signs.
 			'text-field': isCountry ? ['coalesce', ['get', 'name_en'], NAME] : NAME,

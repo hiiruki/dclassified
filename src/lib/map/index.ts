@@ -14,14 +14,20 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import type { Site } from '#lib/data/sites.ts';
 import type { Near } from '#lib/state/filter.ts';
 import { measureLabel, measureResult } from '#lib/state/measure.ts';
-import { clusterZoom, countInView, directions, MAX_PITCH, worldZoom } from './camera.ts';
+import { clusterZoom, countInView, directions, MAX_PITCH, nearestLng } from './camera.ts';
 import { CAPACITY_SOURCE, capacityData, capacityLayers, capacitySource } from './capacity.ts';
 import { COVERAGE_SOURCE, coverageData, coverageLayers, coverageSource } from './coverage.ts';
 import { frameView } from './frame.ts';
 import { HEATMAP_SOURCE, heatmapData, heatmapLayers, heatmapSource } from './heatmap.ts';
-import { linkedCamera } from './link.ts';
+import { linkedCamera, linkedFlat } from './link.ts';
 import { LOCATION_SOURCE, locationData, locationLayers, locationSource } from './location.ts';
-import { createLock, lockLabelLayers, lockLayers, lockSource } from './lock.ts';
+import {
+	createLock,
+	LOCK_EXTRUSION_LAYERS,
+	lockLabelLayers,
+	lockLayers,
+	lockSource
+} from './lock.ts';
 import {
 	CLUSTER_LAYER,
 	clusterLabel,
@@ -46,7 +52,14 @@ import {
 } from './relations.ts';
 import { createReport } from './report.ts';
 import { MEASURE_SOURCE, measureLayers, measureSource, rulerData } from './ruler.ts';
-import { buildStyle, COASTLINE_LAYER, GLOW_LAYERS } from './style.ts';
+import {
+	buildStyle,
+	COASTLINE_LAYER,
+	COUNTRY_LAYER,
+	countryFilter,
+	GLOW_LAYERS,
+	PLAN_LAYERS
+} from './style.ts';
 import type { CoverageMetric, MapStatus, MeasurePoint, SiteMap, SiteMapOptions } from './types.ts';
 
 setWorkerUrl(workerUrl);
@@ -74,7 +87,11 @@ export const hasLinkedCamera = (hash?: string): boolean => linkedCamera(hash) !=
 
 export function createSiteMap(options: SiteMapOptions): SiteMap {
 	const { container, tilesUrl, reducedMotion } = options;
+	const initialFlat = linkedFlat();
+	let flat = initialFlat;
+	let applyFlat = (_on: boolean) => {};
 	const style = buildStyle(options);
+	if (flat) style.projection = { type: 'mercator' };
 	const tileSources = Object.keys(style.sources).filter(
 		(id) => style.sources[id]?.type === 'vector'
 	);
@@ -104,6 +121,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 	container.dataset.location = 'false';
 	container.dataset.heatmap = 'false';
 	container.dataset.capacity = 'false';
+	container.dataset.flat = initialFlat ? 'true' : 'false';
 	let status: MapStatus | null = null;
 	const report = (next: MapStatus) => {
 		if (next === status) return;
@@ -112,7 +130,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		options.onStatus(next);
 	};
 
-	const motion = createMotion(container, reducedMotion);
+	const motion = createMotion(container, reducedMotion, initialFlat, (on) => applyFlat(on));
 	const linked = linkedCamera();
 	let map: MapLibreMap;
 	try {
@@ -120,15 +138,14 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			container,
 			style,
 			center: linked?.center ?? WORLD_CENTER,
-			zoom:
-				linked?.zoom ?? worldZoom(container.clientWidth, container.clientHeight, WORLD_CENTER[1]),
-			bearing: linked?.bearing ?? 0,
-			pitch: linked?.pitch ?? 0,
+			zoom: linked?.zoom ?? motion.wholeWorld(WORLD_CENTER[1]),
+			bearing: initialFlat ? 0 : (linked?.bearing ?? 0),
+			pitch: initialFlat ? 0 : (linked?.pitch ?? 0),
 			maxPitch: MAX_PITCH,
 			// Clusters that change with a filter fade in anew. At the default of 300 ms that is a blink.
 			fadeDuration: 100,
 			attributionControl: false,
-			renderWorldCopies: false,
+			renderWorldCopies: initialFlat,
 			pixelRatio: Math.min(devicePixelRatio, 2),
 			reduceMotion: reducedMotion,
 			locale: { 'Map.Title': 'World map of data centers' },
@@ -141,6 +158,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			zoomIn: nothing,
 			zoomOut: nothing,
 			world: nothing,
+			flat: nothing,
 			show: nothing,
 			weight: nothing,
 			viewBounds: () => null,
@@ -173,7 +191,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 	function world() {
 		motion.fly({
 			center: [map.getCenter().lng, WORLD_CENTER[1]],
-			zoom: worldZoom(container.clientWidth, container.clientHeight, WORLD_CENTER[1]),
+			zoom: motion.wholeWorld(WORLD_CENTER[1]),
 			bearing: 0,
 			// The automatic pitch follows the zoom by itself.
 			...(motion.isTilted() ? { pitch: 0 } : {})
@@ -182,6 +200,42 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 
 	const lock = createLock(map, motion, options, (site) => data?.at(site)?.properties);
 	map.on('resize', lock.refit);
+
+	function applyFlatStyle() {
+		// Before the style is there it cannot be changed. Its `style.load` comes back here.
+		if (!map.getLayer(COUNTRY_LAYER)) return;
+		map.setProjection({ type: flat ? 'mercator' : 'globe' });
+		map.setFilter(COUNTRY_LAYER, countryFilter(flat));
+		for (const id of PLAN_LAYERS) {
+			if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', flat ? 'visible' : 'none');
+		}
+		for (const id of ['building', 'building-edge', 'lock-orbit', ...LOCK_EXTRUSION_LAYERS]) {
+			if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', flat ? 'none' : 'visible');
+		}
+	}
+
+	applyFlat = (on: boolean) => {
+		flat = on;
+		container.dataset.flat = on ? 'true' : 'false';
+		// First, or a flat map without copies would have to zoom in until it fills the screen.
+		if (on) map.setRenderWorldCopies(true);
+		applyFlatStyle();
+		if (!on) map.setRenderWorldCopies(false);
+		if (on) {
+			map.dragRotate.disable();
+			map.touchPitch.disable();
+			map.touchZoomRotate.disableRotation();
+			map.keyboard.disableRotation();
+		} else {
+			map.dragRotate.enable();
+			map.touchPitch.enable();
+			map.touchZoomRotate.enableRotation();
+			map.keyboard.enableRotation();
+		}
+		lock.setFlat(on);
+		options.onFlat?.(on);
+	};
+	applyFlat(initialFlat);
 
 	// --- Quality ------------------------------------------------------------------------------
 
@@ -196,7 +250,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			if (map.getLayer(id))
 				map.setLayoutProperty(id, 'visibility', level >= 2 ? 'none' : 'visible');
 		}
-		for (const id of ['building', 'building-edge']) {
+		for (const id of ['building', 'building-edge', ...PLAN_LAYERS]) {
 			if (!map.getLayer(id)) continue;
 			map.setLayerZoomRange(id, level >= 3 ? 15.5 : 14, 24);
 		}
@@ -245,10 +299,12 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			heading: (bearing + 360) % 360,
 			inView:
 				shown &&
-				countInView(places, motion.actual(), {
-					width: container.clientWidth,
-					height: container.clientHeight
-				})
+				countInView(
+					places,
+					motion.actual(),
+					{ width: container.clientWidth, height: container.clientHeight },
+					flat
+				)
 		});
 	});
 	map.on('move', reportView);
@@ -260,7 +316,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 	let ready = false;
 	function frame(sites: Site[]) {
 		const { clientWidth: width, clientHeight: height } = container;
-		const view = frameView(sites, { width, height, covered });
+		const view = frameView(sites, { width, height, covered }, flat);
 		if (!view) return;
 		if (ready) {
 			const { center, zoom, bearing } = view;
@@ -394,6 +450,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		updateRadius();
 		updateCoverage();
 		applyQuality();
+		applyFlatStyle();
 		ready = true;
 		if (framing && motion.moves() === framing.moves) frame(framing.sites);
 	});
@@ -421,11 +478,13 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			[point.x - search, point.y - search],
 			[point.x + search, point.y + search]
 		];
+		// Features do not say which copy of the world they were found in.
+		const { lng } = map.unproject([point.x, point.y]);
 		return map
 			.queryRenderedFeatures(box, { layers: [CLUSTER_LAYER, MARKER_LAYER] })
 			.map((feature) => {
 				const position = (feature.geometry as Point).coordinates as [number, number];
-				const at = map.project(position);
+				const at = map.project([nearestLng(position[0], lng), position[1]]);
 				return { feature, position, distance: Math.hypot(at.x - point.x, at.y - point.y) };
 			})
 			.filter(({ distance }) => !turning || distance <= reach + MARKER_RADIUS)
@@ -474,7 +533,8 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		}
 	}
 
-	map.on('click', ({ point, originalEvent, lngLat }) => {
+	map.on('click', ({ point, originalEvent, lngLat: clicked }) => {
+		const lngLat = clicked.wrap();
 		const touch = (originalEvent as PointerEvent).pointerType !== 'mouse';
 		const reach = touch ? TOUCH_REACH : MOUSE_REACH;
 		const hit = markerAt(point, reach);
@@ -705,6 +765,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 		zoomIn: () => motion.zoomBy(1),
 		zoomOut: () => motion.zoomBy(-1),
 		world,
+		flat: (on) => motion.setFlat(on),
 		show: setShown,
 		weight(byCapacity) {
 			if (map.getLayer(CLUSTER_LAYER)) {
@@ -715,7 +776,8 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			const bounds = map.getBounds();
 			const west = bounds.getWest();
 			const east = bounds.getEast();
-			if (!Number.isFinite(west) || !Number.isFinite(east) || east - west >= 360) {
+			// The whole flat map can be a rounding error short of a full turn.
+			if (!Number.isFinite(west) || !Number.isFinite(east) || east - west >= 359.99) {
 				return { west: -180, south: -90, east: 180, north: 90 };
 			}
 			const normalize = (lon: number) => {
@@ -827,6 +889,7 @@ export function createSiteMap(options: SiteMapOptions): SiteMap {
 			delete container.dataset.radius;
 			delete container.dataset.measure;
 			delete container.dataset.measuring;
+			delete container.dataset.flat;
 		}
 	};
 }

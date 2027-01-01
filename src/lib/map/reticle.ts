@@ -1,5 +1,5 @@
 import type { Map as MapLibreMap } from 'maplibre-gl';
-import { isInView, type View } from './camera.ts';
+import { isInView, nearestLng, type View } from './camera.ts';
 import { away, type Ring } from './footprint.ts';
 
 export interface Target {
@@ -51,9 +51,12 @@ export function onScreen(map: MapLibreMap, container: HTMLElement, position: [nu
 		zoom: map.getZoom(),
 		bearing: map.getBearing()
 	};
-	const place = { lng: position[0], lat: position[1] };
-	const visible = isInView(place, { ...view, height: container.clientHeight }, map.getPitch());
-	return visible ? map.project(position) : null;
+	const place = { lng: nearestLng(position[0], view.center.lng), lat: position[1] };
+	const visible =
+		// Only the flat map repeats the world, and it hides nothing.
+		map.getRenderWorldCopies() ||
+		isInView(place, { ...view, height: container.clientHeight }, map.getPitch());
+	return visible ? map.project(place) : null;
 }
 
 function shape(name: string, attributes: Record<string, string | number>) {
@@ -86,7 +89,10 @@ export function createReticle(map: MapLibreMap, container: HTMLElement, still: b
 
 	function update() {
 		if (!target) return;
-		const { position, areaUntil, footprint, reach, height, orbit } = target;
+		const { areaUntil, footprint, reach, height, orbit } = target;
+		const [lng, lat] = target.position;
+		const position: [number, number] = [nearestLng(lng, map.getCenter().lng), lat];
+		const turned = position[0] - lng;
 		const zoom = map.getZoom();
 		const bearing = map.getBearing();
 		const at = areaUntil !== null && zoom > areaUntil ? null : onScreen(map, container, position);
@@ -106,7 +112,7 @@ export function createReticle(map: MapLibreMap, container: HTMLElement, still: b
 		const top = Math.max(LEAST, at.y - ahead.y + lift);
 		const bottom = Math.max(LEAST, behind.y - at.y);
 		// At the sides the outline, or a long building seen from its end would be lost between them.
-		const sides = footprint?.flat().map((corner) => map.project(corner as [number, number]).x) ?? [
+		const sides = footprint?.flat().map(([x = 0, y = 0]) => map.project([x + turned, y]).x) ?? [
 			left.x,
 			right.x
 		];

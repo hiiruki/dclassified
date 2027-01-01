@@ -32,6 +32,7 @@
 	let filter = $state.raw<Filter>(NO_FILTER);
 	let bounds = $state.raw<Bounds | null>(null);
 	let camera = $state<string | null>(null);
+	let flat = $state(false);
 	let siteIds = $state.raw<Set<number> | null>(null);
 	let target = $state.raw<{ site: Site; facility: Promise<Facility> } | null>(null);
 	let problem = $state.raw<Resolved['problem']>(null);
@@ -193,6 +194,7 @@
 		const params = hashParams();
 		bounds = readBounds(params);
 		camera = params.get('map');
+		flat = params.get('flat') === '1';
 		siteIds = readSiteSet();
 		limit = PAGE;
 		problem = link.problem;
@@ -236,6 +238,9 @@
 
 	onMount(() => {
 		hasMap = hasWebGL2();
+		const params = hashParams();
+		camera = params.get('map');
+		flat = params.get('flat') === '1';
 		let gone = false;
 		const loading = loadDataset(asset('data/index.json'));
 		loading.then(
@@ -429,7 +434,8 @@
 						href={linkTo(resolve('/'), {
 							lock: target?.site.id ?? null,
 							filter,
-							camera
+							camera,
+							flat
 						})}
 					>
 						Open on map

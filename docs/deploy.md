@@ -89,6 +89,12 @@ map $uri $cache_control {
 	~^/(map|social)/     "public, max-age=86400";
 }
 
+# A copied link to a site: its page with its card for a chat program, the map for a browser.
+map "$args $http_sec_fetch_dest $http_user_agent" $opens_map {
+	default 0;
+	"~^map(&\S*)? document (?!.*facebookexternalhit)" 1;
+}
+
 server {
 	listen 80;
 	root /srv/dclassified/build;
@@ -107,6 +113,13 @@ server {
 
 	location / {
 		try_files $uri $uri.html $uri/index.html =404;
+	}
+
+	location /dc/ {
+		if ($opens_map) {
+			return 302 /;
+		}
+		try_files $uri $uri.html =404;
 	}
 }
 ```

@@ -36,6 +36,9 @@ const PITCH = 62;
 type Kind = 'site' | 'orbit' | 'edge' | 'volume' | 'rim';
 const only = (kind: Kind): ['==', ['get', 'kind'], Kind] => ['==', ['get', 'kind'], kind];
 
+/** 3D layers hidden on the flat map, where the footprint edge is enough. */
+export const LOCK_EXTRUSION_LAYERS = ['lock-volume', 'lock-rim'] as const;
+
 export const lockSource: GeoJSONSourceSpecification = {
 	type: 'geojson',
 	data: { type: 'FeatureCollection', features: [] },
@@ -232,12 +235,14 @@ export function createLock(
 			height: container.clientHeight - covered.top - covered.bottom
 		});
 
+	let flat = false;
+
 	/** Pixels from the site down to its name: under the ring, or under the brackets. */
 	function labelOffset(site: Site) {
 		if (isArea(site.precision)) return 27;
 		const pixels = pixelsPerMeter(zoomFor(site), site.position[1]);
 		const around = (reachOf(site) ?? ASSUMED_REACH) * pixels;
-		return bracketDepth(around, PITCH, cameraDistance(container.clientHeight)) + 8;
+		return bracketDepth(around, flat ? 0 : PITCH, cameraDistance(container.clientHeight)) + 8;
 	}
 
 	/** Whether the page was told that the site is orbited, or will be on arrival. */
@@ -245,6 +250,7 @@ export function createLock(
 	/** Automatic orbit may be off when the map has stepped down for slow drawing. */
 	let orbitAllowed = true;
 	function announce(on: boolean) {
+		if (flat) on = false;
 		turnOnArrival = on;
 		if (on === announced) return;
 		announced = on;
@@ -425,7 +431,7 @@ export function createLock(
 			selected = site;
 			place = null;
 			draw();
-			announce(!stay && !reducedMotion && orbitAllowed && !isArea(site.precision));
+			announce(!stay && !reducedMotion && orbitAllowed && !flat && !isArea(site.precision));
 			if (stay) {
 				waiting = false;
 				reticle.close(true);
@@ -480,11 +486,19 @@ export function createLock(
 				announce(false);
 				return;
 			}
-			if (!selected || isArea(selected.precision)) return;
+			if (flat || !selected || isArea(selected.precision)) return;
 			announce(true);
 			if (!coming && !turning) go();
 		},
 		selected: () => selected,
+		setFlat(on: boolean) {
+			flat = on;
+			if (on) {
+				if (turning) motion.stop();
+				announce(false);
+			}
+			if (selected) draw();
+		},
 		setOrbitAllowed(on: boolean) {
 			orbitAllowed = on;
 		},

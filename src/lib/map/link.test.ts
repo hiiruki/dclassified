@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatCamera, parseCamera } from './link.ts';
+import { formatCamera, linkedFlat, parseCamera } from './link.ts';
 
 describe('camera link', () => {
 	it('restores a camera to within half a pixel', () => {
@@ -23,6 +23,13 @@ describe('camera link', () => {
 		const text = formatCamera({ center: { lng: 10, lat: 50 }, zoom: 3, bearing: 0, pitch: 0 });
 		expect(text).toBe('3/50/10');
 		expect(parseCamera(text)).toMatchObject({ bearing: 0, pitch: 0 });
+	});
+
+	it('reads the flat plan flag only when it is set to 1', () => {
+		expect(linkedFlat('#flat=1&map=3/50/10')).toBe(true);
+		expect(linkedFlat('#flat=0&map=3/50/10')).toBe(false);
+		expect(linkedFlat('#flat=true')).toBe(false);
+		expect(linkedFlat('')).toBe(false);
 	});
 
 	it('restores the whole globe of a small screen', () => {
