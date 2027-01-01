@@ -1,42 +1,25 @@
-// Finds official logos for operators still missing one from Wikidata: an exact label or alias
-// match with a logo image property (P154), fetched as a raster thumbnail from Wikimedia Commons.
-// Only exact name matches are used, so a shared word never attaches another company's mark.
+// Finds official logos for operators still missing one from Wikidata: an item with exactly the
+// operator's name, in a country where the operator has a site, and a logo image (P154) on Wikimedia
+// Commons. Only exact names are used, so a shared word never attaches another company's mark. A match
+// without a logo gives its official website (P856) to operator-logos.mjs, in websites.json.
 //
-// Run: node scripts/directories/operator-logos-wikidata.mjs [--workers=8]
-import { createHash } from 'node:crypto';
+// Run: node scripts/directories/operator-logos-wikidata.mjs
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const UA = 'dclassified-pipeline (+https://github.com/hiiruki/dclassified)';
-const CACHE = 'pipeline/.cache/operator-logos/wikidata';
+const UA =
+	'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
+const WEBSITES = 'pipeline/.cache/operator-logos/websites.json';
 const SOURCE = 'pipeline/.cache/directories/logos-source';
 const OUT = 'data/logos-official.json';
-const TODAY = new Date().toISOString().slice(0, 10);
-const args = process.argv.slice(2);
-const workers = Number(args.find((a) => a.startsWith('--workers='))?.split('=')[1] ?? 8);
-const top = Number(args.find((a) => a.startsWith('--top='))?.split('=')[1] ?? 0);
+const LANGUAGES = ['en', 'mul', 'de', 'fr', 'es', 'pt', 'it', 'nl', 'zh', 'ja', 'ru', 'ko'];
+const NAMES_PER_QUERY = 40;
 const EXT = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' };
-const LEGAL = new Set(
-	'ag aps as bv co corp corporation gmbh group inc incorporated international kg limited llc llp ltd nv oy plc pte pty sa sarl sas spa srl'.split(
-		' '
-	)
-);
-const EXTRA = new Set([
-	'holding',
-	'holdings',
-	'company',
-	'services',
-	'solutions',
-	'technologies',
-	'technology'
-]);
-const REJECTED = new Set(['Bund']);
-const rejected = new Set(
-	existsSync('data/logos-rejected.json')
-		? JSON.parse(readFileSync('data/logos-rejected.json', 'utf8')).entries.map((entry) => entry.key)
-		: []
-);
-mkdirSync(CACHE, { recursive: true });
+const LEGAL =
+	/[\s,]+(ab|ag|a\/s|as|aps|b\.?v\.?|co\.?|corp\.?|corporation|gmbh|inc\.?|kg|limited|llc|ltd\.?|n\.?v\.?|oyj?|plc|pte\.?|pty\.?|s\.?a\.?|s\.?a\.?s\.?|s\.?r\.?l\.?|s\.?p\.?a\.?)$/i;
+
+const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 mkdirSync(SOURCE, { recursive: true });
 
 const slugify = (name) =>
@@ -46,230 +29,122 @@ const slugify = (name) =>
 		.toLowerCase()
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-+|-+$/g, '')
-		.slice(0, 60) || 'operator';
+		.slice(0, 60);
 
-function normalize(name) {
-	return name
-		.normalize('NFKD')
-		.replace(/\p{M}/gu, '')
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, ' ')
-		.trim();
+/** The name as written and without its legal form, which Wikidata labels leave out. */
+function spellings(name) {
+	const names = new Set([name]);
+	for (let short = name; LEGAL.test(short); names.add(short)) short = short.replace(LEGAL, '');
+	return [...names].filter((value) => value.length >= 3);
 }
-function core(name) {
-	return normalize(name)
-		.split(' ')
-		.filter((word) => word && !LEGAL.has(word) && !EXTRA.has(word))
+
+/** One request at a time; waits as long as the server asks. */
+async function request(url, options) {
+	for (let attempt = 0; attempt < 6; attempt++) {
+		const response = await fetch(url, {
+			...options,
+			headers: { 'user-agent': UA, ...options?.headers },
+			signal: AbortSignal.timeout(70_000)
+		});
+		if (response.ok) return response;
+		if (response.status !== 429 && response.status < 500)
+			throw new Error(`HTTP ${response.status} for ${url}`);
+		await sleep(
+			1000 * Math.max(Number(response.headers.get('retry-after')) || 0, 5 * (attempt + 1))
+		);
+	}
+	throw new Error(`No answer from ${url}`);
+}
+
+const index = readJson('static/data/index.json');
+const logos = readJson('static/data/logos.json');
+const catalog = readJson(OUT);
+const rejected = new Set(readJson('data/logos-rejected.json').entries.map((entry) => entry.key));
+const known = new Set(catalog.entries.map((entry) => entry.name));
+const operatorOf = new Map(index.sites.map((site) => [site[0], index.operators[site[2]]]));
+const countries = new Map();
+for (const file of readdirSync('static/data/details'))
+	for (const record of readJson(join('static/data/details', file))) {
+		const operator = operatorOf.get(record.id);
+		if (operator && !logos[operator] && !known.has(operator))
+			countries.set(operator, (countries.get(operator) ?? new Set()).add(record.country));
+	}
+
+const operatorsOf = new Map();
+for (const operator of countries.keys())
+	for (const name of spellings(operator))
+		operatorsOf.set(name, [...(operatorsOf.get(name) ?? []), operator]);
+const names = [...operatorsOf.keys()];
+console.log(`${countries.size} missing operators to check on Wikidata`);
+
+const matches = new Map();
+for (let start = 0; start < names.length; start += NAMES_PER_QUERY) {
+	const values = names
+		.slice(start, start + NAMES_PER_QUERY)
+		.flatMap((name) => LANGUAGES.map((language) => `${JSON.stringify(name)}@${language}`))
 		.join(' ');
+	// Names first, in this order: the service's own plan walks every labelled item and times out.
+	const query = `SELECT DISTINCT ?name ?item ?code ?logo ?website WHERE {
+		hint:Query hint:optimizer "None" .
+		VALUES ?name { ${values} }
+		{ ?item rdfs:label ?name } UNION { ?item skos:altLabel ?name }
+		?item wdt:P17 ?country . ?country wdt:P297 ?code .
+		OPTIONAL { ?item wdt:P154 ?logo } OPTIONAL { ?item wdt:P856 ?website }
+		FILTER(BOUND(?logo) || BOUND(?website))
+	}`;
+	const response = await request('https://query.wikidata.org/sparql', {
+		method: 'POST',
+		headers: {
+			accept: 'application/sparql-results+json',
+			'content-type': 'application/x-www-form-urlencoded'
+		},
+		body: new URLSearchParams({ query })
+	});
+	for (const row of (await response.json()).results.bindings)
+		for (const operator of operatorsOf.get(row.name.value) ?? []) {
+			if (!countries.get(operator).has(row.code.value)) continue;
+			const match = matches.get(operator);
+			if (!match || (!match.logo && row.logo))
+				matches.set(operator, {
+					item: row.item.value.split('/').pop(),
+					logo: row.logo?.value,
+					website: row.website?.value
+				});
+		}
+	await sleep(1000);
 }
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-async function api(url, params) {
-	const target = new URL(url);
-	for (const [key, value] of Object.entries(params)) target.searchParams.set(key, String(value));
-	for (let attempt = 0; attempt < 5; attempt++) {
-		try {
-			const response = await fetch(target, {
-				headers: { 'user-agent': UA, accept: 'application/json' },
-				signal: AbortSignal.timeout(25_000)
-			});
-			if (response.status === 429 || response.status >= 500)
-				throw new Error(`HTTP ${response.status}`);
-			if (!response.ok) throw new Error(`HTTP ${response.status}`);
-			return await response.json();
-		} catch (error) {
-			if (attempt === 4) throw error;
-			await sleep(400 * 2 ** attempt + Math.random() * 250);
-		}
-	}
-}
-
-function loadTargets() {
-	const index = JSON.parse(readFileSync('static/data/index.json', 'utf8'));
-	const logos = JSON.parse(readFileSync('static/data/logos.json', 'utf8'));
-	const existing = JSON.parse(readFileSync(OUT, 'utf8'));
-	const existingNames = new Set(existing.entries.map((entry) => entry.name));
-	const missing = index.operators.filter(
-		(operator) => !logos[operator] && !existingNames.has(operator)
-	);
-	if (top <= 0) return missing;
-	const counts = new Map();
-	for (const file of readdirSync('static/data/details')) {
-		if (!file.endsWith('.json')) continue;
-		for (const record of JSON.parse(readFileSync(join('static/data/details', file), 'utf8'))) {
-			if (record.removed) continue;
-			const operator = record.operator?.[0]?.value;
-			if (operator && !existingNames.has(operator))
-				counts.set(operator, (counts.get(operator) ?? 0) + 1);
-		}
-	}
-	return missing
-		.sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0) || a.localeCompare(b))
-		.slice(0, top);
-}
-
-async function processOperator(operator) {
-	const hash = createHash('sha1').update(operator).digest('hex');
-	const cacheFile = join(CACHE, `${hash}.json`);
-	if (existsSync(cacheFile)) return JSON.parse(readFileSync(cacheFile, 'utf8'));
-	const own = normalize(operator);
-	const ownCore = core(operator);
-	const result = { operator, ok: false };
-	try {
-		const search = await api('https://www.wikidata.org/w/api.php', {
-			action: 'wbsearchentities',
-			search: operator,
-			language: 'en',
-			uselang: 'en',
-			type: 'item',
-			limit: 6,
-			format: 'json',
-			origin: '*'
-		});
-		const ids = (search.search ?? []).map((hit) => hit.id);
-		if (ids.length === 0) {
-			writeFileSync(cacheFile, JSON.stringify(result));
-			return result;
-		}
-		const entities = await api('https://www.wikidata.org/w/api.php', {
-			action: 'wbgetentities',
-			ids: ids.join('|'),
-			props: 'labels|aliases|claims',
-			languages: 'en',
-			format: 'json',
-			origin: '*'
-		});
-		let best = null;
-		for (const id of ids) {
-			const entity = entities.entities?.[id];
-			if (!entity) continue;
-			const names = [
-				entity.labels?.en?.value ?? '',
-				...(entity.aliases?.en ?? []).map((alias) => alias.value ?? '')
-			].filter(Boolean);
-			let score = 0;
-			for (const name of names) {
-				if (normalize(name) === own) score = Math.max(score, 3);
-				else if (ownCore && core(name) === ownCore) score = Math.max(score, 2);
-			}
-			if (score === 0) continue;
-			const logo = entity.claims?.P154?.[0]?.mainsnak?.datavalue?.value;
-			const website = entity.claims?.P856?.[0]?.mainsnak?.datavalue?.value;
-			if (typeof logo !== 'string') continue;
-			const choice = {
-				id,
-				logo,
-				website: typeof website === 'string' ? website : undefined,
-				score
-			};
-			if (
-				!best ||
-				choice.score > best.score ||
-				(choice.score === best.score && choice.website && !best.website)
-			)
-				best = choice;
-		}
-		if (!best) {
-			writeFileSync(cacheFile, JSON.stringify(result));
-			return result;
-		}
-		const info = await api('https://commons.wikimedia.org/w/api.php', {
-			action: 'query',
-			titles: `File:${best.logo}`,
-			prop: 'imageinfo',
-			iiprop: 'url|mime',
-			iiurlwidth: 512,
-			format: 'json',
-			origin: '*'
-		});
-		const page = Object.values(info.query?.pages ?? {})[0];
-		const imageInfo = page?.imageinfo?.[0];
-		const url = imageInfo?.thumburl ?? imageInfo?.url;
-		if (!url) {
-			writeFileSync(cacheFile, JSON.stringify(result));
-			return result;
-		}
-		const image = await fetch(url, {
-			headers: {
-				'user-agent': UA,
-				accept: 'image/avif,image/webp,image/png,image/jpeg,image/gif,*/*'
-			},
-			signal: AbortSignal.timeout(25_000)
-		});
-		const mime = (image.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
-		if (!image.ok || !EXT[mime]) {
-			writeFileSync(cacheFile, JSON.stringify(result));
-			return result;
-		}
-		const bytes = Buffer.from(await image.arrayBuffer());
-		if (bytes.length < 300 || bytes.length > 3_000_000) {
-			writeFileSync(cacheFile, JSON.stringify(result));
-			return result;
-		}
-		const key = `${slugify(operator)}-wikidata`;
-		writeFileSync(join(SOURCE, `${key}.${EXT[mime]}`), bytes);
-		result.ok = true;
-		result.entry = {
-			key,
-			name: operator,
-			page: `https://www.wikidata.org/wiki/${best.id}`,
-			logo: url,
-			path: `/logos/operators/${key}.webp`,
-			color: `/logos/color/${key}.webp`
-		};
-		result.wikidata = best.id;
-		result.commons = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(best.logo)}`;
-	} catch {
-		// Retry on the next run; last failure is cached as an empty result only after an answer.
-	}
-	writeFileSync(cacheFile, JSON.stringify(result));
-	return result;
-}
-
-const targets = loadTargets();
-console.log(`${targets.length} missing operators to check on Wikidata`);
-let next = 0;
-let done = 0;
+const websites = existsSync(WEBSITES) ? readJson(WEBSITES) : {};
 let found = 0;
-const successes = [];
-await Promise.all(
-	Array.from({ length: workers }, async () => {
-		for (;;) {
-			const operator = targets[next++];
-			if (!operator) return;
-			const result = await processOperator(operator);
-			done++;
-			if (result.ok && result.entry) {
-				found++;
-				successes.push(result.entry);
-			}
-			if (done % 100 === 0) console.log(`${done}/${targets.length}: ${found} logos`);
-		}
-	})
-);
-const existing = JSON.parse(readFileSync(OUT, 'utf8'));
-const byKey = new Map(existing.entries.map((entry) => [entry.key, entry]));
-for (const file of readdirSync(CACHE)) {
-	if (!file.endsWith('.json')) continue;
-	try {
-		const saved = JSON.parse(readFileSync(join(CACHE, file), 'utf8'));
-		if (
-			saved.ok &&
-			saved.entry &&
-			!REJECTED.has(saved.entry.name) &&
-			!rejected.has(saved.entry.key)
-		)
-			byKey.set(saved.entry.key, saved.entry);
-	} catch {
-		// Ignore a partial cache file.
+for (const [operator, { item, logo, website }] of matches) {
+	const key = `${slugify(operator)}-wikidata`;
+	if (rejected.has(key)) continue;
+	if (!logo) {
+		websites[operator] = website;
+		continue;
 	}
+	const thumbnail = `${logo.replace(/^http:/, 'https:')}?width=512`;
+	const image = await request(thumbnail).catch(() => null);
+	const ext = EXT[(image?.headers.get('content-type') ?? '').split(';')[0]];
+	if (!ext) continue;
+	writeFileSync(join(SOURCE, `${key}.${ext}`), Buffer.from(await image.arrayBuffer()));
+	catalog.entries.push({
+		key,
+		name: operator,
+		page: `https://www.wikidata.org/wiki/${item}`,
+		logo: thumbnail,
+		path: `/logos/operators/${key}.webp`,
+		color: `/logos/color/${key}.webp`
+	});
+	found++;
+	await sleep(1000);
 }
-const entries = [...byKey.values()].sort((a, b) => a.key.localeCompare(b.key));
+writeFileSync(WEBSITES, JSON.stringify(websites, null, 1));
+const entries = [...new Map(catalog.entries.map((entry) => [entry.key, entry])).values()].sort(
+	(a, b) => a.key.localeCompare(b.key)
+);
 writeFileSync(
 	OUT,
-	`${JSON.stringify({ source: existing.source, accessed: TODAY, entries }, null, 1)}\n`
+	`${JSON.stringify({ source: catalog.source, accessed: new Date().toISOString().slice(0, 10), entries }, null, 1)}\n`
 );
-console.log(
-	`${entries.length} official operator logos written to ${OUT} (${successes.length} new from Wikidata)`
-);
+console.log(`${found} logos and ${Object.keys(websites).length} websites from Wikidata`);

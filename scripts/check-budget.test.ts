@@ -74,6 +74,11 @@ test('counts city pages and social cards as uploads outside the Pages file limit
 	const rows = measure(dir);
 	expect(rows.find((row) => row.name === 'City pages')?.value).toBe(1);
 	expect(rows.find((row) => row.name === 'Social cards')?.value).toBe(1);
+	const count = () => measure(dir).find((row) => row.name === 'File count')?.value;
+	const before = count();
+	put('logos/operators/a.webp', 'RIFF');
+	put('photos/operators/a/1.jpg', '');
+	expect(count()).toBe(before);
 	put('city/us/extra.txt', 'x');
 	expect(overBudget()).toEqual(['Other files under city/ and og/']);
 });

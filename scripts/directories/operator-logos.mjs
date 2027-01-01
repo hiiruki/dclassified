@@ -1,476 +1,438 @@
-// Finds an operator's official logo on its own website for operators that the directory
-// catalogues do not cover. Reads only the website claim already on the operator's sites; no
-// search engine, no directory and no bypass. Each accepted mark is saved with the page it came
-// from so `logo-masks.mjs` can make the mono and colour variants.
+// Finds the logo of every operator the map shows without one: first the mark the organisation
+// uploaded to PeeringDB, then the mark in the header of its own website, then the one on its Data
+// Center Map company page. Websites come from the claims on the operator's sites and from its
+// PeeringDB organisation; no search engine and no bypass, a page behind a challenge is skipped. The
+// mark is captured from the rendered page on a transparent ground, so SVG, inline SVG, CSS
+// backgrounds and bitmaps all take the same path. `logo-masks.mjs` then makes the mono and colour
+// variants.
 //
-// Run: node scripts/directories/operator-logos.mjs [--workers=12] [--limit=N] [--force]
+// Results are cached per operator. `weak` marks a page whose name does not confirm the operator:
+// look at those before publishing, and list a wrong image in data/logos-rejected.json.
+//
+// Run: node scripts/directories/operator-logos.mjs [--workers=10] [--limit=N] [--only="A|B"]
+// `--only` reads operators again that already have a logo, to replace a poor one.
 import { createHash } from 'node:crypto';
-import {
-	existsSync,
-	mkdirSync,
-	readdirSync,
-	readFileSync,
-	renameSync,
-	writeFileSync
-} from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { chromium } from '@playwright/test';
+import { nameWithoutLegalForm } from '../../pipeline/identity.ts';
 
-const UA =
-	'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const ROOT = 'pipeline/.cache/operator-logos';
-const HTML = join(ROOT, 'html');
 const ENTRIES = join(ROOT, 'entries');
+const WEBSITES = join(ROOT, 'websites.json');
+const ORGS = 'pipeline/.cache/directories/peeringdb-orgs.json';
+const DCM = 'pipeline/.cache/directories/datacentermap-details.jsonl';
 const SOURCE = 'pipeline/.cache/directories/logos-source';
 const OUT = 'data/logos-official.json';
-const TODAY = new Date().toISOString().slice(0, 10);
-const SKIP_HOSTS = new Set(
-	`facebook.com linkedin.com twitter.com x.com instagram.com youtube.com google.com googleusercontent.com
-	apple.com wikipedia.org wikidata.org wikimedia.org peeringdb.com datacentermap.com baxtel.com datacenters.com
-	datacentreinfo.com cloudflare.com cloudflare.net amazonaws.com cloudfront.net github.com gitlab.com
-	wordpress.com wixsite.com squarespace.com weebly.com webflow.io godaddy.com shopify.com medium.com
-	blogspot.com tumblr.com reddit.com whatsapp.com wa.me telegram.me t.me tiktok.com vimeo.com issuu.com
-	scribd.com yumpu.com calameo.com maps.app.goo.gl goo.gl bit.ly tinyurl.com archive.org web.archive.org`
-		.split(/\s+/)
-		.filter(Boolean)
+const UA =
+	'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
+/** Hosts that carry pages of many companies, so their own mark is never the operator's. */
+const SKIP_HOSTS =
+	/(^|\.)(facebook|linkedin|twitter|x|instagram|youtube|google|goo|apple|wikipedia|wikidata|wikimedia|peeringdb|datacentermap|baxtel|datacenters|datacentreinfo|cloudflare|amazonaws|github|gitlab|wordpress|wixsite|blogspot|medium|example|bit|tinyurl|archive)\.[a-z.]+$/;
+const GENERIC = new Set(
+	'data center centre centers centres datacenter datacenters telecom telecommunications telecomunicacoes internet network networks group services service solutions systems technology technologies cloud hosting digital online communications company global international limited the and'.split(
+		' '
+	)
 );
-const SKIP_TLDS = new Set(['google', 'maps', 'app.goo.gl']);
-const args = process.argv.slice(2);
-const flag = (name) => args.includes(name);
-const option = (name, fallback) => {
-	const hit = args.find((arg) => arg.startsWith(name + '='));
-	return hit ? hit.slice(name.length + 1) : fallback;
-};
-const workers = Number(option('--workers', 12));
-const limit = Number(option('--limit', 0));
-const force = flag('--force');
-const ONLY = option('--only', '');
-const rejected = new Set(
-	existsSync('data/logos-rejected.json')
-		? JSON.parse(readFileSync('data/logos-rejected.json', 'utf8')).entries.map((entry) => entry.key)
-		: []
-);
-const REJECTED = new Set([
-	'Alexander Galchenko',
-	'Budapesti Ingatlan Hasznosítási és Fejlesztési Nyrt.',
-	'4WNET ES TELECOMUNICAÇÕES LTDA',
-	'Atlantech Online, Inc.',
-	'Cellnex Netherlands B.V.',
-	'Convergenze S.p.A.SB',
-	'Exoscale',
-	'G8',
-	'innovIT360 AG',
-	'IsoFusion / Colocation Northwest',
-	'L&T Network Services Private Limited',
-	'Lightboard ⭑ Built On Light',
-	'Ncell',
-	'Netinternet Bilisim Teknolojileri AS',
-	'Oosha Ltd',
-	'Proximus NV',
-	'TransAfrica Communications Ltd',
-	'VAS "Latvijas Valsts radio un televizijas centrs"'
-]);
 
-mkdirSync(HTML, { recursive: true });
-mkdirSync(ENTRIES, { recursive: true });
-mkdirSync(SOURCE, { recursive: true });
+const option = (name, fallback) =>
+	process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
+const workers = Number(option('workers', 10));
+const limit = Number(option('limit', 0)) || Infinity;
+const only = option('only', '').split('|').filter(Boolean);
 
-const slugify = (name) =>
-	name
-		.normalize('NFKD')
-		.replace(/\p{M}/gu, '')
-		.toLowerCase()
+const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
+for (const dir of [ENTRIES, SOURCE]) mkdirSync(dir, { recursive: true });
+
+const plain = (text) => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+const norm = (name) =>
+	plain(nameWithoutLegalForm(name))
+		.replace(/[^\p{L}\p{N}]+/gu, ' ')
+		.trim();
+function slugify(name) {
+	const slug = plain(name)
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/^-+|-+$/g, '')
-		.slice(0, 60) || 'operator';
+		.slice(0, 60);
+	// A name in another script leaves little or nothing; the hash keeps such operators apart.
+	const lost = plain(name).replace(/[\p{ASCII}]/gu, '').length > 0;
+	const hash = createHash('sha1').update(name).digest('hex').slice(0, 8);
+	return slug && !lost ? slug : `${slug || 'operator'}-${hash}`;
+}
+const hostOf = (url) => {
+	try {
+		return new URL(url).hostname.replace(/^www\./, '').toLowerCase();
+	} catch {
+		return '';
+	}
+};
 
-function loadTargets() {
-	const index = JSON.parse(readFileSync('static/data/index.json', 'utf8'));
-	const logos = JSON.parse(readFileSync('static/data/logos.json', 'utf8'));
-	const missing = new Set(
-		index.operators.filter(
-			(operator) => !logos[operator] || logos[operator].path.includes('-official.webp')
-		)
-	);
-	if (ONLY) {
-		for (const name of ONLY.split(/\n/)) if (name.trim()) missing.add(name.trim());
-	}
-	const websites = new Map();
-	const records = new Map();
-	for (const file of readdirSync('static/data/details')) {
-		if (!file.endsWith('.json')) continue;
-		const list = JSON.parse(readFileSync(join('static/data/details', file), 'utf8'));
-		for (const record of list) {
-			if (record.removed) continue;
-			const operator = record.operator?.[0]?.value;
-			if (!operator || !missing.has(operator) || REJECTED.has(operator)) continue;
-			if (rejected.has(`${slugify(operator)}-official`)) continue;
-			records.set(operator, (records.get(operator) ?? 0) + 1);
-			const claims = Array.isArray(record.website) ? record.website : [];
-			for (const claim of claims) {
-				try {
-					const host = new URL(claim.value).hostname.replace(/^www\./i, '').toLowerCase();
-					if (!host.includes('.')) continue;
-					const map = websites.get(operator) ?? new Map();
-					map.set(host, (map.get(host) ?? 0) + 1);
-					websites.set(operator, map);
-				} catch {
-					// Not a usable website claim.
-				}
-			}
-		}
-	}
-	const hostOwners = new Map();
-	for (const [operator, hosts] of websites) {
-		for (const host of hosts.keys()) {
-			const owners = hostOwners.get(host) ?? new Set();
-			owners.add(operator);
-			hostOwners.set(host, owners);
-		}
-	}
-	const targets = [];
-	for (const [operator, hosts] of websites) {
-		const ranked = [...hosts]
-			.filter(([host]) => {
-				if (SKIP_HOSTS.has(host)) return false;
-				const suffix = host.split('.').pop() ?? '';
-				if (SKIP_TLDS.has(suffix)) return false;
-				if (hostOwners.get(host)?.size > 1) return false;
-				return true;
-			})
-			.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-		if (ranked.length === 0) continue;
-		const host = ranked[0][0];
-		targets.push({
-			operator,
-			host,
-			sites: records.get(operator) ?? 0,
-			key: `${slugify(operator)}-official`
+/** Words that name the operator, and its initials, as they could appear in a host or a title. */
+function brandWords(operator) {
+	const parts = norm(operator).split(' ').filter(Boolean);
+	const own = parts.filter((word) => word.length >= 3 && !GENERIC.has(word));
+	const extra = [parts.join('')];
+	if (parts.length >= 3) extra.push(parts.map((word) => word[0]).join(''));
+	return [...new Set([...own, ...extra])].filter((word) => word.length >= 3);
+}
+
+const rejected = new Set(readJson('data/logos-rejected.json').entries.map((entry) => entry.key));
+
+async function loadOrganisations() {
+	if (!existsSync(ORGS)) {
+		const response = await fetch('https://www.peeringdb.com/api/org?limit=0', {
+			headers: { 'user-agent': UA }
 		});
-	}
-	return targets.sort((a, b) => b.sites - a.sites || a.operator.localeCompare(b.operator));
-}
-
-const sha1 = (text) => createHash('sha1').update(text).digest('hex');
-
-function parseAttributes(markup) {
-	const attrs = {};
-	for (const match of markup.matchAll(
-		/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g
-	)) {
-		attrs[match[1].toLowerCase()] = (match[2] ?? match[3] ?? match[4] ?? '').trim();
-	}
-	return attrs;
-}
-
-const decode = (value) =>
-	value
-		.replaceAll('&amp;', '&')
-		.replaceAll('&#38;', '&')
-		.replaceAll('&#x26;', '&')
-		.replaceAll('&quot;', '"');
-
-function resolveUrl(base, value) {
-	if (!value || /^data:/i.test(value)) return null;
-	try {
-		const url = new URL(decode(value), base);
-		if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
-		url.hash = '';
-		return url.href;
-	} catch {
-		return null;
-	}
-}
-
-function candidates(html, pageUrl, operator, host) {
-	const found = new Map();
-	const plain = (text) => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
-	const own = plain(operator)
-		.split(/[^a-z0-9]+/)
-		.filter((word) => word.length >= 4);
-	const hostLabel = plain(host.split('.')[0]).replace(/[^a-z0-9]+/g, '');
-	const brand = [...new Set([...own, hostLabel])].filter((word) => word.length >= 3);
-	const vendor =
-		/(samsung|vmware|europcar|google|microsoft|amazon|facebook|linkedin|twitter|instagram|youtube|partner|sponsor|advert|banner|hero|slide|slider|carousel|photo|gallery|rack|traffic|chart|graph|octet|promo|event|news|blog|webinar|ebook|whitepaper|customer|case-study)/g;
-	const add = (url, score, kind, trusted = true) => {
-		if (!url) return;
-		const previous = found.get(url);
-		if (!previous || previous.score < score) found.set(url, { url, score, kind, trusted });
-	};
-	for (const match of html.matchAll(/<link\b[^>]*>/gi)) {
-		const attrs = parseAttributes(match[0]);
-		const rel = (attrs.rel ?? '').toLowerCase();
-		if (!rel.includes('icon')) continue;
-		const url = resolveUrl(pageUrl, attrs.href);
-		if (!url) continue;
-		if (/\.svg(?:$|\?)/.test(url)) continue;
-		let score = rel.includes('apple-touch-icon') ? 55 : 18;
-		const sizes = attrs.sizes ?? '';
-		if (/\d+x\d+/.test(sizes)) {
-			const largest = Math.max(...sizes.matchAll(/(\d+)x\d+/g).map((m) => Number(m[1])));
-			score += Math.min(20, largest / 10);
-		}
-		add(url, score, rel);
-	}
-	for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
-		const attrs = parseAttributes(match[0]);
-		const raw =
-			attrs.src ||
-			attrs['data-src'] ||
-			attrs['data-lazy-src'] ||
-			(attrs.srcset ?? '').split(',')[0]?.trim().split(/\s+/)[0];
-		const url = resolveUrl(pageUrl, raw);
-		if (!url) continue;
-		const text = plain([url, attrs.alt ?? '', attrs.class ?? '', attrs.id ?? ''].join(' '));
-		if (/\.svg(?:$|\?)/.test(url)) continue;
-		if (
-			/(?:^|[/_.-])(sprite|avatar|pixel|spacer|loader|placeholder|icon)/.test(text) &&
-			!/logo/.test(text)
-		)
-			continue;
-		const brandMatch = brand.some((word) => text.includes(word));
-		const forVendor = [...text.matchAll(vendor)].some(
-			([word]) => !brand.some((ownWord) => ownWord.includes(word) || word.includes(ownWord))
-		);
-		if (forVendor) continue;
-		const before = html.slice(Math.max(0, match.index - 3000), match.index).toLowerCase();
-		const inHeader = before.lastIndexOf('<header') > before.lastIndexOf('</header>');
-		const inNav = before.lastIndexOf('<nav') > before.lastIndexOf('</nav>');
-		if (!inHeader && !inNav && !brandMatch) continue;
-		let score = 0;
-		if (
-			/(iphone|samsung|galaxy|xiaomi|redmi|product|reklam|stratejik|cozum|locations?[-_]|iso[-_]?(?:270|9001)|27017|ispa-logo|badge|award|certif|seal|city_v1|sunset-header|construction|mega-menu)/.test(
-				text
-			)
-		)
-			continue;
-		if (/\b(logo|brand|wordmark|site-logo|header-logo)\b/.test(text)) score += 55;
-		if (text.includes('logo')) score += 15;
-		if (brandMatch) score += 25;
-		if (inHeader) score += 25;
-		if (inNav) score += 12;
-		if (Number(attrs.width) && Number(attrs.width) <= 40) score -= 25;
-		if (Number(attrs.height) && Number(attrs.height) <= 20) score -= 25;
-		add(url, score, 'img', inHeader || inNav || brandMatch);
-	}
-	for (const match of html.matchAll(/<meta\b[^>]*>/gi)) {
-		const attrs = parseAttributes(match[0]);
-		const key = (attrs.property ?? attrs.name ?? '').toLowerCase();
-		if (key !== 'og:logo' && key !== 'og:image') continue;
-		const url = resolveUrl(pageUrl, attrs.content);
-		if (!url) continue;
-		if (/\.svg(?:$|\?)/.test(url)) continue;
-		const text = plain(url);
-		if (key === 'og:logo') add(url, 65, 'og:logo');
-		else if (/logo|brand/.test(text) && brand.some((word) => text.includes(word)))
-			add(url, 40, 'og:image');
-	}
-	return [...found.values()].sort((a, b) => b.score - a.score);
-}
-
-function imageSize(bytes, mime) {
-	try {
-		if (mime === 'image/png' && bytes.length >= 24)
-			return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
-		if (mime === 'image/gif' && bytes.length >= 10)
-			return { width: bytes.readUInt16LE(6), height: bytes.readUInt16LE(8) };
-		if (mime === 'image/jpeg') {
-			let offset = 2;
-			while (offset + 9 < bytes.length) {
-				if (bytes[offset] !== 0xff) {
-					offset++;
-					continue;
-				}
-				const marker = bytes[offset + 1];
-				if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker))
-					return { height: bytes.readUInt16BE(offset + 5), width: bytes.readUInt16BE(offset + 7) };
-				const length = bytes.readUInt16BE(offset + 2);
-				if (length < 2) break;
-				offset += 2 + length;
-			}
-		}
-		if (
-			mime === 'image/webp' &&
-			bytes.length >= 30 &&
-			bytes.subarray(0, 4).equals(Buffer.from('RIFF'))
-		) {
-			const kind = bytes.subarray(12, 16).toString('ascii');
-			if (kind === 'VP8X' && bytes.length >= 30)
-				return {
-					width: 1 + bytes.readUIntLE(24, 3),
-					height: 1 + bytes.readUIntLE(27, 3)
-				};
-			if (kind === 'VP8 ' && bytes.length >= 30)
-				return {
-					width: bytes.readUInt16LE(26) & 0x3fff,
-					height: bytes.readUInt16LE(28) & 0x3fff
-				};
-			if (kind === 'VP8L' && bytes.length >= 25) {
-				const bits = bytes.readUInt32LE(21);
-				return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
-			}
-		}
-	} catch {
-		// Unknown dimensions; accepted only if the image is large enough.
-	}
-	return null;
-}
-
-const EXT = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' };
-
-async function fetchText(url) {
-	const response = await fetch(url, {
-		headers: {
-			'user-agent': UA,
-			accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-			'accept-language': 'en-US,en;q=0.9'
-		},
-		redirect: 'follow',
-		signal: AbortSignal.timeout(20_000)
-	});
-	if (!response.ok) throw new Error(`HTTP ${response.status}`);
-	const type = (response.headers.get('content-type') ?? '').toLowerCase();
-	const text = (await response.text()).slice(0, 2_000_000);
-	if (!type.includes('html') && !text.includes('<html') && !text.includes('<HTML'))
-		throw new Error('not HTML');
-	return { html: text, url: response.url || url };
-}
-
-async function fetchImage(url) {
-	const response = await fetch(url, {
-		headers: {
-			'user-agent': UA,
-			accept: 'image/avif,image/webp,image/png,image/jpeg,image/gif,*/*'
-		},
-		redirect: 'follow',
-		signal: AbortSignal.timeout(20_000)
-	});
-	if (!response.ok) throw new Error(`HTTP ${response.status}`);
-	const mime = (response.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
-	if (!EXT[mime]) throw new Error(`not a raster image (${mime || 'unknown'})`);
-	const bytes = Buffer.from(await response.arrayBuffer());
-	if (bytes.length < 400 || bytes.length > 3_000_000) throw new Error('image size');
-	const size = imageSize(bytes, mime);
-	if (!size || size.width < 64 || size.height < 20 || size.width < 64)
-		throw new Error('image too small');
-	if (Math.max(size.width, size.height) / Math.min(size.width, size.height) > 14)
-		throw new Error('image too wide');
-	return { bytes, mime, size, url: response.url || url };
-}
-
-async function processTarget(target) {
-	const entryFile = join(ENTRIES, `${target.key}.json`);
-	if (!force && existsSync(entryFile)) {
-		const saved = JSON.parse(readFileSync(entryFile, 'utf8'));
-		return saved.ok ? saved : null;
-	}
-	const htmlHash = sha1(target.host);
-	const htmlFile = join(HTML, `${htmlHash}.html`);
-	let html = '';
-	let pageUrl = `https://${target.host}/`;
-	try {
-		if (!force && existsSync(htmlFile)) {
-			html = readFileSync(htmlFile, 'utf8');
-		} else {
-			const result = await fetchText(pageUrl);
-			html = result.html;
-			pageUrl = result.url;
-			writeFileSync(htmlFile, html);
-			writeFileSync(join(HTML, `${htmlHash}.url`), pageUrl);
-		}
-		const savedUrl = join(HTML, `${htmlHash}.url`);
-		if (existsSync(savedUrl)) pageUrl = readFileSync(savedUrl, 'utf8').trim() || pageUrl;
-	} catch {
+		if (!response.ok) throw new Error(`PeeringDB answered ${response.status}`);
+		const { data } = await response.json();
 		writeFileSync(
-			entryFile,
-			JSON.stringify({ ok: false, operator: target.operator, host: target.host })
+			ORGS,
+			JSON.stringify(
+				data.map(({ id, name, aka, name_long, website, logo, country }) => ({
+					id,
+					names: [name, aka, name_long].filter(Boolean),
+					website,
+					logo,
+					country
+				}))
+			)
 		);
-		return null;
 	}
-	const list = candidates(html, pageUrl, target.operator, target.host).slice(0, 8);
-	for (const candidate of list) {
-		try {
-			if (candidate.kind === 'img' && !candidate.trusted) continue;
-			const image = await fetchImage(candidate.url);
-			const ext = EXT[image.mime];
-			const sourceFile = join(SOURCE, `${target.key}.${ext}`);
-			renameSyncOrWrite(sourceFile, image.bytes);
-			const entry = {
-				ok: true,
-				entry: {
-					key: target.key,
-					name: target.operator,
-					page: pageUrl,
-					logo: candidate.url,
-					path: `/logos/operators/${target.key}.webp`,
-					color: `/logos/color/${target.key}.webp`
-				},
-				width: image.size.width,
-				height: image.size.height,
-				kind: candidate.kind
+	const byName = new Map();
+	for (const org of readJson(ORGS))
+		for (const name of org.names) {
+			const key = norm(name);
+			if (key) byName.set(key, [...(byName.get(key) ?? []), org]);
+		}
+	return byName;
+}
+
+/** Company pages with a logo, by company name, from the cached Data Center Map profiles. */
+function loadCompanies() {
+	const companies = new Map();
+	if (!existsSync(DCM)) return companies;
+	for (const line of readFileSync(DCM, 'utf8').split('\n')) {
+		if (!line) continue;
+		const { name, link, logo } = JSON.parse(line).props?.dc?.companies ?? {};
+		if (name && link && logo) companies.set(name.toLowerCase(), { link, logo });
+	}
+	return companies;
+}
+
+async function loadTargets() {
+	const index = readJson('static/data/index.json');
+	const logos = readJson('static/data/logos.json');
+	const operatorOf = new Map(index.sites.map((site) => [site[0], index.operators[site[2]]]));
+	const targets = new Map();
+	for (const file of readdirSync('static/data/details')) {
+		for (const record of readJson(join('static/data/details', file))) {
+			const operator = operatorOf.get(record.id);
+			if (!operator || (only.length > 0 ? !only.includes(operator) : logos[operator])) continue;
+			const target = targets.get(operator) ?? {
+				operator,
+				sites: 0,
+				countries: new Set(),
+				names: new Set([operator]),
+				websites: new Map()
 			};
-			writeFileSync(entryFile, JSON.stringify(entry, null, 1));
-			return entry;
-		} catch {
-			// Try the next candidate on the same page.
+			target.sites++;
+			target.countries.add(record.country);
+			// The other claims can name an earlier owner, whose mark is not this operator's.
+			if (record.operator?.[0]) target.names.add(record.operator[0].value);
+			for (const { value } of record.website ?? []) {
+				const host = hostOf(value);
+				if (host) target.websites.set(host, (target.websites.get(host) ?? 0) + 1);
+			}
+			targets.set(operator, target);
 		}
 	}
-	writeFileSync(
-		entryFile,
-		JSON.stringify({ ok: false, operator: target.operator, host: target.host })
-	);
+	// Websites found by operator-logos-wikidata.mjs for an exact name match.
+	const extra = existsSync(WEBSITES) ? readJson(WEBSITES) : {};
+	const organisations = await loadOrganisations();
+	const companies = loadCompanies();
+	return [...targets.values()]
+		.map((target) => {
+			const hosts = [...target.websites].sort((a, b) => b[1] - a[1]).map(([host]) => host);
+			if (extra[target.operator]) hosts.push(hostOf(extra[target.operator]));
+			const org = [...target.names]
+				.flatMap((name) => organisations.get(norm(name)) ?? [])
+				.find((o) => target.countries.has(o.country) || hosts.includes(hostOf(o.website)));
+			if (org?.website) hosts.push(hostOf(org.website));
+			return {
+				operator: target.operator,
+				sites: target.sites,
+				slug: slugify(target.operator),
+				brand: brandWords(target.operator),
+				hosts: [...new Set(hosts)].filter((host) => host && !SKIP_HOSTS.test(host)).slice(0, 3),
+				org: org?.logo ? org : null,
+				company: [...target.names].map((name) => companies.get(name.toLowerCase())).find(Boolean)
+			};
+		})
+		.filter((target) => target.hosts.length > 0 || target.org || target.company)
+		.sort((a, b) => b.sites - a.sites || a.operator.localeCompare(b.operator))
+		.slice(0, limit);
+}
+
+/** Runs in the page. Marks the element most likely to be the logo and describes it. */
+function pickLogo(brand) {
+	const text = (...parts) =>
+		parts
+			.filter((part) => typeof part === 'string')
+			.join(' ')
+			.normalize('NFKD')
+			.replace(/\p{M}/gu, '')
+			.toLowerCase();
+	const attributes = (element) =>
+		text(
+			element.getAttribute('class'),
+			element.id,
+			element.getAttribute('alt'),
+			element.getAttribute('title'),
+			element.getAttribute('aria-label')
+		);
+	const named = (value) =>
+		brand.some((word) => value.replace(/[^\p{L}\p{N}]+/gu, '').includes(word));
+	const other =
+		/flag|lang|search|menu|cart|phone|whats|facebook|twitter|linkedin|instagram|youtube|partner|client|customer|sponsor|certif|iso[-_ ]?\d|badge|award|arrow|chevron|close|burger|cookie|consent|chat|avatar|banner|slide|hero|play|user|login|sprite/;
+	const isHome = (href) => {
+		try {
+			const url = new URL(href, location.href);
+			return (
+				url.hostname.replace(/^www\./, '') === location.hostname.replace(/^www\./, '') &&
+				/^\/?([a-z]{2}([-_][a-z]{2})?\/?)?(index\.\w+|home\/?)?$/i.test(url.pathname)
+			);
+		} catch {
+			return false;
+		}
+	};
+	let best = null;
+	for (const element of document.querySelectorAll('img, svg, a, div, span, h1, i')) {
+		if (element.parentElement?.closest('svg')) continue;
+		const box = element.getBoundingClientRect();
+		if (box.width < 24 || box.height < 12 || box.width > 760 || box.height > 340) continue;
+		if (box.top < 0 || box.left < 0 || box.top > 420 || box.right > innerWidth + 1) continue;
+		const style = getComputedStyle(element);
+		if (style.visibility === 'hidden' || Number(style.opacity) < 0.3) continue;
+		const isImage = element.tagName === 'IMG';
+		const isSvg = element.tagName.toLowerCase() === 'svg';
+		let source = '';
+		if (isImage) {
+			if (!element.complete || element.naturalWidth === 0) continue;
+			source = element.currentSrc || element.src;
+		} else if (!isSvg) {
+			source = /url\("?([^")]+)"?\)/.exec(style.backgroundImage)?.[1] ?? '';
+			if (!source) continue;
+		}
+		const file = source.startsWith('data:')
+			? ''
+			: text(decodeURI(source.split('?')[0]).slice(-120));
+		const own = `${attributes(element)} ${file}`;
+		let around = '';
+		let home = false;
+		let header = false;
+		for (let node = element, depth = 0; node && node !== document.body; node = node.parentElement) {
+			if (depth > 0 && depth < 5) around += ` ${attributes(node)}`;
+			if (depth < 6 && node.tagName === 'A' && isHome(node.href)) home = true;
+			if (/^(HEADER|NAV)$/.test(node.tagName) || node.getAttribute('role') === 'banner')
+				header = true;
+			depth++;
+		}
+		const hinted = /logo|brand|wordmark/.test(own);
+		const ownName = named(own);
+		let score = 0;
+		if (hinted) score += 45;
+		else if (/logo|brand/.test(around)) score += 35;
+		if (home) score += 30;
+		if (header) score += 15;
+		if (ownName) score += 25;
+		if (box.top < 170) score += 10;
+		if (box.left < innerWidth / 2) score += 5;
+		if (other.test(own) && !ownName) score -= 60;
+		if (!isImage && !isSvg && !hinted) score -= 20;
+		if (Math.max(box.width, box.height) < 40) score -= 20;
+		if (score >= 50 && (!best || score > best.score))
+			best = { element, score, source: source.startsWith('data:') ? '' : source };
+	}
+	if (!best) return null;
+	best.element.setAttribute('data-logo', '');
+	return { score: best.score, source: best.source };
+}
+
+const HIDE = `*, *::before, *::after { visibility: hidden !important; transition: none !important; animation: none !important; }
+html, body { background: transparent !important; }
+[data-logo], [data-logo] * { visibility: visible !important; }
+[data-logo] { background-color: transparent !important; }`;
+
+/** The marked element alone, on a transparent ground. */
+async function capture(page) {
+	await page.addStyleTag({ content: HIDE });
+	const logo = page.locator('[data-logo]').first();
+	await page.waitForTimeout(150);
+	return logo.screenshot({ omitBackground: true, timeout: 8000 });
+}
+
+const BLOCKED =
+	/just a moment|attention required|access denied|checkpoint|forbidden|not found|for sale|parked|parking|suspended|default (web )?page|welcome to nginx|iis windows|coming soon|domain/i;
+
+async function fromWebsite(context, target) {
+	for (const host of target.hosts) {
+		for (const base of [`https://www.${host}/`, `https://${host}/`, `http://${host}/`]) {
+			if (base.includes('//www.') && host.split('.').length > 3) continue;
+			const page = await context.newPage();
+			try {
+				const response = await page.goto(base, { waitUntil: 'domcontentloaded', timeout: 20_000 });
+				if (!response || response.status() >= 400) continue;
+				await page.waitForLoadState('load', { timeout: 8000 }).catch(() => {});
+				await page.waitForTimeout(1500);
+				const title = await page.title();
+				if (BLOCKED.test(title)) break;
+				const site = plain(
+					`${hostOf(page.url())} ${title} ${await page
+						.locator('meta[property="og:site_name"]')
+						.first()
+						.getAttribute('content', { timeout: 500 })
+						.catch(() => '')}`
+				).replace(/[^\p{L}\p{N}]+/gu, '');
+				const found = await page.evaluate(pickLogo, target.brand);
+				if (!found) break;
+				const bytes = await capture(page);
+				return {
+					suffix: 'official',
+					bytes,
+					page: page.url().split('#')[0],
+					logo: /^https?:/.test(found.source) ? found.source : page.url().split('#')[0],
+					weak: !target.brand.some((word) => site.includes(word)),
+					title: title.slice(0, 120)
+				};
+			} catch {
+				// Try the next address of the same website.
+			} finally {
+				await page.close().catch(() => {});
+			}
+		}
+	}
 	return null;
 }
 
-function renameSyncOrWrite(file, bytes) {
-	const temporary = `${file}.tmp`;
-	writeFileSync(temporary, bytes);
-	renameSync(temporary, file);
+async function fromUpload(context, upload) {
+	const page = await context.newPage();
+	try {
+		await page.setContent('<body style="margin:0"><img data-logo style="display:block"></body>');
+		const loaded = await page.evaluate(async (url) => {
+			const image = document.querySelector('img');
+			image.src = url;
+			await image.decode();
+			// Shown at a third of 1024 px, because the page is captured at three times its size.
+			const scale = 341 / Math.max(image.naturalWidth, image.naturalHeight);
+			image.style.width = `${image.naturalWidth * scale}px`;
+			return Math.max(image.naturalWidth, image.naturalHeight);
+		}, upload.logo);
+		if (loaded < 64) return null;
+		return { ...upload, bytes: await capture(page), weak: false };
+	} catch {
+		return null;
+	} finally {
+		await page.close().catch(() => {});
+	}
 }
 
-const targets = loadTargets();
-const pending = limit > 0 ? targets.slice(0, limit) : targets;
-console.log(`${pending.length} operators without a logo have an official website`);
+async function findLogo(context, { org, company, ...target }) {
+	const usable = (suffix) => !rejected.has(`${target.slug}-${suffix}`);
+	const own =
+		org &&
+		usable('peeringdb') &&
+		(await fromUpload(context, {
+			suffix: 'peeringdb',
+			page: `https://www.peeringdb.com/org/${org.id}`,
+			logo: org.logo,
+			title: org.names[0]
+		}));
+	if (own) return own;
+	const site = usable('official') ? await fromWebsite(context, target) : null;
+	if (site && !site.weak) return site;
+	const listed =
+		company &&
+		usable('datacentermap') &&
+		(await fromUpload(context, {
+			suffix: 'datacentermap',
+			page: `https://www.datacentermap.com/c/${company.link}/`,
+			logo: `https://static.datacentermap.com/company/${company.link}/${company.logo}`,
+			title: company.link
+		}));
+	return listed || site;
+}
+
+const targets = await loadTargets();
+const todo = targets.filter(({ slug }) => {
+	const file = join(ENTRIES, `${slug}.json`);
+	// A rejected image sends the operator to its next source.
+	return only.length > 0 || !existsSync(file) || rejected.has(readJson(file).entry?.key);
+});
+console.log(
+	`${targets.length} operators without a logo have a source, ${todo.length} not read yet`
+);
+
+const browser = await chromium.launch({ channel: 'chromium' });
 let next = 0;
 let done = 0;
 let found = 0;
-const successes = [];
 await Promise.all(
 	Array.from({ length: workers }, async () => {
-		for (;;) {
-			const target = pending[next++];
-			if (!target) return;
-			const result = await processTarget(target);
-			done++;
-			if (result?.ok) {
-				successes.push(result.entry);
+		for (let target = todo[next++]; target; target = todo[next++]) {
+			const context = await browser.newContext({
+				userAgent: UA,
+				viewport: { width: 1440, height: 900 },
+				deviceScaleFactor: 3,
+				locale: 'en-US',
+				ignoreHTTPSErrors: true,
+				// Only for the capture style, which a page's own policy would drop.
+				bypassCSP: true
+			});
+			const result = await findLogo(context, target).catch(() => null);
+			await context.close().catch(() => {});
+			const saved = {
+				ok: false,
+				operator: target.operator,
+				sites: target.sites,
+				hosts: target.hosts
+			};
+			if (result) {
+				const key = `${target.slug}-${result.suffix}`;
+				for (const ext of ['jpg', 'webp', 'gif', 'avif'])
+					rmSync(join(SOURCE, `${key}.${ext}`), { force: true });
+				writeFileSync(join(SOURCE, `${key}.png`), result.bytes);
+				Object.assign(saved, {
+					ok: true,
+					weak: result.weak,
+					title: result.title,
+					entry: {
+						key,
+						name: target.operator,
+						page: result.page,
+						logo: result.logo,
+						path: `/logos/operators/${key}.webp`,
+						color: `/logos/color/${key}.webp`
+					}
+				});
 				found++;
 			}
-			if (done % 50 === 0) console.log(`${done}/${pending.length}: ${found} logos`);
+			writeFileSync(join(ENTRIES, `${target.slug}.json`), JSON.stringify(saved, null, 1));
+			if (++done % 50 === 0) console.log(`${done}/${todo.length}: ${found} logos`);
 		}
 	})
 );
-// Turn the cached successes into the catalog so a rerun keeps earlier work.
-const all = new Map();
+await browser.close();
+
+// Earlier entries stay, whatever found them; a rejected image never comes back from the cache.
+const catalog = readJson(OUT);
+const byKey = new Map(catalog.entries.map((entry) => [entry.key, entry]));
 for (const file of readdirSync(ENTRIES)) {
-	if (!file.endsWith('.json')) continue;
-	try {
-		const saved = JSON.parse(readFileSync(join(ENTRIES, file), 'utf8'));
-		if (
-			saved.ok &&
-			saved.entry &&
-			!REJECTED.has(saved.entry.name) &&
-			!rejected.has(saved.entry.key)
-		)
-			all.set(saved.entry.key, saved.entry);
-	} catch {
-		// Ignore a partial cache file.
-	}
+	const saved = readJson(join(ENTRIES, file));
+	if (saved.ok && !rejected.has(saved.entry.key)) byKey.set(saved.entry.key, saved.entry);
 }
-const entries = [...all.values()].sort((a, b) => a.key.localeCompare(b.key));
-const catalog = {
-	source: 'https://github.com/hiiruki/dclassified',
-	accessed: TODAY,
-	entries
-};
-writeFileSync(OUT, `${JSON.stringify(catalog, null, 1)}\n`);
-console.log(`${entries.length} official operator logos written to ${OUT} (${found} new this run)`);
+const entries = [...byKey.values()].sort((a, b) => a.key.localeCompare(b.key));
+writeFileSync(
+	OUT,
+	`${JSON.stringify({ source: catalog.source, accessed: new Date().toISOString().slice(0, 10), entries }, null, 1)}\n`
+);
+console.log(`${entries.length} official operator logos in ${OUT}, ${found} new this run`);

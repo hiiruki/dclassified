@@ -108,3 +108,51 @@ test('brand aliases, spellings without spaces and dotted legal forms find the sa
 	expect(logos.OVHcloud?.path).toBe('/logos/operators/ovh-cloud.webp');
 	expect(logos['Noovle S.p.A.']?.path).toBe('/logos/operators/noovle.webp');
 });
+
+test('an alias wins over a name that only looks alike', () => {
+	const entry = (key: string, name: string) => ({
+		key,
+		name,
+		page: `https://example.com/${key}`,
+		logo: `https://example.com/${key}.png`,
+		path: `/logos/operators/${key}.webp`
+	});
+	const logos = matchLogos(
+		['Telekomunikasi Indonesia International Pte Ltd', 'PT Telekomunikasi Indonesia Int'],
+		{
+			...brands,
+			entries: [entry('neucentrix', 'PT Telekomunikasi Indonesia Int'), entry('telin', 'Telin')]
+		}
+	);
+	expect(logos['Telekomunikasi Indonesia International Pte Ltd']?.path).toBe(
+		'/logos/operators/telin.webp'
+	);
+	expect(logos['PT Telekomunikasi Indonesia Int']?.path).toBe('/logos/operators/neucentrix.webp');
+});
+
+test('a shared common word or the same initials are not one brand', () => {
+	const entry = (key: string, name: string) => ({
+		key,
+		name,
+		page: `https://example.com/${key}`,
+		logo: `https://example.com/${key}.png`,
+		path: `/logos/operators/${key}.webp`
+	});
+	const logos = matchLogos(
+		['United States Postal Service', 'Eletronet S.A', 'Telkom', 'Unitel SA', 'Claro Peru'],
+		{
+			...brands,
+			entries: [
+				entry('united', 'Datacenter United (DC United)'),
+				entry('esa', 'ESA'),
+				entry('telkom-kenya', 'telkom kenya'),
+				entry('beeline', '"Unitel" LLC (Beeline Uzbekistan)'),
+				entry('unitel', 'Unitel SA'),
+				entry('claro', 'Claro')
+			]
+		}
+	);
+	expect(Object.keys(logos).sort()).toEqual(['Claro Peru', 'Unitel SA']);
+	// Both are named Unitel without their legal form; the exact name decides.
+	expect(logos['Unitel SA']?.path).toBe('/logos/operators/unitel.webp');
+});

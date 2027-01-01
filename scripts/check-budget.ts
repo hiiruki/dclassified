@@ -53,7 +53,9 @@ export function measure(dir: string): Row[] {
 	const underOg = relativeTo.filter((path) => /^og[\\/].+\.webp$/.test(path));
 	const pages = underDc.filter((path) => /^dc[\\/][^\\/]+\.html$/.test(path));
 	if (pages.length === 0) throw new Error('there is no page under dc/, the check would be void');
-	const uploads = pages.length + underCity.length + underOg.length;
+	// Copies for the local preview. They are not in git, and production reads them from R2.
+	const previews = relativeTo.filter((path) => /^(?:logos|photos)[\\/]/.test(path));
+	const uploads = pages.length + underCity.length + underOg.length + previews.length;
 
 	return [
 		// Site pages, city pages and social cards are uploads to R2, served by the Worker in

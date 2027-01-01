@@ -134,13 +134,13 @@
 				<dt><a href="https://www.peeringdb.com/">PeeringDB</a></dt>
 				<dd>
 					Interconnection facilities, their operators, addresses, notes, year built and counts of
-					networks, carriers and exchanges
+					networks, carriers and exchanges, and logos of organisations
 				</dd>
 				<dd>Public data, each entry links to its page</dd>
 			</div>
 			<div>
 				<dt><a href="https://www.datacentermap.com/datacenters/">Data Center Map</a></dt>
-				<dd>Commercial sites, their operators, addresses and descriptions</dd>
+				<dd>Commercial sites, their operators, addresses, descriptions and company logos</dd>
 				<dd>Public listings, each entry links to its page</dd>
 			</div>
 			<div>

@@ -130,8 +130,8 @@ Built with SvelteKit, MapLibre GL JS, MiniSearch, Valibot and TypeScript.
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Positions, building outlines, names, operators | ODbL 1.0, © OpenStreetMap contributors |
 | [Wikidata](https://www.wikidata.org/) | Operator identity, official websites, city and country center points | CC0 |
 | Operators' own pages | Cloud regions and sites they publish, in `data/curated/` | Facts, each with its source URL and access date |
-| [PeeringDB](https://www.peeringdb.com/) | Interconnection facilities, in `data/directories/peeringdb.json` | Public data, each entry links to peeringdb.com |
-| [Data Center Map](https://www.datacentermap.com/datacenters/) | Commercial sites, in `data/directories/datacentermap.json` | Public listings, each entry links to datacentermap.com |
+| [PeeringDB](https://www.peeringdb.com/) | Interconnection facilities, in `data/directories/peeringdb.json`; logos of organisations, in `data/logos-official.json` | Public data, each entry links to peeringdb.com |
+| [Data Center Map](https://www.datacentermap.com/datacenters/) | Commercial sites, in `data/directories/datacentermap.json`; company logos, in `data/logos-official.json` | Public listings, each entry links to datacentermap.com |
 | [Baxtel](https://baxtel.com/) | Commercial sites in `data/directories/baxtel.json`, company logos in `data/logos-baxtel.json` | Public listings and company pages, each entry links to baxtel.com |
 | [Data Centre Info](https://datacentreinfo.com/datacentres/) | Sites with capacity, technical space, tier, certifications and technical details, in `data/directories/datacentreinfo.json` | Public listings, each entry links to its page |
 | [Datacenters.com](https://www.datacenters.com/providers) | Operator logos, in `data/logos.json` and `data/logos/` | Public provider listing, each logo links to its provider page |

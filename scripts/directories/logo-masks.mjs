@@ -1,11 +1,9 @@
 // Downloads the original provider logos listed in data/logos.json and data/logos-baxtel.json and
 // writes two cleaned variants for each: a monochrome mask (white on transparent, for adaptive tinting) under
 // data/logos/operators/ and the original colours on a transparent ground under data/logos/color/.
-// Both are trimmed, at most 512 px on the long edge, and stored as WebP. With R2 credentials the
-// script also uploads them to logos/operators/ and logos/color/.
+// Both are trimmed, at most 512 px on the long edge, and stored as WebP. The deploy job uploads them.
 //
-// Run: node scripts/directories/logo-masks.mjs [--no-upload] [--force] [--only=a,b]
-import { spawnSync } from 'node:child_process';
+// Run: node scripts/directories/logo-masks.mjs [--force] [--only=a,b]
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from '@playwright/test';
@@ -28,11 +26,30 @@ const EXT = {
 	'image/avif': 'avif'
 };
 const MIME = Object.fromEntries(Object.entries(EXT).map(([mime, ext]) => [ext, mime]));
-// Brand marks that sit on a photo need a crop around the mark before background removal.
-const CROPS = { tcix: [0.28, 0.34, 0.77, 0.64], 'city-hosting': [0.16, 0, 0.82, 1] };
+// A mark on a photo, in a frame or next to something else is cut out before background removal.
+const CROPS = {
+	tcix: [0.28, 0.34, 0.77, 0.64],
+	'city-hosting': [0.16, 0, 0.82, 1],
+	'baxtel-l-t-cloudfiniti': [0, 0.3, 1, 1],
+	'datahub-pvt-ltd': [0.08, 0.25, 0.9, 0.75],
+	'goodman-official': [0, 0.34, 1, 0.68],
+	'iadvantage-official': [0, 0.74, 1, 1],
+	'iadvantage-hong-kong-official': [0, 0.74, 1, 1],
+	'sunevision-official': [0, 0.74, 1, 1],
+	'sakura-internet-inc-official': [0, 0, 0.54, 1]
+};
+
+// Marks the rules below read wrong. `whole`: the second colour is part of the shape, so nothing is
+// cut out of it. `tile`: a sign on a ground that it crosses.
+const READ_AS = {
+	'baxtel-datagrid-new-zealand': 'whole',
+	'cypherpunk-technologies-inc-datacentermap': 'tile',
+	'internet-exchange-point-of-nigeria-ltd-peeringdb': 'whole',
+	'baxtel-teslawatt': 'tile',
+	'jazz-official': 'tile'
+};
 
 const args = process.argv.slice(2);
-const noUpload = args.includes('--no-upload');
 const force = args.includes('--force');
 const onlyArg = args.find((arg) => arg.startsWith('--only='));
 const only = onlyArg ? new Set(onlyArg.slice('--only='.length).split(',').filter(Boolean)) : null;
@@ -123,7 +140,63 @@ const pages = await Promise.all(
 			window.MASK_MAX = value;
 		}, MAX);
 		await page.evaluate(() => {
-			window.maskLogo = async (base64, type, crop) => {
+			const distance = (data, p, colour) =>
+				Math.max(
+					Math.abs(data[p * 4] - colour[0]),
+					Math.abs(data[p * 4 + 1] - colour[1]),
+					Math.abs(data[p * 4 + 2] - colour[2])
+				) / 255;
+			/** Average of the most common colour among the pixels that count. */
+			const mainColour = (data, counts) => {
+				const bins = new Map();
+				for (let p = 0, i = 0; i < data.length; p++, i += 4) {
+					if (!counts(p)) continue;
+					const key = ((data[i] >> 4) << 8) | ((data[i + 1] >> 4) << 4) | (data[i + 2] >> 4);
+					const bin = bins.get(key) ?? [0, 0, 0, 0];
+					bin[0]++;
+					for (let k = 0; k < 3; k++) bin[k + 1] += data[i + k];
+					bins.set(key, bin);
+				}
+				const [count, ...sums] = [...bins.values()].sort((a, b) => b[0] - a[0])[0];
+				return sums.map((sum) => sum / count);
+			};
+			/** Connected areas of the pixels that belong, each with its rim and bounding box. */
+			const regions = (w, h, belongs) => {
+				const seen = new Uint8Array(w * h);
+				const found = [];
+				for (let start = 0; start < w * h; start++) {
+					if (seen[start] || !belongs(start)) continue;
+					const part = [start];
+					const rim = new Set();
+					let [left, right, top, bottom] = [w, 0, h, 0];
+					seen[start] = 1;
+					for (let n = 0; n < part.length; n++) {
+						const p = part[n];
+						const x = p % w;
+						const y = (p - x) / w;
+						left = Math.min(left, x);
+						right = Math.max(right, x);
+						top = Math.min(top, y);
+						bottom = Math.max(bottom, y);
+						for (const [q, inside] of [
+							[p - 1, x > 0],
+							[p + 1, x < w - 1],
+							[p - w, y > 0],
+							[p + w, y < h - 1]
+						]) {
+							if (!inside || !belongs(q)) rim.add(p);
+							else if (!seen[q]) {
+								seen[q] = 1;
+								part.push(q);
+							}
+						}
+					}
+					const [width, height] = [right - left + 1, bottom - top + 1];
+					found.push({ part, rim, box: { area: width * height, round: 2 * (width + height) } });
+				}
+				return found;
+			};
+			window.maskLogo = async (base64, type, crop, readAs) => {
 				const binary = atob(base64);
 				const bytes = new Uint8Array(binary.length);
 				for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
@@ -143,15 +216,72 @@ const pages = await Promise.all(
 				const data = sctx.getImageData(0, 0, w, h).data;
 
 				let transparent = 0;
-				for (let i = 3; i < data.length; i += 4) if (data[i] < 200) transparent++;
+				const solid = { minX: w, minY: h, maxX: -1, maxY: -1, count: 0 };
+				for (let i = 3, p = 0; i < data.length; i += 4, p++) {
+					if (data[i] < 200) {
+						transparent++;
+						continue;
+					}
+					const x = p % w;
+					const y = (p - x) / w;
+					solid.minX = Math.min(solid.minX, x);
+					solid.maxX = Math.max(solid.maxX, x);
+					solid.minY = Math.min(solid.minY, y);
+					solid.maxY = Math.max(solid.maxY, y);
+					solid.count++;
+				}
 				const useAlpha = transparent > Math.max(16, w * h * 0.005);
 				const mono = new Uint8ClampedArray(w * h);
+				let onTile = false;
 				const colour = new Uint8ClampedArray(w * h);
 
+				if (useAlpha && solid.count === 0) return null;
 				if (useAlpha) {
 					for (let i = 0, p = 0; i < data.length; i += 4, p++) {
 						mono[p] = data[i + 3];
 						colour[p] = data[i + 3];
+					}
+					// A mark on its own tile or disc: the outline alone is a blank shape, so the ink is
+					// what differs from the tile's colour. Heavy lettering fills its box too, but it is
+					// several areas, has a longer outline, or has more than one colour along it.
+					const area = (solid.maxX - solid.minX + 1) * (solid.maxY - solid.minY + 1);
+					const opaque = (p) => data[p * 4 + 3] >= 200;
+					const shape = regions(w, h, opaque).sort((a, b) => b.part.length - a.part.length)[0];
+					const tile = mainColour(data, opaque);
+					const sameRim = [...shape.rim].filter((p) => distance(data, p, tile) < 0.25).length;
+					if (
+						readAs !== 'whole' &&
+						solid.count > area * 0.6 &&
+						shape.part.length > solid.count * 0.9 &&
+						shape.rim.size < shape.box.round * 1.95 &&
+						(readAs === 'tile' ||
+							solid.count > area * 0.97 ||
+							Math.min(...tile) > 235 ||
+							sameRim > shape.rim.size * 0.7)
+					) {
+						const ink = new Uint8ClampedArray(w * h);
+						let marked = 0;
+						for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+							const edge = Math.min(1, Math.max(0, (distance(data, p, tile) - 0.1) / 0.25));
+							// The rim blends into the page around it and would draw an outline.
+							const x = p % w;
+							const inside =
+								data[i + 3] >= 250 &&
+								(data[i - 5] ?? 0) >= 250 &&
+								(data[i + 7] ?? 0) >= 250 &&
+								x > solid.minX + 1 &&
+								x < solid.maxX - 1 &&
+								p > (solid.minY + 2) * w &&
+								p < (solid.maxY - 1) * w;
+							ink[p] = inside ? edge * 255 : 0;
+							if (ink[p] > 128) marked++;
+						}
+						if (marked > solid.count * 0.02) {
+							mono.set(ink);
+							onTile = true;
+							// On a white or near-white tile the colours read without the tile.
+							if (Math.min(...tile) > 235) colour.set(ink);
+						}
 					}
 				} else {
 					// Learn the background from the border. The most common bin gives the colour;
@@ -275,6 +405,34 @@ const pages = await Promise.all(
 					}
 				}
 
+				// A disc, tile or badge inside the mark is a blank shape in one colour. Cut out the sign
+				// on it: what stands out from its main colour and is enclosed by it. A letter or petal in
+				// another colour reaches the rim of the shape and stays.
+				const shapes = readAs ? [] : regions(w, h, (p) => mono[p] >= 200);
+				for (const { part, rim, box } of shapes) {
+					if (part.length < w * h * 0.01 || part.length < box.area * 0.5) continue;
+					// Letters have a long outline; a shape that can carry a sign does not.
+					if (rim.size > box.round * 1.95) continue;
+					const inPart = new Set(part);
+					const main = mainColour(data, (p) => inPart.has(p));
+					const away = (p) => distance(data, p, main);
+					const signs = regions(w, h, (p) => inPart.has(p) && away(p) > 0.3).filter(
+						(sign) => [...sign.rim].filter((p) => rim.has(p)).length <= sign.rim.size * 0.12
+					);
+					const size = signs.reduce((total, sign) => total + sign.part.length, 0);
+					if (size < part.length * 0.03 || size > part.length * 0.75) continue;
+					const cut = new Set();
+					// Two pixels more, for the soft edge of the sign.
+					for (const sign of signs)
+						for (const p of sign.part) {
+							cut.add(p);
+							if (sign.rim.has(p))
+								for (const q of [p - 1, p + 1, p - w, p + w, p - 2, p + 2, p - 2 * w, p + 2 * w])
+									if (inPart.has(q)) cut.add(q);
+						}
+					for (const p of cut) mono[p] *= 1 - Math.min(1, Math.max(0, (away(p) - 0.12) / 0.2));
+				}
+
 				// Faint or grey source marks would fall into the background after downscaling to a
 				// small logo slot; stretch the upper quarter of the ink to full opacity.
 				const stretch = (values) => {
@@ -291,7 +449,8 @@ const pages = await Promise.all(
 				stretch(mono);
 				stretch(colour);
 
-				// Both variants share one bounding box and size so they can be swapped one for one.
+				// Both variants share one bounding box and size so they can be swapped one for one. A mark
+				// taken off its tile is cut to the mark, or it would be tiny in its slot.
 				let minX = w;
 				let minY = h;
 				let maxX = -1;
@@ -299,7 +458,7 @@ const pages = await Promise.all(
 				for (let y = 0; y < h; y++)
 					for (let x = 0; x < w; x++) {
 						const p = y * w + x;
-						if (Math.max(mono[p], colour[p]) > 24) {
+						if (Math.max(mono[p], onTile ? 0 : colour[p]) > 24) {
 							if (x < minX) minX = x;
 							if (x > maxX) maxX = x;
 							if (y < minY) minY = y;
@@ -382,8 +541,13 @@ await Promise.all(
 			try {
 				const bytes = readFileSync(source.file);
 				const result = await page.evaluate(
-					([base64, type, crop]) => window.maskLogo(base64, type, crop),
-					[bytes.toString('base64'), source.mime, CROPS[entry.key] ?? null]
+					([base64, type, crop, readAs]) => window.maskLogo(base64, type, crop, readAs),
+					[
+						bytes.toString('base64'),
+						source.mime,
+						CROPS[entry.key] ?? null,
+						READ_AS[entry.key] ?? null
+					]
 				);
 				if (!result?.mono || !result?.colour) throw new Error('empty mask');
 				writeFileSync(
@@ -449,16 +613,3 @@ rmSync('static/logos/color', { recursive: true, force: true });
 for (const file of readdirSync(OUT)) if (file.endsWith('.png')) rmSync(join(OUT, file));
 for (const file of readdirSync(COLOR)) if (file.endsWith('.png')) rmSync(join(COLOR, file));
 console.log(`${updated} logos rewritten; copy static previews with pnpm assets:local`);
-
-if (!noUpload) {
-	for (const [dir, prefix] of [
-		[OUT, 'logos/operators'],
-		[COLOR, 'logos/color']
-	]) {
-		const upload = spawnSync(process.execPath, ['scripts/upload-dc-pages.ts', dir], {
-			stdio: 'inherit',
-			env: { ...process.env, R2_PREFIX: prefix }
-		});
-		if (upload.status !== 0) process.exit(upload.status ?? 1);
-	}
-}

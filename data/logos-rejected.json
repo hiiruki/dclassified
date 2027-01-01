@@ -1,92 +1,512 @@
 {
 	"entries": [
 		{
+			"key": "-wikidata",
+			"reason": "photo, chart or promotional image, not a logo"
+		},
+		{
+			"key": "325-hudson",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "4d-data-centres-ltd-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "acdalis-ag-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "active-24-s-r-o-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "adeo-datacenter-aps-official",
 			"reason": "staff photo, not a logo"
+		},
+		{
+			"key": "adn-solutions-s-a-rokru-int-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "adnet-telecom-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "advantage-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "afr-ix-telecom-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "aixit-gmbh",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "alexander-galchenko-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "aligned-data-centers",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "alohanap-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "americatel-official",
+			"reason": "another company's or brand's mark"
 		},
 		{
 			"key": "ampersand-srl-official",
 			"reason": "photo"
 		},
 		{
+			"key": "anexio-datacenters-llc-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "angola-cables",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "anh-doge-co-ltd-official",
 			"reason": "Anubis challenge image/cartoon"
 		},
 		{
-			"key": "ayera-technologies-inc-official",
-			"reason": "VMware vendor logo"
+			"key": "ark-data-centers-f2bc0cbc-ac17-4e83-85d4-040a6c4576a4",
+			"reason": "not readable after cleaning"
 		},
 		{
-			"key": "centerprise-international-official",
-			"reason": "CRN award badge"
+			"key": "arminco-ltd-official",
+			"reason": "another company's or brand's mark"
 		},
 		{
-			"key": "cfts-official",
-			"reason": "open graph hero image"
+			"key": "artefact-official",
+			"reason": "not readable after cleaning"
 		},
 		{
-			"key": "chinese-university-of-hong-kong-official",
-			"reason": "anniversary/diversity banner"
+			"key": "at-tokyo",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "atomic-data",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "axia-energia-wikidata",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "bahamas-logistic-center-ltd-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "balalink-s-a-u-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "basefarm-as-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "baxtel-1asia-communication-pte-ltd",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-agritech-haven-international-ahi",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-alignment-engine",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-alpha-technologies",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "baxtel-atlas-business-group-of-companies-ltd",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-axia-energia",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-big-bend-telephone",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-brunswick-real-estate-finland-oy",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-cnc",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-connect-data-centers",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-coravel",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-darkhorse-technologies",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "baxtel-data-for-med",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-data-igloo",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-datacenta-hosting",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-doverdc",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-emitel",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "baxtel-eryce",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-finanz-informatik-technologie-service",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-focus-group",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-fox-corporation",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "baxtel-getronics",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "baxtel-ho-chi-minh-city-stock-exchange-hose",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-hyperdatagrid",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-iadvantage-sunevision",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-karis-critical",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-laodc",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-missouri-office-of-administration",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-national-oceanic-and-atmospheric-administration",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-ninet",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-pixel-factory-data-center",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-power-and-it",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-rivington-energy",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-rt-one",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-ryan-companies",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-saadia",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-scale42",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-sequitor-edge",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-spd-bank",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-xtx-markets",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "baxtel-zydeco-development",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "biloud-srl-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "blacknight",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "bothell-data-services-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "botswana-fibre-networks",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "bund-wikidata",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "business-system-telecom-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "bytemark-limited-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "call-plus-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "caronet-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "carrier-connect-data-solutions-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "cernet-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "chorus-nz",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "cirion",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "city-of-burbank-official",
 			"reason": "promotional campaign graphic"
 		},
 		{
-			"key": "cloudlayer8-official",
-			"reason": "Deloitte award badge"
+			"key": "cityfibre-networks",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "cityfibre-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "claro-argentina",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "cloudata-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "cloudhq",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "clouvider-limited-official",
 			"reason": "photo of data centre aisle"
 		},
 		{
+			"key": "cmn-rus-inc-d-b-a-metronet-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "columbia-county-community-broadband-utility-peeringdb",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "commonwealth-scientific-and-industrial-research-organisation-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "company-official",
 			"reason": "promotional photo"
 		},
 		{
-			"key": "cork-internet-exchange-cix-official",
-			"reason": "network illustration"
+			"key": "computer-concepts-limited-ccl-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "comwire-cloud-pty-ltd-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "conscious-capital-data-center-datacentermap",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "consejo-superior-de-investigaciones-cientificas-official",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "csd-network-services-ltd-official",
 			"reason": "RIPE NCC membership badge"
 		},
 		{
+			"key": "css-mps-moscow-official",
+			"reason": "photo, chart or promotional image, not a logo"
+		},
+		{
+			"key": "cube-global-storage",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "cyxtera-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "data-center-facility-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "data-center-tdf",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "data102-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "data17-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "datacenter-guatemala",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "datacenter-one-nrw-gmbh-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "datasite-official",
 			"reason": "Apple logo"
+		},
+		{
+			"key": "datasix-rechenzentrumsbetriebs-gmbh-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "davey-holdings-llc-official",
+			"reason": "another company's or brand's mark"
 		},
 		{
 			"key": "dawico-deutschland-gmbh-official",
 			"reason": "plain colour square icon"
 		},
 		{
-			"key": "dc-main-gmbh-official",
-			"reason": "Cisco vendor logo"
+			"key": "dc74-data-centers-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "dci-indonesia",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "digitial-cloud-vault-datacentermap",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "dnb-na-ringseiendom-as-32779f1b-official",
+			"reason": "another company's or brand's mark"
 		},
 		{
 			"key": "dnb-na-ringseiendom-as-official",
 			"reason": "stadium logo"
 		},
 		{
-			"key": "dns-net-internet-service-gmbh-official",
-			"reason": "hero banner image"
+			"key": "donweb",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "dr-ing-nepustil-co-gmbh",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "dts-service-gmbh-official",
 			"reason": "photo banner"
 		},
 		{
+			"key": "e-solutions-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "e-style-isp-llc-official",
 			"reason": "photo banner"
 		},
 		{
-			"key": "ekt-ag-official",
-			"reason": "wrong company mark"
+			"key": "earth-telecommunication-pvt-limited-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "efly-network-limited-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "elm-data-center",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "enbitcon-gmbh-official",
 			"reason": "payment banner"
+		},
+		{
+			"key": "enervie-sudwestfalen-energie-und-wasser-ag-84ee6fb6-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "enervie-sudwestfalen-energie-und-wasser-ag-official",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "enmoe-network-official",
@@ -97,6 +517,34 @@
 			"reason": "photo"
 		},
 		{
+			"key": "era4-limited",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "es-lyntia-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "eura-dc-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "eurofiber-cloud-infra",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "evoswitch",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "evry-datacenter-gj-vik-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "eww-itandtel",
+			"reason": "not readable after cleaning"
+		},
+		{
 			"key": "exascale-official",
 			"reason": "ISPA membership logo"
 		},
@@ -105,48 +553,184 @@
 			"reason": "RGK4IT vendor logo"
 		},
 		{
+			"key": "fasternet-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "fibernet-telecom-group-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "filanco-ltd-official",
 			"reason": "wrong company mark"
 		},
 		{
-			"key": "frontier-science-technology-research-foundation-official",
-			"reason": "wrong organisation logo"
+			"key": "firebird-ai",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "fox-corporation-wikidata",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "fraga-comunicacao-e-manutencao-de-equipamentos-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "fundacao-para-a-ciencia-e-a-tecnologia-i-p-official",
+			"reason": "another company's or brand's mark"
 		},
 		{
 			"key": "fuzion-a-s-official",
 			"reason": "KoloDC logo"
 		},
 		{
+			"key": "gdms-wikidata",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "giganetsul-me-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "global-broadband-solution",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "global-caribbean-network-official",
+			"reason": "photo, chart or promotional image, not a logo"
+		},
+		{
+			"key": "global-village-telecom-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "gnet-grupalia-internet-s-a",
+			"reason": "not readable after cleaning"
+		},
+		{
 			"key": "golden-west-telecommunications-coop-inc-official",
 			"reason": "photo"
+		},
+		{
+			"key": "goodman-group",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "graha-teknologi-nusantara-official",
 			"reason": "football club crest"
 		},
 		{
-			"key": "hedef-global-bilisim-teknolojileri-sanayi-ticaret-limited-si-official",
-			"reason": "cPanel/WHM vendor logo"
+			"key": "grid-jet-datacentres",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "groupe-casino-wikidata",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "gtt-former-kpn-international-kpn-eurorings-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "hanoi-telecom-datacentermap",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "hansen-technologies-doncaster-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "hawaii-pacific-data-llc-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "hawaii-pacific-teleport-lp-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "hexion-building-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "hibernia-atlantic-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "high-availability-hosting-limited",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "hopkinsville-electric-system-official",
 			"reason": "home page hero photo"
 		},
 		{
+			"key": "hqserv-datacentermap",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "hub-advanced-networks-llc",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "i2-dtu-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "iadvantage",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "ifp-wikidata",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "iks-service-gmbh-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "immofinanz-ag-official",
 			"reason": "myhive brand mark, not operator"
 		},
 		{
-			"key": "infynix-data-services-private-limited-official",
-			"reason": "Shadowfax logo"
+			"key": "in2net-network-inc",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "inap-holding-llc-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "innovit360-ag-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "instale-telecom-ltda-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "interconnect-official",
+			"reason": "name shared by different companies in two countries"
+		},
+		{
+			"key": "interconnect-peeringdb",
+			"reason": "name shared by different companies in two countries"
 		},
 		{
 			"key": "intermart-inc-official",
 			"reason": "BluegrassNet logo"
 		},
 		{
+			"key": "internet-a-islandi-hf-official",
+			"reason": "photo, chart or promotional image, not a logo"
+		},
+		{
 			"key": "internet-exchange-point-of-nigeria-ltd-official",
 			"reason": "unrelated company icon"
+		},
+		{
+			"key": "internet-group-ag-official",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "interphase-communications-inc-official",
@@ -157,16 +741,32 @@
 			"reason": "illustration/map"
 		},
 		{
-			"key": "interxion-official",
-			"reason": "Digital Realty parent logo, duplicate"
-		},
-		{
 			"key": "intuit-official",
 			"reason": "H5 Data Centers logo"
 		},
 		{
-			"key": "it-park-kazan-official",
-			"reason": "Skolkovo logo"
+			"key": "ip-only-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "ipi-partners-llc-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "iris-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "is-internetsolutions-limited-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "itp-solutions-gmbh-co-kg-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "its-telecomunicacoes-ltda-peeringdb",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "iwb-official",
@@ -185,36 +785,228 @@
 			"reason": "MSDC Surabaya logo"
 		},
 		{
+			"key": "kapsch-immobilien-gmbh-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "kaznic-organization-peeringdb",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "keyes-datacentermap",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "khulna-colo-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "king-abdul-aziz-city-for-science-and-technology-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "kolodc-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "ksc-commercial-internet-co-ltd-official",
 			"reason": "New Year banner"
 		},
 		{
-			"key": "kyberna-ag-official",
-			"reason": "thyssenkrupp logo"
+			"key": "legend-communications",
+			"reason": "not readable after cleaning"
 		},
 		{
-			"key": "leitwerk-rechenzentren-appenweier-lahr-official",
-			"reason": "Baden Cloud logo"
+			"key": "legend-communications-limited-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "legend-telecom-ltd-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "les-net",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "les-net-1996-inc-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "les-net-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "lg-u-official",
+			"reason": "photo, chart or promotional image, not a logo"
+		},
+		{
+			"key": "lifo-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "lightspeed-hosting-llc",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "linx-datacenter",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "linxdatacenter",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "llc-tc-tel-center-official",
 			"reason": "plain green circle icon"
 		},
 		{
-			"key": "momit-srl-official",
-			"reason": "STACK Infrastructure logo"
+			"key": "locaweb",
+			"reason": "not readable after cleaning"
 		},
 		{
-			"key": "mstn-cjsc-official",
-			"reason": "HostFlyer/ET Works logo"
+			"key": "lotte-data-communication-company-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "lynet-kommunikation-ag-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "lytzen-it-a-s-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "mainframe-cybernetic-systems-limited-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "makedonski-telekom-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "mashanz-sumber-terbuka-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "master-da-web-datacenter-ltda-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "master-internet-s-r-o-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "matrix-internet-s-a-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "mcl-internet-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "mediacloud",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "megatelecom-telecomunicacoes-ltda-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "melbourne-server-hosting-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "mezon-wikidata",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "mgcloud-solucoes-em-tic-ltda-me-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "miran-data-center",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "morgan-stanley-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "national-post-and-telecom-agency-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "national-savings-bank-official",
+			"reason": "photo, chart or promotional image, not a logo"
+		},
+		{
+			"key": "national-space-centre-ltd-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "neocarrier-communications-sarl-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "netelligent-official",
+			"reason": "another company's or brand's mark"
 		},
 		{
 			"key": "netlen-internet-official",
 			"reason": "PeeringDB vendor logo"
 		},
 		{
+			"key": "netsolus-inc-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "netsource",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "netsource-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "network-engineering-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "news-press-gazette-company-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "nexity-wikidata",
+			"reason": "photo, chart or promotional image, not a logo"
+		},
+		{
+			"key": "nextdc",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "nnenix-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "northern-data-ag",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "norwegian-internet-exchange-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "nuri-koinot-llc-official",
 			"reason": "Xymo logo"
+		},
+		{
+			"key": "nxdata",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "obit-official",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "odn-onlinedienst-nordbayern-gmbh-co-kg-official",
@@ -225,32 +1017,84 @@
 			"reason": "ATLEX logo"
 		},
 		{
+			"key": "olive-grove-partners-ii-ltd-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "one-com-group-ab-and-its-subsidiaries-official",
 			"reason": "photo"
+		},
+		{
+			"key": "openface-internet-inc-colocation-operations-div-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "pacland-datacentermap",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "park-naukowo-technologiczny-w-opolu-sp-z-o-o-official",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "pecorari-cloud-official",
 			"reason": "Hunti logo"
 		},
 		{
-			"key": "phocea-dc-official",
-			"reason": "photo"
+			"key": "perpetuus-dc",
+			"reason": "not readable after cleaning"
 		},
 		{
-			"key": "plus-line-ag-official",
-			"reason": "Fraport logo"
+			"key": "pit-peru-s-a-c",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "piyhost-official",
+			"reason": "mark of a vendor or membership, not the operator"
+		},
+		{
+			"key": "polar-dc",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "polaris-realty-official",
+			"reason": "another company's or brand's mark"
 		},
 		{
 			"key": "poznan-supercomputing-and-networking-center-official",
 			"reason": "campaign banner"
 		},
 		{
+			"key": "promo-it-srl-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "proximus-nv-official",
+			"reason": "photo, chart or promotional image, not a logo"
+		},
+		{
+			"key": "pt-arthatama-adhiprima-persada-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "pt-atharva-telematika-persada-official",
 			"reason": "Nexcolo logo"
 		},
 		{
+			"key": "pt-bina-informatika-solusi-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "pt-data-buana-nusantara-official",
 			"reason": "stock illustration"
+		},
+		{
+			"key": "pt-dexano-ryu-fusena-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "pt-dexano-ryu-fusena-peeringdb",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "pt-jala-lintas-media-official",
@@ -261,40 +1105,180 @@
 			"reason": "Namahosting logo"
 		},
 		{
+			"key": "pt-rekadata-pratama-medianet-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "quantum-names-llc-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "rackmill-rackmill-official",
 			"reason": "watercolour map image"
 		},
 		{
-			"key": "rvr-digital-net-pvt-ltd-official",
-			"reason": "iStore logo"
+			"key": "renovare-telecom-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "resolv-sarl-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "rivington-energy-datacentermap",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "rogers-capital-technology-services-ltd",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "sakura-internet-inc",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "savecom-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "scaleway",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "scc-official",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "schwarz-it-kg-official",
 			"reason": "RISE with SAP campaign banner"
 		},
 		{
+			"key": "secure-data-centre-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "servidores-del-sur",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "ses",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "ses-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "setman-group-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "shenzhen-yixin-technology-co-ltd-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "signa-rem-transactions-gmbh-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "siminn-hosting-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "singapore-technologies-telemedia-official",
 			"reason": "Getty stock photo"
 		},
 		{
-			"key": "single-mode-networks-official",
-			"reason": "Creslow Park logo"
+			"key": "sis-hosting-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "smartsat-official",
+			"reason": "another company's or brand's mark"
 		},
 		{
 			"key": "soluciones-corporativas-ip-scip-official",
 			"reason": "ParcBIT logo"
 		},
 		{
+			"key": "sostradata-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "sota-solutions-ltd",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "spbix-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "sri-lanka-telecom-plc-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "st-digital-99db1a96-3042-4922-bca7-94efc8c7d97c",
+			"reason": "not readable after cleaning"
+		},
+		{
 			"key": "st-telecom-global-data-centres-official",
 			"reason": "Getty stock photo"
 		},
 		{
-			"key": "sternforth-ltd-official",
-			"reason": "DirectAdmin vendor logo"
+			"key": "stl-wikidata",
+			"reason": "another company's or brand's mark"
 		},
 		{
-			"key": "tamares-telecom-ltd-official",
-			"reason": "building photo"
+			"key": "storespeed",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "sv-colo-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "swift-inc-wikidata",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "synaaps-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "taiwan-star-telecom-corporation-limited-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "talido-as-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "tanzania-telecommunications-corporation-ttcl-corporation-official",
+			"reason": "photo, chart or promotional image, not a logo"
+		},
+		{
+			"key": "tanzania-telecommunications-corporation-ttcl-corporation-peeringdb",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "tas-cloud-services",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "tca-internet-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "tcc-technology",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "tech-mahindra-limited-official",
+			"reason": "photo, chart or promotional image, not a logo"
+		},
+		{
+			"key": "tech-ru",
+			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "techavenue-group-official",
@@ -309,12 +1293,48 @@
 			"reason": "Digimium logo"
 		},
 		{
+			"key": "teledata-official",
+			"reason": "name shared by different companies in two countries"
+		},
+		{
+			"key": "teledata-peeringdb",
+			"reason": "name shared by different companies in two countries"
+		},
+		{
+			"key": "telefonica-brasil-s-a-official",
+			"reason": "not readable after cleaning"
+		},
+		{
 			"key": "telekom-rendszerintegracio-zrt-official",
 			"reason": "photo"
 		},
 		{
 			"key": "telekomunikasi-indonesia-international-pte-ltd-official",
 			"reason": "office photo"
+		},
+		{
+			"key": "telia-lietuva-ab-wikidata",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "tennet-telecom",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "the-130-building-datacentermap",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "the-city-of-calgary-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "the-edge-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "the-houston-bunker-official",
+			"reason": "another company's or brand's mark"
 		},
 		{
 			"key": "the-one-provider-group-pty-ltd-official",
@@ -329,28 +1349,180 @@
 			"reason": "building photo"
 		},
 		{
+			"key": "the-wilson-company-datacentermap",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "thin-nology",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "tirana-datacom-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "tokai-wikidata",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "top-systems-ltd-datacentermap",
+			"reason": "photo, chart or promotional image, not a logo"
+		},
+		{
 			"key": "top-telecom-official",
 			"reason": "Core Telecom logo"
 		},
 		{
-			"key": "trac-official",
-			"reason": "Urwego Bank logo"
+			"key": "transact-official",
+			"reason": "mark of a vendor or membership, not the operator"
+		},
+		{
+			"key": "trivenet-s-r-l-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "ubs-wikidata",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "ukrcom-llc-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "unique-comm-group-ucg-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "unique-comm-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "united-colo-gmbh-ngz-server-de-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "united-dc-data-center-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "united-systems-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "universidade-estadual-de-maringa-uem-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "universita-degli-studi-di-padova-official",
+			"reason": "another company's or brand's mark"
 		},
 		{
 			"key": "university-of-winnipeg-wikidata",
 			"reason": "unreadable low-resolution text logo"
 		},
 		{
+			"key": "utility-line-italia",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "varna",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "vegacom-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "vision-net",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "vline-telecom-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "vogel-solucoes-em-telecom-e-informatica-s-a-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "voonami-llc",
+			"reason": "not readable after cleaning"
+		},
+		{
 			"key": "vpls-official",
 			"reason": "Evocative logo"
+		},
+		{
+			"key": "web4u-s-r-o-official",
+			"reason": "another company's or brand's mark"
 		},
 		{
 			"key": "webindustrie-official",
 			"reason": "wrong icon"
 		},
 		{
+			"key": "webmasters-lda-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "wellcamp-business-park-pty-ltd-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "westelcom-networks",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "wikstrom-telephone-company-inc-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "wingtecjapan-g-k-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "wms-s-r-o-official",
+			"reason": "not readable after cleaning"
+		},
+		{
 			"key": "wnet-global-network-official",
 			"reason": "data centre photo"
+		},
+		{
+			"key": "wnet-telecom",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "wwz-telekom-ag-official",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "xconnect-spa-official",
+			"reason": "mark of a vendor or membership, not the operator"
+		},
+		{
+			"key": "xnet",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "xo-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "xsalto-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "yas-datacentermap",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "zain-bahrain-b-s-c",
+			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "zayo",
+			"reason": "not readable after cleaning"
 		}
 	]
 }

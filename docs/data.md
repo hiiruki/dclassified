@@ -18,7 +18,8 @@ How `static/data/` is made. The code is in `pipeline/`, the schemas in `src/lib/
 | `data/directories/baxtel.json` | Commercial sites: position, operator, city, status, year built, PUE, utility, lot size, photographs | Public listings from [Baxtel](https://baxtel.com/), each entry links to its page |
 | `data/directories/datacentreinfo.json` | Sites: address, city, capacity, PUE, tier, technical space, year opened, certifications, connectivity, technical details, sustainability, conveniences, security, description, datasheet. Position from OpenStreetMap's geocoder, at address or city precision; cities already in the dataset reuse their city centre | Public listings from [Data Centre Info](https://datacentreinfo.com/datacentres/), each entry links to its page |
 | `data/logos.json`, `data/logos-baxtel.json` | Operator logos, keyed by the provider pages of [Datacenters.com](https://www.datacenters.com/providers) and company pages of [Baxtel](https://baxtel.com/data-centers) | Public provider and company listings; the published map is in `static/data/logos.json` |
-| `data/logos-official.json` | Operator logos for companies missing from the directories, read from the operator's own website (header mark, touch icon or icon) or an exact Wikidata match's P154 image on Wikimedia Commons | Facts on the operator's website or Wikimedia Commons; each entry links to its page |
+| `data/logos-official.json` | Operator logos for companies missing from the catalogs above: the image an organisation uploaded to [PeeringDB](https://www.peeringdb.com/), the mark in the header of the operator's own website, the one on its [Data Center Map](https://www.datacentermap.com/) company page, or the P154 image of an exact Wikidata match on Wikimedia Commons | Public pages; each entry links to its page |
+| `data/logos-rejected.json` | Images that were found but are not the operator's logo, with the reason. `pnpm verify:data` fails when one returns | Own review |
 | [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 5.1.2, 10m map units | Country of a position | Public domain |
 
 **The files in `static/data/` and `data/ids.json` are a database derived from OpenStreetMap and are
@@ -165,12 +166,20 @@ by the first catalog, including companies not yet matched to an operator in the 
 `scripts/directories/logo-masks.mjs` fetches each original at full resolution and writes two
 cleaned 512 px WebP variants under `data/logos/`: a white-on-transparent mask in
 `data/logos/operators/` and the original colours on a transparent ground in
-`data/logos/color/`. Both are trimmed to the same bounding box, and the script uploads them to
-R2 under `/logos/operators/` and `/logos/color/`. The original 160 px copies are archived
-outside git under `pipeline/.cache/directories/logos-original/`. The pipeline matches both
-catalogs to operator names (legal forms, dotted abbreviations, tiny spelling differences and a
-small alias list for brand names) and publishes `static/data/logos.json` (name to path and
-source page); operators without a logo stay out of it. The pages load only `/logos/...`, never
+`data/logos/color/`. Both are trimmed to the same bounding box, and the deploy job uploads what
+changed to R2 under `/logos/operators/` and `/logos/color/`. The original 160 px copies are
+archived outside git under `pipeline/.cache/directories/logos-original/`.
+
+`scripts/directories/operator-logos.mjs` fills the gaps in `data/logos-official.json` and
+`scripts/directories/operator-logos-wikidata.mjs` adds Wikidata; run the first again afterwards, it
+reads the websites the second one found. Every new image is looked at before it is published, and a
+wrong one goes into `data/logos-rejected.json`, after which the next run tries the next source.
+
+The pipeline matches the catalogs to operator names and publishes `static/data/logos.json` (name to
+path and source page). An alias in `pipeline/logos.ts` comes first, then an entry with exactly the
+operator's name, then the same name without its legal form, then one brand contained in the other.
+The last step needs a word that is not common to many companies, and `MISTAKEN` lists the pairs that
+pass it and are still two companies. Operators without a logo stay out of the file. The pages load only `/logos/...`, never
 the provider sites. The mask is tinted by CSS (`--logo-invert` for light surfaces such as
 print), so one file works on any background.
 

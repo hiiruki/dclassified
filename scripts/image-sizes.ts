@@ -68,11 +68,17 @@ async function files(folder: string): Promise<string[]> {
 }
 
 const sizes: Record<string, Size> = {};
-for (const folder of ['static/photos', 'static/logos']) {
-	for (const file of await files(folder)) {
-		const found = await size(file);
-		if (found) sizes[`/${relative('static', file).split(sep).join('/')}`] = found;
-	}
+for (const file of await files('static/photos')) {
+	const found = await size(file);
+	if (found) sizes[`/${relative('static', file).split(sep).join('/')}`] = found;
+}
+// From the logos in git: static/logos is only a preview copy and can lag behind.
+const logos: Record<string, { path: string }> = JSON.parse(
+	await readFile('static/data/logos.json', 'utf8')
+);
+for (const path of [...new Set(Object.values(logos).map((logo) => logo.path))].sort()) {
+	const found = await size(join('data', path));
+	if (found) sizes[path] = found;
 }
 await writeFile('static/data/image-sizes.json', JSON.stringify(sizes));
 console.log(`${Object.keys(sizes).length} image sizes written`);

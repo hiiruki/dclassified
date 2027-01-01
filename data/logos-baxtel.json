@@ -35,14 +35,6 @@
 			"color": "/logos/color/baxtel-1606-corp.webp"
 		},
 		{
-			"key": "baxtel-1asia-communication-pte-ltd",
-			"name": "1Asia Communication Pte Ltd",
-			"page": "https://baxtel.com/data-centers/1asia-communication-pte-ltd",
-			"logo": "https://cdn.baxtel.com/data-centers/1asia-communication-pte-ltd/logo/display_1asia-communication-pte-ltd-logo(2)..png",
-			"path": "/logos/operators/baxtel-1asia-communication-pte-ltd.webp",
-			"color": "/logos/color/baxtel-1asia-communication-pte-ltd.webp"
-		},
-		{
 			"key": "baxtel-1gservers",
 			"name": "1GServers",
 			"page": "https://baxtel.com/data-centers/1gservers",
@@ -339,14 +331,6 @@
 			"color": "/logos/color/baxtel-agricultural-bank-of-china.webp"
 		},
 		{
-			"key": "baxtel-agritech-haven-international-ahi",
-			"name": "Agritech Haven International (AHI)",
-			"page": "https://baxtel.com/data-centers/agritech-haven-international-ahi",
-			"logo": "https://cdn.baxtel.com/data-centers/agritech-haven-international-ahi/logo/display_agritech-haven-international-ahi-logo..jpg",
-			"path": "/logos/operators/baxtel-agritech-haven-international-ahi.webp",
-			"color": "/logos/color/baxtel-agritech-haven-international-ahi.webp"
-		},
-		{
 			"key": "baxtel-ai-pathfinder",
 			"name": "AI Pathfinder",
 			"page": "https://baxtel.com/data-centers/ai-pathfinder",
@@ -539,14 +523,6 @@
 			"color": "/logos/color/baxtel-algar-tech.webp"
 		},
 		{
-			"key": "baxtel-alignment-engine",
-			"name": "Alignment Engine",
-			"page": "https://baxtel.com/data-centers/alignment-engine",
-			"logo": "https://cdn.baxtel.com/data-centers/alignment-engine/logo/display_alignment-engine-logo..jpg",
-			"path": "/logos/operators/baxtel-alignment-engine.webp",
-			"color": "/logos/color/baxtel-alignment-engine.webp"
-		},
-		{
 			"key": "baxtel-alionis",
 			"name": "Alionis",
 			"page": "https://baxtel.com/data-centers/alionis",
@@ -561,14 +537,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/allinpay/logo/display_allinpay-logo..png",
 			"path": "/logos/operators/baxtel-allinpay.webp",
 			"color": "/logos/color/baxtel-allinpay.webp"
-		},
-		{
-			"key": "baxtel-alpha-technologies",
-			"name": "Alpha Technologies",
-			"page": "https://baxtel.com/data-centers/alpha-technologies",
-			"logo": "https://cdn.baxtel.com/data-centers/alpha-technologies/logo/display_alpha-technologies-logo..png",
-			"path": "/logos/operators/baxtel-alpha-technologies.webp",
-			"color": "/logos/color/baxtel-alpha-technologies.webp"
 		},
 		{
 			"key": "baxtel-altaire",
@@ -971,14 +939,6 @@
 			"color": "/logos/color/baxtel-atlas-agro.webp"
 		},
 		{
-			"key": "baxtel-atlas-business-group-of-companies-ltd",
-			"name": "Atlas Business Group of Companies LTD.",
-			"page": "https://baxtel.com/data-centers/atlas-business-group-of-companies-ltd",
-			"logo": "https://cdn.baxtel.com/data-centers/atlas-business-group-of-companies-ltd/logo/display_atlas-business-group-of-companies-ltd-logo..jpeg",
-			"path": "/logos/operators/baxtel-atlas-business-group-of-companies-ltd.webp",
-			"color": "/logos/color/baxtel-atlas-business-group-of-companies-ltd.webp"
-		},
-		{
 			"key": "baxtel-atlas-capital-group",
 			"name": "Atlas Capital Group",
 			"page": "https://baxtel.com/data-centers/atlas-capital-group",
@@ -1137,14 +1097,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/axcelx/logo/display_axcelx-logo(2)..png",
 			"path": "/logos/operators/baxtel-axcelx.webp",
 			"color": "/logos/color/baxtel-axcelx.webp"
-		},
-		{
-			"key": "baxtel-axia-energia",
-			"name": "Axia Energia",
-			"page": "https://baxtel.com/data-centers/axia-energia",
-			"logo": "https://cdn.baxtel.com/data-centers/axia-energia/logo/display_axia-energia-logo..png",
-			"path": "/logos/operators/baxtel-axia-energia.webp",
-			"color": "/logos/color/baxtel-axia-energia.webp"
 		},
 		{
 			"key": "baxtel-axtel-s-a-b-de-c-v",
@@ -1465,14 +1417,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/bif/logo/display_bif-logo..png",
 			"path": "/logos/operators/baxtel-bif.webp",
 			"color": "/logos/color/baxtel-bif.webp"
-		},
-		{
-			"key": "baxtel-big-bend-telephone",
-			"name": "Big Bend Telephone",
-			"page": "https://baxtel.com/data-centers/big-bend-telephone",
-			"logo": "https://cdn.baxtel.com/data-centers/big-bend-telephone/logo/display_big-bend-telephone-logo..png",
-			"path": "/logos/operators/baxtel-big-bend-telephone.webp",
-			"color": "/logos/color/baxtel-big-bend-telephone.webp"
 		},
 		{
 			"key": "baxtel-big-digital-energy",
@@ -1937,14 +1881,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/brownrice-internet/logo/display_brownrice-internet-logo..png",
 			"path": "/logos/operators/baxtel-brownrice-internet.webp",
 			"color": "/logos/color/baxtel-brownrice-internet.webp"
-		},
-		{
-			"key": "baxtel-brunswick-real-estate-finland-oy",
-			"name": "Brunswick Real Estate Finland Oy",
-			"page": "https://baxtel.com/data-centers/brunswick-real-estate-finland-oy",
-			"logo": "https://cdn.baxtel.com/data-centers/brunswick-real-estate-finland-oy/logo/display_brunswick-real-estate-finland-oy-logo..jpg",
-			"path": "/logos/operators/baxtel-brunswick-real-estate-finland-oy.webp",
-			"color": "/logos/color/baxtel-brunswick-real-estate-finland-oy.webp"
 		},
 		{
 			"key": "baxtel-bt-global-services",
@@ -2755,14 +2691,6 @@
 			"color": "/logos/color/baxtel-cmtg.webp"
 		},
 		{
-			"key": "baxtel-cnc",
-			"name": "CNC",
-			"page": "https://baxtel.com/data-centers/cnc",
-			"logo": "https://cdn.baxtel.com/data-centers/cnc-a-s-computer-and-network-consulting/logo/display_cnc-a-s-computer-and-network-consulting-logo..png",
-			"path": "/logos/operators/baxtel-cnc.webp",
-			"color": "/logos/color/baxtel-cnc.webp"
-		},
-		{
 			"key": "baxtel-cnean",
 			"name": "CNEAN",
 			"page": "https://baxtel.com/data-centers/cnean",
@@ -2923,14 +2851,6 @@
 			"color": "/logos/color/baxtel-connaxion.webp"
 		},
 		{
-			"key": "baxtel-connect-data-centers",
-			"name": "Connect Data Centers",
-			"page": "https://baxtel.com/data-centers/connect-data-centers",
-			"logo": "https://cdn.baxtel.com/data-centers/connect-data-centers/logo/display_connect-data-centers-logo..jpg",
-			"path": "/logos/operators/baxtel-connect-data-centers.webp",
-			"color": "/logos/color/baxtel-connect-data-centers.webp"
-		},
-		{
 			"key": "baxtel-contegix",
 			"name": "Contegix",
 			"page": "https://baxtel.com/data-centers/contegix",
@@ -2969,14 +2889,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/copia-power/logo/display_copia-power-logo..png",
 			"path": "/logos/operators/baxtel-copia-power.webp",
 			"color": "/logos/color/baxtel-copia-power.webp"
-		},
-		{
-			"key": "baxtel-coravel",
-			"name": "Coravel",
-			"page": "https://baxtel.com/data-centers/coravel",
-			"logo": "https://cdn.baxtel.com/data-centers/coravel/logo/display_coravel-logo..png",
-			"path": "/logos/operators/baxtel-coravel.webp",
-			"color": "/logos/color/baxtel-coravel.webp"
 		},
 		{
 			"key": "baxtel-coreix-limited",
@@ -3259,14 +3171,6 @@
 			"color": "/logos/color/baxtel-dare-dc.webp"
 		},
 		{
-			"key": "baxtel-darkhorse-technologies",
-			"name": "DarkHorse Technologies",
-			"page": "https://baxtel.com/data-centers/darkhorse-technologies",
-			"logo": "https://cdn.baxtel.com/data-centers/cathedra-bitcoin-inc/logo/display_cathedra-bitcoin-inc-logo..png",
-			"path": "/logos/operators/baxtel-darkhorse-technologies.webp",
-			"color": "/logos/color/baxtel-darkhorse-technologies.webp"
-		},
-		{
 			"key": "baxtel-darya-ai",
 			"name": "darya.ai",
 			"page": "https://baxtel.com/data-centers/darya-ai",
@@ -3315,22 +3219,6 @@
 			"color": "/logos/color/baxtel-data-facilities.webp"
 		},
 		{
-			"key": "baxtel-data-for-med",
-			"name": "Data for Med",
-			"page": "https://baxtel.com/data-centers/data-for-med",
-			"logo": "https://cdn.baxtel.com/data-centers/data-for-med/logo/display_data-for-med-logo..jpg",
-			"path": "/logos/operators/baxtel-data-for-med.webp",
-			"color": "/logos/color/baxtel-data-for-med.webp"
-		},
-		{
-			"key": "baxtel-data-igloo",
-			"name": "Data Igloo",
-			"page": "https://baxtel.com/data-centers/data-igloo",
-			"logo": "https://cdn.baxtel.com/data-centers/data-igloo/logo/display_data-igloo-logo..png",
-			"path": "/logos/operators/baxtel-data-igloo.webp",
-			"color": "/logos/color/baxtel-data-igloo.webp"
-		},
-		{
 			"key": "baxtel-data-node",
 			"name": "Data Node",
 			"page": "https://baxtel.com/data-centers/data-node",
@@ -3377,14 +3265,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/datacanopy/logo/display_datacanopy-logo..png",
 			"path": "/logos/operators/baxtel-datacanopy.webp",
 			"color": "/logos/color/baxtel-datacanopy.webp"
-		},
-		{
-			"key": "baxtel-datacenta-hosting",
-			"name": "Datacenta Hosting",
-			"page": "https://baxtel.com/data-centers/datacenta-hosting",
-			"logo": "https://cdn.baxtel.com/data-centers/datacenta-hosting/logo/display_datacenta-hosting-logo..jpeg",
-			"path": "/logos/operators/baxtel-datacenta-hosting.webp",
-			"color": "/logos/color/baxtel-datacenta-hosting.webp"
 		},
 		{
 			"key": "baxtel-datacenter-com",
@@ -3979,14 +3859,6 @@
 			"color": "/logos/color/baxtel-douxun-technology.webp"
 		},
 		{
-			"key": "baxtel-doverdc",
-			"name": "DoverDC",
-			"page": "https://baxtel.com/data-centers/doverdc",
-			"logo": "https://cdn.baxtel.com/data-centers/doverdc/logo/display_doverdc-logo..jpg",
-			"path": "/logos/operators/baxtel-doverdc.webp",
-			"color": "/logos/color/baxtel-doverdc.webp"
-		},
-		{
 			"key": "baxtel-downtown-properties",
 			"name": "Downtown Properties",
 			"page": "https://baxtel.com/data-centers/downtown-properties",
@@ -4443,14 +4315,6 @@
 			"color": "/logos/color/baxtel-emc-insurance.webp"
 		},
 		{
-			"key": "baxtel-emitel",
-			"name": "Emitel",
-			"page": "https://baxtel.com/data-centers/emitel",
-			"logo": "https://cdn.baxtel.com/data-centers/emitel/logo/display_emitel-logo..png",
-			"path": "/logos/operators/baxtel-emitel.webp",
-			"color": "/logos/color/baxtel-emitel.webp"
-		},
-		{
 			"key": "baxtel-enablesit",
 			"name": "EnablesIT",
 			"page": "https://baxtel.com/data-centers/enablesit",
@@ -4713,14 +4577,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/erdenreich-datentechnik/logo/display_erdenreich-datentechnik-logo..png",
 			"path": "/logos/operators/baxtel-erdenreich-datentechnik.webp",
 			"color": "/logos/color/baxtel-erdenreich-datentechnik.webp"
-		},
-		{
-			"key": "baxtel-eryce",
-			"name": "Eryce",
-			"page": "https://baxtel.com/data-centers/eryce",
-			"logo": "https://cdn.baxtel.com/data-centers/eryce/logo/display_eryce-logo..png",
-			"path": "/logos/operators/baxtel-eryce.webp",
-			"color": "/logos/color/baxtel-eryce.webp"
 		},
 		{
 			"key": "baxtel-esa",
@@ -5051,14 +4907,6 @@
 			"color": "/logos/color/baxtel-fidium.webp"
 		},
 		{
-			"key": "baxtel-finanz-informatik-technologie-service",
-			"name": "Finanz Informatik Technologie Service",
-			"page": "https://baxtel.com/data-centers/finanz-informatik-technologie-service",
-			"logo": "https://cdn.baxtel.com/data-centers/finanz-informatik-technologie-service/logo/display_finanz-informatik-technologie-service-logo..png",
-			"path": "/logos/operators/baxtel-finanz-informatik-technologie-service.webp",
-			"color": "/logos/color/baxtel-finanz-informatik-technologie-service.webp"
-		},
-		{
 			"key": "baxtel-fiore-companies",
 			"name": "Fiore Companies",
 			"page": "https://baxtel.com/data-centers/fiore-companies",
@@ -5195,14 +5043,6 @@
 			"color": "/logos/color/baxtel-flowberg-it.webp"
 		},
 		{
-			"key": "baxtel-focus-group",
-			"name": "Focus Group",
-			"page": "https://baxtel.com/data-centers/focus-group",
-			"logo": "https://cdn.baxtel.com/data-centers/focus-group/logo/display_focus-group-logo..jpg",
-			"path": "/logos/operators/baxtel-focus-group.webp",
-			"color": "/logos/color/baxtel-focus-group.webp"
-		},
-		{
 			"key": "baxtel-forestalia",
 			"name": "Forestalia",
 			"page": "https://baxtel.com/data-centers/forestalia",
@@ -5289,14 +5129,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/foundrie-hyperscale-data/logo/display_foundrie-hyperscale-data-logo..png",
 			"path": "/logos/operators/baxtel-foundrie-hyperscale-data.webp",
 			"color": "/logos/color/baxtel-foundrie-hyperscale-data.webp"
-		},
-		{
-			"key": "baxtel-fox-corporation",
-			"name": "Fox Corporation",
-			"page": "https://baxtel.com/data-centers/fox-corporation",
-			"logo": "https://cdn.baxtel.com/data-centers/fox-sports/logo/display_fox-sports-logo..png",
-			"path": "/logos/operators/baxtel-fox-corporation.webp",
-			"color": "/logos/color/baxtel-fox-corporation.webp"
 		},
 		{
 			"key": "baxtel-foxconn",
@@ -5593,14 +5425,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/geronimo-power/logo/display_geronimo-power-logo..png",
 			"path": "/logos/operators/baxtel-geronimo-power.webp",
 			"color": "/logos/color/baxtel-geronimo-power.webp"
-		},
-		{
-			"key": "baxtel-getronics",
-			"name": "Getronics",
-			"page": "https://baxtel.com/data-centers/getronics",
-			"logo": "https://cdn.baxtel.com/data-centers/getronics/logo/display_getronics-logo..png",
-			"path": "/logos/operators/baxtel-getronics.webp",
-			"color": "/logos/color/baxtel-getronics.webp"
 		},
 		{
 			"key": "baxtel-gi-partners",
@@ -6347,14 +6171,6 @@
 			"color": "/logos/color/baxtel-hkex.webp"
 		},
 		{
-			"key": "baxtel-ho-chi-minh-city-stock-exchange-hose",
-			"name": "Ho Chi Minh City Stock Exchange (HOSE)",
-			"page": "https://baxtel.com/data-centers/ho-chi-minh-city-stock-exchange-hose",
-			"logo": "https://cdn.baxtel.com/data-centers/ho-chi-minh-city-stock-exchange-hose/logo/display_ho-chi-minh-city-stock-exchange-hose-logo..png",
-			"path": "/logos/operators/baxtel-ho-chi-minh-city-stock-exchange-hose.webp",
-			"color": "/logos/color/baxtel-ho-chi-minh-city-stock-exchange-hose.webp"
-		},
-		{
 			"key": "baxtel-hochtief",
 			"name": "Hochtief",
 			"page": "https://baxtel.com/data-centers/hochtief",
@@ -6523,14 +6339,6 @@
 			"color": "/logos/color/baxtel-huntleigh-technology-group.webp"
 		},
 		{
-			"key": "baxtel-hyperdatagrid",
-			"name": "HyperDataGrid",
-			"page": "https://baxtel.com/data-centers/hyperdatagrid",
-			"logo": "https://cdn.baxtel.com/data-centers/hyperdatagrid/logo/display_hyperdatagrid-logo..jpeg",
-			"path": "/logos/operators/baxtel-hyperdatagrid.webp",
-			"color": "/logos/color/baxtel-hyperdatagrid.webp"
-		},
-		{
 			"key": "baxtel-hypertecdcs",
 			"name": "HypertecDCS",
 			"page": "https://baxtel.com/data-centers/hypertecdcs",
@@ -6553,14 +6361,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/i4networks/logo/display_i4networks-logo..png",
 			"path": "/logos/operators/baxtel-i4networks.webp",
 			"color": "/logos/color/baxtel-i4networks.webp"
-		},
-		{
-			"key": "baxtel-iadvantage-sunevision",
-			"name": "iAdvantage (SUNeVision)",
-			"page": "https://baxtel.com/data-centers/iadvantage-sunevision",
-			"logo": "https://cdn.baxtel.com/data-centers/iadvantage-sunevision/logo/display_iadvantage-sunevision-logo(2)..jpg",
-			"path": "/logos/operators/baxtel-iadvantage-sunevision.webp",
-			"color": "/logos/color/baxtel-iadvantage-sunevision.webp"
 		},
 		{
 			"key": "baxtel-ibh-connect",
@@ -7291,14 +7091,6 @@
 			"color": "/logos/color/baxtel-karatzis-group-of-companies.webp"
 		},
 		{
-			"key": "baxtel-karis-critical",
-			"name": "Karis Critical",
-			"page": "https://baxtel.com/data-centers/karis-critical",
-			"logo": "https://cdn.baxtel.com/data-centers/karis-critical/logo/display_karis-critical-logo..png",
-			"path": "/logos/operators/baxtel-karis-critical.webp",
-			"color": "/logos/color/baxtel-karis-critical.webp"
-		},
-		{
 			"key": "baxtel-karlsruhe-institute-of-technology",
 			"name": "Karlsruhe Institute of Technology",
 			"page": "https://baxtel.com/data-centers/karlsruhe-institute-of-technology",
@@ -7657,14 +7449,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/lanyun/logo/display_lanyun-logo..png",
 			"path": "/logos/operators/baxtel-lanyun.webp",
 			"color": "/logos/color/baxtel-lanyun.webp"
-		},
-		{
-			"key": "baxtel-laodc",
-			"name": "LaoDC",
-			"page": "https://baxtel.com/data-centers/laodc",
-			"logo": "https://cdn.baxtel.com/data-centers/laodc/logo/display_laodc-logo..png",
-			"path": "/logos/operators/baxtel-laodc.webp",
-			"color": "/logos/color/baxtel-laodc.webp"
 		},
 		{
 			"key": "baxtel-latvenergo",
@@ -8571,14 +8355,6 @@
 			"color": "/logos/color/baxtel-misot.webp"
 		},
 		{
-			"key": "baxtel-missouri-office-of-administration",
-			"name": "Missouri Office of Administration",
-			"page": "https://baxtel.com/data-centers/missouri-office-of-administration",
-			"logo": "https://cdn.baxtel.com/data-centers/missouri-office-of-administration/logo/display_missouri-office-of-administration-logo..png",
-			"path": "/logos/operators/baxtel-missouri-office-of-administration.webp",
-			"color": "/logos/color/baxtel-missouri-office-of-administration.webp"
-		},
-		{
 			"key": "baxtel-mistral-ai",
 			"name": "Mistral AI",
 			"page": "https://baxtel.com/data-centers/mistral-ai",
@@ -8873,14 +8649,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/national-laboratory-of-the-rockies-nlr/logo/display_national-laboratory-of-the-rockies-nlr-logo..png",
 			"path": "/logos/operators/baxtel-national-laboratory-of-the-rockies-nlr.webp",
 			"color": "/logos/color/baxtel-national-laboratory-of-the-rockies-nlr.webp"
-		},
-		{
-			"key": "baxtel-national-oceanic-and-atmospheric-administration",
-			"name": "National Oceanic and Atmospheric Administration",
-			"page": "https://baxtel.com/data-centers/national-oceanic-and-atmospheric-administration",
-			"logo": "https://cdn.baxtel.com/data-centers/national-oceanic-and-atmospheric-administration/logo/display_national-oceanic-and-atmospheric-administration-logo..png",
-			"path": "/logos/operators/baxtel-national-oceanic-and-atmospheric-administration.webp",
-			"color": "/logos/color/baxtel-national-oceanic-and-atmospheric-administration.webp"
 		},
 		{
 			"key": "baxtel-national-telecom-public-company-limited-nt",
@@ -9233,14 +9001,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/nikhef/logo/display_nikhef-logo..png",
 			"path": "/logos/operators/baxtel-nikhef.webp",
 			"color": "/logos/color/baxtel-nikhef.webp"
-		},
-		{
-			"key": "baxtel-ninet",
-			"name": "NiNet",
-			"page": "https://baxtel.com/data-centers/ninet",
-			"logo": "https://cdn.baxtel.com/data-centers/ninet-company/logo/display_ninet-company-logo..jpeg",
-			"path": "/logos/operators/baxtel-ninet.webp",
-			"color": "/logos/color/baxtel-ninet.webp"
 		},
 		{
 			"key": "baxtel-nipa-cloud",
@@ -10251,14 +10011,6 @@
 			"color": "/logos/color/baxtel-pioneer-broadband.webp"
 		},
 		{
-			"key": "baxtel-pixel-factory-data-center",
-			"name": "Pixel Factory Data Center",
-			"page": "https://baxtel.com/data-centers/pixel-factory-data-center",
-			"logo": "https://cdn.baxtel.com/data-centers/pixel-factory-data-center/logo/display_pixel-factory-data-center-logo..png",
-			"path": "/logos/operators/baxtel-pixel-factory-data-center.webp",
-			"color": "/logos/color/baxtel-pixel-factory-data-center.webp"
-		},
-		{
 			"key": "baxtel-planet-ic-gmbh",
 			"name": "PLANET IC GmbH",
 			"page": "https://baxtel.com/data-centers/planet-ic-gmbh",
@@ -10417,14 +10169,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/potentia-inc/logo/display_potentia-inc-logo..jpg",
 			"path": "/logos/operators/baxtel-potentia.webp",
 			"color": "/logos/color/baxtel-potentia.webp"
-		},
-		{
-			"key": "baxtel-power-and-it",
-			"name": "Power and IT",
-			"page": "https://baxtel.com/data-centers/power-and-it",
-			"logo": "https://cdn.baxtel.com/data-centers/power-and-it/logo/display_power-and-it-logo..jpg",
-			"path": "/logos/operators/baxtel-power-and-it.webp",
-			"color": "/logos/color/baxtel-power-and-it.webp"
 		},
 		{
 			"key": "baxtel-power-protection-products-inc",
@@ -11043,14 +10787,6 @@
 			"color": "/logos/color/baxtel-rising-realty-partners.webp"
 		},
 		{
-			"key": "baxtel-rivington-energy",
-			"name": "Rivington Energy",
-			"page": "https://baxtel.com/data-centers/rivington-energy",
-			"logo": "https://cdn.baxtel.com/data-centers/rivington-energy/logo/display_rivington-energy-logo..png",
-			"path": "/logos/operators/baxtel-rivington-energy.webp",
-			"color": "/logos/color/baxtel-rivington-energy.webp"
-		},
-		{
 			"key": "baxtel-rockenstein",
 			"name": "rockenstein",
 			"page": "https://baxtel.com/data-centers/rockenstein",
@@ -11107,14 +10843,6 @@
 			"color": "/logos/color/baxtel-rsg-telecom.webp"
 		},
 		{
-			"key": "baxtel-rt-one",
-			"name": "RT-One",
-			"page": "https://baxtel.com/data-centers/rt-one",
-			"logo": "https://cdn.baxtel.com/data-centers/rt-one/logo/display_rt-one-logo..jpeg",
-			"path": "/logos/operators/baxtel-rt-one.webp",
-			"color": "/logos/color/baxtel-rt-one.webp"
-		},
-		{
 			"key": "baxtel-rtk-tsod",
 			"name": "RTK-TsOD",
 			"page": "https://baxtel.com/data-centers/rtk-tsod",
@@ -11147,28 +10875,12 @@
 			"color": "/logos/color/baxtel-rwth-aachen-university.webp"
 		},
 		{
-			"key": "baxtel-ryan-companies",
-			"name": "Ryan Companies",
-			"page": "https://baxtel.com/data-centers/ryan-companies",
-			"logo": "https://cdn.baxtel.com/data-centers/ryan-companies/logo/display_ryan-companies-logo(2)..png",
-			"path": "/logos/operators/baxtel-ryan-companies.webp",
-			"color": "/logos/color/baxtel-ryan-companies.webp"
-		},
-		{
 			"key": "baxtel-rzv",
 			"name": "RZV",
 			"page": "https://baxtel.com/data-centers/rzv",
 			"logo": "https://cdn.baxtel.com/data-centers/rzv/logo/display_rzv-logo..png",
 			"path": "/logos/operators/baxtel-rzv.webp",
 			"color": "/logos/color/baxtel-rzv.webp"
-		},
-		{
-			"key": "baxtel-saadia",
-			"name": "Saadia",
-			"page": "https://baxtel.com/data-centers/saadia",
-			"logo": "https://cdn.baxtel.com/data-centers/saadia/logo/display_saadia-logo..png",
-			"path": "/logos/operators/baxtel-saadia.webp",
-			"color": "/logos/color/baxtel-saadia.webp"
 		},
 		{
 			"key": "baxtel-safedx-s-r-o",
@@ -11323,14 +11035,6 @@
 			"color": "/logos/color/baxtel-scale-microgrids.webp"
 		},
 		{
-			"key": "baxtel-scale42",
-			"name": "Scale42",
-			"page": "https://baxtel.com/data-centers/scale42",
-			"logo": "https://cdn.baxtel.com/data-centers/scale42/logo/display_scale42-logo..jpeg",
-			"path": "/logos/operators/baxtel-scale42.webp",
-			"color": "/logos/color/baxtel-scale42.webp"
-		},
-		{
 			"key": "baxtel-scaleup-technologies",
 			"name": "ScaleUp Technologies",
 			"page": "https://baxtel.com/data-centers/scaleup-technologies",
@@ -11473,14 +11177,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/sensetime/logo/display_sensetime-logo..png",
 			"path": "/logos/operators/baxtel-sensetime.webp",
 			"color": "/logos/color/baxtel-sensetime.webp"
-		},
-		{
-			"key": "baxtel-sequitor-edge",
-			"name": "Sequitor Edge",
-			"page": "https://baxtel.com/data-centers/sequitor-edge",
-			"logo": "https://cdn.baxtel.com/data-centers/sequitor-edge/logo/display_sequitor-edge-logo..jpg",
-			"path": "/logos/operators/baxtel-sequitor-edge.webp",
-			"color": "/logos/color/baxtel-sequitor-edge.webp"
 		},
 		{
 			"key": "baxtel-serban-dc",
@@ -11977,14 +11673,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/spartan-data-centers/logo/display_spartan-data-centers-logo..png",
 			"path": "/logos/operators/baxtel-spartan-data-centers.webp",
 			"color": "/logos/color/baxtel-spartan-data-centers.webp"
-		},
-		{
-			"key": "baxtel-spd-bank",
-			"name": "SPD Bank",
-			"page": "https://baxtel.com/data-centers/spd-bank",
-			"logo": "https://cdn.baxtel.com/data-centers/spd-bank/logo/display_spd-bank-logo..jpg",
-			"path": "/logos/operators/baxtel-spd-bank.webp",
-			"color": "/logos/color/baxtel-spd-bank.webp"
 		},
 		{
 			"key": "baxtel-special-telecommunications-service",
@@ -14771,14 +14459,6 @@
 			"color": "/logos/color/baxtel-xtreme-networks.webp"
 		},
 		{
-			"key": "baxtel-xtx-markets",
-			"name": "XTX Markets",
-			"page": "https://baxtel.com/data-centers/xtx-markets",
-			"logo": "https://cdn.baxtel.com/data-centers/xtx-markets/logo/display_xtx-markets-logo..png",
-			"path": "/logos/operators/baxtel-xtx-markets.webp",
-			"color": "/logos/color/baxtel-xtx-markets.webp"
-		},
-		{
 			"key": "baxtel-yahoo",
 			"name": "Yahoo",
 			"page": "https://baxtel.com/data-centers/yahoo",
@@ -14977,14 +14657,6 @@
 			"logo": "https://cdn.baxtel.com/data-centers/zuse-institute-berlin/logo/display_zuse-institute-berlin-logo..png",
 			"path": "/logos/operators/baxtel-zuse-institute-berlin.webp",
 			"color": "/logos/color/baxtel-zuse-institute-berlin.webp"
-		},
-		{
-			"key": "baxtel-zydeco-development",
-			"name": "Zydeco Development",
-			"page": "https://baxtel.com/data-centers/zydeco-development",
-			"logo": "https://cdn.baxtel.com/data-centers/zydeco-development/logo/display_zydeco-development-logo..png",
-			"path": "/logos/operators/baxtel-zydeco-development.webp",
-			"color": "/logos/color/baxtel-zydeco-development.webp"
 		}
 	]
 }
