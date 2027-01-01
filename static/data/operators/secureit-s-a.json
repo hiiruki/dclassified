@@ -1,5 +1,4 @@
 [
 {"id":6501,"slug":"secureit-dcc-6501","name":"SecureIT DCC","operator":"SecureIT S.A.","city":"Luxembourg","country":"LU","status":"operating","precision":"address","position":[6.115898,49.581762],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.secureit.lu"},
-{"id":6502,"slug":"secureit-dcb1-1-6502","name":"SecureIT DCB1.1","operator":"SecureIT S.A.","city":"Bettembourg","country":"LU","status":"operating","precision":"address","position":[6.113479,49.505196],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.secureit.lu/"},
-{"id":6503,"slug":"secureit-dcb1-2-6503","name":"SecureIT DCB1.2","operator":"SecureIT S.A.","city":"Bettembourg","country":"LU","status":"operating","precision":"address","position":[6.113479,49.505196],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.secureit.lu/"}
+{"id":6502,"slug":"secureit-dcb1-1-6502","name":"SecureIT DCB1.1","operator":"SecureIT S.A.","city":"Bettembourg","country":"LU","status":"operating","precision":"address","position":[6.113479,49.505196],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.secureit.lu/"}
 ]

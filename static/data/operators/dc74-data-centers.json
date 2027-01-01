@@ -1,0 +1,4 @@
+[
+{"id":6815,"slug":"dc74-clt1-6815","name":"DC74-CLT1","operator":"DC74 Data Centers","city":"Charlotte","country":"US","status":"operating","precision":"address","position":[-80.937263,35.193902],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.dc74.com"},
+{"id":6816,"slug":"dc74-clt4-6816","name":"DC74-CLT4","operator":"DC74 Data Centers","city":"Charlotte","country":"US","status":"operating","precision":"address","position":[-80.92639,35.180076],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.dc74.com"}
+]

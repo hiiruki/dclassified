@@ -1,4 +1,4 @@
 [
 {"id":7625,"slug":"prometey-ltd-spb-mm11-7625","name":"Prometey Ltd SPB MM11","operator":"JSC SEVEREN-TELECOM","city":"St. Petersburg","country":"RU","status":"operating","precision":"address","position":[30.312865,59.935888],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://ptspb.ru"},
-{"id":7626,"slug":"prometey-ltd-spb-a6-7626","name":"Prometey Ltd SPB A6","operator":"JSC SEVEREN-TELECOM","city":"St.Petersburg","country":"RU","status":"operating","precision":"address","position":[30.311,59.936617],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://ptspb.ru"}
+{"id":7626,"slug":"prometey-ltd-spb-a6-7626","name":"Prometey Ltd SPB A6","operator":"JSC SEVEREN-TELECOM","city":"St. Petersburg","country":"RU","status":"operating","precision":"address","position":[30.311,59.936617],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://ptspb.ru"}
 ]

@@ -1,4 +1,4 @@
 [
-{"id":11520,"slug":"moviement-padova-11520","name":"Moviement Padova","operator":"Moviement srl","city":"Padova","country":"IT","status":"operating","precision":"address","position":[11.912859,45.40923],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Please see the profile for further details.","website":null},
-{"id":12052,"slug":"moviement-porcari-12052","name":"Moviement Porcari","operator":"Moviement srl","city":"Porcari","country":"IT","status":"operating","precision":"address","position":[10.606591,43.837089],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Please see the profile for further details.","website":null}
+{"id":11520,"slug":"moviement-padova-11520","name":"Moviement Padova","operator":"Moviement srl","city":"Padova","country":"IT","status":"operating","precision":"address","position":[11.912859,45.40923],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":12052,"slug":"moviement-porcari-12052","name":"Moviement Porcari","operator":"Moviement srl","city":"Porcari","country":"IT","status":"operating","precision":"address","position":[10.606591,43.837089],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
 ]

@@ -1,5 +1,5 @@
 [
-{"id":1212,"slug":"nodeast-cloud-data-center-1212","name":"Nodeast Cloud Data Center","operator":"PT Era Daya Cipta","city":null,"country":"ID","status":"operating","precision":"address","position":[106.789288,-6.26397],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://cloud.nodeast.com/"},
+{"id":1212,"slug":"nodeast-cloud-data-center-1212","name":"Nodeast Cloud Data Center","operator":"PT Era Daya Cipta","city":null,"country":"ID","status":"operating","precision":"address","position":[106.789288,-6.26397],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
 {"id":1213,"slug":"nodeast-cloud-srv03-dyaksanala-1213","name":"Nodeast Cloud (srv03.dyaksanala)","operator":"PT Era Daya Cipta","city":null,"country":"ID","status":"operating","precision":"address","position":[110.435153,-7.004779],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
 {"id":1214,"slug":"nodeast-cloud-data-center-1214","name":"Nodeast Cloud Data Center","operator":"PT Era Daya Cipta","city":null,"country":"ID","status":"operating","precision":"address","position":[106.838374,-6.359894],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
 ]

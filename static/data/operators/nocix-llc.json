@@ -1,0 +1,4 @@
+[
+{"id":8656,"slug":"1530-swift-nocix-8656","name":"1530 SWIFT - NOCIX","operator":"NOCIX, LLC","city":"North Kansas City","country":"US","status":"operating","precision":"address","position":[-94.577558,39.136878],"capacityMw":13,"pue":null,"yearBuilt":2021,"tier":null,"security":["CCTV","Guards: Yes, 24/7","Biometric access"],"description":"See https://www.peeringdb.com/fac/9148 for additional networks located on campus.","website":"http://www.1530swift.com"},
+{"id":8657,"slug":"nocix-clay-facility-8657","name":"NOCIX Clay Facility","operator":"NOCIX, LLC","city":"North Kansas City","country":"US","status":"operating","precision":"address","position":[-94.578645,39.137389],"capacityMw":null,"pue":null,"yearBuilt":2020,"tier":null,"security":[],"description":"See https://www.peeringdb.com/fac/9145 for additional networks located on campus.","website":"http://www.nocix.com"}
+]

@@ -1,0 +1,4 @@
+[
+{"id":27714,"slug":"rewe-digital-koln-dcb-27714","name":"REWE digital: Köln DCB","operator":"REWE digital","city":null,"country":"DE","status":"operating","precision":"address","position":[7.067221,50.898543],"capacityMw":null,"pue":null,"yearBuilt":2017,"tier":null,"security":[],"description":"REWE Group runs two data centers in Cologne's Porz district, near its Porz IT campus, with one of them used for backup and testing.","website":null},
+{"id":29244,"slug":"rewe-digital-koln-dcp-29244","name":"REWE digital: Köln DCP","operator":"REWE digital","city":null,"country":"DE","status":"operating","precision":"address","position":[7.067319,50.898268],"capacityMw":null,"pue":null,"yearBuilt":2014,"tier":null,"security":[],"description":"REWE Group runs two data centers in Cologne's Porz district, near its Porz IT campus, with one of them used for backup and testing.","website":null}
+]

@@ -1,5 +1,5 @@
 [
 {"id":8188,"slug":"datagrid-network-london-8188","name":"DataGrid Network London","operator":"Commercis","city":"London","country":"GB","status":"operating","precision":"address","position":[-0.150212,51.5145],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://datagrid.network/"},
 {"id":8189,"slug":"talia-baghdad-8189","name":"Talia Baghdad","operator":"Commercis","city":"Baghdad","country":"IQ","status":"operating","precision":"address","position":[44.351936,33.309239],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.talia.net"},
-{"id":8190,"slug":"datagrid-network-germany-8190","name":"DataGrid Network Germany","operator":"Commercis","city":"Aerzen","country":"DE","status":"operating","precision":"address","position":[11.108324,47.906613],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://datagrid.network/"}
+{"id":8190,"slug":"datagrid-network-germany-8190","name":"DataGrid Network Germany","operator":"Commercis","city":"Aerzen","country":"DE","status":"operating","precision":"address","position":[9.328733,52.060933],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://datagrid.network/"}
 ]

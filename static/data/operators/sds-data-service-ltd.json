@@ -1,5 +1,5 @@
 [
 {"id":9553,"slug":"sds1-modiin-9553","name":"SDS1 Modiin","operator":"SDS Data Service LTD","city":"Modiin, Macabim- Reut","country":"IL","status":"operating","precision":"address","position":[34.9619,31.9183],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.shonfeld.co.il"},
-{"id":9554,"slug":"sds4-petch-tikva-9554","name":"SDS4 Petch Tikva","operator":"SDS Data Service LTD","city":"Petach Tikva","country":"IL","status":"operating","precision":"address","position":[34.889857,32.108831],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.shonfeld.co/il"},
+{"id":9554,"slug":"sds4-petch-tikva-9554","name":"SDS4 Petch Tikva","operator":"SDS Data Service LTD","city":"Petach Tikva","country":"IL","status":"operating","precision":"address","position":[34.889857,32.108831],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
 {"id":9555,"slug":"sds3-beit-yehoshua-9555","name":"SDS3 Beit Yehoshua","operator":"SDS Data Service LTD","city":"Beit Yehoshua","country":"IL","status":"operating","precision":"address","position":[34.8562,32.26],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.shonfeld.co.il"}
 ]

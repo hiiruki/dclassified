@@ -1,4 +1,4 @@
 [
-{"id":8987,"slug":"bit-tec-pop-br-foz-8987","name":"BIT-TEC POP.BR.FOZ","operator":"BIT-TEC Tecnologia Ltda","city":"Foz do Iguacu","country":"BR","status":"operating","precision":"address","position":[-54.595215,-25.511012],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.bit-tec.com.py"},
-{"id":8988,"slug":"bit-tec-pop-br-ppr-8988","name":"BIT-TEC POP.BR.PPR","operator":"BIT-TEC Tecnologia Ltda","city":"Ponta Porã","country":"BR","status":"operating","precision":"address","position":[-55.721347,-22.53667],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.bit-tec.com.py"}
+{"id":8987,"slug":"bit-tec-pop-br-foz-8987","name":"BIT-TEC POP.BR.FOZ","operator":"BIT-TEC Tecnologia Ltda","city":"Foz do Iguacu","country":"BR","status":"operating","precision":"address","position":[-54.595215,-25.511012],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":8988,"slug":"bit-tec-pop-br-ppr-8988","name":"BIT-TEC POP.BR.PPR","operator":"BIT-TEC Tecnologia Ltda","city":"Ponta Porã","country":"BR","status":"operating","precision":"address","position":[-55.721347,-22.53667],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
 ]

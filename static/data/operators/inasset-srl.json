@@ -1,4 +1,4 @@
 [
-{"id":8534,"slug":"inasset-udine-8534","name":"InAsset Udine","operator":"InAsset Srl","city":"Pasian di Prato","country":"IT","status":"operating","precision":"address","position":[13.18765,46.076411],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.inasset.it/"},
+{"id":8534,"slug":"inasset-udine-8534","name":"InAsset Udine","operator":"InAsset Srl","city":"Pasian Di Prato","country":"IT","status":"operating","precision":"address","position":[13.18765,46.076411],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.inasset.it/"},
 {"id":8535,"slug":"inasset-pordenone-8535","name":"InAsset Pordenone","operator":"InAsset Srl","city":"Pordenone","country":"IT","status":"operating","precision":"address","position":[12.63413,45.99913],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.inasset.it/"}
 ]

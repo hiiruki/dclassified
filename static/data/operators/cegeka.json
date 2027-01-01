@@ -1,4 +1,4 @@
 [
-{"id":15176,"slug":"cegeka-geleen-15176","name":"Cegeka Geleen","operator":"Cegeka","city":"Geleen","country":"NL","status":"operating","precision":"address","position":[5.828123,50.980081],"capacityMw":0.75,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Please visit the website of Cegeka for further details about Cegeka Geleen.","website":null},
-{"id":15177,"slug":"cegeka-hasselt-15177","name":"Cegeka Hasselt","operator":"Cegeka","city":"Hasselt","country":"BE","status":"operating","precision":"address","position":[5.367135,50.929668],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Please visit the website of Cegeka for further details about Cegeka Hasselt.","website":null}
+{"id":15176,"slug":"cegeka-geleen-15176","name":"Cegeka Geleen","operator":"Cegeka","city":"Geleen","country":"NL","status":"operating","precision":"address","position":[5.828123,50.980081],"capacityMw":0.75,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":15177,"slug":"cegeka-hasselt-15177","name":"Cegeka Hasselt","operator":"Cegeka","city":"Hasselt","country":"BE","status":"operating","precision":"address","position":[5.367135,50.929668],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
 ]

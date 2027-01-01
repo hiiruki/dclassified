@@ -1,4 +1,4 @@
 [
 {"id":7853,"slug":"pronet-datacenter-7853","name":"Pronet DataCenter","operator":"ProNet sh.p.k.","city":"Tirana","country":"AL","status":"operating","precision":"address","position":[19.818463,41.331356],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://pronet.al"},
-{"id":16783,"slug":"pronet-data-center-16783","name":"ProNet Data Center","operator":"ProNet sh.p.k.","city":"Kashar","country":"AL","status":"operating","precision":"address","position":[19.781497,41.330608],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Please visit the website of ProNet sh.p.k. for further details about ProNet Data Center.","website":null}
+{"id":16783,"slug":"pronet-data-center-16783","name":"ProNet Data Center","operator":"ProNet sh.p.k.","city":"Kashar","country":"AL","status":"operating","precision":"address","position":[19.781497,41.330608],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
 ]

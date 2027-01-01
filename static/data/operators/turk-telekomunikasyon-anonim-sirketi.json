@@ -1,4 +1,4 @@
 [
-{"id":9531,"slug":"turk-telekom-atakoy-santrali-9531","name":"Turk Telekom Atakoy Santrali","operator":"Turk Telekomunikasyon Anonim Sirketi","city":"Istanbul","country":"TR","status":"operating","precision":"address","position":[28.861046,40.982473],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.turktelekom.com.tr"},
+{"id":9531,"slug":"turk-telekom-atakoy-santrali-9531","name":"Turk Telekom Atakoy Santrali","operator":"Turk Telekomunikasyon Anonim Sirketi","city":"İstanbul","country":"TR","status":"operating","precision":"address","position":[28.861046,40.982473],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.turktelekom.com.tr"},
 {"id":10125,"slug":"turk-telekom-gayrettepe-idc-10125","name":"Turk Telekom Gayrettepe IDC","operator":"Turk Telekomunikasyon Anonim Sirketi","city":"Gayrettepe","country":"TR","status":"operating","precision":"address","position":[29.001482,41.063782],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.turktelekom.com.tr"}
 ]

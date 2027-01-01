@@ -1,4 +1,4 @@
 [
 {"id":7042,"slug":"datencenter-3-innsbruck-7042","name":"Datencenter 3 - Innsbruck","operator":"HALLAG Kommunal GmbH","city":"Innsbruck","country":"AT","status":"operating","precision":"address","position":[11.435879,47.265059],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.citynet.at"},
-{"id":7043,"slug":"datencenter-1-hall-in-tirol-7043","name":"Datencenter 1 - Hall in Tirol","operator":"HALLAG Kommunal GmbH","city":"Hall in Tirol","country":"AT","status":"operating","precision":"address","position":[11.50305,47.277933],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.cityet.at"}
+{"id":7043,"slug":"datencenter-1-hall-in-tirol-7043","name":"Datencenter 1 - Hall in Tirol","operator":"HALLAG Kommunal GmbH","city":"Hall in Tirol","country":"AT","status":"operating","precision":"address","position":[11.50305,47.277933],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
 ]
