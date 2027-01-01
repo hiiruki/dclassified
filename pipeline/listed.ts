@@ -244,6 +244,16 @@ function findDoubts(listed: SourceRecord, around: Found[]): ListedReview[] {
 	return doubts.find((reviews) => reviews.length > 0) ?? [];
 }
 
+/** How much nearer than the next one a listing has to be to take a building several ones fit. */
+const CLEARLY_NEARER = 2;
+
+/** Buildings of one campus all fit by name. The one that lies there is it. */
+function clearlyNearest<T extends { found: Found }>(fitting: T[]): T | null {
+	const [first, second] = fitting.toSorted((a, b) => a.found.meters - b.found.meters);
+	if (!first || !second || first.found.meters > BESIDE_M) return null;
+	return second.found.meters > Math.max(first.found.meters, 5) * CLEARLY_NEARER ? first : null;
+}
+
 /**
  * Finds the mapped site of each site an operator lists. One listed site gets one mapped site and
  * the other way round, unless the mapped one names several. Anything else is left for a person.
@@ -295,8 +305,11 @@ export function matchListed(
 		for (const record of listed) {
 			if (matches.has(record) || campuses.has(record)) continue;
 			const found = rule(record, around.get(record) ?? [], listed);
-			const [only] = found;
-			if (only && found.length === 1) {
+			const only =
+				found.length > 1 && together
+					? clearlyNearest(found.map((one) => ({ found: one })))?.found
+					: found.length === 1 && found[0];
+			if (only) {
 				claims.set(only.target, [...(claims.get(only.target) ?? []), { record, found: only }]);
 			} else if (found.length > 1) {
 				doubt(record, found, 'listed site fits several mapped ones');
@@ -315,8 +328,15 @@ export function matchListed(
 				for (const { record } of claimants) matches.set(record, { target, evidence });
 				taken.set(target, isShared);
 			} else {
+				const best = isFree && together ? clearlyNearest(claimants) : null;
+				if (best) {
+					matches.set(best.record, { target, evidence });
+					taken.set(target, false);
+				}
 				for (const { record, found } of claimants) {
-					doubt(record, [found], 'several listed sites fit this mapped one');
+					if (record !== best?.record) {
+						doubt(record, [found], 'several listed sites fit this mapped one');
+					}
 				}
 			}
 		}

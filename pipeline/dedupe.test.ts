@@ -4,6 +4,7 @@ import { readCurated } from './curated.ts';
 import { dedupe, distinctNames, sameListing, sharesCode } from './dedupe.ts';
 import { readDirectory } from './directories.ts';
 import fixture from './fixtures/osm.json' with { type: 'json' };
+import { createShape, type LonLat } from './geo.ts';
 import { compareNames } from './identity.ts';
 import { normalize, type OsmElement } from './normalize.ts';
 
@@ -290,4 +291,72 @@ test('names that differ only in punctuation or case are one name', () => {
 		'NeutraDC Surabaya',
 		'NeutraDC Batam'
 	]);
+});
+
+const HERE = pick('node/2745067310')[0]?.draft.location.position ?? [0, 0];
+/** A position this many meters north of the first one. */
+const north = (meters: number): [number, number] => [HERE[0], HERE[1] + meters / 111_320];
+
+test('an airport code of two operators does not make one site', () => {
+	const pdb = directory('peeringdb', [
+		{ name: 'DFW1', operator: 'Rackspace', position: HERE },
+		{ name: 'DFW1', operator: 'Cologix', position: north(900) }
+	]);
+	const dcm = directory('datacentermap', [
+		{ name: 'DFW1', operator: 'CyrusOne', position: north(1800) }
+	]);
+	expect(dedupe([...readDirectory(...pdb), ...readDirectory(...dcm)]).sites).toHaveLength(3);
+});
+
+test('numbered buildings of one campus stay apart, each with its own listing', () => {
+	const buildings = [
+		{ name: 'Equinix DC1', operator: 'Equinix', position: HERE },
+		{ name: 'Equinix DC2', operator: 'Equinix', position: north(90) }
+	];
+	const { sites } = dedupe([
+		...readDirectory(...directory('peeringdb', buildings)),
+		...readDirectory(...directory('datacentermap', buildings))
+	]);
+	expect(sites.map((site) => site.refs)).toEqual([
+		['peeringdb:entry-0', 'datacentermap:entry-0'],
+		['peeringdb:entry-1', 'datacentermap:entry-1']
+	]);
+});
+
+test('a curated site without a mapped building joins the listing with its code', () => {
+	const own = curated({ position: north(700) });
+	const pdb = directory('peeringdb', [{ name: 'Digital Realty AMS6' }, { name: 'AMS7' }]);
+	const { sites } = dedupe([...own, ...readDirectory(...pdb)]);
+	expect(sites).toHaveLength(2);
+	expect(sites.some(({ refs }) => refs.length === 2 && refs.includes('peeringdb:entry-0'))).toBe(
+		true
+	);
+});
+
+test('a campus listing does not join two mapped buildings', () => {
+	const building = (id: number, name: string, meters: number) => {
+		const [found] = pick('node/2745067310');
+		if (!found) throw new Error('fixture is gone');
+		const [lon, lat] = north(meters);
+		const corners = [
+			[0, 0],
+			[1, 0],
+			[1, 1],
+			[0, 1],
+			[0, 0]
+		] as const;
+		const ring = corners.map(([x, y]): LonLat => [lon + x / 5000, lat + y / 5000]);
+		const location = { ...found.draft.location, position: [lon, lat] as LonLat };
+		const named = [{ value: name, source: 'https://osm.org', accessed: '2026-12-27' }];
+		const draft = { ...found.draft, refs: [`osm:way/${id}`], name: named, location };
+		return { ...found, labels: [name], shape: createShape([ring]), isBuilding: true, draft };
+	};
+	const mapped = [building(1, 'AMS2-A', 0), building(2, 'AMS2-B', 80)];
+	const pdb = directory('peeringdb', [{ name: 'AMS2 A', position: north(0) }]);
+	const info = directory('datacentreinfo', [{ name: 'AMS2', position: north(40) }]);
+	const { sites } = dedupe([...mapped, ...readDirectory(...pdb), ...readDirectory(...info)]);
+	const withBoth = sites.filter(
+		({ refs }) => refs.includes('osm:way/1') && refs.includes('osm:way/2')
+	);
+	expect(withBoth).toEqual([]);
 });

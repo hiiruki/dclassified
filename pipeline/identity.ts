@@ -150,6 +150,12 @@ export function siteCodes(labels: string[]): string[] {
 	return [...new Set(codes)];
 }
 
+/** `EDCPHX1` is the code `PHX1` with the operator's own letters in front. */
+export const isCodeOf = (longer: string, shorter: string): boolean =>
+	longer !== shorter &&
+	longer.endsWith(shorter) &&
+	/^[a-z]{2,}$/.test(longer.slice(0, longer.length - shorter.length));
+
 const lettersOf = (code: string) => /^[a-z]+/.exec(code)?.[0];
 const COMPASS = ['north', 'east', 'south', 'west'];
 
@@ -172,8 +178,11 @@ export function compareCodes(listed: Identity, mapped: Identity): CodeMatch {
 	const operators = new Set(
 		[...listed.operatorKeys, ...mapped.operatorKeys].flatMap((key) => key.split(' '))
 	);
-	const codesOf = ({ labels }: Identity) =>
-		siteCodes(labels).filter((code) => !operators.has(code));
+	const codesOf = ({ labels }: Identity) => {
+		const codes = siteCodes(labels).filter((code) => !operators.has(code));
+		// A site listed as `AMS01` and as `EDCAMS01` has one code.
+		return codes.filter((code) => !codes.some((other) => isCodeOf(code, other)));
+	};
 	const wordsOf = ({ labels }: Identity) =>
 		labels.flatMap(words).filter((word) => !operators.has(word));
 	/** Longer ones are house numbers. */
@@ -270,3 +279,12 @@ export function fitsCampus(names: string[], campus: Identity): boolean {
 	const known = new Set([...campus.labels, ...campus.operatorKeys].flatMap(words));
 	return names.flatMap(words).every((word) => isCode(word) || GENERIC.has(word) || known.has(word));
 }
+
+/** What tells one building of a campus from the next: `DC2`, `Building 3`, `Bldg B`. */
+export const designators = (labels: string[]) =>
+	new Set(
+		labels
+			.flatMap(words)
+			.map(plainNumber)
+			.filter((word) => /\d/.test(word) || /^[a-z]$/.test(word))
+	);
