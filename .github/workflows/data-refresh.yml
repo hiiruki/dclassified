@@ -60,6 +60,8 @@ jobs:
         run: pnpm check
       - if: steps.changes.outputs.changed
         run: pnpm test
+      - if: steps.changes.outputs.changed
+        run: pnpm verify:data
       # Not `pnpm build`, which also draws the social images and needs a browser for them.
       - name: Build the pages and check the budget
         if: steps.changes.outputs.changed

@@ -9,6 +9,9 @@ import {
 } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import * as v from 'valibot';
+import { repairCity, repairText } from '../pipeline/clean.ts';
+import { isPlaceholderOperator } from '../pipeline/directories.ts';
+import { isLostHost } from '../pipeline/normalize.ts';
 import {
 	ChangeLogSchema,
 	CuratedFileSchema,
@@ -173,8 +176,6 @@ for (const ref of withheldRefs) {
 // 2. Field quality and cleansing checks.
 const PLACEHOLDER_NAME =
 	/^(?:test\b|peeringdb example facility\b|example facility\b|untitled\b|placeholder\b)/i;
-const PLACEHOLDER_OPERATOR =
-	/^(?:page not found|unknown company|unknown|data cent(?:er|re)s?|n\/?a|none|null)$/i;
 const today = new Date().toISOString().slice(0, 10);
 
 function validWebUrl(value: string) {
@@ -205,6 +206,8 @@ const conflictCounts = Object.fromEntries(FACT_FIELDS.map((field) => [field, 0])
 	number
 >;
 let futureYears = 0;
+const damaged: string[] = [];
+const impossible: string[] = [];
 let hugeCapacity = 0;
 let shortDescriptions = 0;
 const placeholderNames: string[] = [];
@@ -238,7 +241,7 @@ function checkClaims(facility: Facility) {
 	const name = facility.name[0]?.value ?? '';
 	if (PLACEHOLDER_NAME.test(name)) placeholderNames.push(`${facility.id} ${name}`);
 	const operator = facility.operator[0]?.value ?? '';
-	if (operator && PLACEHOLDER_OPERATOR.test(operator.trim())) {
+	if (operator && isPlaceholderOperator(operator)) {
 		placeholderOperators.push(`${facility.id} ${operator}`);
 	}
 	for (const field of FACT_FIELDS) {
@@ -248,15 +251,40 @@ function checkClaims(facility: Facility) {
 			fail(`facility ${facility.id}: conflicting ${field} claims`);
 		}
 	}
+	const texts = [
+		facility.name,
+		facility.operator,
+		facility.address,
+		facility.city,
+		facility.description
+	];
+	for (const { value } of texts.flatMap((claims) => claims ?? [])) {
+		if (value !== repairText(value)) damaged.push(`${facility.id} ${value.slice(0, 60)}`);
+	}
+	for (const { value } of facility.city) {
+		if (value !== repairCity(value)) damaged.push(`${facility.id} city ${value}`);
+	}
+	for (const claims of [facility.certifications, facility.technical, facility.connectivity]) {
+		const short = claims?.[0]?.value.filter((item) => item.length === 1).length ?? 0;
+		if (short > 2) damaged.push(`${facility.id} has a list of single letters`);
+	}
+	const year = facility.yearBuilt?.[0]?.value;
+	const readIn = Number(meta?.generated.slice(0, 4));
+	const isOperating = facility.status[0]?.value === 'operating';
+	if (year !== undefined && (isOperating ? year > readIn : year < readIn)) {
+		impossible.push(`${facility.id} is ${facility.status[0]?.value} but built in ${year}`);
+	}
+	for (const claim of facility.website) {
+		if (isLostHost(claim.value)) impossible.push(`${facility.id} links to ${claim.value}`);
+	}
 	const capacity = facility.capacityMw?.[0]?.value;
 	if (capacity !== undefined && capacity > 1000) hugeCapacity++;
-	const year = facility.yearBuilt?.[0]?.value;
 	if (year !== undefined && year > new Date().getFullYear()) futureYears++;
 	const description = facility.description?.[0]?.value;
 	if (description !== undefined && description.length < 30) shortDescriptions++;
 	for (const claim of facility.website) detailWebsites.add(claim.value);
-	if (facility.pue?.[0] && (facility.pue[0].value < 1 || facility.pue[0].value > 10)) {
-		fail(`facility ${facility.id}: PUE outside 1..10`);
+	if (facility.pue?.[0] && (facility.pue[0].value <= 1 || facility.pue[0].value > 10)) {
+		fail(`facility ${facility.id}: PUE is not between 1 and 10`);
 	}
 	const tech = facility.technicalSpace?.[0]?.value;
 	if (tech !== undefined && !/\d/.test(tech))
@@ -268,6 +296,12 @@ if (placeholderNames.length > 0) {
 }
 if (placeholderOperators.length > 0) {
 	fail(`placeholder operators: ${placeholderOperators.slice(0, 5).join('; ')}`);
+}
+if (damaged.length > 0) {
+	fail(`${damaged.length} damaged texts: ${damaged.slice(0, 5).join('; ')}`);
+}
+if (impossible.length > 0) {
+	fail(`${impossible.length} impossible facts: ${impossible.slice(0, 5).join('; ')}`);
 }
 if (search && search.length > active.length) fail('search index has more rows than active sites');
 
@@ -296,8 +330,8 @@ for (const [name, list] of [
 		if (!validDate(entry.accessed) || entry.accessed > today) {
 			fail(`${name} ${entry.website}: invalid accessed date ${entry.accessed}`);
 		}
-		// An expired domain answers with gambling or a sales page. Add its host to HIJACKED in
-		// pipeline/normalize.ts and remove the entry.
+		// An expired domain answers with gambling or a sales page. Add its host to `taken` in
+		// data/lost-hosts.json and remove the entry.
 		if (/casino|казино|slot gacor|buy this domain/i.test(entry.description ?? '')) {
 			fail(`${name} ${entry.website}: the description is not about a data center`);
 		}
@@ -341,7 +375,11 @@ if (locationChecks) {
 				facility.location.precision !== entry.correction.precision ||
 				facility.location.source !== entry.correction.source
 			) {
-				fail(`location check ${entry.id} correction was not applied`);
+				// A source that moved the site or changed its address since the check makes it stale.
+				const isStale =
+					facility.address[0]?.value !== entry.address ||
+					!samePosition(facility.location.position, entry.position);
+				(isStale ? warn : fail)(`location check ${entry.id} correction was not applied`);
 			}
 		} else if (
 			!samePosition(facility.location.position, entry.position) ||

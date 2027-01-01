@@ -40,6 +40,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm check
       - run: pnpm test
+      - run: pnpm verify:data
       - run: pnpm exec impeccable detect src/
       - name: Install the browser for the social images
         run: pnpm exec playwright install --with-deps --no-shell chromium
