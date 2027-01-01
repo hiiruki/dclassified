@@ -2,7 +2,8 @@
 // Run by hand: node scripts/directories/peeringdb.mjs
 import { writeFileSync } from 'node:fs';
 
-const UA = 'dclassified/0.4 (+https://github.com/hiiruki/dclassified)';
+const UA =
+	'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
 const response = await fetch('https://www.peeringdb.com/api/fac?limit=0', {
 	headers: { 'user-agent': UA, accept: 'application/json' }
 });

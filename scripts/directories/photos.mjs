@@ -50,7 +50,10 @@ await Promise.all(
 			for (let attempt = 0; attempt < 3 && !ok; attempt++) {
 				try {
 					const res = await fetch(source, {
-						headers: { 'user-agent': 'dclassified/0.4 (+https://github.com/hiiruki/dclassified)' },
+						headers: {
+							'user-agent':
+								'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'
+						},
 						signal: AbortSignal.timeout(30000)
 					});
 					if (!res.ok) throw new Error(`HTTP ${res.status}`);

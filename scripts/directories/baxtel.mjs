@@ -15,7 +15,10 @@ mkdirSync(CACHE, { recursive: true });
 
 if (!existsSync(SITEMAP)) {
 	const res = await fetch('https://baxtel.com/sitemap.xml.gz', {
-		headers: { 'user-agent': 'dclassified/0.4 (+https://github.com/hiiruki/dclassified)' }
+		headers: {
+			'user-agent':
+				'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36'
+		}
 	});
 	if (!res.ok) throw new Error(`sitemap answered ${res.status}`);
 	writeFileSync(SITEMAP, gunzipSync(Buffer.from(await res.arrayBuffer())));
