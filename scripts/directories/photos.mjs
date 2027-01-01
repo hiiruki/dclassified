@@ -4,7 +4,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { photoPath } from '../../pipeline/photos.ts';
+import { operatorPhotoPath, photoPath } from '../../pipeline/photos.ts';
 
 const CACHE = 'pipeline/.cache/directories/photos';
 const noUpload = process.argv.includes('--no-upload');
@@ -17,6 +17,16 @@ for (const name of readdirSync('data/directories').sort()) {
 	for (const entry of file.entries) {
 		for (const source of entry.photos ?? []) {
 			const target = photoPath(source, entry.key);
+			if (target)
+				jobs.set(target, { source, file: join(CACHE, target.replace(/^\/photos\//, '')) });
+		}
+	}
+}
+if (existsSync('data/operator-details.json')) {
+	const details = JSON.parse(readFileSync('data/operator-details.json', 'utf8'));
+	for (const entry of details) {
+		for (const [index, source] of (entry.photos ?? []).entries()) {
+			const target = operatorPhotoPath(source, entry.website, index);
 			if (target)
 				jobs.set(target, { source, file: join(CACHE, target.replace(/^\/photos\//, '')) });
 		}

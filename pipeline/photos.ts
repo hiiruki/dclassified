@@ -33,3 +33,27 @@ export function photoPath(source: string, key: string): string | null {
 	}
 	return null;
 }
+
+/** Stable local path for a photograph an operator publishes on its own facility page. */
+export function operatorPhotoPath(source: string, website: string, index: number): string | null {
+	let image: URL;
+	let page: URL;
+	try {
+		image = new URL(source);
+		page = new URL(website);
+	} catch {
+		return null;
+	}
+	if (image.protocol !== 'https:' || !/^https?:$/.test(page.protocol)) return null;
+	const ext = (image.pathname.match(/\.([a-z0-9]+)$/i)?.[1] ?? 'jpg')
+		.toLowerCase()
+		.replace(/^jpeg$|^jfif$/, 'jpg');
+	if (!/^[a-z0-9]{2,5}$/.test(ext)) return null;
+	const slug = `${page.hostname.replace(/^www\./i, '')}${page.pathname}${page.hash}`
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-+|-+$/g, '')
+		.slice(0, 100);
+	if (!slug) return null;
+	return `/photos/operators/${slug}/${index + 1}.${ext}`;
+}

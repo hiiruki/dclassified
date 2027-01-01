@@ -340,6 +340,8 @@ export const OperatorDetailsSchema = v.array(
 		description: v.optional(Text),
 		certifications: v.optional(v.array(Text)),
 		security: v.optional(v.array(Text)),
+		technical: v.optional(v.array(Text)),
+		photos: v.optional(v.array(WebUrl)),
 		datasheet: v.optional(WebUrl)
 	})
 );
@@ -387,3 +389,22 @@ export const LocationCheckFileSchema = v.strictObject({
 });
 export type LocationCheckFile = v.InferOutput<typeof LocationCheckFileSchema>;
 export type LocationCheckEntry = LocationCheckFile['entries'][number];
+
+/** `data/datasheets.json`: offline copies of datasheet PDFs linked from the dataset. */
+export const DatasheetArchiveSchema = v.strictObject({
+	generated: IsoDate,
+	entries: v.array(
+		v.strictObject({
+			url: WebUrl,
+			status: v.picklist(['downloaded', 'not-pdf', 'skipped', 'error']),
+			resolvedUrl: v.optional(WebUrl),
+			file: v.optional(v.pipe(v.string(), v.regex(/^\/datasheets\/[a-z0-9][a-z0-9._-]*\.pdf$/))),
+			bytes: v.optional(Count),
+			sha256: v.optional(v.pipe(v.string(), v.regex(/^[a-f0-9]{64}$/))),
+			contentType: v.optional(Text),
+			accessed: IsoDate,
+			error: v.optional(Text)
+		})
+	)
+});
+export type DatasheetArchive = v.InferOutput<typeof DatasheetArchiveSchema>;

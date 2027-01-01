@@ -19,7 +19,8 @@
 		{ "pattern": "dclassified.hiiruki.moe/city/*", "zone_name": "hiiruki.moe" },
 		{ "pattern": "dclassified.hiiruki.moe/og/*", "zone_name": "hiiruki.moe" },
 		{ "pattern": "dclassified.hiiruki.moe/photos/*", "zone_name": "hiiruki.moe" },
-		{ "pattern": "dclassified.hiiruki.moe/logos/*", "zone_name": "hiiruki.moe" }
+		{ "pattern": "dclassified.hiiruki.moe/logos/*", "zone_name": "hiiruki.moe" },
+		{ "pattern": "dclassified.hiiruki.moe/datasheets/*", "zone_name": "hiiruki.moe" }
 	],
 	"r2_buckets": [
 		{

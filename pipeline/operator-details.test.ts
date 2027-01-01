@@ -90,10 +90,18 @@ test('an operator page value does not replace a curated operator claim', () => {
 	expect(facility.capacityMw?.[0]?.value).toBe(40);
 });
 
-test('a repeated operator page URL is rejected', () => {
+test('several operator pages for one website merge their facts', () => {
+	const facility = site('https://op.test/a');
 	const details: OperatorDetails = [
 		{ website: 'https://op.test/a', source: 'https://op.test/a', accessed: '2026-12-31', pue: 1.2 },
-		{ website: 'https://op.test/a', source: 'https://op.test/a', accessed: '2026-12-31', pue: 1.3 }
+		{
+			website: 'https://op.test/a',
+			source: 'https://op.test/b',
+			accessed: '2026-12-31',
+			tier: 'Tier III'
+		}
 	];
-	expect(() => attachOperatorDetails([], details)).toThrow(/repeats/);
+	expect(attachOperatorDetails([facility], details)).toBe(1);
+	expect(facility.pue?.[0]?.source).toBe('https://op.test/a');
+	expect(facility.tier?.[0]?.source).toBe('https://op.test/b');
 });

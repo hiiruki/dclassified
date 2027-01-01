@@ -293,7 +293,6 @@
 												class="record-logo logo-mark"
 												src={logo.path}
 												alt="Logo of {operatorName ?? 'the operator'}"
-												loading="lazy"
 												decoding="async"
 											/>
 										{/if}
@@ -457,8 +456,8 @@
 		flex: none;
 		width: auto;
 		height: auto;
-		max-width: 5rem;
-		max-height: 1.75rem;
+		max-width: 10rem;
+		max-height: 2rem;
 		object-fit: contain;
 	}
 

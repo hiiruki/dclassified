@@ -559,3 +559,37 @@ geocoders cover their countries, Esri ArcGIS (9,134 checks) and Nominatim (1,461
 the rest, and Photon was used where its public endpoint answered. A facility whose correction is
 already applied is checked against its recorded pre-correction position, so repeat runs do not
 lose corrections. The cache lives under `pipeline/.cache/location-checks/`.
+
+## 2027-01-01: duplicate buildings and operator detail pages
+
+The dedupe pass now joins source records that describe one building even when their operator
+spellings differ: identical names with compatible house numbers and street, shorter names
+contained in a longer name at the same address, and very close records sharing an operator brand.
+Curated entries, different site codes, different statuses and different house numbers are kept
+apart; listed sites still go to `data/review.json` when the evidence is ambiguous.
+
+`data/operator-details.json` may hold several entries for one website, each with its own source
+page and access date, so facts from an operator's infrastructure and about pages stay cited to
+the page that states them. The OmaData site in Surabaya was filled from
+`https://www.omadata.com/en/infrastructure` and `https://www.omadata.com/en/about-us`; its two
+duplicate listings were merged into ID 7904.
+
+## 2027-01-01: operator gallery photographs
+
+Facility pages may show photographs published on the operator's own site, not only directory
+photographs. `OperatorDetailsSchema.photos` lists the official image URLs, the pipeline maps them
+to `/photos/operators/<website-slug>/<n>.<ext>`, and `scripts/directories/photos.mjs` downloads
+and uploads them with the rest of the photo cache. Exoscale's zone pages (all nine zones) and
+OmaData's infrastructure gallery (11 photographs) are included; every claim keeps the official
+page as its source and the read date.
+
+## 2027-01-01: offline datasheet mirror in R2
+
+The dataset links 910 external datasheet URLs from active records. The mirror keeps every URL in
+`data/datasheets.json` and stores the 751 PDFs it could obtain in the `dclassified-dc` R2 bucket
+under `datasheets/`, not in git; the remaining 91 are non-direct links and 68 return HTML. The
+manifest records `/datasheets/<file>`, size and SHA-256, plus `resolvedUrl` for redirect or public
+archive copies. The Worker route `/datasheets/*` serves the PDFs as `application/pdf`.
+`scripts/datasheets.mjs`, `scripts/datasheets-browser.mjs` and `scripts/datasheets-wayback.mjs`
+fill the ignored `pipeline/.cache/datasheets/` cache; browser retries use a normal session and
+archive lookups use public Wayback snapshots, with no WAF bypass, proxy or identity rotation.

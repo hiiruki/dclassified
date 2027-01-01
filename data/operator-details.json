@@ -25,6 +25,12 @@
 		"description": "Omega Systems acquired Amnet Systems in May 2024. Together, we deliver trusted IT, cybersecurity and audio/visual services to customers."
 	},
 	{
+		"website": "http://www.colocationnorthwest.com/tacoma",
+		"source": "https://www.colocationnorthwest.com/data-centers/tacoma",
+		"accessed": "2026-12-31",
+		"photos": ["https://www.colocationnorthwest.com/images/tacoma-power-cooling.jpg"]
+	},
+	{
 		"website": "http://www.evolink.com/services/colocation/evolink-datacenter-sofia-1",
 		"source": "https://www.evolink.com/services/colocation/evolink-datacenter-sofia-1",
 		"accessed": "2026-12-31",
@@ -56,6 +62,60 @@
 		"source": "http://www.neutralpath.net/colocationmdashdata-center.html",
 		"accessed": "2026-12-31",
 		"description": "neutralpath.net has been informing visitors about topics such as asics womens running shoes and finance consulting services. Join thousands of satisfied visitors who discovered software to manage remote employees and true green. Buy this domain. | More domains at Seo.Domains"
+	},
+	{
+		"website": "http://www.omadata.com",
+		"source": "https://www.omadata.com/en/about-us",
+		"accessed": "2026-12-31",
+		"yearBuilt": 2009,
+		"certifications": ["ISO 9001:2015", "ISO 27001"],
+		"description": "Neutral community data center in Intiland Tower, Surabaya, operated by PT Omadata Padma Indonesia since August 2009."
+	},
+	{
+		"website": "http://www.omadata.com",
+		"source": "https://www.omadata.com/en/infrastructure",
+		"accessed": "2026-12-31",
+		"tier": "Tier II",
+		"security": [
+			"Access card and face recognition",
+			"24/7 live monitoring",
+			"Cage system",
+			"FM200 fire suppression system",
+			"Redundant genset"
+		],
+		"technical": [
+			"Redundant precision air cooling, down-flow with compressors",
+			"UPS true-online with redundant load sharing and rectifier",
+			"42U perforated racks, more than 100 racks capacity",
+			"Fire-resistant raised floor rated 3161 kg/m2",
+			"Meet-me-room (MMR)",
+			"Multi-telco/ISP network access"
+		],
+		"photos": [
+			"https://www.omadata.com/web/image/44462-ceaa3dd9/OMADATA%20infrastructure%20AC.png",
+			"https://www.omadata.com/web/image/44471-10f24304/OMADATA%20infrastructure%20MMR.png",
+			"https://www.omadata.com/web/image/44464-53e058d6/OMADATA%20infrastructure%20Network%20Access.png",
+			"https://www.omadata.com/web/image/202944-29c63d5f/monitoring.webp",
+			"https://www.omadata.com/web/image/44466-ecc3f373/OMADATA%20infrastructure%20security.png",
+			"https://www.omadata.com/web/image/44472-e8120274/OMADATA%20infrastructure%20smarthand.png",
+			"https://www.omadata.com/web/image/44465-cbd1867e/OMADATA%20infrastructure%20electrical.png",
+			"https://www.omadata.com/web/image/44467-4e7f802f/OMADATA%20infrastructure%20rack.png",
+			"https://www.omadata.com/web/image/44469-504316c3/OMADATA%20infrastructure%20data%20center.png",
+			"https://www.omadata.com/web/image/44468-d7665bc2/OMADATA%20infrastructure%20fire%20supression%20infra.png",
+			"https://www.omadata.com/web/image/44470-ec5563bf/OMADATA%20infrastructure%20genset.png"
+		]
+	},
+	{
+		"website": "http://www.opticfusion.net/colocation/seattle",
+		"source": "https://www.opticfusion.com/colocation/seattle",
+		"accessed": "2026-12-31",
+		"photos": ["https://www.opticfusion.com/images/westin-building.jpg"]
+	},
+	{
+		"website": "http://www.opticfusion.net/colocation/tacoma",
+		"source": "https://www.opticfusion.com/colocation/tacoma",
+		"accessed": "2026-12-31",
+		"photos": ["https://www.opticfusion.com/images/perkins-day.jpg"]
 	},
 	{
 		"website": "http://www.qtsdatacenters.com/data-centers/atlanta-metro",
@@ -126,7 +186,17 @@
 		"source": "https://3data.ru/en/dc/a35",
 		"accessed": "2026-12-31",
 		"tier": "Tier III",
-		"description": "Дата-центр «A35» / Altufyevskoye Адрес: Алтуфьевское"
+		"description": "Дата-центр «A35» / Altufyevskoye Адрес: Алтуфьевское",
+		"photos": [
+			"https://3data.ru/224/upload/1621590820_A35_0.jpg",
+			"https://3data.ru/224/upload/1690789852_6P6A1092.jpg"
+		]
+	},
+	{
+		"website": "https://adam.es/en/data-centers/madrid-data-center/",
+		"source": "https://adam.es/en/data-centers/madrid-data-center/",
+		"accessed": "2026-12-31",
+		"photos": ["https://adam.es/wp-content/uploads/2023/11/data-center-madrid.jpg"]
 	},
 	{
 		"website": "https://adman.com/pages/dc/",
@@ -161,13 +231,34 @@
 		"certifications": ["ISO 27001", "SOC 2", "PCI-DSS", "HIPAA", "NIST 800-53"]
 	},
 	{
+		"website": "https://aligneddc.com/hillsboro-data-centers/",
+		"source": "https://aligneddc.com/hillsboro-data-centers/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://aligneddc.com/wp-content/uploads/2026/05/Aligned_2026_Hillsboro_260220_7-400x245.jpg",
+			"https://aligneddc.com/wp-content/uploads/2026/05/Aligned-20260212-02-400x300.jpg"
+		]
+	},
+	{
+		"website": "https://aligneddc.com/pennsylvania-data-centers/",
+		"source": "https://aligneddc.com/pennsylvania-data-centers/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://aligneddc.com/wp-content/uploads/2026/09/Aligned-Shippingport-PA-Building-View-1-400x225.jpg"
+		]
+	},
+	{
 		"website": "https://aligneddc.com/phoenix/",
 		"source": "https://aligneddc.com/phoenix-data-centers/",
 		"accessed": "2026-12-31",
 		"capacityMw": 3,
 		"tier": "Tier III",
 		"description": "Deploy scalable, fully-adaptive and secure data centers in Phoenix, AZ with Aligned. Reliable, efficient, and sustainable.",
-		"certifications": ["ISO 27001", "SOC 2", "PCI-DSS", "HIPAA", "NIST 800-53"]
+		"certifications": ["ISO 27001", "SOC 2", "PCI-DSS", "HIPAA", "NIST 800-53"],
+		"photos": [
+			"https://aligneddc.com/wp-content/uploads/2025/09/DJI_0008-Medium.jpeg",
+			"https://aligneddc.com/wp-content/uploads/2025/09/Salt-Lake-City-Data-Center-Web-17-e1758808100618-1024x488.jpg"
+		]
 	},
 	{
 		"website": "https://atlasedge.com/data-centres/berlin/",
@@ -198,13 +289,23 @@
 		"website": "https://atman.pl/en/atman-data-center/warsaw-3/",
 		"source": "https://atman.pl/en/atman-data-center/warsaw-3/",
 		"accessed": "2026-12-31",
-		"certifications": ["ISO 27001", "ISO 9001", "ISO 22301", "PCI-DSS"]
+		"certifications": ["ISO 27001", "ISO 9001", "ISO 22301", "PCI-DSS"],
+		"photos": ["https://atman.pl/wp-content/uploads/2026/01/infograph-data-center-WAW-3-c.png"]
 	},
 	{
 		"website": "https://atnorth.com/colocation/ice01",
 		"source": "https://www.atnorth.com/nordic-data-centers/iceland-data-centers/reykjavik-metro-site/",
 		"accessed": "2026-12-31",
-		"technicalSpace": "2,700 SQM"
+		"technicalSpace": "2,700 SQM",
+		"photos": ["https://www.atnorth.com/wp-content/uploads/2024/09/DC-ICE01-01-1024x576.jpg"]
+	},
+	{
+		"website": "https://atnorth.com/colocation/swe01",
+		"source": "https://www.atnorth.com/nordic-data-centers/sweden-data-centers/stockholm-metro-site/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.atnorth.com/wp-content/uploads/2026/06/SWE01_rear_aerial_cropped-768x433.png"
+		]
 	},
 	{
 		"website": "https://atos.net/de-at/austria",
@@ -219,22 +320,42 @@
 		"capacityMw": 0.65
 	},
 	{
+		"website": "https://avaloncampus.it/en/avalon3/",
+		"source": "https://www.avaloncampus.it/en/avalon3/",
+		"accessed": "2026-12-31",
+		"capacityMw": 3.2
+	},
+	{
 		"website": "https://batelco.com/business/data-center/",
 		"source": "https://batelco.com/business/data-center/",
 		"accessed": "2026-12-31",
 		"description": "Batelco data centre hosting, colocation, and cloud-ready facilities."
 	},
 	{
+		"website": "https://bdc.is/sites/bl%C3%B6ndu%C3%B3s-campus",
+		"source": "https://bdc.is/sites/bl%C3%B6ndu%C3%B3s-campus",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://framerusercontent.com/images/D7qcdfEiMNevA8ABCCeCsurKsw.webp?scale-down-to=1024&width=2000&height=1143"
+		]
+	},
+	{
 		"website": "https://bdc.is/sites/kajaani-campus",
 		"source": "https://bdc.is/sites/kajaani-campus",
 		"accessed": "2026-12-31",
-		"certifications": ["ISO 27001"]
+		"certifications": ["ISO 27001"],
+		"photos": [
+			"https://framerusercontent.com/images/vHZeGgKeTAAHREX2fHaxFpnGUc.webp?width=2000&height=1143"
+		]
 	},
 	{
 		"website": "https://bdc.is/sites/reykjav%C3%ADk-campus",
 		"source": "https://bdc.is/sites/reykjav%C3%ADk-campus",
 		"accessed": "2026-12-31",
-		"pue": 1.18
+		"pue": 1.18,
+		"photos": [
+			"https://framerusercontent.com/images/LQcfIrl0lMmekFvg9HEfITyD1s.webp?width=2000&height=1143"
+		]
 	},
 	{
 		"website": "https://binat.eu/contact-us/",
@@ -269,10 +390,25 @@
 		"datasheet": "https://bulkinfrastructure.com/uploads/Bulk-Data-Center-Services-FINAL_23.09.pdf"
 	},
 	{
+		"website": "https://business.nej.cz/housing/",
+		"source": "https://business.nej.cz/housing/",
+		"accessed": "2026-12-31",
+		"description": "Služby pro firmy v oblasti telekomunikační technologie ✅ Internet, hlasové služby a síťová řešení | Jsme vám nejblíž"
+	},
+	{
 		"website": "https://cdcdc.com.au/auckland-campus-one",
 		"source": "https://cdc.com/",
 		"accessed": "2026-12-31",
 		"description": "CDC provides state-of-the-art, sovereign and highly secure, large-scale hosting facilities to the public and private sector throughout Australia and New Zealand"
+	},
+	{
+		"website": "https://cecolo.com/dc7",
+		"source": "https://cecolo.com/dc7",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://cecolo.com/assets/images/dc7_teaser_eng.png",
+			"https://cecolo.com/assets/images/dc7_schedule.jpg"
+		]
 	},
 	{
 		"website": "https://centersquaredc.com/data-centers/chicago#chicagocermak-ord1",
@@ -312,6 +448,18 @@
 		"description": "Yotta D1 is the largest data center in the Delhi-NCR region, located in Greater Noida. We offer world-class colocation, connectivity, and data center support services."
 	},
 	{
+		"website": "https://cologix.com/data-centers/calgary/cgy1/",
+		"source": "https://cologix.com/data-centers/calgary/cgy1/",
+		"accessed": "2026-12-31",
+		"photos": ["https://cologix.com/wp-content/uploads/2025/10/Calgary_Interior-Image-768x512.jpg"]
+	},
+	{
+		"website": "https://cologix.com/data-centers/columbus/col4/",
+		"source": "https://cologix.com/data-centers/columbus/col4/",
+		"accessed": "2026-12-31",
+		"photos": ["https://cologix.com/wp-content/uploads/2023/01/COL4_2024-768x402.png"]
+	},
+	{
 		"website": "https://cologix.com/data-centers/new-jersey/nnj4/",
 		"source": "https://cologix.com/data-centers/new-jersey/nnj4/",
 		"accessed": "2026-12-31",
@@ -339,7 +487,10 @@
 		"accessed": "2026-12-31",
 		"capacityMw": 14,
 		"technicalSpace": "22,854 sq. m.",
-		"datasheet": "https://www.cyrusone.com/hubfs/CyrusOne/C1_DUB1_DataSheet_SD.pdf?hsLang=en"
+		"datasheet": "https://www.cyrusone.com/hubfs/CyrusOne/C1_DUB1_DataSheet_SD.pdf?hsLang=en",
+		"photos": [
+			"https://www.cyrusone.com/hubfs/CyrusOne/Locations/cyrusone-data-center-dublin-ireland.jpg"
+		]
 	},
 	{
 		"website": "https://cyrusone.com/locations/madrid-i/",
@@ -348,7 +499,10 @@
 		"capacityMw": 18,
 		"technicalSpace": "6,000 sq. m.",
 		"certifications": ["ISO 50001", "ISO 14001", "BREEAM"],
-		"datasheet": "https://www.cyrusone.com/hubfs/CyrusOne/C1_MAD1_DataSheet_SD.pdf?hsLang=en"
+		"datasheet": "https://www.cyrusone.com/hubfs/CyrusOne/C1_MAD1_DataSheet_SD.pdf?hsLang=en",
+		"photos": [
+			"https://www.cyrusone.com/hubfs/CyrusOne/Locations/cyrusone-data-center-madrid-spain.jpg"
+		]
 	},
 	{
 		"website": "https://cyrusone.com/locations/new-jersey/somerset-i/",
@@ -357,14 +511,20 @@
 		"capacityMw": 23,
 		"tier": "Tier III",
 		"description": "CyrusOne center in Somerset, NJ: NYM1. Located in the New York/New Jersey Metro area.",
-		"certifications": ["LEED Gold"]
+		"certifications": ["LEED Gold"],
+		"photos": [
+			"https://www.cyrusone.com/hubfs/CyrusOne/Locations/cyrusone-data-center-somerset-nj.jpg"
+		]
 	},
 	{
 		"website": "https://cyrusone.com/locations/north-carolina/north-carolina-data-center-raleigh-durham-i/",
 		"source": "https://www.cyrusone.com/data-centers/north-america/durham-nc-dur1-dur2",
 		"accessed": "2026-12-31",
 		"capacityMw": 40,
-		"description": "CyrusOne Data Center in Durham, NC: DUR1-DUR2."
+		"description": "CyrusOne Data Center in Durham, NC: DUR1-DUR2.",
+		"photos": [
+			"https://www.cyrusone.com/hubfs/CyrusOne/Locations/cyrusone-data-center-durham-nc.jpg"
+		]
 	},
 	{
 		"website": "https://cyrusone.com/locations/united-kingdom/london-iv/",
@@ -418,13 +578,176 @@
 		"website": "https://datacenters.atmeta.com/2025/11/hello-beaver-dam/",
 		"source": "https://datacenters.atmeta.com/2025/11/hello-beaver-dam/",
 		"accessed": "2026-12-31",
-		"description": "Meta is thrilled to announce that Beaver Dam, Wisconsin, will be home to our next state-of-the-art data center — the 26th in our United States data center fleet and 30th in the world. This data center campus will span over 700,000 square feet and be optimized for our AI workloads as part of the highly […]"
+		"description": "Meta is thrilled to announce that Beaver Dam, Wisconsin, will be home to our next state-of-the-art data center — the 26th in our United States data center fleet and 30th in the world. This data center campus will span over 700,000 square feet and be optimized for our AI workloads as part of the highly […]",
+		"photos": [
+			"https://datacenters.atmeta.com/wp-content/uploads/2025/11/Beaver-Dam-Data-Center.jpg?w=4000"
+		]
 	},
 	{
 		"website": "https://datacenters.atmeta.com/richland-parish-data-center/",
 		"source": "https://datacenters.atmeta.com/richland-parish-data-center/",
 		"accessed": "2026-12-31",
-		"description": "In December 2024, Meta announced that we are building our largest data center to date in Richland Parish, Louisiana. The Richland Parish Data Center will be part of Meta’s global infrastructure that brings our technologies and programs to life."
+		"description": "In December 2024, Meta announced that we are building our largest data center to date in Richland Parish, Louisiana. The Richland Parish Data Center will be part of Meta’s global infrastructure that brings our technologies and programs to life.",
+		"photos": [
+			"https://datacenters.atmeta.com/wp-content/uploads/2024/12/Richland-Parish-Data-Cener.jpg?w=1024"
+		]
+	},
+	{
+		"website": "https://datacenters.google/locations/alabama/",
+		"source": "https://datacenters.google/locations/alabama/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre in Jackson County, Alabama, built in 2018 and supporting carbon-free energy and local communities.",
+		"yearBuilt": 2018
+	},
+	{
+		"website": "https://datacenters.google/locations/belgium/",
+		"source": "https://datacenters.google/locations/belgium/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre campus in St. Ghislain-Mons, Belgium, using chilled water from an industrial canal for cooling and a solar farm for power.",
+		"technical": ["Chilled water cooling from an industrial canal", "Solar farm power"]
+	},
+	{
+		"website": "https://datacenters.google/locations/canelones-uruguay/",
+		"source": "https://datacenters.google/locations/canelones-uruguay/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre planned in Canelones, Uruguay, in the Parque de las Ciencias north of Montevideo."
+	},
+	{
+		"website": "https://datacenters.google/locations/dublin-ireland/",
+		"source": "https://datacenters.google/locations/dublin-ireland/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre near Dublin, Ireland, opened in 2011 and using chill air through louvered walls for cooling.",
+		"yearBuilt": 2011,
+		"technical": ["Chill-air cooling", "Louvered walls"]
+	},
+	{
+		"website": "https://datacenters.google/locations/eemshaven-netherlands-var/",
+		"source": "https://datacenters.google/locations/eemshaven-netherlands-var/",
+		"accessed": "2026-12-31",
+		"description": "Google's first data centre in the Netherlands, in Eemshaven, using renewable energy and recycled industrial water.",
+		"technical": ["Renewable energy", "Recycled industrial water"]
+	},
+	{
+		"website": "https://datacenters.google/locations/fredericia-denmark/",
+		"source": "https://datacenters.google/locations/fredericia-denmark/",
+		"accessed": "2026-12-31",
+		"description": "Google hyperscale data centre in Fredericia, Denmark, using renewable energy since going online in 2020.",
+		"yearBuilt": 2020,
+		"technical": ["Renewable energy"]
+	},
+	{
+		"website": "https://datacenters.google/locations/hanau-germany/",
+		"source": "https://datacenters.google/locations/hanau-germany/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre in Hanau using air pressure and ambient air cooling to reduce water use, serving Google Cloud customers.",
+		"technical": ["Air pressure cooling", "Ambient air cooling"]
+	},
+	{
+		"website": "https://datacenters.google/locations/horndal/",
+		"source": "https://datacenters.google/locations/horndal/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre in Horndal, Sweden, being built with air-cooled technology to support Swedish digital infrastructure.",
+		"technical": ["Air-cooled technology"]
+	},
+	{
+		"website": "https://datacenters.google/locations/indiana/",
+		"source": "https://datacenters.google/locations/indiana/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre in Fort Wayne, Indiana, alongside sites in development in Michigan City and Morgan County."
+	},
+	{
+		"website": "https://datacenters.google/locations/inzai-japan/",
+		"source": "https://datacenters.google/locations/inzai-japan/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre in Inzai, Chiba Prefecture, Japan, supporting cloud services and local digital infrastructure."
+	},
+	{
+		"website": "https://datacenters.google/locations/muhos/",
+		"source": "https://datacenters.google/locations/muhos/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre in Muhos, Finland, designed around circular economy: recycling data centre materials and capturing waste heat for local industries.",
+		"technical": ["Waste heat recovery", "Material recycling"]
+	},
+	{
+		"website": "https://datacenters.google/locations/oregon/",
+		"source": "https://datacenters.google/locations/oregon/",
+		"accessed": "2026-12-31",
+		"description": "Google's first data centre, opened in The Dalles, Oregon in 2006.",
+		"yearBuilt": 2006
+	},
+	{
+		"website": "https://datacenters.google/locations/singapore/",
+		"source": "https://datacenters.google/locations/singapore/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre in Singapore, opened in 2013, using recycled water for cooling.",
+		"yearBuilt": 2013,
+		"technical": ["Recycled water cooling"]
+	},
+	{
+		"website": "https://datacenters.google/locations/storey-county-nevada/",
+		"source": "https://datacenters.google/locations/storey-county-nevada/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre in Storey County, Nevada, operating with the local community."
+	},
+	{
+		"website": "https://datacenters.google/locations/tennessee/",
+		"source": "https://datacenters.google/locations/tennessee/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre in Montgomery County, Tennessee, built in 2018.",
+		"yearBuilt": 2018
+	},
+	{
+		"website": "https://datacenters.google/locations/vaala/",
+		"source": "https://datacenters.google/locations/vaala/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre in Vaala, Finland, combining digital infrastructure with forest restoration and biodiversity work."
+	},
+	{
+		"website": "https://datacenters.google/locations/virginia/chesterfield/",
+		"source": "https://datacenters.google/locations/virginia/chesterfield/",
+		"accessed": "2026-12-31",
+		"description": "Google is expanding its Virginia digital infrastructure with three data centre campuses in Chesterfield County."
+	},
+	{
+		"website": "https://datacenters.google/locations/waltham-cross/",
+		"source": "https://datacenters.google/locations/waltham-cross/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre north of central London using advanced air cooling and off-site heat recovery, with water use limited to domestic use.",
+		"technical": ["Advanced air cooling", "Off-site heat recovery"]
+	},
+	{
+		"website": "https://datacenters.google/locations/winschoten/",
+		"source": "https://datacenters.google/locations/winschoten/",
+		"accessed": "2026-12-31",
+		"description": "Google data centre in Winschoten, the Netherlands, with advanced air cooling limiting local water use and off-site heat recovery.",
+		"technical": ["Advanced air cooling", "Off-site heat recovery"]
+	},
+	{
+		"website": "https://datacenters.unix-solutions.be/leuven",
+		"source": "https://datacenters.unix-solutions.be/leuven",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://datacenters.unix-solutions.be/images/photos/leuven_01.jpg",
+			"https://datacenters.unix-solutions.be/images/photos/leuven_02.jpg"
+		]
+	},
+	{
+		"website": "https://datacenters.unix-solutions.be/zaventem",
+		"source": "https://datacenters.unix-solutions.be/zaventem",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://datacenters.unix-solutions.be/images/photos/zaventem_01.jpg",
+			"https://datacenters.unix-solutions.be/images/photos/zaventem_02.jpg"
+		]
+	},
+	{
+		"website": "https://datacenterunited.com/antwerp-dc/",
+		"source": "https://datacenterunited.com/onze-datacenters/dc-antwerp/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://datacenterunited.com/wp-content/uploads/2025/12/antwerp-1024x841.png",
+			"https://datacenterunited.com/wp-content/uploads/2026/03/Antwerp-1024x765.png"
+		]
 	},
 	{
 		"website": "https://datacenterunited.com/datacenter-vlaanderen/",
@@ -433,11 +756,21 @@
 		"tier": "Tier IV"
 	},
 	{
+		"website": "https://datacenterunited.com/datacenters/datacenter-antwerp",
+		"source": "https://datacenterunited.com/onze-datacenters/dc-antwerp/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://datacenterunited.com/wp-content/uploads/2025/12/antwerp-1024x841.png",
+			"https://datacenterunited.com/wp-content/uploads/2026/03/Antwerp-1024x765.png"
+		]
+	},
+	{
 		"website": "https://datacenterunited.com/datacenters/datacenter-burcht",
 		"source": "https://datacenterunited.com/onze-datacenters/dc-burcht/",
 		"accessed": "2026-12-31",
 		"tier": "Tier IV",
-		"description": "Datacenter in Burcht met colocatie, carrier-neutrale connectiviteit en praktische faciliteiten zoals vergaderzalen en disaster recovery ruimte."
+		"description": "Datacenter in Burcht met colocatie, carrier-neutrale connectiviteit en praktische faciliteiten zoals vergaderzalen en disaster recovery ruimte.",
+		"photos": ["https://datacenterunited.com/wp-content/uploads/2026/01/burcht-1024x519.png"]
 	},
 	{
 		"website": "https://datacenterunited.com/datacenters/datacenter-hasselt-1",
@@ -467,7 +800,24 @@
 		"website": "https://datacenterunited.com/datacenters/dc-moeskroen",
 		"source": "https://datacenterunited.com/onze-datacenters/dc-moeskroen/",
 		"accessed": "2026-12-31",
-		"tier": "Tier IV"
+		"tier": "Tier IV",
+		"photos": ["https://datacenterunited.com/wp-content/uploads/2025/12/Moeskroen-1024x626.png"]
+	},
+	{
+		"website": "https://datacenterunited.com/onze-datacenters/dc-antwerp/",
+		"source": "https://datacenterunited.com/onze-datacenters/dc-antwerp/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://datacenterunited.com/wp-content/uploads/2025/12/antwerp-1024x841.png",
+			"https://datacenterunited.com/wp-content/uploads/2026/03/Antwerp-1024x765.png"
+		]
+	},
+	{
+		"website": "https://datacenterunited.com/onze-datacenters/dc-ghent/",
+		"source": "https://datacenterunited.com/onze-datacenters/dc-ghent/",
+		"accessed": "2026-12-31",
+		"tier": "Tier IV",
+		"description": "Datacenter in Gent met colocatie, carrier-neutrale connectiviteit, disaster recovery ruimte en verdere infrastructuuruitbreiding."
 	},
 	{
 		"website": "https://datahouse.ru/datacenter/ekb/",
@@ -480,6 +830,14 @@
 		"source": "https://datahouse.ru/datacenter/nagornaya/",
 		"accessed": "2026-12-31",
 		"tier": "Tier III"
+	},
+	{
+		"website": "https://datalogistics.lt/en/",
+		"source": "https://datalogistics.lt/en/",
+		"accessed": "2026-12-31",
+		"description": "Delska (Data Logistics Center) data centre in Vilnius, Lithuania, offering Tier III colocation with 100% renewable energy and GDPR-compliant infrastructure.",
+		"tier": "Tier III",
+		"technical": ["100% renewable energy", "GDPR-compliant infrastructure"]
 	},
 	{
 		"website": "https://datapark.ua/eng/about-us",
@@ -499,7 +857,28 @@
 		"accessed": "2026-12-31",
 		"capacityMw": 390,
 		"yearBuilt": 2023,
-		"certifications": ["LEED Platinum"]
+		"certifications": ["LEED Platinum"],
+		"photos": [
+			"https://dayoneapi.wpenginepowered.com/wp-content/uploads/2025/07/johor-malaysia-data-center-scaled.png"
+		]
+	},
+	{
+		"website": "https://dc2scale.fr/nos-datacenters/grenoble",
+		"source": "https://dc2scale.fr/our-datacenters/edge/grenoble",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://a.storyblok.com/f/322590/6000x4000/fa22e4da80/rooftop-with-cooling_dc2scale-grenoble-alp1.jpg/m/2734x0",
+			"https://a.storyblok.com/f/322590/6000x4000/fa22e4da80/rooftop-with-cooling_dc2scale-grenoble-alp1.jpg/m/800x600/filters:quality(80)"
+		]
+	},
+	{
+		"website": "https://dc2scale.fr/our-datacenters/edge/grenoble",
+		"source": "https://dc2scale.fr/our-datacenters/edge/grenoble",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://a.storyblok.com/f/322590/6000x4000/fa22e4da80/rooftop-with-cooling_dc2scale-grenoble-alp1.jpg/m/2734x0",
+			"https://a.storyblok.com/f/322590/6000x4000/fa22e4da80/rooftop-with-cooling_dc2scale-grenoble-alp1.jpg/m/800x600/filters:quality(80)"
+		]
 	},
 	{
 		"website": "https://dc2scale.fr/our-datacenters/edge/lille",
@@ -514,16 +893,53 @@
 		"pue": 1.25
 	},
 	{
+		"website": "https://dc2scale.fr/our-datacenters/edge/marseille/",
+		"source": "https://dc2scale.fr/our-datacenters/hub/marseille",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://a.storyblok.com/f/322590/2400x1600/d6d124b253/dc2scale_marseille_levage_08-10-25-23.jpg/m/800x600/filters:quality(80)"
+		]
+	},
+	{
+		"website": "https://dc2scale.fr/our-datacenters/hub/marseille",
+		"source": "https://dc2scale.fr/our-datacenters/hub/marseille",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://a.storyblok.com/f/322590/2400x1600/d6d124b253/dc2scale_marseille_levage_08-10-25-23.jpg/m/800x600/filters:quality(80)"
+		]
+	},
+	{
 		"website": "https://dc2scale.fr/our-datacenters/hub/paris-velizy/par2",
 		"source": "https://dc2scale.fr/our-datacenters/hub/paris-velizy/par2",
 		"accessed": "2026-12-31",
 		"pue": 1.15
 	},
 	{
+		"website": "https://dc2scale.fr/our-datacenters/hub/paris-velizy/par3",
+		"source": "https://dc2scale.fr/our-datacenters/hub/paris-velizy/par3",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://a.storyblok.com/f/322590/5937x3340/71372cb1c0/apc-rack-close-up_dc2scale-par3.jpeg/m/600x400/filters:format(avif,webp):quality(50)",
+			"https://a.storyblok.com/f/322590/5919x3330/1cc2610fca/cold-corridor-with-racks_dc2scale-par3-paris-velizy.jpeg/m/2734x0"
+		]
+	},
+	{
 		"website": "https://dc2scale.fr/our-datacenters/hub/paris-velizy/par5",
 		"source": "https://dc2scale.fr/our-datacenters/hub/paris-velizy/par5",
 		"accessed": "2026-12-31",
-		"pue": 1.15
+		"pue": 1.15,
+		"photos": [
+			"https://a.storyblok.com/f/322590/1536x1513/4b065b1a56/outside-view-of-the-building_dc2scale-paris-velizy-par5.jpeg/m/2734x0",
+			"https://a.storyblok.com/f/322590/2048x1536/4a2cbc80ec/view-of-a-wall_dc2scale-paris-velizy-par5.jpeg/m/800x600/filters:quality(80)"
+		]
+	},
+	{
+		"website": "https://dcalliance.com.au/pierdc",
+		"source": "https://dcalliance.com.au/pierdc",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://imgproxy.gamma.app/resize/quality:80/resizing_type:fit/width:2000/https://cdn.gamma.app/qls4dqlzir2tlhd/2090d5b0dc19461aaeaa1d04b751c4a4/original/PIER.png"
+		]
 	},
 	{
 		"website": "https://dcidatacenters.com/locations/adelaide-01/",
@@ -538,6 +954,14 @@
 		"description": "Лакли Казино: официальное зеркало🍋 Промокоды и бонусы на первый депозит до 375% 💰 Обменивайте баллы на призы 💎 Бесплатное приложение Лакли Казино🔥"
 	},
 	{
+		"website": "https://dcxv.com/data-center",
+		"source": "https://dcxv.com/data-center",
+		"accessed": "2026-12-31",
+		"description": "DCXV operates Tier III certified data centres in Czechia and Portugal; its Prague facility is TTC TELEPORT DC2 Tier III.",
+		"tier": "Tier III",
+		"technical": ["Power input from three independent substations", "Full power redundancy"]
+	},
+	{
 		"website": "https://de.virtusdatacentres.com/standorte/deutschland/berlin-data-centres-marienpark-campus",
 		"source": "https://de.virtusdatacentres.com/standorte/deutschland/berlin-data-centres-marienpark-campus",
 		"accessed": "2026-12-31",
@@ -549,6 +973,14 @@
 		"source": "https://delska.com/data-centers/eu-north-riga-lv-dc1/",
 		"accessed": "2026-12-31",
 		"datasheet": "https://delska.com/documents/51/EU_North_Riga_LV_DC1_-_Technical_Specifications.pdf"
+	},
+	{
+		"website": "https://delska.com/data-centers/eu-north-vilnius-lt-dc1/",
+		"source": "https://delska.com/data-centers/eu-north-vilnius-lt-dc1/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://media.delska.com/delska.prod-media/images/Delska_EU_North_Vilnius_LT_Data_Center_1_-_Virt.original.png"
+		]
 	},
 	{
 		"website": "https://destination-earth.eu/destination-earth/destines-components/destination-earth-data-lake/",
@@ -580,7 +1012,8 @@
 		"source": "https://elementcritical.com/data-centers/chicago-one/",
 		"accessed": "2026-12-31",
 		"technicalSpace": "85,500 Sq. Ft",
-		"datasheet": "https://elementcritical.com/wp-content/uploads/2024/11/Element_Critical_Chicago_One_Data_Center_Brochure_6.22.21.pdf"
+		"datasheet": "https://elementcritical.com/wp-content/uploads/2024/11/Element_Critical_Chicago_One_Data_Center_Brochure_6.22.21.pdf",
+		"certifications": ["SOC 1", "PCI-DSS", "HIPAA"]
 	},
 	{
 		"website": "https://elementcritical.com/data-centers/chicago-two/",
@@ -606,13 +1039,26 @@
 		"website": "https://epsilontel.com/solutions/colocation/singapore/",
 		"source": "https://epsilontel.com/solutions/colocation/singapore/",
 		"accessed": "2026-12-31",
-		"certifications": ["ISO 27001"]
+		"certifications": ["ISO 27001"],
+		"photos": ["https://epsilontel.com/wp-content/uploads/2024/06/techlink.jpg"]
 	},
 	{
 		"website": "https://evocative.com/data-centers/santa-clara-ca-data-center-sjc11/",
 		"source": "https://evocative.com/data-centers/santa-clara-ca-data-center-sjc11/",
 		"accessed": "2026-12-31",
 		"tier": "Tier III"
+	},
+	{
+		"website": "https://firebird.ai/data-centers.html",
+		"source": "https://firebird.ai/data-centers.html",
+		"accessed": "2026-12-31",
+		"photos": ["https://firebird.ai/assets/mega-dc-1.jpg?v=202607241030"]
+	},
+	{
+		"website": "https://gcx.com.kh/specifications/",
+		"source": "https://gcx.com.kh/specifications/",
+		"accessed": "2026-12-31",
+		"photos": ["https://gcx.com.kh/wp-content/uploads/2024/06/GCX-DC-1024x576.jpg"]
 	},
 	{
 		"website": "https://glesys.com/locations/our-data-centers/falkenberg/",
@@ -664,7 +1110,11 @@
 		"capacityMw": 54,
 		"tier": "Tier III",
 		"technicalSpace": "18,000 m2",
-		"description": "FRA-Mainz - A new sustainable data center under construction near Frankfurt by Green Mountain and KMW. Read more!"
+		"description": "FRA-Mainz - A new sustainable data center under construction near Frankfurt by Green Mountain and KMW. Read more!",
+		"photos": [
+			"https://greenmountain.no/wp-content/uploads/DC-MW_Vogelperspektive-gen-Westen_30x20-scaled-1-1300x600.webp",
+			"https://greenmountain.no/wp-content/uploads/DC-MW_Blick_Nord-Ost_Rhein_revised-600x320.webp"
+		]
 	},
 	{
 		"website": "https://greenmountain.no/data-center/lon-east/",
@@ -672,7 +1122,10 @@
 		"accessed": "2026-12-31",
 		"tier": "Tier III",
 		"description": "Data Center in London? Green Mountain's LON-East has an ideal location and available space, power and land to grow!",
-		"certifications": ["ISO 27001", "ISO 14001", "ISO 9001"]
+		"certifications": ["ISO 27001", "ISO 14001", "ISO 9001"],
+		"photos": [
+			"https://greenmountain.no/wp-content/uploads/Data-Centre-Romford.003-cropped-1-600x320.jpg"
+		]
 	},
 	{
 		"website": "https://greenmountain.no/data-center/osl-enebakk/",
@@ -690,7 +1143,10 @@
 		"pue": 1.2,
 		"tier": "Tier III",
 		"technicalSpace": "18000 m2",
-		"description": "OSL-Hamar is set to become Norway’s largest data center campus. The data center is dedicated to one single tenant, TikTok. Read more here!"
+		"description": "OSL-Hamar is set to become Norway’s largest data center campus. The data center is dedicated to one single tenant, TikTok. Read more here!",
+		"photos": [
+			"https://greenmountain.no/wp-content/uploads/DJI_20240625114743_0020_D-scaled-e1756196742692-1300x600.jpg"
+		]
 	},
 	{
 		"website": "https://greenmountain.no/data-center/svg-rennesoy/",
@@ -722,6 +1178,51 @@
 		"description": "Global Caribbean Network est la filiale commune du Groupe LORET et de la SEMSAMAR (Saint-Martin) qui a été retenue par la Région Guadeloupe dans le cadre d’une Délégation de Service Public pour la conception, la pose et l’exploitation du câble Guadeloupe Numérique reliant la Guadeloupe à Porto-Rico, ainsi que Saint-Martin et Saint-Barthélemy. Une connexion supplémentaire…"
 	},
 	{
+		"website": "https://gsltelecom.com/services/datacenter-services/",
+		"source": "https://gsltelecom.com/services/datacenter-services/",
+		"accessed": "2026-12-31",
+		"photos": ["https://gsltelecom.com/wp-content/uploads/2024/01/0_EAFNycqsCb1AR-ZK1.jpg"]
+	},
+	{
+		"website": "https://h5datacenters.com/buffalo-I-colocation.html",
+		"source": "https://h5datacenters.com/buffalo-I-colocation.html",
+		"accessed": "2026-12-31",
+		"photos": ["https://h5datacenters.com/images/buffcarriers2.png"]
+	},
+	{
+		"website": "https://h5datacenters.com/buffalo-II-colocation.html",
+		"source": "https://h5datacenters.com/buffalo-II-colocation.html",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://h5datacenters.com/images/buff1.png",
+			"https://h5datacenters.com/images/buffcarriers2.png"
+		]
+	},
+	{
+		"website": "https://h5datacenters.com/buffalo-III-colocation.html",
+		"source": "https://h5datacenters.com/buffalo-III-colocation.html",
+		"accessed": "2026-12-31",
+		"photos": ["https://h5datacenters.com/images/buff3carriers.png"]
+	},
+	{
+		"website": "https://h5datacenters.com/nashville-colocation.html",
+		"source": "https://h5datacenters.com/nashville-colocation.html",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://h5datacenters.com/images/gallery/nashville-04-thumb.jpg",
+			"https://h5datacenters.com/images/gallery/nashville-05-thumb.jpg"
+		]
+	},
+	{
+		"website": "https://h5datacenters.com/omaha-colocation.html",
+		"source": "https://h5datacenters.com/omaha-colocation.html",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://h5datacenters.com/assets/images/cincinnati-low-latency.jpg",
+			"https://h5datacenters.com/images/omahacarriers2.png"
+		]
+	},
+	{
 		"website": "https://h5datacenters.com/quincy-data-center.html",
 		"source": "https://h5datacenters.com/quincy-data-center.html",
 		"accessed": "2026-12-31",
@@ -739,6 +1240,12 @@
 		"source": "https://h5datacenters.com/silicon-valley-colocation.html",
 		"accessed": "2026-12-31",
 		"tier": "Tier III"
+	},
+	{
+		"website": "https://h5datacenters.com/tampa-colocation.html",
+		"source": "https://h5datacenters.com/tampa-colocation.html",
+		"accessed": "2026-12-31",
+		"photos": ["https://h5datacenters.com/images/tampacarrier.png"]
 	},
 	{
 		"website": "https://heritagenet.works/interchange/",
@@ -763,6 +1270,12 @@
 		"source": "https://ifxnetworks.com/gt-data-center",
 		"accessed": "2026-12-31",
 		"tier": "Tier III"
+	},
+	{
+		"website": "https://industrial.intiland.com/en/industrial-parks/dc-land",
+		"source": "https://industrial.intiland.com/en/industrial-parks/dc-land",
+		"accessed": "2026-12-31",
+		"photos": ["https://industrial.intiland.com/images/estates/dc-land-racks.webp"]
 	},
 	{
 		"website": "https://infraco.telstra.com.au/solutions/data-centre-colocation",
@@ -868,7 +1381,10 @@
 		"source": "https://lafabrique.orange-business.com/12-cloud-hebergement-web.htm",
 		"accessed": "2026-12-31",
 		"description": "Cloud et hébergement web souverains : infrastructures certifiées, haute disponibilité, sauvegarde, cybersécurité et accompagnement sur mesure par nos [...]",
-		"certifications": ["ISO 27001"]
+		"certifications": ["ISO 27001"],
+		"photos": [
+			"https://lafabrique.orange-business.com/uploads/WeboIMAGE/web_chemin/GAB_LAFABRIQUE/IMF_50/a8/172_310_Colocation-dans-notre-green-data-center.webp"
+		]
 	},
 	{
 		"website": "https://larsentoubrovyoma.com/data-centers/chennai",
@@ -913,7 +1429,10 @@
 		"capacityMw": 12,
 		"tier": "Tier III",
 		"description": "Our latest data centre in Sydney North availability zone, tailored for hyperscale, cloud, content providers, and government agencies. Click to find out more.",
-		"certifications": ["ISO 27001", "ISO 14001", "ISO 9001", "SOC 2", "PCI-DSS"]
+		"certifications": ["ISO 27001", "ISO 14001", "ISO 9001", "SOC 2", "PCI-DSS"],
+		"photos": [
+			"https://www.macquariedatacentres.com/wp-content/uploads/sites/5/2025/05/IC3-EAST.png"
+		]
 	},
 	{
 		"website": "https://macquariedatacentres.com/data-centres/sydney/macquarie-park-campus/ic3-super-west/",
@@ -922,7 +1441,19 @@
 		"capacityMw": 47,
 		"tier": "Tier III",
 		"description": "IC3 Super West is our newest AI and cloud colocation data centre has the entire end-state power secured and will be ready for service in 2026.",
-		"certifications": ["ISO 27001", "ISO 14001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"]
+		"certifications": ["ISO 27001", "ISO 14001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"],
+		"photos": [
+			"https://www.macquariedatacentres.com/wp-content/uploads/sites/5/2025/05/ic3-west.png"
+		]
+	},
+	{
+		"website": "https://menlo-digital.com/portfolio/md-va2-sterling/",
+		"source": "https://menlodigital.com/portfolio/md-va2-sterling/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://menlodigital.com/wp-content/uploads/2024/12/menlo-digital-sterling-virginia-data-center-building-4.jpg",
+			"https://menlodigital.com/wp-content/uploads/2024/12/menlo-digital-sterling-virginia-data-center-building-2.jpg"
+		]
 	},
 	{
 		"website": "https://metanethosting.com/data-center-locations/new-york/111-eighth-avenue-manhattan/",
@@ -937,7 +1468,11 @@
 		"yearBuilt": 1989,
 		"technicalSpace": "162,000 square feet",
 		"description": "Our Staten Island data center offers easy colocation hosting in the New York Metro, providing convenient access for IT staff or remote hands for server updates.",
-		"certifications": ["HIPAA", "SSAE 18"]
+		"certifications": ["HIPAA", "SSAE 18"],
+		"photos": [
+			"https://metanethosting.com/wp-content/uploads/2024/05/Rectangle-170-4-1.png",
+			"https://metanethosting.com/wp-content/uploads/2024/05/Rectangle-171-3-1.png"
+		]
 	},
 	{
 		"website": "https://moldtelecom.md/ro/business/data-centru",
@@ -961,7 +1496,8 @@
 		"website": "https://nexcolo.com/data-center/nxc-jkt-01",
 		"source": "https://nexcolo.com/data-center/nxc-jkt-01",
 		"accessed": "2026-12-31",
-		"description": "NXC-JKT-01 (MettaDC POP01) in Jakarta, Indonesia. Our flagship Jakarta presence inside the Cyber Building campus — the densest interconnection point in Indonesia, with redundant 288-core fiber into the APJII fabric."
+		"description": "NXC-JKT-01 (MettaDC POP01) in Jakarta, Indonesia. Our flagship Jakarta presence inside the Cyber Building campus — the densest interconnection point in Indonesia, with redundant 288-core fiber into the APJII fabric.",
+		"photos": ["https://nexcolo.com/assets/mettadc-interior-CMnbCioz.jpg"]
 	},
 	{
 		"website": "https://nwi.com.br/servicos-ti/",
@@ -990,6 +1526,14 @@
 		"certifications": ["SOC 2"]
 	},
 	{
+		"website": "https://optage.co.jp/business/service/datacenter/location/sonezaki/lp_jp.html",
+		"source": "https://optage.co.jp/business/service/datacenter/location/sonezaki/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://optage.co.jp/business/service/datacenter/location/sonezaki/img/cta_download_img_sp.png"
+		]
+	},
+	{
 		"website": "https://penta-infra.com/data-centers/berlin/",
 		"source": "https://penta-infra.com/data-centers/berlin/",
 		"accessed": "2026-12-31",
@@ -997,7 +1541,11 @@
 		"tier": "Tier III",
 		"technicalSpace": "1,800 m²",
 		"description": "100% European-owned colocation in Germany's capital. 2.7 MW, EN 50600 certified, carrier-neutral in Europe's fastest-growing data center market.",
-		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"]
+		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"],
+		"photos": [
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_large/11533/penta-infra-ber01-6.webp",
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_large/11532/penta-infra-ber01-5.webp"
+		]
 	},
 	{
 		"website": "https://penta-infra.com/data-centers/brussels",
@@ -1007,7 +1555,11 @@
 		"tier": "Tier III",
 		"technicalSpace": "3,500 m²",
 		"description": "100% European-owned, award-winning colocation in Brussels. 7.2 MW, AI/HPC-ready, triple-certified including BREEAM Excellent. In the heart of the EU.",
-		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS", "BREEAM"]
+		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS", "BREEAM"],
+		"photos": [
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_large/11501/Penta-Infra-BRU01_20240611_0108.webp",
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_large/11500/Penta-Infra-BRU01_20240611_0107.webp"
+		]
 	},
 	{
 		"website": "https://penta-infra.com/data-centers/brussels/",
@@ -1033,7 +1585,11 @@
 		"tier": "Tier III",
 		"technicalSpace": "500 m²",
 		"description": "100% European-owned, high-security colocation in Cologne. EN 50600 certified, carrier-neutral on the Amsterdam–Frankfurt fiber route in NRW.",
-		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"]
+		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"],
+		"photos": [
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_extraLarge/3702/penta-infra-cgn01.webp",
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_large/6545/cologne-aerial.webp"
+		]
 	},
 	{
 		"website": "https://penta-infra.com/data-centers/copenhagen",
@@ -1052,7 +1608,11 @@
 		"tier": "Tier III",
 		"technicalSpace": "1,000 m²",
 		"description": "100% European-owned, award-winning colocation datacenter in Copenhagen. 100% heat reuse powering 1,500+ homes. Carrier-neutral Nordic hub.",
-		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"]
+		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"],
+		"photos": [
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_large/11518/penta-infra-cph01-2.webp",
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_large/11522/penta-infra-cph01-6.webp"
+		]
 	},
 	{
 		"website": "https://penta-infra.com/data-centers/duesseldorf",
@@ -1072,7 +1632,10 @@
 		"tier": "Tier III",
 		"technicalSpace": "1,942 m²",
 		"description": "100% European-owned, scalable colocation in Düsseldorf. 1.6 MW expanding to 9.5 MW, EN 50600 certified, carrier-neutral on the Amsterdam–Frankfurt route.",
-		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"]
+		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"],
+		"photos": [
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_extraLarge/3425/penta-infra-dus01.webp"
+		]
 	},
 	{
 		"website": "https://penta-infra.com/data-centers/geleen",
@@ -1102,7 +1665,11 @@
 		"tier": "Tier III",
 		"technicalSpace": "2,500 m²",
 		"description": "100% European-owned, AI/HPC-ready colocation in Hamburg. 4.4 MW, EN 50600 certified, carrier-neutral. Northern Germany gateway.",
-		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"]
+		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"],
+		"photos": [
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_extraLarge/14176/Data-Center-Hamburg-9.webp",
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_large/6629/hamburg-harbor.webp"
+		]
 	},
 	{
 		"website": "https://penta-infra.com/data-centers/leipzig",
@@ -1112,7 +1679,10 @@
 		"tier": "Tier III",
 		"technicalSpace": "1,500 m²",
 		"description": "100% European-owned colocation in Leipzig, Germany's fastest-growing city. 1.5 MW, EN 50600 certified, carrier-neutral with campus expansion planned.",
-		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"]
+		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"],
+		"photos": [
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_extraLarge/3535/penta-infra-lej01.webp"
+		]
 	},
 	{
 		"website": "https://penta-infra.com/data-centers/leipzig/",
@@ -1122,7 +1692,10 @@
 		"tier": "Tier III",
 		"technicalSpace": "1,500 m²",
 		"description": "100% European-owned colocation in Leipzig, Germany's fastest-growing city. 1.5 MW, EN 50600 certified, carrier-neutral with campus expansion planned.",
-		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"]
+		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"],
+		"photos": [
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_extraLarge/3535/penta-infra-lej01.webp"
+		]
 	},
 	{
 		"website": "https://penta-infra.com/data-centers/paris",
@@ -1131,7 +1704,11 @@
 		"tier": "Tier III",
 		"technicalSpace": "4,200 m²",
 		"description": "100% European-owned, 15+ MW colocation campus in Paris. Three buildings, carrier-neutral, redundant power with two-week backup capacity.",
-		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"]
+		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"],
+		"photos": [
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_extraLarge/2882/penta-infra-par01-ext.webp",
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/cities-regions/_large/2891/paris-aerial.webp"
+		]
 	},
 	{
 		"website": "https://penta-infra.com/data-centers/paris/",
@@ -1140,6 +1717,17 @@
 		"tier": "Tier III",
 		"technicalSpace": "4,200 m²",
 		"description": "100% European-owned, 15+ MW colocation campus in Paris. Three buildings, carrier-neutral, redundant power with two-week backup capacity.",
+		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"],
+		"photos": [
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_extraLarge/2882/penta-infra-par01-ext.webp",
+			"https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/data-centers/_large/11507/penta-infra-par01-1.webp"
+		]
+	},
+	{
+		"website": "https://penta-infra.com/de/rechenzentren/hamburg",
+		"source": "https://penta-infra.com/de/rechenzentren/hamburg",
+		"accessed": "2026-12-31",
+		"description": "100% europäische, KI/HPC-fähige Colocation in Hamburg. 4,4 MW, EN 50600 zertifiziert, carrier-neutral. Tor nach Skandinavien.",
 		"certifications": ["ISO 27001", "ISO 9001", "SOC 1", "SOC 2", "PCI-DSS"]
 	},
 	{
@@ -1148,14 +1736,16 @@
 		"accessed": "2026-12-31",
 		"pue": 1.2,
 		"tier": "Tier III",
-		"certifications": ["ISO 27001", "ISO 9001", "SOC 2", "PCI-DSS", "LEED"]
+		"certifications": ["ISO 27001", "ISO 9001", "SOC 2", "PCI-DSS", "LEED"],
+		"photos": ["https://phoenixnap.com/wp-content/uploads/2025/06/2025-pnap-colo-amsterdam.jpg"]
 	},
 	{
 		"website": "https://phoenixnap.com/colocation/ashburn",
 		"source": "https://phoenixnap.com/data-center/ashburn",
 		"accessed": "2026-12-31",
 		"tier": "Tier III",
-		"certifications": ["SOC 1", "SOC 2", "SOC 3", "PCI-DSS", "HIPAA"]
+		"certifications": ["SOC 1", "SOC 2", "SOC 3", "PCI-DSS", "HIPAA"],
+		"photos": ["https://phoenixnap.com/wp-content/uploads/2025/06/2025-pnap-colo-ashburn.jpg"]
 	},
 	{
 		"website": "https://phoenixnap.com/colocation/atlanta",
@@ -1256,19 +1846,13 @@
 		"description": "Discover the QTS York County Data Center."
 	},
 	{
-		"website": "https://qudatacentres.com/locations/calgary-data-centre",
-		"source": "https://qudatacentres.com/locations/calgary-data-centre",
-		"accessed": "2026-12-31",
-		"capacityMw": 1,
-		"tier": "Tier III",
-		"technicalSpace": "32,000 ft²",
-		"certifications": ["ISO 27001", "SOC 1", "SOC 2", "HIPAA"]
-	},
-	{
 		"website": "https://raeden.com/select-locations/",
 		"source": "https://raeden.com/data-centers/",
 		"accessed": "2026-12-31",
-		"technicalSpace": "6,000 square feet"
+		"technicalSpace": "6,000 square feet",
+		"photos": [
+			"https://i0.wp.com/raeden.com/wp-content/uploads/2025/04/Detroit-data-center-website.jpg?ssl=1"
+		]
 	},
 	{
 		"website": "https://redcentricdatacentres.co.uk/data-centres/london-city-data-centre/",
@@ -1300,6 +1884,15 @@
 		"source": "https://sabeydatacenters.com/locations/ashburn-data-center",
 		"accessed": "2026-12-31",
 		"datasheet": "https://info.sabeydatacenters.com/hubfs/SDC%20Downloadables/SDC%20Cutsheets/SDC%20Ashburn%2009242024.pdf"
+	},
+	{
+		"website": "https://sabeydatacenters.com/data-centers/intergate-quincy/",
+		"source": "https://sabeydatacenters.com/locations/quincy-data-center",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://sabey-website.transforms.svdcdn.com/production/default/SDC-Quincy-campus-aerial_2000px7x4.jpg?w=2000&h=1143&auto=compress%2Cformat&fit=crop&dm=1702343927&s=16fdf8093186e0b6784a0d63785b7440",
+			"https://sabey-website.transforms.svdcdn.com/production/default/SDC-Quincy-generators_1000px4x3.jpg?w=1000&h=750&auto=compress%2Cformat&fit=crop&dm=1702345252&s=e28fa7ed4be404e1a24abe9f7e1480e1"
+		]
 	},
 	{
 		"website": "https://sartel.fr/sartera",
@@ -1344,7 +1937,11 @@
 		"website": "https://services.global.ntt/en-us/services-and-products/global-data-centers/global-locations/india/mumbai-data-centers",
 		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/india/mumbai-data-centers",
 		"accessed": "2026-12-31",
-		"description": "Find out why we’re India’s leading carrier-neutral managed IT services provider with the largest data centers in Mumbai."
+		"description": "Find out why we’re India’s leading carrier-neutral managed IT services provider with the largest data centers in Mumbai.",
+		"capacityMw": 25.6,
+		"photos": [
+			"https://www.nttdata.com/_next/image?url=https%3A%2F%2Fdam.nttdata.com%2Fapi%2Fpublic%2Fcontent%2F2560x889_Mumbai_data_centers_8f5260%3Fv%3D5c9afa21&w=3840&q=75"
+		]
 	},
 	{
 		"website": "https://services.global.ntt/en-us/services-and-products/global-data-centers/global-locations/india/navi-mumbai-data-center",
@@ -1359,6 +1956,12 @@
 		"description": "As the second data center we’ve built in the city’s data center corridor, Noida 2 Data Center will offer 52.8MW capacity once fully built out."
 	},
 	{
+		"website": "https://si-cloud.fr/datacenter-montpellier/",
+		"source": "https://si-cloud.fr/datacenter-montpellier/",
+		"accessed": "2026-12-31",
+		"photos": ["https://si-cloud.fr/wp-content/uploads/2022/08/SI-Cloud-DataCenter.jpg"]
+	},
+	{
 		"website": "https://skyboxdatacenters.com/locations/skybox-houston",
 		"source": "https://skyboxdatacenters.com/locations/skybox-houston",
 		"accessed": "2026-12-31",
@@ -1370,6 +1973,22 @@
 		"source": "https://spyr.ca/data/",
 		"accessed": "2026-12-31",
 		"description": "Colocation and data centre services in Saskatchewan from SPYR Network. Rent rack space with included bandwidth, choose your carrier, and keep your data in Canada."
+	},
+	{
+		"website": "https://st.digital/cote-d-ivoire",
+		"source": "https://st.digital/cote-d-ivoire",
+		"accessed": "2026-12-31",
+		"description": "ST Digital data centre in Grand-Bassam, Côte d'Ivoire, built to ISO 27001, TIA-942 and HDS standards with 99.98% guaranteed uptime.",
+		"certifications": ["ISO 27001", "TIA-942", "HDS Certified"],
+		"security": ["24/7 monitoring with dedicated SOC"]
+	},
+	{
+		"website": "https://st.digital/gabon",
+		"source": "https://st.digital/gabon",
+		"accessed": "2026-12-31",
+		"description": "ST Digital data centre in the Nkok special economic zone (GSEZ), Gabon, built to ISO 27001, TIA-942 and HDS standards with 99.98% guaranteed uptime.",
+		"certifications": ["ISO 27001", "TIA-942", "HDS Certified"],
+		"security": ["24/7 monitoring with dedicated SOC"]
 	},
 	{
 		"website": "https://stackit.de/colocation/dc-10/",
@@ -1433,6 +2052,24 @@
 		"tier": "Tier III"
 	},
 	{
+		"website": "https://thesee-datacenter.fr/en/datacenters/tdc01-aubergenville/",
+		"source": "https://thesee-datacenter.fr/en/datacenters/tdc01-aubergenville/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://thesee-datacenter.fr/img/7f29d4a96a6518fba71e33b04b20d3ba44bd7857-1500x1000/5_tdc01%20facade.jpg?rect=247,142,826,858&w=389&h=404&q=80&fit=crop&auto=format",
+			"https://thesee-datacenter.fr/img/7f29d4a96a6518fba71e33b04b20d3ba44bd7857-1500x1000/5_tdc01%20facade.jpg?rect=530,1,608,999&w=401&h=659&q=80&fit=crop&auto=format"
+		]
+	},
+	{
+		"website": "https://thesee-datacenter.fr/en/datacenters/tdc02-voisins-le-bretonneux/",
+		"source": "https://thesee-datacenter.fr/en/datacenters/tdc02-voisins-le-bretonneux/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://thesee-datacenter.fr/img/de36cd8bfa3e960560be3930ecbeb8377b9b83e8-1500x844/fd-20240717_0010-1.jpg?rect=404,108,701,728&w=389&h=404&q=80&fit=crop&auto=format",
+			"https://thesee-datacenter.fr/img/6c5db4c0bca23954fb907dc3224599ba1beade82-1000x1500/fd-20240717_0013-1.jpg?rect=124,0,734,1500&w=401&h=819&q=80&fit=crop&auto=format"
+		]
+	},
+	{
 		"website": "https://virtusdatacentres.com/locations/london-3-slough",
 		"source": "https://virtusdatacentres.com/locations/uk/london/london-3-slough",
 		"accessed": "2026-12-31",
@@ -1445,7 +2082,8 @@
 		"capacityMw": 24,
 		"tier": "Tier III",
 		"description": "This facility is part of the VIRTUS Data Centre Campus at Stockley Park, with LONDON5 designed to deliver high-quality customer and business solutions.",
-		"datasheet": "https://virtusdatacentres.com/media/attachments/2026/10/13/virtus_spec_sheet_london5_v4.1.pdf"
+		"datasheet": "https://virtusdatacentres.com/media/attachments/2026/10/13/virtus_spec_sheet_london5_v4.1.pdf",
+		"photos": ["https://virtusdatacentres.com/images/thumbnails/why_virtus_image_644x361px.jpg"]
 	},
 	{
 		"website": "https://virtusdatacentres.com/locations/uk/london/hayes-campus",
@@ -1509,7 +2147,8 @@
 		"source": "https://365datacenters.com/long-island-data-center/",
 		"accessed": "2026-12-31",
 		"tier": "Tier III",
-		"technicalSpace": "26,200 sq ft"
+		"technicalSpace": "26,200 sq ft",
+		"capacityMw": 3
 	},
 	{
 		"website": "https://www.3c1b.com/verimerkezi.html",
@@ -1518,12 +2157,30 @@
 		"description": "Data center and colocation pricing in Ankara. From a single server to a full rack, redundant power and cooling, direct connection to the AS6823 backbone."
 	},
 	{
+		"website": "https://www.acehost.com/raleigh-durham-data-center.php",
+		"source": "https://www.acehost.com/raleigh-durham-data-center.php",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.acehost.com/templates/redo/assets/images/rddc-facility-ftrd-img-rev2.jpg",
+			"https://www.acehost.com/templates/redo/assets/images/rddc-security-temp-ftrd-img-rev1.jpg"
+		]
+	},
+	{
 		"website": "https://www.aimsdatacentre.com/thailand/",
 		"source": "https://www.aimsdatacentre.com/thailand/",
 		"accessed": "2026-12-31",
 		"capacityMw": 1,
 		"tier": "Tier III",
 		"certifications": ["ISO 27001", "PCI-DSS"]
+	},
+	{
+		"website": "https://www.albania-dc.com/the-campus/",
+		"source": "https://www.albania-dc.com/the-campus/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.albania-dc.com/wp-content/uploads/2026/07/adc-campus-overview-1067x800.webp",
+			"https://www.albania-dc.com/wp-content/uploads/2026/07/adc-campus-structural-1067x800.webp"
+		]
 	},
 	{
 		"website": "https://www.amnetsystems.com/service-data-center-colocation",
@@ -1558,6 +2215,12 @@
 		"certifications": ["ISO 27001", "ISO 50001", "ISO 14001", "ISO 9001", "ISO 22301", "PCI-DSS"]
 	},
 	{
+		"website": "https://www.artnet.pl/en/our-data-centers/",
+		"source": "https://www.artnet.pl/en/our-data-centers/",
+		"accessed": "2026-12-31",
+		"photos": ["https://www.artnet.pl/wp-content/uploads/gdansk-v2.jpg"]
+	},
+	{
 		"website": "https://www.ascentcorp.com/DataCenters/AtlantaDataCenter-ATL1.aspx",
 		"source": "https://www.ascentcorp.com/",
 		"accessed": "2026-12-31",
@@ -1581,7 +2244,8 @@
 		"source": "https://www.atnorth.com/nordic-data-centers/finland-data-centers/myllykoski-mega-site/",
 		"accessed": "2026-12-31",
 		"pue": 1.2,
-		"description": "Catering both colocation and build-to-suit projects, FIN04 is a win-win for your business and the environment with sustainability, security and expertise."
+		"description": "Catering both colocation and build-to-suit projects, FIN04 is a win-win for your business and the environment with sustainability, security and expertise.",
+		"photos": ["https://www.atnorth.com/wp-content/uploads/2024/11/DC-FIN04-01-1024x576.jpg"]
 	},
 	{
 		"website": "https://www.atnorth.com/nordic-data-centers/finland-data-centers/salo-fin05/",
@@ -1593,7 +2257,8 @@
 		"website": "https://www.atnorth.com/nordic-data-centers/iceland-data-centers/reykjavik-metro-site/",
 		"source": "https://www.atnorth.com/nordic-data-centers/iceland-data-centers/reykjavik-metro-site/",
 		"accessed": "2026-12-31",
-		"technicalSpace": "2,700 SQM"
+		"technicalSpace": "2,700 SQM",
+		"photos": ["https://www.atnorth.com/wp-content/uploads/2024/09/DC-ICE01-01-1024x576.jpg"]
 	},
 	{
 		"website": "https://www.atnorth.com/nordic-data-centers/norway-data-centers/haugaland-nor01/",
@@ -1601,7 +2266,8 @@
 		"accessed": "2026-12-31",
 		"capacityMw": 350,
 		"pue": 1.2,
-		"description": "atNorth’s NOR01 Haugaland mega site in Norway is a sustainable, high-capacity data center designed for scalable colocation, strong connectivity and high-density workloads."
+		"description": "atNorth’s NOR01 Haugaland mega site in Norway is a sustainable, high-capacity data center designed for scalable colocation, strong connectivity and high-density workloads.",
+		"photos": ["https://www.atnorth.com/wp-content/uploads/2025/11/NOR01-1024x576.png"]
 	},
 	{
 		"website": "https://www.atnorth.com/nordic-data-centers/sweden-data-centers/solleftea-swe04/",
@@ -1609,7 +2275,11 @@
 		"accessed": "2026-12-31",
 		"capacityMw": 300,
 		"pue": 1.2,
-		"description": "atNorth’s SWE04 data center in Sollefteå will be a next-generation mega site, purpose-built for high-density workloads and sustainable digital infrastructure at scale."
+		"description": "atNorth’s SWE04 data center in Sollefteå will be a next-generation mega site, purpose-built for high-density workloads and sustainable digital infrastructure at scale.",
+		"photos": [
+			"https://www.atnorth.com/wp-content/uploads/2026/02/SWE04_visualisation-entrance_-e1771859794263-768x334.png",
+			"https://www.atnorth.com/wp-content/uploads/2024/12/SWE04_aerial-concept2-1024x576.png"
+		]
 	},
 	{
 		"website": "https://www.atnorth.com/nordic-data-centers/sweden-data-centers/stockholm-metro-site/",
@@ -1617,7 +2287,10 @@
 		"accessed": "2026-12-31",
 		"capacityMw": 12,
 		"pue": 1.2,
-		"description": "atNorth’s SWE01 Stockholm Data Center is a first-rate option for enterprises to combine sustainability, security, power efficiency and cost efficiency."
+		"description": "atNorth’s SWE01 Stockholm Data Center is a first-rate option for enterprises to combine sustainability, security, power efficiency and cost efficiency.",
+		"photos": [
+			"https://www.atnorth.com/wp-content/uploads/2026/06/SWE01_rear_aerial_cropped-768x433.png"
+		]
 	},
 	{
 		"website": "https://www.atnorth.com/nordic-data-centers/sweden-data-centers/stockholm-swe02/",
@@ -1636,6 +2309,12 @@
 		"datasheet": "https://www.atomicdata.com/wp-content/uploads/2023/09/AtomicData_DataSheet_Data-Center-Specs_Revised-SEP-5-UPDATE.pdf"
 	},
 	{
+		"website": "https://www.avaloncampus.it/en/avalon3",
+		"source": "https://www.avaloncampus.it/en/avalon3",
+		"accessed": "2026-12-31",
+		"capacityMw": 3.2
+	},
+	{
 		"website": "https://www.axa.ch/de/landingpage-kampagnen/colocation.html",
 		"source": "https://www.axa.ch/de/unternehmenskunden/angebote/inventar-immobilien/cyberversicherung.html",
 		"accessed": "2026-12-31",
@@ -1646,6 +2325,14 @@
 		"source": "https://www.balt.net/en/",
 		"accessed": "2026-12-31",
 		"tier": "Tier III"
+	},
+	{
+		"website": "https://www.bdc.is/bl%C3%B6ndu%C3%B3s-campus",
+		"source": "https://bdc.is/sites/bl%c3%b6ndu%c3%b3s-campus",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://framerusercontent.com/images/D7qcdfEiMNevA8ABCCeCsurKsw.webp?scale-down-to=1024&width=2000&height=1143"
+		]
 	},
 	{
 		"website": "https://www.bdxworld.com/locations/sin1/",
@@ -1679,31 +2366,70 @@
 		"website": "https://www.biznetdatacenter.com/portfolio/biznet-data-center-badung-jimbaran-2/",
 		"source": "https://www.biznetdatacenter.com/portfolio/biznet-data-center-badung-jimbaran-2/",
 		"accessed": "2026-12-31",
-		"capacityMw": 0.154
+		"capacityMw": 0.154,
+		"photos": [
+			"https://www.biznetdatacenter.com/wp-content/themes/salient/img/dc/Biznet-DC-Badung-Jimbaran-BL2-Photo1.png",
+			"https://www.biznetdatacenter.com/wp-content/themes/salient/img/dc/Biznet-DC-Badung-Jimbaran-BL2-Photo2.png"
+		]
 	},
 	{
 		"website": "https://www.biznetdatacenter.com/portfolio/biznet-data-center-bali-jimbaran-1/",
 		"source": "https://www.biznetdatacenter.com/portfolio/biznet-data-center-bali-jimbaran-1/",
 		"accessed": "2026-12-31",
-		"tier": "Tier II"
+		"tier": "Tier II",
+		"capacityMw": 0.08,
+		"photos": [
+			"https://www.biznetdatacenter.com/wp-content/themes/salient/img/dc/Biznet-DC-Badung-Jimbaran-BL2-Photo1.png",
+			"https://www.biznetdatacenter.com/wp-content/themes/salient/img/dc/Biznet-DC-Badung-Jimbaran-BL2-Photo2.png"
+		]
 	},
 	{
 		"website": "https://www.biznetdatacenter.com/portfolio/biznet-data-center-bogor-technovillage/",
 		"source": "https://www.biznetdatacenter.com/portfolio/biznet-data-center-bogor-technovillage/",
 		"accessed": "2026-12-31",
-		"capacityMw": 0.2
+		"capacityMw": 0.2,
+		"photos": [
+			"https://www.biznetdatacenter.com/wp-content/uploads/2026/06/Biznet-DC-Bogor-Technovillage-1920x1080-Photo-2.png",
+			"https://www.biznetdatacenter.com/wp-content/uploads/2026/06/Biznet-DC-Bogor-Technovillage-1920x1080-Photo-5.png"
+		]
 	},
 	{
 		"website": "https://www.biznetdatacenter.com/portfolio/biznet-data-center-jakarta-midplaza/",
 		"source": "https://www.biznetdatacenter.com/portfolio/biznet-data-center-jakarta-midplaza/",
 		"accessed": "2026-12-31",
-		"capacityMw": 0.2
+		"capacityMw": 0.2,
+		"photos": [
+			"https://www.biznetdatacenter.com/wp-content/uploads/2026/06/Biznet-HO-Jakarta-Midplaza-INT-17-1920x1080-Photo-7.png",
+			"https://www.biznetdatacenter.com/wp-content/uploads/2026/06/Biznet-HO-Jakarta-Midplaza-INT-STO-1920x1080-Photo-1.png"
+		]
 	},
 	{
 		"website": "https://www.biznetdatacenter.com/portfolio/biznet-data-center-semarang-technocenter/",
 		"source": "https://www.biznetdatacenter.com/portfolio/biznet-data-center-semarang-technocenter/",
 		"accessed": "2026-12-31",
-		"capacityMw": 0.08
+		"capacityMw": 0.08,
+		"photos": [
+			"https://www.biznetdatacenter.com/wp-content/themes/salient/img/dc/data-hall1-semarang.png",
+			"https://www.biznetdatacenter.com/wp-content/themes/salient/img/dc/data-hall2-semarang.png"
+		]
+	},
+	{
+		"website": "https://www.biznetdatacenter.com/portfolio/biznet-data-center-surabaya-technocenter/",
+		"source": "https://www.biznetdatacenter.com/portfolio/biznet-data-center-surabaya-technocenter/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.biznetdatacenter.com/wp-content/uploads/2026/06/Biznet-Surabaya-Technocenter-INT-1920x1080-Photo-4.png",
+			"https://www.biznetdatacenter.com/wp-content/uploads/2026/06/Biznet-Surabaya-Technocenter-INT-CC-1920x1080-Photo-1.png"
+		]
+	},
+	{
+		"website": "https://www.biznetdatacenter.com/portfolio/biznet-data-center-yogyakarta-technocenter-jefferson/",
+		"source": "https://www.biznetdatacenter.com/portfolio/biznet-data-center-yogyakarta-technocenter-jefferson/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.biznetdatacenter.com/wp-content/uploads/2026/06/Biznet-Yogyakarta-Technocenter-Jefferson-INT-1920x1080-Photo-1.png",
+			"https://www.biznetdatacenter.com/wp-content/uploads/2026/06/Biznet-Yogyakarta-Technocenter-Jefferson-INT-1920x1080-Photo-2.png"
+		]
 	},
 	{
 		"website": "https://www.boxis.net/de/kollokation/",
@@ -1716,7 +2442,10 @@
 		"source": "https://www.bridgedatacentres.com/locations/india/",
 		"accessed": "2026-12-31",
 		"capacityMw": 20,
-		"description": "Bridge Data Centres is bringing its hyperscale, build-to-suit data centre model to India, supporting the country's digital growth with green sites."
+		"description": "Bridge Data Centres is bringing its hyperscale, build-to-suit data centre model to India, supporting the country's digital growth with green sites.",
+		"photos": [
+			"https://www.bridgedatacentres.com/wp-content/uploads/2026/07/202409306807-768x422.png"
+		]
 	},
 	{
 		"website": "https://www.carrier-colo.com/de/datacenter/location-k.html",
@@ -1736,6 +2465,15 @@
 		"accessed": "2026-12-31",
 		"tier": "Tier III",
 		"description": "Castle IT accompagne votre évolution grâce à ces solutions d"
+	},
+	{
+		"website": "https://www.cecolo.com/dc7",
+		"source": "https://www.cecolo.com/dc7",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.cecolo.com/assets/images/dc7_teaser_eng.png",
+			"https://www.cecolo.com/assets/images/dc7_schedule.jpg"
+		]
 	},
 	{
 		"website": "https://www.centerprise.co.uk/contact-us",
@@ -1859,12 +2597,58 @@
 		"datasheet": "https://www.cogentco.com/files/docs/network/colocation/EDC_Brochures/Charleston_SC_Edge_Data_Center_Brochure.pdf"
 	},
 	{
+		"website": "https://www.colocationnorthwest.com/data-centers/bellevue",
+		"source": "https://www.colocationnorthwest.com/data-centers/bellevue",
+		"accessed": "2026-12-31",
+		"photos": ["https://www.colocationnorthwest.com/images/bellevue-facility.jpg"]
+	},
+	{
+		"website": "https://www.colocationnorthwest.com/data-centers/seattle",
+		"source": "https://www.colocationnorthwest.com/data-centers/seattle",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.colocationnorthwest.com/images/seattle-facility-1.jpg",
+			"https://www.colocationnorthwest.com/images/seattle-facility-2.jpg"
+		]
+	},
+	{
 		"website": "https://www.coltdatacentres.net/en-GB/our-locations/data-centre-locations-europe/london-north",
 		"source": "https://www.coltdatacentres.net/en-GB/our-locations/data-centre-locations-europe/london-north",
 		"accessed": "2026-12-31",
 		"technicalSpace": "11,400m2",
 		"lotSize": "21,339m2",
-		"datasheet": "https://edge.sitecorecloud.io/coltdatacend58a-coltdcs78fe-prod6399-9615/media/Files/europe-data-sheets/latest/colt-london-north-datasheet.PDF"
+		"datasheet": "https://edge.sitecorecloud.io/coltdatacend58a-coltdcs78fe-prod6399-9615/media/Files/europe-data-sheets/latest/colt-london-north-datasheet.PDF",
+		"photos": [
+			"https://edge.sitecorecloud.io/coltdatacend58a-coltdcs78fe-prod6399-9615/media/Images/image-text/image-text-london-north.jpg?h=1625&iar=0&w=2875",
+			"https://edge.sitecorecloud.io/coltdatacend58a-coltdcs78fe-prod6399-9615/media/Images/mosaic/mosaic-london-north-2.jpg?h=390&iar=0&w=690"
+		]
+	},
+	{
+		"website": "https://www.coresite.com/data-center/va1-reston-va",
+		"source": "https://www.coresite.com/data-center/va1-reston-va",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://23381819.fs1.hubspotusercontent-na1.net/hub/23381819/hubfs/-website-images/thumbs/facility-lightbox/car-CoreSite-VA1-Virginia-Data-Center.webp?width=300&name=car-CoreSite-VA1-Virginia-Data-Center.webp",
+			"https://23381819.fs1.hubspotusercontent-na1.net/hub/23381819/hubfs/-website-images/thumbs/facility-lightbox/car-CoreSite-Virginia-Data-Center-VA1-Lobby-2-2.webp?width=300&name=car-CoreSite-Virginia-Data-Center-VA1-Lobby-2-2.webp"
+		]
+	},
+	{
+		"website": "https://www.coresite.com/data-center/va2-reston-va",
+		"source": "https://www.coresite.com/data-center/va2-reston-va",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://23381819.fs1.hubspotusercontent-na1.net/hub/23381819/hubfs/-website-images/thumbs/facility-lightbox/car-CoreSite-VA2-Reston-Virginia-Data-Center%20(7).webp?width=300&name=car-CoreSite-VA2-Reston-Virginia-Data-Center%20(7).webp",
+			"https://23381819.fs1.hubspotusercontent-na1.net/hub/23381819/hubfs/-website-images/thumbs/facility-lightbox/car-CoreSite-Virginia-Data-Center-VA2-Lobby-3.webp?width=300&name=car-CoreSite-Virginia-Data-Center-VA2-Lobby-3.webp"
+		]
+	},
+	{
+		"website": "https://www.coresite.com/data-center/va3-reston-va",
+		"source": "https://www.coresite.com/data-center/va3-reston-va",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://23381819.fs1.hubspotusercontent-na1.net/hub/23381819/hubfs/-website-images/thumbs/facility-lightbox/car-CoreSite-Virginia-Data-Center-VA3-Security-2.webp?width=300&name=car-CoreSite-Virginia-Data-Center-VA3-Security-2.webp",
+			"https://23381819.fs1.hubspotusercontent-na1.net/hub/23381819/hubfs/-website-images/thumbs/facility-lightbox/car-CoreSite-Virginia-Data-Center-VA3-Lobby-2-2.webp?width=300&name=car-CoreSite-Virginia-Data-Center-VA3-Lobby-2-2.webp"
+		]
 	},
 	{
 		"website": "https://www.cra.cz/ict-reseni/datova-centra",
@@ -1894,6 +2678,9 @@
 			"NIST 800-53",
 			"SSAE 18",
 			"LEED certified"
+		],
+		"photos": [
+			"https://cdn.prod.website-files.com/67998c03e289300ed569fcff/6b22a702ddf935df1fbb2628_PDX1_Dusk_Picture_1_no_moon.jpg"
 		]
 	},
 	{
@@ -1946,6 +2733,15 @@
 		"description": "Secure your data in our new Rated-4 data center in Kolkata. This high-tech facility offers a 16 MW IT load and state-of-the-art security systems."
 	},
 	{
+		"website": "https://www.ctrls.com/datacenters-in-india/",
+		"source": "https://www.ctrls.com/datacenters-in-india/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.ctrls.com/wp-content/uploads/2024/11/chennai-dc1-1.jpg",
+			"https://www.ctrls.com/wp-content/uploads/2024/12/Banglore-DC1.jpg"
+		]
+	},
+	{
 		"website": "https://www.ctrls.com/lucknow-datacenter/",
 		"source": "https://www.ctrls.com/lucknow-datacenter/",
 		"accessed": "2026-12-31",
@@ -1965,7 +2761,8 @@
 		"tier": "Tier III",
 		"description": "Our new 30,000 Sq ft Data Centre, located just outside of London is the ideal home for your IT infrastructure.",
 		"certifications": ["ISO 27001"],
-		"datasheet": "https://www.custodiandc.com/wp-content/uploads/2022/05/Custodian-DA2-Technical-Specification.pdf"
+		"datasheet": "https://www.custodiandc.com/wp-content/uploads/2022/05/Custodian-DA2-Technical-Specification.pdf",
+		"capacityMw": 10
 	},
 	{
 		"website": "https://www.cyrusone.com/data-centers/emea/dublin-ireland",
@@ -1978,7 +2775,9 @@
 		"source": "https://www.cyrusone.com/data-centers/emea/frankfurt-germany-fra3",
 		"accessed": "2026-12-31",
 		"capacityMw": 22,
-		"datasheet": "https://www.cyrusone.com/hubfs/CyrusOne/C1_FRA3_DataSheet_SD.pdf?hsLang=en"
+		"datasheet": "https://www.cyrusone.com/hubfs/CyrusOne/C1_FRA3_DataSheet_SD.pdf?hsLang=en",
+		"technicalSpace": "11,560 sq. m.",
+		"certifications": ["ISO 50001", "ISO 14001"]
 	},
 	{
 		"website": "https://www.cyrusone.com/data-centers/emea/frankfurt-germany-fra4",
@@ -1999,7 +2798,9 @@
 		"source": "https://www.cyrusone.com/data-centers/emea/london-uk-lon1",
 		"accessed": "2026-12-31",
 		"capacityMw": 9,
-		"datasheet": "https://www.cyrusone.com/hubfs/CyrusOne/C1_LON1_DataSheet_SD%20(2).pdf?hsLang=en"
+		"datasheet": "https://www.cyrusone.com/hubfs/CyrusOne/C1_LON1_DataSheet_SD%20(2).pdf?hsLang=en",
+		"technicalSpace": "4,309 sq. m.",
+		"certifications": ["ISO 14001"]
 	},
 	{
 		"website": "https://www.cyrusone.com/data-centers/emea/london-uk-lon2",
@@ -2013,7 +2814,9 @@
 		"source": "https://www.cyrusone.com/data-centers/emea/london-uk-lon3",
 		"accessed": "2026-12-31",
 		"capacityMw": 9,
-		"datasheet": "https://www.cyrusone.com/hubfs/CyrusOne/C1_LON3_DataSheet_SD%20(2).pdf?hsLang=en"
+		"datasheet": "https://www.cyrusone.com/hubfs/CyrusOne/C1_LON3_DataSheet_SD%20(2).pdf?hsLang=en",
+		"technicalSpace": "3,600 sq. m.",
+		"certifications": ["ISO 14001"]
 	},
 	{
 		"website": "https://www.cyrusone.com/data-centers/emea/london-uk-lon4",
@@ -2036,7 +2839,10 @@
 		"capacityMw": 9,
 		"technicalSpace": "4,962 sq. m.",
 		"certifications": ["ISO 50001", "ISO 14001"],
-		"datasheet": "https://www.cyrusone.com/hubfs/CyrusOne/C1_FRA1_DataSheet_SD%20(2).pdf?hsLang=en"
+		"datasheet": "https://www.cyrusone.com/hubfs/CyrusOne/C1_FRA1_DataSheet_SD%20(2).pdf?hsLang=en",
+		"photos": [
+			"https://www.cyrusone.com/hubfs/CyrusOne/Locations/cyrusone-data-center-frankfurt-fra1.jpg"
+		]
 	},
 	{
 		"website": "https://www.cyrusone.com/data-centers/europe/germany/fra2-frankfurt",
@@ -2054,10 +2860,19 @@
 		"capacityMw": 14
 	},
 	{
+		"website": "https://www.cyrusone.com/data-centers/north-america/aurora-il-chi9",
+		"source": "https://www.cyrusone.com/data-centers/north-america/aurora-il-chi9",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.cyrusone.com/hubfs/CyrusOne/Locations/cyrusone-data-center-aurora-il-chi9.png"
+		]
+	},
+	{
 		"website": "https://www.cyrusone.com/data-centers/north-america/bosque-county-tx",
 		"source": "https://www.cyrusone.com/data-centers/north-america/bosque-county-tx",
 		"accessed": "2026-12-31",
-		"description": "CyrusOne is developing a multiphase data center campus in Bosque County, Texas, near Clifton."
+		"description": "CyrusOne is developing a multiphase data center campus in Bosque County, Texas, near Clifton.",
+		"yearBuilt": 2027
 	},
 	{
 		"website": "https://www.cyrusone.com/data-centers/north-america/cincinnati-ohio",
@@ -2088,7 +2903,10 @@
 		"source": "https://www.cyrusone.com/data-centers/north-america/lebanon-oh-cin5-cin7",
 		"accessed": "2026-12-31",
 		"capacityMw": 35,
-		"certifications": ["ISO 27001", "SOC 2", "PCI-DSS", "HIPAA", "FISMA"]
+		"certifications": ["ISO 27001", "SOC 2", "PCI-DSS", "HIPAA", "FISMA"],
+		"photos": [
+			"https://www.cyrusone.com/hubfs/CyrusOne/Locations/cyrusone-data-center-lebanon-oh.png"
+		]
 	},
 	{
 		"website": "https://www.cyrusone.com/data-centers/north-america/lee-county-north-carolina",
@@ -2142,13 +2960,19 @@
 		"website": "https://www.cyrusone.com/data-centers/north-america/sterling-va-nva1-nva3",
 		"source": "https://www.cyrusone.com/data-centers/north-america/sterling-va-nva1-nva3",
 		"accessed": "2026-12-31",
-		"capacityMw": 44
+		"capacityMw": 44,
+		"photos": [
+			"https://www.cyrusone.com/hubfs/CyrusOne/Locations/cyrusone-data-center-sterling-va-nva1-nva3.jpg"
+		]
 	},
 	{
 		"website": "https://www.cyrusone.com/data-centers/north-america/sterling-virginia-nva4",
 		"source": "https://www.cyrusone.com/data-centers/north-america/sterling-virginia-nva4",
 		"accessed": "2026-12-31",
-		"capacityMw": 11
+		"capacityMw": 11,
+		"photos": [
+			"https://www.cyrusone.com/hubfs/CyrusOne/Locations/cyrusone-data-center-sterling-va-nva4.jpg"
+		]
 	},
 	{
 		"website": "https://www.cyrusone.com/data-centers/north-america/sterling-virginia-nva8",
@@ -2178,7 +3002,8 @@
 		"website": "https://www.cyrusone.com/data-centers/north-america/yorkville-technology-campus",
 		"source": "https://www.cyrusone.com/data-centers/north-america/yorkville-technology-campus",
 		"accessed": "2026-12-31",
-		"description": "CyrusOne is developing a world-class, multiphase technology campus in Yorkville, Illinois - bringing investment, jobs, and tax base to Kendall County."
+		"description": "CyrusOne is developing a world-class, multiphase technology campus in Yorkville, Illinois - bringing investment, jobs, and tax base to Kendall County.",
+		"yearBuilt": 2027
 	},
 	{
 		"website": "https://www.cyxtera.com/singapore-data-centers/sin1",
@@ -2295,6 +3120,15 @@
 		"datasheet": "https://go.databank.com/l/1103952/2026-02-18/8z654c/1103952/177146370537Wa5SCY/HOU3_datasheet.pdf"
 	},
 	{
+		"website": "https://www.databank.com/data-centers/los-angeles/los-angeles-vernon-data-center/",
+		"source": "https://www.databank.com/data-centers/los-angeles/los-angeles-vernon-data-center/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.databank.com/wp-content/uploads/2026/10/Los-Angeles-Vernon-Data-Center.jpg",
+			"https://www.databank.com/wp-content/uploads/2026/10/LAX2-aerial.jpg?w=1024"
+		]
+	},
+	{
 		"website": "https://www.databank.com/data-centers/northern-virginia/ashburn-campus/ashburn/",
 		"source": "https://www.databank.com/data-centers/northern-virginia/ashburn-campus/ashburn/",
 		"accessed": "2026-12-31",
@@ -2323,6 +3157,15 @@
 		"source": "https://www.datacenter.it/en/italy-bergamo-dc-it3/",
 		"accessed": "2026-12-31",
 		"tier": "Tier IV"
+	},
+	{
+		"website": "https://www.datacenter.it/home.aspx",
+		"source": "https://www.datacenter.it/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.datacenter.it/.imaging/mte/datacenter/832/dam/datacenter/homepage/IT4.jpg/jcr:content/2-IT4.webp",
+			"https://www.datacenter.it/.imaging/mte/datacenter/80x80/dam/datacenter/datacenter/IT4.webp/jcr:content/IT4.webp"
+		]
 	},
 	{
 		"website": "https://www.datacenter.it/italia-bergamo-dc-it3/",
@@ -2420,7 +3263,8 @@
 		"source": "https://datacenterunited.com/onze-datacenters/dc-oostkamp-bruges/",
 		"accessed": "2026-12-31",
 		"tier": "Tier IV",
-		"description": "Datacenter in Oostkamp nabij Brugge met colocatie, carrier-neutrale connectiviteit, disaster recovery ruimtes en infrastructuurupgrade in uitvoering."
+		"description": "Datacenter in Oostkamp nabij Brugge met colocatie, carrier-neutrale connectiviteit, disaster recovery ruimtes en infrastructuurupgrade in uitvoering.",
+		"photos": ["https://datacenterunited.com/wp-content/uploads/2025/12/Oostkamp-1024x626.png"]
 	},
 	{
 		"website": "https://www.digitaldelta.co.bw/products.php",
@@ -4384,6 +5228,12 @@
 		"datasheet": "https://go2.digitalrealty.com/rs/087-YZJ-646/images/DS_Digital_Realty_2401_DUB4_Property_factsheet_EN.pdf"
 	},
 	{
+		"website": "https://www.edged.es/barcelona",
+		"source": "https://www.edged.es/barcelona",
+		"accessed": "2026-12-31",
+		"datasheet": "https://cdn.prod.website-files.com/612d5118cc3229538b508294/68bf2d38dd761670d86f672b_BAR01_Spec%20Sheet_250827_Digital.pdf"
+	},
+	{
 		"website": "https://www.edged.es/bilbao-arasur",
 		"source": "https://www.edged.es/bilbao-arasur",
 		"accessed": "2026-12-31",
@@ -4732,6 +5582,40 @@
 		]
 	},
 	{
+		"website": "https://www.equinix.com/data-centers/asia-pacific-colocation/australia-colocation/melbourne-data-centers/me1",
+		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/australia-colocation/melbourne-data-centers/me1",
+		"accessed": "2026-12-31",
+		"description": "Learn about Equinix ME1 Internet Exchange located at 578 Lorimer Street Port Melbourne, Victoria 3207. See our interconnection options, certifications and more",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"ISO 14001",
+			"ISO 9001",
+			"ISO 22301",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"LEED"
+		]
+	},
+	{
+		"website": "https://www.equinix.com/data-centers/asia-pacific-colocation/australia-colocation/melbourne-data-centers/me2",
+		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/australia-colocation/melbourne-data-centers/me2",
+		"accessed": "2026-12-31",
+		"description": "Learn more about the security, power and cooling options provided by Equinix ME2 data center in Port Melbourne, Victoria, Australia. See our network interconnection options, certifications and more.",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"ISO 14001",
+			"ISO 9001",
+			"ISO 22301",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"LEED"
+		]
+	},
+	{
 		"website": "https://www.equinix.com/data-centers/asia-pacific-colocation/australia-colocation/melbourne-data-centers/me4",
 		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/australia-colocation/melbourne-data-centers/me4",
 		"accessed": "2026-12-31",
@@ -4810,6 +5694,61 @@
 		]
 	},
 	{
+		"website": "https://www.equinix.com/locations/americas-colocation/united-states-colocation/seattle-data-centers/",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/seattle-data-centers",
+		"accessed": "2026-12-31",
+		"description": "Colocate to Seattle for low-latency access to Asia-Pacific. Directly connect to a variety of companies and reduce transit expenses with direct access to the Seattle Internet Exchange.",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"ISO 9001",
+			"ISO 22301",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"HIPAA",
+			"FISMA",
+			"NIST 800-53",
+			"LEED"
+		]
+	},
+	{
+		"website": "https://www.equinix.com/locations/americas-colocation/united-states-colocation/silicon-valley-data-centers/",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/silicon-valley-data-centers",
+		"accessed": "2026-12-31",
+		"description": "Colocate in the Silicon Valley IBX data centers based in the heart of the world’s technology center, and access Equinix’s rich ecosystem of customers, cloud, and network providers.",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"ISO 9001",
+			"ISO 22301",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"HIPAA",
+			"FISMA",
+			"NIST 800-53",
+			"LEED"
+		]
+	},
+	{
+		"website": "https://www.equinix.com/locations/asia-colocation/australia-colocation/melbourne-data-centers/me1/",
+		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/australia-colocation/melbourne-data-centers/me1",
+		"accessed": "2026-12-31",
+		"description": "Learn about Equinix ME1 Internet Exchange located at 578 Lorimer Street Port Melbourne, Victoria 3207. See our interconnection options, certifications and more",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"ISO 14001",
+			"ISO 9001",
+			"ISO 22301",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"LEED"
+		]
+	},
+	{
 		"website": "https://www.equinix.com/locations/australia-colocation/melbourne-data-centers/me4/",
 		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/australia-colocation/melbourne-data-centers/me4",
 		"accessed": "2026-12-31",
@@ -4881,6 +5820,206 @@
 		]
 	},
 	{
+		"website": "https://www.estruxture.com/data-centers/calgary/cal-3",
+		"source": "https://www.estruxture.com/data-centers/calgary/cal-3",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.estruxture.com/hs-fs/hubfs/CAL3_render2%20(1).jpg?width=2000&height=1081&name=CAL3_render2%20(1).jpg"
+		]
+	},
+	{
+		"website": "https://www.ethoplex.com/data-center-services/",
+		"source": "https://www.ethoplex.com/data-center-services/",
+		"accessed": "2026-12-31",
+		"photos": ["https://www.ethoplex.com/wp-content/uploads/2026/12/ethoplex-dc-aisle.jpg"]
+	},
+	{
+		"website": "https://www.eurofiber.com/en-nl/data-centers-netherlands/data-center-amsterdam",
+		"source": "https://www.eurofiber.com/en-nl/data-centers-netherlands/data-center-amsterdam-1",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://ik.imagekit.io/eurofiber/eurofiber.com/2026-09/Eurofiber%20Datacenter%20Amsterdam%201_.jpg?tr=fo-auto,w-486,h-324"
+		]
+	},
+	{
+		"website": "https://www.eurofiber.com/en-nl/data-centers-netherlands/data-center-arnhem-1",
+		"source": "https://www.eurofiber.com/en-nl/data-centers-netherlands/data-center-arnhem-1",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://ik.imagekit.io/eurofiber/eurofiber.com/2026-09/Opname-5.jpg?tr=fo-auto,w-2560,h-460",
+			"https://ik.imagekit.io/eurofiber/eurofiber.com/2026-10/arnhem%20hek.jpg?tr=fo-auto,w-486,h-324"
+		]
+	},
+	{
+		"website": "https://www.eurofiber.com/en-nl/data-centers-netherlands/data-center-groningen",
+		"source": "https://www.eurofiber.com/en-nl/data-centers-netherlands/data-center-groningen-1",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://ik.imagekit.io/eurofiber/eurofiber.com/2026-09/Eurofiber%20Groningen-4.jpg?tr=fo-auto,w-2560,h-460"
+		]
+	},
+	{
+		"website": "https://www.eurofiber.com/en-nl/data-centers-netherlands/data-center-nl-south-west-2",
+		"source": "https://www.eurofiber.com/en-nl/data-centers-netherlands/data-center-nl-south-west-2",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://ik.imagekit.io/eurofiber/eurofiber.com/2026-09/opname-3.jpg?tr=fo-auto,w-2560,h-460"
+		]
+	},
+	{
+		"website": "https://www.eurofiber.com/en-nl/data-centers-netherlands/data-center-rotterdam",
+		"source": "https://www.eurofiber.com/en-nl/data-centers-netherlands/data-center-rotterdam-1",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://ik.imagekit.io/eurofiber/eurofiber.com/2026-09/opname-12%20buiten.jpg?tr=fo-auto,w-2560,h-460"
+		]
+	},
+	{
+		"website": "https://www.eurofibercloudinfra.com/over-ons/datacenters-nederland/datacenter-amsterdam",
+		"source": "https://www.eurofiber.com/nl-nl/onze-datacenters/datacenter-amsterdam-1",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://ik.imagekit.io/eurofiber/eurofiber.com/2026-02/Eurofiber%20datacenter%20Amsterdam.jpg?tr=fo-auto,w-2560,h-460",
+			"https://ik.imagekit.io/eurofiber/eurofiber.com/2026-09/Eurofiber%20Datacenter%20Amsterdam%201_.jpg?tr=fo-auto,w-486,h-324"
+		]
+	},
+	{
+		"website": "https://www.exoscale.com/datacenters/austria/#at-vie-1",
+		"source": "https://www.exoscale.com/datacenters/austria/",
+		"accessed": "2026-12-31",
+		"description": "Exoscale data centre in the Arsenal in Vienna, Austria, housed in a historic military building with ISO 9001 and ISO/IEC 27001 certifications.",
+		"certifications": ["ISO 9001:2008", "ISO 9001:2015", "ISO/IEC 27001:2013"],
+		"technical": [
+			"UPS with N+1 redundancy",
+			"Generators with N+1 redundancy",
+			"Cooling redundancy in N+1",
+			"Chilled water and free-cooling"
+		],
+		"security": [
+			"Proximity access cards",
+			"24x7 onsite security officers",
+			"Card readers and RFID badges"
+		],
+		"photos": ["https://www.exoscale.com/static/img/dc-at-vie-1.png"]
+	},
+	{
+		"website": "https://www.exoscale.com/datacenters/austria/#at-vie-2",
+		"source": "https://www.exoscale.com/datacenters/austria/",
+		"accessed": "2026-12-31",
+		"description": "Exoscale data centre in the Arsenal in Vienna, Austria, housed in a historic military building with ISO 9001 and ISO/IEC 27001 certifications.",
+		"certifications": ["ISO 9001:2008", "ISO 9001:2015", "ISO/IEC 27001:2013"],
+		"technical": [
+			"UPS with N+1 redundancy",
+			"Generators with N+1 redundancy",
+			"Cooling redundancy in N+1",
+			"Chilled water and free-cooling"
+		],
+		"security": [
+			"Proximity access cards",
+			"24x7 onsite security officers",
+			"Card readers and RFID badges"
+		],
+		"photos": ["https://www.exoscale.com/static/img/dc-at-vie-2.jpg"]
+	},
+	{
+		"website": "https://www.exoscale.com/datacenters/bulgaria/#bg-sof-1",
+		"source": "https://www.exoscale.com/datacenters/bulgaria/",
+		"accessed": "2026-12-31",
+		"description": "Exoscale cloud zone BG-SOF-1 in Sofia, Bulgaria, located in the A1 Lift data centre and offering GDPR-compliant servers.",
+		"certifications": ["ISO 20000-1:2011", "ISO/IEC 27001:2013"],
+		"technical": [
+			"UPS with N+1 redundancy",
+			"Generators with N+1 redundancy",
+			"Cooling redundancy in N+1"
+		],
+		"photos": ["https://www.exoscale.com/static/img/dc-bg-sof-1.png"]
+	},
+	{
+		"website": "https://www.exoscale.com/datacenters/croatia/#hr-zag-1",
+		"source": "https://www.exoscale.com/datacenters/croatia/",
+		"accessed": "2026-12-31",
+		"description": "Exoscale cloud zone HR-ZAG-1 in Zagreb, Croatia, located in the A1 Zagreb data centre and offering GDPR-compliant servers.",
+		"certifications": ["ISO/IEC 27017:2015"],
+		"technical": [
+			"UPS with N+1 redundancy",
+			"Generators with N+1 redundancy",
+			"Cooling redundancy in N+1"
+		],
+		"photos": ["https://www.exoscale.com/static/img/dc-hr-zag-1.png"]
+	},
+	{
+		"website": "https://www.exoscale.com/datacenters/germany/#de-fra-1",
+		"source": "https://www.exoscale.com/datacenters/germany/",
+		"accessed": "2026-12-31",
+		"description": "Exoscale Frankfurt data centre in Germany, opened in November 2017 and hosted in an Equinix facility.",
+		"yearBuilt": 2017,
+		"certifications": ["ISO/IEC 27001:2013", "ISO/IEC 27001:2022"],
+		"technical": [
+			"UPS N+1 distributed and parallel redundant",
+			"Cooling redundancy in N+1",
+			"100% renewable energy"
+		],
+		"photos": [
+			"https://www.exoscale.com/static/img/dc-de-fra-1-fr8.jpg",
+			"https://www.exoscale.com/static/img/dc-de-fra-1.png"
+		]
+	},
+	{
+		"website": "https://www.exoscale.com/datacenters/germany/#de-muc-1",
+		"source": "https://www.exoscale.com/datacenters/germany/",
+		"accessed": "2026-12-31",
+		"description": "Exoscale Munich data centre in Germany, with N+1 distributed UPS redundancy and renewable hydro power.",
+		"technical": [
+			"UPS N+1 distributed and distributed redundant",
+			"100% renewable energy from hydro"
+		],
+		"photos": [
+			"https://www.exoscale.com/static/img/dc-de-muc-1-new.png",
+			"https://www.exoscale.com/static/img/dc-de-muc-1.jpg"
+		]
+	},
+	{
+		"website": "https://www.exoscale.com/datacenters/spain/#es-mad-1",
+		"source": "https://www.exoscale.com/datacenters/spain/",
+		"accessed": "2026-12-31",
+		"description": "Exoscale Madrid zone ES-MAD-1 in Alcala de Henares, Spain, hosted at Adam Madrid TecnoAlcala, a modular Tier III-compliant data centre.",
+		"tier": "Tier III",
+		"certifications": ["Climate Neutral Data Centre Pact (CNDCP)"],
+		"technical": [
+			"2N power configuration",
+			"Direct free cooling",
+			"Redundant connectivity",
+			"100% renewable electricity"
+		],
+		"security": ["24/7 support", "Biometric access control", "Continuous video surveillance"],
+		"photos": ["https://www.exoscale.com/static/img/dc-es-mad-1.jpg"]
+	},
+	{
+		"website": "https://www.exoscale.com/datacenters/switzerland/#ch-dk-2",
+		"source": "https://www.exoscale.com/datacenters/switzerland/",
+		"accessed": "2026-12-31",
+		"description": "Exoscale Zurich data centre in Switzerland, providing capacity in building blocks and N+1 resilient power and cooling.",
+		"technical": [
+			"UPS with N+1 redundancy",
+			"Generators with N+1 redundancy",
+			"Cooling redundancy in N+1"
+		],
+		"photos": ["https://www.exoscale.com/static/img/dc-ch-zh-1.png"]
+	},
+	{
+		"website": "https://www.exoscale.com/datacenters/switzerland/#ch-gva-2",
+		"source": "https://www.exoscale.com/datacenters/switzerland/",
+		"accessed": "2026-12-31",
+		"description": "Exoscale Geneva data centre, hosted in an Equinix facility, running on fully renewable energy from the local energy supplier and close to the CIXP internet exchange.",
+		"certifications": ["ISO/IEC 27001:2013"],
+		"technical": [
+			"960 kVA UPS configuration (N+1)",
+			"Standby power configuration (N+1)",
+			"100% renewable energy"
+		],
+		"photos": ["https://www.exoscale.com/static/img/dc-ch-gva-2.png"]
+	},
+	{
 		"website": "https://www.expedient.com/data-centers/milwaukee/",
 		"source": "https://www.expedient.com/data-centers/milwaukee/",
 		"accessed": "2026-12-31",
@@ -4900,6 +6039,14 @@
 		"certifications": ["LEED"]
 	},
 	{
+		"website": "https://www.glencar.com/news-articles/glencar-starts-piling-on-final-build-phase-of-pure-dcs-1bn-brent-cross-data-centre-campus/",
+		"source": "https://www.glencar.com/news-articles/glencar-starts-piling-on-final-build-phase-of-pure-dcs-1bn-brent-cross-data-centre-campus/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.glencar.com/app/uploads/bis-images/30989/G1264-Pure-Data-Centres-Brent-Cross-CGI-2-405x230-f50_50.png"
+		]
+	},
+	{
 		"website": "https://www.goldenwest.com/business/internet/co-location-services",
 		"source": "https://www.goldenwest.com/business/internet/co-location-services",
 		"accessed": "2026-12-31",
@@ -4909,13 +6056,19 @@
 		"website": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/campus-grossacher-graendel",
 		"source": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/campus-grossacher-graendel",
 		"accessed": "2026-12-31",
-		"description": "Hier entsteht Raum für Neues: Arbeitsraum, Parkanlagen, Datacenter. Green führt das bislang ungenutzte Industrieareal in die Zukunft."
+		"description": "Hier entsteht Raum für Neues: Arbeitsraum, Parkanlagen, Datacenter. Green führt das bislang ungenutzte Industrieareal in die Zukunft.",
+		"photos": [
+			"https://www.green.ch/fileadmin/_processed_/b/4/csm_Bild_Website_Campus_Grossacher_und_Gaendel_16_zu_9_2_33dbc8de33.jpg"
+		]
 	},
 	{
 		"website": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/campus-zrh1-lupfig",
 		"source": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/campus-zrh1-lupfig",
 		"accessed": "2026-12-31",
-		"description": "Der wichtigste Schweizer Datenstandort bietet zertifizierte Sicherheit und ein komplettes Lösungsangebot. Von Colocation bis zu High-Density Computing. Perfekt vernetzt."
+		"description": "Der wichtigste Schweizer Datenstandort bietet zertifizierte Sicherheit und ein komplettes Lösungsangebot. Von Colocation bis zu High-Density Computing. Perfekt vernetzt.",
+		"photos": [
+			"https://www.green.ch/fileadmin/_processed_/f/2/csm_Datacenter_Lupfig_Aussen__13__87c5df8211.jpg"
+		]
 	},
 	{
 		"website": "https://www.green.ch/de/grosskunden/datacenter-standorte/green-schweiz/campus-zrh2-dielsdorf",
@@ -4944,10 +6097,61 @@
 		"tier": "Tier III"
 	},
 	{
+		"website": "https://www.h5datacenters.com/buffalo-I-data-center.html",
+		"source": "https://h5datacenters.com/buffalo-I-data-center.html",
+		"accessed": "2026-12-31",
+		"photos": ["https://h5datacenters.com/images/buffcarriers2.png"]
+	},
+	{
+		"website": "https://www.h5datacenters.com/buffalo-III-data-center.html",
+		"source": "https://h5datacenters.com/buffalo-III-data-center.html",
+		"accessed": "2026-12-31",
+		"photos": ["https://h5datacenters.com/images/buff3carriers.png"]
+	},
+	{
+		"website": "https://www.h5datacenters.com/chicago-data-center.html",
+		"source": "https://h5datacenters.com/chicago-data-center.html",
+		"accessed": "2026-12-31",
+		"photos": ["https://h5datacenters.com/images/tax4.jpeg"]
+	},
+	{
+		"website": "https://www.h5datacenters.com/nashville-data-center.html",
+		"source": "https://h5datacenters.com/nashville-data-center.html",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://h5datacenters.com/images/gallery/nashville-04-thumb.jpg",
+			"https://h5datacenters.com/images/gallery/nashville-05-thumb.jpg"
+		]
+	},
+	{
+		"website": "https://www.h5datacenters.com/omaha-data-center.html",
+		"source": "https://h5datacenters.com/omaha-data-center.html",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://h5datacenters.com/assets/images/cincinnati-low-latency.jpg",
+			"https://h5datacenters.com/images/omahacarriers2.png"
+		]
+	},
+	{
+		"website": "https://www.h5datacenters.com/saint-louis-data-center.html",
+		"source": "https://h5datacenters.com/saint-louis-data-center.html",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://h5datacenters.com/images/data-center-uptime-guarantee.jpg",
+			"https://h5datacenters.com/images/st.paul-rating.png"
+		]
+	},
+	{
 		"website": "https://www.h5datacenters.com/san-luis-obispo-data-center.html",
 		"source": "https://h5datacenters.com/san-luis-obispo-data-center.html",
 		"accessed": "2026-12-31",
 		"tier": "Tier III"
+	},
+	{
+		"website": "https://www.h5datacenters.com/tampa-data-center.html",
+		"source": "https://h5datacenters.com/tampa-data-center.html",
+		"accessed": "2026-12-31",
+		"photos": ["https://h5datacenters.com/images/tampacarrier.png"]
 	},
 	{
 		"website": "https://www.hostdime.com/brazil-data-centers/",
@@ -4989,6 +6193,15 @@
 		"source": "https://www.ibm.com/contact/global",
 		"accessed": "2026-12-31",
 		"description": "Visit the global IBM contact page for answers to questions regarding products, sales, support, learning resources, careers and everything else IBM."
+	},
+	{
+		"website": "https://www.icolo.io/location/mpm1/",
+		"source": "https://www.icolo.io/location/mpm1/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.icolo.io/wp-content/uploads/2023/03/iColo-MPM1-data-center_aerial-shot_2-scaled.jpg",
+			"https://www.icolo.io/wp-content/uploads/2023/03/iColo-MPM1-data-center_aerial-shot_1-scaled.jpg"
+		]
 	},
 	{
 		"website": "https://www.idelux.be/fr/parc-dactivites-economiques-vaux-sur-sure-nives",
@@ -5050,12 +6263,19 @@
 		"description": "Fedezd fel a legfrissebb technológiai trendeket a One Solutions-zal! Vállalati felhőalapú szolgáltatások, SD-WAN megoldások és az adatközpontok fejllesztése egy helyen."
 	},
 	{
+		"website": "https://www.iomart.com/uk-data-centres/glasgow-data-centre",
+		"source": "https://www.iomart.com/our-data-centres/glasgow-data-centre",
+		"accessed": "2026-12-31",
+		"photos": ["https://www.iomart.com/media/hk3jbv1d/glasgow-datacentre-1920x630.jpg"]
+	},
+	{
 		"website": "https://www.iptp.net/en_US/k1/",
 		"source": "https://www.iptp.net/datacenter-services/k1/",
 		"accessed": "2026-12-31",
 		"tier": "Tier III",
 		"description": "Kermia 1 is IPTP Networks' carrier-neutral data center in Limassol, Cyprus, at the crossroads of Europe, Asia and Africa, on our own global backbone.",
-		"certifications": ["ISO 27001", "ISO 9001", "PCI-DSS", "TIA-942"]
+		"certifications": ["ISO 27001", "ISO 9001", "PCI-DSS", "TIA-942"],
+		"capacityMw": 0.1
 	},
 	{
 		"website": "https://www.itenos.de/en/data-center/duesseldorf/",
@@ -5087,7 +6307,11 @@
 		"source": "https://www.keppeldatacentres.com/locations/asia-pacific/china/taiwan-data-centre-campus/",
 		"accessed": "2026-12-31",
 		"tier": "Tier III",
-		"description": "Keppel DC (Keppel Data Centres) has a strong track record of offering a comprehensive range of wholesale, build-to-suit and colocation data centre solutions built for hyperscale and cloud service providers. Together with other members of Keppel Group, Keppel DC owns and operates a global portfolio of data centres located in key data centre hubs across Singapore, Australia, Indonesia, China, Malaysia, Germany, Ireland, Italy, Netherlands, United Kingdom. Key metros in Asia Pacific and Europe include Singapore, Sydney, Jakarta, Guangzhou, Huizhou, Kuala Lumpur, Johor, Frankfurt, Dublin, Almere and London."
+		"description": "Keppel DC (Keppel Data Centres) has a strong track record of offering a comprehensive range of wholesale, build-to-suit and colocation data centre solutions built for hyperscale and cloud service providers. Together with other members of Keppel Group, Keppel DC owns and operates a global portfolio of data centres located in key data centre hubs across Singapore, Australia, Indonesia, China, Malaysia, Germany, Ireland, Italy, Netherlands, United Kingdom. Key metros in Asia Pacific and Europe include Singapore, Sydney, Jakarta, Guangzhou, Huizhou, Kuala Lumpur, Johor, Frankfurt, Dublin, Almere and London.",
+		"photos": [
+			"https://www.keppeldatacentres.com/file/locations/china/taiwan-data-centre-campus/taiwan.jpg",
+			"https://www.keppeldatacentres.com/file/locations/china/taiwan-data-centre-campus/westwood-taiwan.png"
+		]
 	},
 	{
 		"website": "https://www.keppeldatacentres.com/locations/asia-pacific/japan/tokyo-data-centre-2/",
@@ -5126,7 +6350,11 @@
 		"website": "https://www.keppeldatacentres.com/locations/asia-pacific/singapore/keppel-dc-singapore-8/",
 		"source": "https://www.keppeldatacentres.com/locations/asia-pacific/singapore/keppel-dc-singapore-8/",
 		"accessed": "2026-12-31",
-		"description": "Keppel DC (Keppel Data Centres) has a strong track record of offering a comprehensive range of wholesale, build-to-suit and colocation data centre solutions built for hyperscale and cloud service providers. Together with other members of Keppel Group, Keppel DC owns and operates a global portfolio of data centres located in key data centre hubs across Singapore, Australia, Indonesia, China, Malaysia, Germany, Ireland, Italy, Netherlands, United Kingdom. Key metros in Asia Pacific and Europe include Singapore, Sydney, Jakarta, Guangzhou, Huizhou, Kuala Lumpur, Johor, Frankfurt, Dublin, Almere and London."
+		"description": "Keppel DC (Keppel Data Centres) has a strong track record of offering a comprehensive range of wholesale, build-to-suit and colocation data centre solutions built for hyperscale and cloud service providers. Together with other members of Keppel Group, Keppel DC owns and operates a global portfolio of data centres located in key data centre hubs across Singapore, Australia, Indonesia, China, Malaysia, Germany, Ireland, Italy, Netherlands, United Kingdom. Key metros in Asia Pacific and Europe include Singapore, Sydney, Jakarta, Guangzhou, Huizhou, Kuala Lumpur, Johor, Frankfurt, Dublin, Almere and London.",
+		"photos": [
+			"https://www.keppeldatacentres.com/file/locations/singapore/keppel-dc-singapore-8/kdc-sgp-8.jpg",
+			"https://www.keppeldatacentres.com/file/you-might-be-interested/singapore-tn.jpg"
+		]
 	},
 	{
 		"website": "https://www.keppeldatacentres.com/locations/europe/ireland/keppel-dc-dublin-1/",
@@ -5219,13 +6447,6 @@
 		"description": "Boston colocation data centers help businesses in this city with their remote server needs. Visit LightWave Networks today to learn more."
 	},
 	{
-		"website": "https://www.linzag-telekom.at/ueber-uns/it-und-data-center-linz",
-		"source": "https://www.linzag-telekom.at/ueber-uns/it-und-data-center-linz",
-		"accessed": "2026-12-31",
-		"description": "Ihr Business-Internetprovider für Glasfaser, VOIP und Telefonanlagen in OÖ mit modernem IT- und DATA CENTER. Jetzt gleich anfragen und Top-Produkte testen.",
-		"certifications": ["ISO 27001"]
-	},
-	{
 		"website": "https://www.listopad.tj/nkt-hub",
 		"source": "https://www.listopad.tj/nkt-hub",
 		"accessed": "2026-12-31",
@@ -5244,6 +6465,14 @@
 		"certifications": ["ISO 27001", "ISO 14001", "ISO 9001"]
 	},
 	{
+		"website": "https://www.macquariedatacentres.com/data-centres/sydney/sydney-cbd-campus-ic1/",
+		"source": "https://www.macquariedatacentres.com/data-centres/sydney/sydney-cbd-campus-ic1/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.macquariedatacentres.com/wp-content/uploads/sites/5/2026/03/ic1-brochure.png"
+		]
+	},
+	{
 		"website": "https://www.magic.fr/location-de-baie/",
 		"source": "https://www.celeste.fr/solutions-cloud-et-hebergement/datacenters-certifies/",
 		"accessed": "2026-12-31",
@@ -5254,25 +6483,54 @@
 		"website": "https://www.maincubes.com/en/data-centers/amsterdam-01/",
 		"source": "https://www.maincubes.com/en/data-centers/amsterdam-01/",
 		"accessed": "2026-12-31",
-		"datasheet": "https://www.maincubes.com/wp-content/uploads/2026/03/maincubes_factsheet_ams01_en.pdf"
+		"datasheet": "https://www.maincubes.com/wp-content/uploads/2026/03/maincubes_factsheet_ams01_en.pdf",
+		"yearBuilt": 2009,
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"ISO 14001",
+			"ISO 9001",
+			"SOC 1",
+			"SOC 2",
+			"ISAE 3402"
+		]
 	},
 	{
 		"website": "https://www.maincubes.com/en/data-centers/frankfurt-01/",
 		"source": "https://www.maincubes.com/en/data-centers/frankfurt-01/",
 		"accessed": "2026-12-31",
-		"datasheet": "https://www.maincubes.com/wp-content/uploads/2026/03/maincubes_factsheet_fra01_en.pdf"
+		"datasheet": "https://www.maincubes.com/wp-content/uploads/2026/03/maincubes_factsheet_fra01_en.pdf",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"ISO 14001",
+			"ISO 9001",
+			"SOC 1",
+			"SOC 2",
+			"ISAE 3402"
+		]
 	},
 	{
 		"website": "https://www.maincubes.com/rechenzentren/amsterdam-01/",
 		"source": "https://www.maincubes.com/rechenzentren/amsterdam-01/",
 		"accessed": "2026-12-31",
-		"datasheet": "https://www.maincubes.com/wp-content/uploads/2026/03/maincubes_factsheet_ams01_de.pdf"
+		"datasheet": "https://www.maincubes.com/wp-content/uploads/2026/03/maincubes_factsheet_ams01_de.pdf",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"ISO 14001",
+			"ISO 9001",
+			"SOC 1",
+			"SOC 2",
+			"ISAE 3402"
+		]
 	},
 	{
 		"website": "https://www.maincubes.com/rechenzentren/berlin-01/",
 		"source": "https://www.maincubes.com/rechenzentren/berlin-01/",
 		"accessed": "2026-12-31",
-		"datasheet": "https://www.maincubes.com/wp-content/uploads/2026/03/maincubes_factsheet_ber01_de.pdf"
+		"datasheet": "https://www.maincubes.com/wp-content/uploads/2026/03/maincubes_factsheet_ber01_de.pdf",
+		"certifications": ["ISO 27001", "ISO 50001", "ISO 14001", "ISO 9001"]
 	},
 	{
 		"website": "https://www.maincubes.com/rechenzentren/berlin-cloud-ki-anbieter-campus-ber02/",
@@ -5280,7 +6538,17 @@
 		"accessed": "2026-12-31",
 		"pue": 1.2,
 		"technicalSpace": "1,000 m²",
-		"datasheet": "https://www.maincubes.com/wp-content/uploads/2026/02/maincubes_factsheet_ber02_de.pdf"
+		"datasheet": "https://www.maincubes.com/wp-content/uploads/2026/02/maincubes_factsheet_ber02_de.pdf",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"ISO 14001",
+			"ISO 9001",
+			"SOC 1",
+			"SOC 2",
+			"ISAE 3402",
+			"LEED Gold"
+		]
 	},
 	{
 		"website": "https://www.maincubes.com/rechenzentren/carrier-neutrales-rechenzentrum-fra03/",
@@ -5293,7 +6561,16 @@
 		"website": "https://www.maincubes.com/rechenzentren/frankfurt-01/",
 		"source": "https://www.maincubes.com/rechenzentren/frankfurt-01/",
 		"accessed": "2026-12-31",
-		"datasheet": "https://www.maincubes.com/wp-content/uploads/2026/03/maincubes_factsheet_fra01_de.pdf"
+		"datasheet": "https://www.maincubes.com/wp-content/uploads/2026/03/maincubes_factsheet_fra01_de.pdf",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"ISO 14001",
+			"ISO 9001",
+			"SOC 1",
+			"SOC 2",
+			"ISAE 3402"
+		]
 	},
 	{
 		"website": "https://www.maincubes.com/rechenzentren/frankfurt-02/",
@@ -5346,6 +6623,15 @@
 		"description": "Louez de la bande passante et de l’espace pour vos serveurs ou louez-les chez nous. Achetez..."
 	},
 	{
+		"website": "https://www.naquadria.it/il-datacenter",
+		"source": "https://www.naquadria.it/il-datacenter",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.naquadria.it/img/menu/datacenter-piacenza.webp",
+			"https://www.naquadria.it/img/menu/piacenza-datacenter.webp"
+		]
+	},
+	{
 		"website": "https://www.nepworldwide.nl/en/products-services/",
 		"source": "https://www.nepgroup.nl/",
 		"accessed": "2026-12-31",
@@ -5363,7 +6649,11 @@
 		"accessed": "2026-12-31",
 		"yearBuilt": 2016,
 		"description": "Our London Central facility is one of the most important new London data centres to be built this decade, perfect for server colocation in the city.",
-		"certifications": ["ISO 27001", "ISO 9001", "PCI-DSS"]
+		"certifications": ["ISO 27001", "ISO 9001", "PCI-DSS"],
+		"photos": [
+			"https://www.netwise.co.uk/assets/images/data-centres/london-central/london-data-centre.jpg",
+			"https://www.netwise.co.uk/assets/images/data-centres/london-central/london-colocation.jpg"
+		]
 	},
 	{
 		"website": "https://www.netwise.co.uk/data-centres/london-east",
@@ -5395,13 +6685,15 @@
 		"source": "https://www.nextdc.com/data-centres/sydney-data-centres/s4-sydney",
 		"accessed": "2026-12-31",
 		"tier": "Tier IV",
-		"certifications": ["Tier IV"]
+		"certifications": ["Tier IV"],
+		"photos": ["https://www.nextdc.com/hubfs/raw_assets/public/nextDC/images/location/Sydney.jpg"]
 	},
 	{
 		"website": "https://www.nextdc.com/data-centres/sydney-data-centres/s5-sydney",
 		"source": "https://www.nextdc.com/data-centres/sydney-data-centres/s5-sydney",
 		"accessed": "2026-12-31",
-		"tier": "Tier IV"
+		"tier": "Tier IV",
+		"photos": ["https://www.nextdc.com/hubfs/raw_assets/public/nextDC/images/location/Sydney.jpg"]
 	},
 	{
 		"website": "https://www.nextdc.com/data-centres/sydney-data-centres/s6-sydney",
@@ -5427,7 +6719,17 @@
 		"website": "https://www.noris.de/rechenzentren/rz-hof/",
 		"source": "https://www.noris.de/rechenzentren/hof/",
 		"accessed": "2026-12-31",
-		"certifications": ["ISO 27001", "ISO 9001", "PCI-DSS"]
+		"certifications": ["ISO 27001", "ISO 9001", "PCI-DSS"],
+		"photos": ["https://www.noris.de/wp-content/uploads/DSC03812-710x375.jpg"]
+	},
+	{
+		"website": "https://www.noris.de/rechenzentren/rz-nuernberg-zentrum",
+		"source": "https://www.noris.de/rechenzentren/nuernberg/zentrum/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.noris.de/wp-content/uploads/2020/02/noris_network_nuernberg_nbg3_43.jpg",
+			"https://www.noris.de/wp-content/uploads/2020/02/noris_network_nuernberg_nbg3_36.jpg"
+		]
 	},
 	{
 		"website": "https://www.northcdatacenters.com/de/northc-datacenters/duesseldorf/",
@@ -5440,6 +6742,14 @@
 		"source": "https://www.northcdatacenters.com/de/northc-datacenters/frankfurt-3/",
 		"accessed": "2026-12-31",
 		"certifications": ["ISO 27001", "ISO 50001", "ISO 14001", "ISO 9001"]
+	},
+	{
+		"website": "https://www.northcdatacenters.com/de/northc-datacenters/hamburg/",
+		"source": "https://www.northcdatacenters.com/de/northc-datacenters/hamburg/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.northcdatacenters.com/de/wp-content/uploads/sites/5/2025/07/Hamburg_landmark_stock-1-1600x1143.webp"
+		]
 	},
 	{
 		"website": "https://www.northcdatacenters.com/de/northc-datacenters/muenchen/",
@@ -5455,13 +6765,40 @@
 		"accessed": "2026-12-31",
 		"tier": "Tier III",
 		"certifications": ["ISO 27001"],
-		"datasheet": "https://files.northcdatacenters.info/l/966523/2023-09-13/5by68/966523/1738586484ZUG7WKD6/Muenchenstein_Basel_1_Data_Center_Factsheet_NorthC_EN.pdf"
+		"datasheet": "https://files.northcdatacenters.info/l/966523/2023-09-13/5by68/966523/1738586484ZUG7WKD6/Muenchenstein_Basel_1_Data_Center_Factsheet_NorthC_EN.pdf",
+		"photos": [
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2024/11/Basel_Munchenstein.webp"
+		]
 	},
 	{
 		"website": "https://www.northcdatacenters.com/en/biel/",
 		"source": "https://www.northcdatacenters.com/en/northc-datacenters/biel-bern/",
 		"accessed": "2026-12-31",
 		"datasheet": "https://files.northcdatacenters.info/l/966523/2023-09-13/5bxw8/966523/1738586780ciA6Yy35/Biel_Bern_Data_Center_Factsheet_NorthC_EN.pdf"
+	},
+	{
+		"website": "https://www.northcdatacenters.com/en/northc-datacenters/aalsmeer/",
+		"source": "https://www.northcdatacenters.com/en/northc-datacenters/aalsmeer/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2020/02/case-warmteherwinning-aalsmeer.webp"
+		]
+	},
+	{
+		"website": "https://www.northcdatacenters.com/en/northc-datacenters/almere/",
+		"source": "https://www.northcdatacenters.com/en/northc-datacenters/almere/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2024/11/northc-nederland-almere-stadsaanzicht-1600x1143.webp"
+		]
+	},
+	{
+		"website": "https://www.northcdatacenters.com/en/northc-datacenters/amsterdam/",
+		"source": "https://www.northcdatacenters.com/en/northc-datacenters/amsterdam/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2024/11/Amsterdam_connectiviteit.webp"
+		]
 	},
 	{
 		"website": "https://www.northcdatacenters.com/en/northc-datacenters/berlin-2/",
@@ -5477,30 +6814,53 @@
 		"security": ["Remote 24×7 security monitoring with 2-factor authentication"]
 	},
 	{
+		"website": "https://www.northcdatacenters.com/en/northc-datacenters/eindhoven-2/",
+		"source": "https://www.northcdatacenters.com/en/northc-datacenters/eindhoven-2/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2024/11/northc-nederland-eindhoven-city-1600x1143.webp"
+		]
+	},
+	{
 		"website": "https://www.northcdatacenters.com/en/northc-datacenters/eindhoven/",
 		"source": "https://www.northcdatacenters.com/en/northc-datacenters/eindhoven/",
 		"accessed": "2026-12-31",
-		"tier": "Tier IV"
+		"tier": "Tier IV",
+		"photos": [
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2024/11/High-Tech-Campus-Eindhoven_02-1600x1143.webp"
+		]
 	},
 	{
 		"website": "https://www.northcdatacenters.com/en/northc-datacenters/geneva/",
 		"source": "https://www.northcdatacenters.com/en/northc-datacenters/geneva/",
 		"accessed": "2026-12-31",
 		"capacityMw": 4.5,
-		"description": "Geneva data center at The Hive near CERN: secure, AI-ready infrastructure with low latency, Swiss data sovereignty, scalable HPC."
+		"description": "Geneva data center at The Hive near CERN: secure, AI-ready infrastructure with low latency, Swiss data sovereignty, scalable HPC.",
+		"photos": [
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2026/04/Geneva-datacenter-northc.webp",
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2026/03/anokhi-de-silva-bFDLzdLHjHo-unsplash-scaled-1-1600x1143.webp"
+		]
 	},
 	{
 		"website": "https://www.northcdatacenters.com/en/northc-datacenters/hamburg/",
 		"source": "https://www.northcdatacenters.com/en/northc-datacenters/hamburg/",
 		"accessed": "2026-12-31",
-		"tier": "Tier II"
+		"tier": "Tier II",
+		"photos": [
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2025/08/HAMMBUERG-1024x814.webp",
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2025/07/Hamburg_landmark_stock-1600x1143.webp"
+		]
 	},
 	{
 		"website": "https://www.northcdatacenters.com/en/northc-datacenters/munchenstein-basel-3/",
 		"source": "https://www.northcdatacenters.com/en/northc-datacenters/munchenstein-basel-3/",
 		"accessed": "2026-12-31",
 		"capacityMw": 7.5,
-		"description": "Münchenstein (Basel) 3 is a state-of-the-art data center and is uniquely suited for high density computing environments."
+		"description": "Münchenstein (Basel) 3 is a state-of-the-art data center and is uniquely suited for high density computing environments.",
+		"photos": [
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2026/03/Uptown-1-1-1-e1782293514833-1024x573.webp",
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2024/11/Basel_Munchenstein.webp"
+		]
 	},
 	{
 		"website": "https://www.northcdatacenters.com/en/northc-datacenters/munich-2/",
@@ -5509,10 +6869,62 @@
 		"tier": "Tier II"
 	},
 	{
+		"website": "https://www.northcdatacenters.com/en/northc-datacenters/nieuwegein/",
+		"source": "https://www.northcdatacenters.com/en/northc-datacenters/nieuwegein/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2024/11/northc-nederland-nieuwegein-centrum-1600x1143.webp"
+		]
+	},
+	{
+		"website": "https://www.northcdatacenters.com/en/northc-datacenters/rotterdam-waalhaven/",
+		"source": "https://www.northcdatacenters.com/en/northc-datacenters/rotterdam-waalhaven/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2024/11/northc-nederland-rotterdam-haven-1600x1143.webp",
+			"https://www.northcdatacenters.com/en/wp-content/uploads/sites/2/2024/11/northc-nederland-rotterdam-stadzicht-1600x1143.webp"
+		]
+	},
+	{
 		"website": "https://www.northcdatacenters.com/en/northc-datacenters/rotterdam-zestienhoven/",
 		"source": "https://www.northcdatacenters.com/en/northc-datacenters/rotterdam-zestienhoven/",
 		"accessed": "2026-12-31",
 		"capacityMw": 7.3
+	},
+	{
+		"website": "https://www.northcdatacenters.com/northc-datacenters/aalsmeer/",
+		"source": "https://www.northcdatacenters.com/northc-datacenters/aalsmeer/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.northcdatacenters.com/wp-content/uploads/2026/08/Site-manager-aalsmeer-northc-640x588.webp",
+			"https://www.northcdatacenters.com/wp-content/uploads/2026/10/Location-Aalsmeer-Flower-Auction-1400x1143.webp"
+		]
+	},
+	{
+		"website": "https://www.northcdatacenters.com/northc-datacenters/eindhoven-2/",
+		"source": "https://www.northcdatacenters.com/northc-datacenters/eindhoven-2/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.northcdatacenters.com/wp-content/uploads/2026/08/Site-manager-eindhoven-northc-640x588.webp",
+			"https://www.northcdatacenters.com/wp-content/uploads/2024/11/northc-nederland-eindhoven-city-1600x1143.webp"
+		]
+	},
+	{
+		"website": "https://www.northcdatacenters.com/northc-datacenters/nieuwegein/",
+		"source": "https://www.northcdatacenters.com/northc-datacenters/nieuwegein/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.northcdatacenters.com/wp-content/uploads/2026/08/Site-manager-nieuwegein-northc-640x588.webp",
+			"https://www.northcdatacenters.com/wp-content/uploads/2024/11/northc-nederland-nieuwegein-centrum-1600x1143.webp"
+		]
+	},
+	{
+		"website": "https://www.northcdatacenters.com/northc-datacenters/oude-meer/",
+		"source": "https://www.northcdatacenters.com/northc-datacenters/oude-meer/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.northcdatacenters.com/wp-content/uploads/2019/06/Site-manager-oudemeer-northc-datacenters-640x588.webp"
+		]
 	},
 	{
 		"website": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/americas/northern-virginia-data-centers/ashburn-va-1-data-center",
@@ -5547,6 +6959,14 @@
 		"tier": "Tier III"
 	},
 	{
+		"website": "https://www.opcore.com/datacenters/par4",
+		"source": "https://www.opcore.com/datacenters/par4",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.opcore.com/sites/opcore/files/styles/media_section_desktop_large/public/2026-05/opcore_datacenter_PAR4.jpg.webp?h=8b9887c2&itok=pTfQMBgL"
+		]
+	},
+	{
 		"website": "https://www.opcore.com/datacenters/par5",
 		"source": "https://www.opcore.com/datacenters/par5",
 		"accessed": "2026-12-31",
@@ -5560,10 +6980,22 @@
 		"description": "Product news, engineering deep dives, tutorials and events from OVHcloud, the European cloud provider: Public Cloud, Bare Metal, AI and sovereignty."
 	},
 	{
+		"website": "https://www.phocea-dc.com/data-centers/dc-m1",
+		"source": "https://www.phocea-dc.com/data-centers/dc-m1",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://cdn.prod.website-files.com/6a4f9543cacd83eb48f6fac9/6aa7c03c59d9060ea7b06342_SITE_DCM1_PHOCEA_DC.png"
+		]
+	},
+	{
 		"website": "https://www.planetel.it/struttura-tecnica/datacenter/l-edge-data-center-planetel/",
 		"source": "https://www.planetel.it/struttura-tecnica/datacenter/",
 		"accessed": "2026-12-31",
-		"pue": 1.05
+		"pue": 1.05,
+		"photos": [
+			"https://www.planetel.it/wp-content/themes/ocean/peo-landing-pages/edge-data-center-padova/dist/assets/data-center/planetel-edge-data-center-padova-isometric.png",
+			"https://www.planetel.it/wp-content/themes/ocean/peo-landing-pages/edge-data-center-padova/dist/assets/data-center/lines-italy-gradient-padova.png"
+		]
 	},
 	{
 		"website": "https://www.powerhost.cl/datacenter.php",
@@ -5639,13 +7071,6 @@
 		"pue": 1.2
 	},
 	{
-		"website": "https://www.qtsdatacenters.com/data-centers/hillsboro",
-		"source": "https://q.com/data-centers/hillsboro-1/",
-		"accessed": "2026-12-31",
-		"capacityMw": 20,
-		"description": "Data Center Hillsboro 1 Designed to meet rapid, large-scale deployments, QTS’s Hillsboro 1 data center offers one of the most flexible, efficient solutions in the Portland region. Schedule a tour Schedule a tour Avangrid Finishes Construction of New Oregon Solar Project 166 Megawatt-dc (120 MWac) Tower Solar project, consisting of more than 250,000 U.S.-assembled solar […]"
-	},
-	{
 		"website": "https://www.qtsdatacenters.com/data-centers/manassas",
 		"source": "http://q.com/data-centers/manassas/",
 		"accessed": "2026-12-31",
@@ -5694,6 +7119,14 @@
 		"source": "https://redcentricdatacentres.co.uk/",
 		"accessed": "2026-12-31",
 		"description": "Redcentric data centres is the UK-based colocation provider, with the solutions to support your organisation's digital transformation."
+	},
+	{
+		"website": "https://www.relaix.net/leistungen/datacenter",
+		"source": "https://www.relaix.net/leistungen/datacenter",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.relaix.net/media/site/2165902110-1727157605/keyvisual-datacenter-2800x.png"
+		]
 	},
 	{
 		"website": "https://www.s-team.at/home.html",
@@ -5750,6 +7183,23 @@
 		"accessed": "2026-12-31",
 		"description": "SEGRO Park Croydon Beddington Lane offers two self-contained warehouse / industrial units of 42,768 sq ft and 133,788 sq ft on a modern estate in an established commercial and industrial area.",
 		"datasheet": "https://www.segro.com/media/p3lf2s5o/segroparkbeddingtonlane_brochure.pdf"
+	},
+	{
+		"website": "https://www.serpro.gov.br/menu/noticias/noticias-2025/centro-de-dados-tier-iii-facility",
+		"source": "https://www.serpro.gov.br/menu/noticias/noticias-2025/centro-de-dados-tier-iii-facility",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.serpro.gov.br/menu/noticias/noticias-2025/centro-de-dados-tier-iii-facility/design-sem-nome-15.png/@@images/image/large"
+		]
+	},
+	{
+		"website": "https://www.serverfarmllc.com/amsterdam/",
+		"source": "https://www.serverfarmllc.com/amsterdam-data-center/",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://www.serverfarmllc.com/wp-content/uploads/2026/10/AMS1-data-center-web.webp",
+			"https://www.serverfarmllc.com/wp-content/uploads/2021/10/SF-AMS1-Amsterdam.jpg"
+		]
 	},
 	{
 		"website": "https://www.serverfarmllc.com/chicago-data-center/",
@@ -5844,6 +7294,15 @@
 		"certifications": ["ISO 27001"]
 	},
 	{
+		"website": "https://www.startcampus.pt/sines",
+		"source": "https://www.startcampus.pt/sines",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://hubspot-no-cache-eu1-prod.s3.amazonaws.com/cta/default/23712035/interactive-194868835084.png",
+			"https://hubspot-no-cache-eu1-prod.s3.amazonaws.com/cta/default/23712035/interactive-190085938006.png"
+		]
+	},
+	{
 		"website": "https://www.sttgdc.com/in-en/locations/ahmedabad",
 		"source": "https://www.sttgdc.com/in-en/locations/ahmedabad",
 		"accessed": "2026-12-31",
@@ -5866,7 +7325,10 @@
 		"accessed": "2026-12-31",
 		"capacityMw": 20,
 		"description": "Hyperscale Data Centre Future-proofing Your IT Strategy MEGA Gateway is a state-of-the-art data centre engineered to deliver high power density and exceptional connectivity. The facility features 200,000 sq. ft. of gross floor area (GFA) and 20MW power capacity with on-premises and dedicated-use 132kV substation, ensuring adequate and timely power supply. Its modular design, with optimal",
-		"certifications": ["LEED Gold"]
+		"certifications": ["LEED Gold"],
+		"photos": [
+			"https://www.sunevision.com/wp-content/uploads/elementor/thumbs/shutterstock_706487233-scaled-roeh7nv4qkh7i80dhmemfyzi96rje6hgjxok399a60.jpg"
+		]
 	},
 	{
 		"website": "https://www.sunevision.com/mega-i/",
@@ -5882,7 +7344,10 @@
 		"accessed": "2026-12-31",
 		"yearBuilt": 2024,
 		"description": "Discover MEGA IDC, SUNeVision’s AI-ready hyperscale data centre in Tseung Kwan O engineered for high-density AI and cloud workloads. Book a tour today.",
-		"certifications": ["LEED Gold"]
+		"certifications": ["LEED Gold"],
+		"photos": [
+			"https://www.sunevision.com/wp-content/uploads/2026/05/edited_MEGA-IDC-20250428_B-1-scaled.jpg"
+		]
 	},
 	{
 		"website": "https://www.sunevision.com/mega-plus/",
@@ -5890,7 +7355,10 @@
 		"accessed": "2026-12-31",
 		"description": "State-of-the-art Greenfield Data Centre MEGA Plus is a premier hyperscale data centre, purpose-built on Hong Kong’s first greenfield site designated by the HKSAR Government for high-tier data centre development. Designed for high-density, power-intensive workloads, the facility delivers exceptional power capacity, scalability and availability to support hyperscale cloud providers, telecom carriers, financial institutions and multinational enterprises.",
 		"certifications": ["SOC 2", "PCI-DSS", "LEED Gold"],
-		"datasheet": "https://www.sunevision.com/wp-content/uploads/2025/04/MEGAPlus_DataSheet.pdf"
+		"datasheet": "https://www.sunevision.com/wp-content/uploads/2025/04/MEGAPlus_DataSheet.pdf",
+		"photos": [
+			"https://www.sunevision.com/wp-content/uploads/elementor/thumbs/MEGA-Plus-Building-2-rqj72t6riuqx7mj3s1y2sdl4850b9idbimjuodmugo.jpg"
+		]
 	},
 	{
 		"website": "https://www.sunevision.com/mega-two/",
@@ -5898,6 +7366,15 @@
 		"accessed": "2026-12-31",
 		"description": "MEGA Two serves as a strategic springboard connecting Hong Kong and Mainland China. Centrally located in Hong Kong with excellent transport accessibility, it offers a strategic geographical advantage, providing fast and seamless connectivity to Chinese market while bringing together a rich ecosystem of global carriers, leading cloud providers, content delivery networks, OTT players and enterprises",
 		"datasheet": "https://www.sunevision.com/wp-content/uploads/2025/04/MEGATwo_DataSheet.pdf"
+	},
+	{
+		"website": "https://www.swisscom.ch/en/business/enterprise/offer/cloud/data-center.html",
+		"source": "https://www.swisscom.ch/en/business/enterprise/offer/cloud/data-center.html",
+		"accessed": "2026-12-31",
+		"photos": [
+			"https://rcp.scsstatic.ch/content/dam/swisscom/de/biz/sme/it-cloud/bilder/wankdorf-800x532.jpg",
+			"https://rcp.scsstatic.ch/content/dam/swisscom/de/biz/sme/it-cloud/bilder/wankdorf-dach-800x532.jpg"
+		]
 	},
 	{
 		"website": "https://www.swisscom.ch/en/business/enterprise/offer/cloud/data-center/colocation.html",
@@ -5909,7 +7386,11 @@
 		"website": "https://www.t-systems.com/de/en/about-t-systems/innovation-management/data-center-biere",
 		"source": "https://www.t-systems.com/de/en/company/innovation-management/data-center-biere",
 		"accessed": "2026-12-31",
-		"description": "The T-Systems data center near Magdeburg is the largest cloud hub in Germany. See for yourself how secure data is here."
+		"description": "The T-Systems data center near Magdeburg is the largest cloud hub in Germany. See for yourself how secure data is here.",
+		"photos": [
+			"https://www.t-systems.com/resource/image/613216/ratio3x2/1440/960/279110bc022899adf1c45b8d2299fbb9/9D30E1008891096922F0B042FDA612BE/im-germanys-digital-heart.webp",
+			"https://www.t-systems.com/resource/image/1001898/ratio1x1/1280/1280/11aeee5218b593f6bd21ad5a2729de0d/1B83F2062BF0FCD1E25F449A13EF5B3F/im-data-center-in-biere-turns-10-years-old-teaser.webp"
+		]
 	},
 	{
 		"website": "https://www.techmahindra.com/en-in/infrastructure-and-cloud-services/data-center-services/",
@@ -5958,7 +7439,9 @@
 		"website": "https://www.telia.fi/business/telia-helsinki-data-center",
 		"source": "https://www.telia.fi/business/data-center-services/data-center/helsinki-data-center",
 		"accessed": "2026-12-31",
-		"datasheet": "https://www.telia.fi/dam/jcr:da9bb621-23d7-470d-bc7c-718ab197fe04/telia-hdc-colocation-hinnoittelu-en-2025.pdf"
+		"datasheet": "https://www.telia.fi/dam/jcr:da9bb621-23d7-470d-bc7c-718ab197fe04/telia-hdc-colocation-hinnoittelu-en-2025.pdf",
+		"description": "Telia Helsinki Data Center provides data center, cloud and infrastructure services for both Finnish and international companies and organization.",
+		"certifications": ["ISO 27001", "ISO 50001", "ISO 14001", "ISO 9001", "ISO 22301", "LEED"]
 	},
 	{
 		"website": "https://www.telstrawholesale.com.au/products/data/telstra-infraco-data-centres.html",
@@ -5983,6 +7466,12 @@
 		"source": "https://www.tisparkle.com/our-platform/backbone-infrastructure-platform/data-center-solutions/sparkle-panama-data-center",
 		"accessed": "2026-12-31",
 		"technicalSpace": "5,500 square meters"
+	},
+	{
+		"website": "https://www.towngastelecom.com/business-scope/data-centre/",
+		"source": "https://www.towngastelecom.com/business-scope/data-centre/",
+		"accessed": "2026-12-31",
+		"photos": ["https://www.towngastelecom.com/wp-content/uploads/2023/07/3-e1689909636668.jpg"]
 	},
 	{
 		"website": "https://www.trgdatacenters.com/infrastructure/houston-data-center/",
@@ -6012,7 +7501,11 @@
 		"website": "https://www.ukrnames.com/hosting/colocation.jsp",
 		"source": "https://www.ukrnames.com/ukr/hosting/colocation.jsp",
 		"accessed": "2026-12-31",
-		"description": "Розміщення серверів ☑ Підтримка 24/7 ☑ Вибір дата-центру ☑ Безпека та кліматичні умови ☎ +380 44 300-25-66 | Ukrnames"
+		"description": "Розміщення серверів ☑ Підтримка 24/7 ☑ Вибір дата-центру ☑ Безпека та кліматичні умови ☎ +380 44 300-25-66 | Ukrnames",
+		"photos": [
+			"https://cdn.ukrnames.ua/images/ukrnames-dc1/ukrnames-dc1-0.jpg",
+			"https://cdn.ukrnames.ua/images/ukrnames-dc1/ukrnames-dc1-1.jpg"
+		]
 	},
 	{
 		"website": "https://www.unioeste.br/portal/",
@@ -6112,10 +7605,19 @@
 		"description": "Housing/Colocation für Ihre Server im Rechenzentrum bzw. Datacenter in Balingen, Zollernalbkreis. Ideale Lage in der Region Neckar-Alb und Baden-Württemberg."
 	},
 	{
+		"website": "https://www.webwerks.in/bangalore-data-center",
+		"source": "https://www.webwerks.in/bangalore-data-center",
+		"accessed": "2026-12-31",
+		"photos": ["https://www.webwerks.in/sites/default/files/2023-03/campus-bangalore_0.png"]
+	},
+	{
 		"website": "https://www.webwerks.in/mumbai-data-center-2",
 		"source": "https://www.webwerks.in/mumbai-data-center-2",
 		"accessed": "2026-12-31",
-		"certifications": ["ISO 27001", "SOC 2", "SOC 3", "PCI-DSS"]
+		"certifications": ["ISO 27001", "SOC 2", "SOC 3", "PCI-DSS"],
+		"photos": [
+			"https://www.webwerks.in/themes/custom/webwerks/app/images/datacenter/dc-mumbai-2.png"
+		]
 	},
 	{
 		"website": "https://www.webwerks.in/noida-dc-brochure",

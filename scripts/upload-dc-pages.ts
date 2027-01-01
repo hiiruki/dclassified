@@ -106,7 +106,7 @@ async function put({ key, file }: { key: string; file: string }) {
 
 let index = 0;
 let done = 0;
-const workers = Array.from({ length: 192 }, async () => {
+const workers = Array.from({ length: Number(process.env.R2_CONCURRENCY) || 192 }, async () => {
 	while (index < files.length) {
 		const file = files[index++];
 		if (file) await put(file);

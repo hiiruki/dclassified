@@ -922,7 +922,9 @@ async function curatedHosts() {
 async function main() {
 	const byUrl = await loadFacilities();
 	const existing = existsSync(OUT) ? JSON.parse(await readFile(OUT, 'utf8')) : [];
-	const previous = new Map(existing.map((entry) => [entry.website, entry]));
+	const previous = new Map();
+	for (const entry of existing)
+		if (!previous.has(entry.website)) previous.set(entry.website, entry);
 	const curated = await curatedHosts();
 	const hosts = new Set([...curated, ...EXTRA_HOSTS].filter((host) => !SKIP_HOSTS.has(host)));
 	const discovered = new Set();
@@ -1085,8 +1087,13 @@ async function main() {
 	};
 	await Promise.all(Array.from({ length: concurrency }, () => worker()));
 	if (disallowed > 0) console.log(`${disallowed} pages skipped by robots.txt`);
-	for (const [website, entry] of previous) {
-		if (!processed.has(website) && byUrl.has(website)) entries.push(entry);
+	const seenEntries = new Set(entries.map((entry) => `${entry.website}|${entry.source}`));
+	for (const entry of existing) {
+		if (!byUrl.has(entry.website)) continue;
+		const key = `${entry.website}|${entry.source}`;
+		if (seenEntries.has(key)) continue;
+		seenEntries.add(key);
+		entries.push(entry);
 	}
 
 	if (prune) {

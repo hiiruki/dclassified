@@ -1,4 +1,5 @@
 import type { Facility, OperatorDetail, OperatorDetails } from '../src/lib/data/schema.ts';
+import { operatorPhotoPath } from './photos.ts';
 
 const FIELDS = [
 	'capacityMw',
@@ -10,6 +11,7 @@ const FIELDS = [
 	'description',
 	'certifications',
 	'security',
+	'technical',
 	'datasheet'
 ] as const;
 
@@ -34,12 +36,11 @@ function sameValue(left: unknown, right: unknown) {
  * operator claims keep their place. A page URL shared by more than one site is skipped.
  */
 export function attachOperatorDetails(active: Facility[], details: OperatorDetails): number {
-	const byWebsite = new Map<string, OperatorDetail>();
+	const byWebsite = new Map<string, OperatorDetail[]>();
 	for (const detail of details) {
-		if (byWebsite.has(detail.website)) {
-			throw new Error(`data/operator-details.json repeats ${detail.website}`);
-		}
-		byWebsite.set(detail.website, detail);
+		const list = byWebsite.get(detail.website) ?? [];
+		list.push(detail);
+		byWebsite.set(detail.website, list);
 	}
 
 	const shared = new Map<string, number>();
@@ -51,26 +52,44 @@ export function attachOperatorDetails(active: Facility[], details: OperatorDetai
 
 	let touched = 0;
 	for (const facility of active) {
-		const detail = facility.website
-			.map(({ value }) => byWebsite.get(value))
-			.find((entry) => entry !== undefined);
-		if (!detail || shared.get(detail.website) !== 1) continue;
+		const entries = facility.website
+			.filter(({ value }) => shared.get(value) === 1)
+			.flatMap(({ value }) => byWebsite.get(value) ?? []);
+		if (entries.length === 0) continue;
 
 		let changed = false;
-		for (const field of FIELDS) {
-			const value = detail[field];
-			if (value === undefined || (Array.isArray(value) && value.length === 0)) continue;
-			const existing = facility[field];
-			const claim = { value, source: detail.source, accessed: detail.accessed };
-			if (Array.isArray(existing) && existing.length > 0) {
-				if (existing.some((entry) => sameValue(entry.value, value))) continue;
-				if (existing.some((entry) => !isDirectoryClaim(entry))) continue;
-				(facility as unknown as Record<string, unknown>)[field] = [claim, ...existing];
+		for (const detail of entries) {
+			for (const field of FIELDS) {
+				const value = detail[field];
+				if (value === undefined || (Array.isArray(value) && value.length === 0)) continue;
+				const existing = facility[field];
+				const claim = { value, source: detail.source, accessed: detail.accessed };
+				if (Array.isArray(existing) && existing.length > 0) {
+					if (existing.some((entry) => sameValue(entry.value, value))) continue;
+					if (existing.some((entry) => !isDirectoryClaim(entry))) continue;
+					(facility as unknown as Record<string, unknown>)[field] = [claim, ...existing];
+					changed = true;
+					continue;
+				}
+				(facility as unknown as Record<string, unknown>)[field] = [claim];
 				changed = true;
-				continue;
 			}
-			(facility as unknown as Record<string, unknown>)[field] = [claim];
-			changed = true;
+			if (detail.photos?.length) {
+				const photos = detail.photos
+					.map((url, index) => operatorPhotoPath(url, detail.website, index))
+					.filter((path): path is string => path !== null);
+				if (photos.length > 0) {
+					const existing = facility.photos ?? [];
+					const present = new Set(existing.map(({ value }) => value));
+					const extra = photos
+						.filter((path) => !present.has(path))
+						.map((value) => ({ value, source: detail.source, accessed: detail.accessed }));
+					if (extra.length > 0) {
+						facility.photos = [...extra, ...existing];
+						changed = true;
+					}
+				}
+			}
 		}
 		if (changed) touched++;
 	}

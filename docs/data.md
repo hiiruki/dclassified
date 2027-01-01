@@ -11,12 +11,14 @@ How `static/data/` is made. The code is in `pipeline/`, the schemas in `src/lib/
 | `data/curated/*.json` | Facts operators publish themselves, each with a source link and a date | Facts, see the link on each |
 | `data/operator-details.json` | Extra facts read on the operator's own site for a facility that already has its website URL: capacity, PUE, year built, tier, technical space, lot size, description, certifications, security and datasheet | Facts operators publish themselves, each entry links to its page and read date |
 | `data/operator-datasheets.json` | Facts read from the datasheet PDFs linked on those operator pages: capacity, PUE, year built, tier, technical space, lot size and certifications | Facts operators publish themselves, each entry links to the PDF and read date |
+| `data/datasheets.json` | Offline mirror index for every datasheet URL on active records: status, file path under `/datasheets/...`, size, SHA-256, content type, read date and optional resolved/archived URL | Public datasheet PDFs linked by operators; PDFs live in R2, not git |
 | `data/location-checks.json` | Independent geocoder checks for a site's address and position: source, result, distance, verdict and an agreed correction when two address-level sources agree | OpenStreetMap Nominatim/Photon, US Census Geocoder, BAN (France), postcodes.io (UK), Esri ArcGIS World Geocoder, optional Google Geocoding API via `GOOGLE_GEOCODING_API_KEY` |
 | `data/directories/peeringdb.json` | Interconnection facilities: position, operator, address, description, year built, counts of networks, carriers and exchanges | Public data from [PeeringDB](https://www.peeringdb.com/), each entry links to its page |
 | `data/directories/datacentermap.json` | Commercial sites: position, operator, address, status, description, capacity, PUE, year built, lot size, certifications, technical details, conveniences, security, a photograph | Public listings from [Data Center Map](https://www.datacentermap.com/), each entry links to its page |
 | `data/directories/baxtel.json` | Commercial sites: position, operator, city, status, year built, PUE, utility, lot size, photographs | Public listings from [Baxtel](https://baxtel.com/), each entry links to its page |
 | `data/directories/datacentreinfo.json` | Sites: address, city, capacity, PUE, tier, technical space, year opened, certifications, connectivity, technical details, sustainability, conveniences, security, description, datasheet. Position from OpenStreetMap's geocoder, at address or city precision; cities already in the dataset reuse their city centre | Public listings from [Data Centre Info](https://datacentreinfo.com/datacentres/), each entry links to its page |
 | `data/logos.json`, `data/logos-baxtel.json` | Operator logos, keyed by the provider pages of [Datacenters.com](https://www.datacenters.com/providers) and company pages of [Baxtel](https://baxtel.com/data-centers) | Public provider and company listings; the published map is in `static/data/logos.json` |
+| `data/logos-official.json` | Operator logos for companies missing from the directories, read from the operator's own website (header mark, touch icon or icon) or an exact Wikidata match's P154 image on Wikimedia Commons | Facts on the operator's website or Wikimedia Commons; each entry links to its page |
 | [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 5.1.2, 10m map units | Country of a position | Public domain |
 
 **The files in `static/data/` and `data/ids.json` are a database derived from OpenStreetMap and are
@@ -83,6 +85,21 @@ directory claim, and the pipeline applies the same precedence as operator page f
 `node pipeline/run.ts --offline`. `node scripts/operator-pages.mjs --retry-failed` retries only
 temporary failures (429/5xx/network), never blocked pages.
 
+
+**Offline datasheet mirror.** `scripts/datasheets.mjs` reads every datasheet URL linked by active
+records (910 URLs) and tries to keep a PDF for it. Valid PDFs go to `pipeline/.cache/datasheets/`
+and the manifest `data/datasheets.json` records all URLs: `downloaded` with `/datasheets/<file>`,
+bytes and SHA-256, `skipped` for non-direct links, or `not-pdf` when the server returns HTML.
+`scripts/datasheets-browser.mjs` retries blocked hosts through a normal browser session and
+`scripts/datasheets-wayback.mjs` tries public Wayback Machine snapshots for dead links; neither
+bypasses a WAF or rotates identities. The manifest keeps the original URL, the public `resolvedUrl`
+when a mirror redirect or archive copy was used, and the read date.
+The PDFs are stored in the `dclassified-dc` R2 bucket under `datasheets/` and served by the Worker
+at `/datasheets/<file>`; they are excluded from git and from the Pages build. Upload after a
+refresh with `R2_PREFIX=datasheets node scripts/upload-dc-pages.ts pipeline/.cache/datasheets`
+(needs the R2 credentials). The local cache can be deleted at any time; `pnpm verify:data` checks
+the manifest and URL coverage, not the local cache.
+
 **Location checks.** `pnpm locations` (`scripts/validate-locations.ts`) checks a site's address
 against independent geocoders and stores the result in `data/location-checks.json`. Country
 sources are preferred where they exist: the US Census Geocoder, the French BAN and postcodes.io
@@ -133,6 +150,13 @@ each one once, stores it in the R2 bucket and writes the path `/photos/...` unde
 serves it; a photo that cannot be taken is dropped from its snapshot. The record only keeps the
 path, with the listing page as its source. The pages therefore show photos from this site and load
 nothing from the directories.
+
+Operator facility pages can also contribute a gallery. `data/operator-details.json` may list
+official photograph URLs under `photos`; the pipeline writes them to
+`/photos/operators/<website-slug>/<n>.<ext>`, and `scripts/directories/photos.mjs` downloads the
+originals into the cache and uploads them to R2. Each photo claim keeps the operator page as its
+source and read date. Exoscale's zone pages and OmaData's infrastructure gallery are the first
+users of this path.
 
 Operator logos work the same way. `scripts/directories/logos.mjs` crawls the Datacenters.com
 provider list into `data/logos.json`; `scripts/directories/baxtel-logos.mjs` collects the company

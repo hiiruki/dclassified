@@ -1,4 +1,0 @@
-[
-{"id":8331,"slug":"stackit-ostermiething-dc10-8331","name":"STACKIT Ostermiething (DC10)","operator":"Schwarz IT KG","city":"Ostermiething","country":"AT","status":"operating","precision":"address","position":[12.837561,48.032333],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":"Digitale Souveränität für Ihr Unternehmen. Entdecken Sie die skalierbaren, sicheren Cloud-Services von STACKIT – DSGVO-konform, gehostet in Europa.","website":"https://stackit.de/colocation/dc-10/"},
-{"id":9544,"slug":"stackit-ellhofen-dc08-9544","name":"STACKIT Ellhofen (DC08)","operator":"Schwarz IT KG","city":"Ellhofen","country":"DE","status":"operating","precision":"address","position":[9.307957,49.145913],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.stackit.de/de/colocation/dc-08/"}
-]

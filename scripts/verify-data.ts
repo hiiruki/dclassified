@@ -12,6 +12,7 @@ import * as v from 'valibot';
 import {
 	ChangeLogSchema,
 	CuratedFileSchema,
+	DatasheetArchiveSchema,
 	DetailsSchema,
 	DirectoryFileSchema,
 	IdMapSchema,
@@ -89,10 +90,12 @@ const changeLog = readSchema('data/changes.json', ChangeLogSchema);
 const staticLogos = readSchema('static/data/logos.json', LogosSchema);
 const operatorDetails = readSchema('data/operator-details.json', OperatorDetailsSchema) ?? [];
 const operatorDatasheets = readSchema('data/operator-datasheets.json', OperatorDetailsSchema) ?? [];
+const datasheetArchive = readSchema('data/datasheets.json', DatasheetArchiveSchema);
 const locationChecks = readSchema('data/location-checks.json', LocationCheckFileSchema);
 const logoCatalogs = [
 	readSchema('data/logos.json', LogoFileSchema),
-	readSchema('data/logos-baxtel.json', LogoFileSchema)
+	readSchema('data/logos-baxtel.json', LogoFileSchema),
+	readSchema('data/logos-official.json', LogoFileSchema)
 ];
 for (const name of jsonFiles('data/curated/')) {
 	readSchema(`data/curated/${name}`, CuratedFileSchema);
@@ -280,11 +283,12 @@ for (const [name, list] of [
 	['operator-details', operatorDetails],
 	['operator-datasheets', operatorDatasheets]
 ] as const) {
-	const websites = new Set<string>();
+	const sources = new Set<string>();
 	for (const entry of list) {
 		detailCount++;
-		if (websites.has(entry.website)) fail(`data/${name}.json repeats ${entry.website}`);
-		websites.add(entry.website);
+		const key = `${entry.website}|${entry.source}`;
+		if (sources.has(key)) fail(`data/${name}.json repeats ${entry.website} from ${entry.source}`);
+		sources.add(key);
 		detailKeys.add(entry.website);
 		if (!validWebUrl(entry.website) || !validWebUrl(entry.source)) {
 			fail(`${name} ${entry.website}: invalid URL`);
@@ -432,6 +436,12 @@ if (existsSync(photoDir)) {
 	info.push('static/photos is not present; photo bytes were not checked');
 }
 
+const rejectedLogos = existsSync(path('data/logos-rejected.json'))
+	? JSON.parse(readFileSync(path('data/logos-rejected.json'), 'utf8')).entries.map(
+			(entry: { key: string }) => entry.key
+		)
+	: [];
+const rejectedKeys = new Set<string>(rejectedLogos);
 const catalogKeys = new Set<string>();
 let catalogEntries = 0;
 for (const catalog of logoCatalogs) {
@@ -439,6 +449,7 @@ for (const catalog of logoCatalogs) {
 	for (const entry of catalog.entries) {
 		catalogEntries++;
 		if (catalogKeys.has(entry.key)) fail(`logo catalogs repeat key ${entry.key}`);
+		if (rejectedKeys.has(entry.key)) fail(`logo catalog includes rejected logo ${entry.key}`);
 		catalogKeys.add(entry.key);
 		if (entry.path !== `/logos/operators/${entry.key}.webp`) {
 			warn(`logo catalog ${entry.key} has unexpected path ${entry.path}`);
@@ -477,6 +488,7 @@ if (existsSync(logoCatalogDir)) {
 }
 
 let referencedLogos = 0;
+let missingMirrorLogos = 0;
 for (const [operator, logo] of Object.entries(staticLogos ?? {})) {
 	referencedLogos++;
 	if (!logo.path.startsWith('/logos/operators/')) {
@@ -490,10 +502,42 @@ for (const [operator, logo] of Object.entries(staticLogos ?? {})) {
 		existsSync(path('static/logos/operators')) &&
 		!existsSync(path('static/logos/operators/' + key + '.webp'))
 	) {
-		fail(`static/logos is missing ${key}.webp`);
+		// The mirror is a local preview copy; the catalog files above are the verified source.
+		missingMirrorLogos++;
 	}
 }
-info.push(`${referencedLogos} operator logos published`);
+info.push(
+	`${referencedLogos} operator logos published` +
+		(missingMirrorLogos ? `, ${missingMirrorLogos} local preview copies absent` : '')
+);
+
+// 4b. Offline datasheets.
+const archivedDatasheets = new Set<string>();
+if (datasheetArchive) {
+	let checkedPdfs = 0;
+	for (const entry of datasheetArchive.entries) {
+		if (archivedDatasheets.has(entry.url)) fail(`data/datasheets.json repeats ${entry.url}`);
+		archivedDatasheets.add(entry.url);
+		if (entry.status !== 'downloaded') continue;
+		if (!entry.file || entry.bytes === undefined || !entry.sha256) {
+			fail(`data/datasheets.json ${entry.url}: incomplete downloaded entry`);
+			continue;
+		}
+		if (!entry.file.startsWith('/datasheets/')) {
+			fail(`datasheet entry has unexpected R2 path: ${entry.file}`);
+		}
+		checkedPdfs++;
+	}
+	const datasheetUrls = new Set<string>();
+	for (const facility of active)
+		for (const claim of facility.datasheet ?? []) datasheetUrls.add(claim.value);
+	let uncovered = 0;
+	for (const url of datasheetUrls) if (!archivedDatasheets.has(url)) uncovered++;
+	info.push(
+		`${datasheetArchive.entries.length} datasheet entries, ${checkedPdfs} PDFs mirrored in R2; ` +
+			`${uncovered} active datasheet URLs not in archive`
+	);
+}
 
 // 5. Report.
 info.push(

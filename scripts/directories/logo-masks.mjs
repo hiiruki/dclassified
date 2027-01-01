@@ -10,7 +10,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { chromium } from '@playwright/test';
 
-const CATALOGS = ['data/logos.json', 'data/logos-baxtel.json'].filter(existsSync);
+const CATALOGS = ['data/logos.json', 'data/logos-baxtel.json', 'data/logos-official.json'].filter(
+	existsSync
+);
 const OUT = 'data/logos/operators';
 const COLOR = 'data/logos/color';
 const SOURCE = 'pipeline/.cache/directories/logos-source';

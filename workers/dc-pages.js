@@ -5,14 +5,16 @@
 const SLUG = /^\/dc\/([a-z0-9-]+)\/?$/;
 const CITY = /^\/city\/([a-z]{2})\/([a-z0-9-]+)\/?$/;
 const CARD = /^\/og\/([a-z0-9-]+\.webp)$/;
-const ASSET = /^\/(?:photos|logos)\/([a-z0-9][a-z0-9/_-]*\.(jpg|jpeg|png|webp|gif|avif))$/;
+const ASSET =
+	/^\/(?:photos|logos|datasheets)\/([a-z0-9][a-z0-9/_-]*\.(jpg|jpeg|png|webp|gif|avif|pdf))$/;
 const TYPES = {
 	jpg: 'image/jpeg',
 	jpeg: 'image/jpeg',
 	png: 'image/png',
 	webp: 'image/webp',
 	gif: 'image/gif',
-	avif: 'image/avif'
+	avif: 'image/avif',
+	pdf: 'application/pdf'
 };
 
 const HEADERS = {
@@ -53,9 +55,10 @@ export default {
 			return new Response(request.method === 'HEAD' ? null : object.body, {
 				headers: {
 					...HEADERS,
-					'cache-control': url.pathname.startsWith('/logos/')
-						? 'public, max-age=2592000'
-						: 'public, max-age=604800',
+					'cache-control':
+						url.pathname.startsWith('/logos/') || url.pathname.startsWith('/datasheets/')
+							? 'public, max-age=2592000'
+							: 'public, max-age=604800',
 					'content-type': TYPES[asset[2]],
 					etag: object.httpEtag
 				}

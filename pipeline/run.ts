@@ -94,7 +94,8 @@ if (!withheld) {
 const logoCatalogs = (
 	await Promise.all([
 		readData('data/logos.json', LogoFileSchema),
-		readData('data/logos-baxtel.json', LogoFileSchema)
+		readData('data/logos-baxtel.json', LogoFileSchema),
+		readData('data/logos-official.json', LogoFileSchema)
 	])
 ).filter((file) => file !== null);
 const firstLogoCatalog = logoCatalogs[0];

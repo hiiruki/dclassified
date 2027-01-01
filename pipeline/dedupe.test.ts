@@ -214,6 +214,59 @@ test('a directory site joins the mapped building it names', () => {
 	expect(sites[0]?.refs).toEqual(['osm:way/269242742', 'datacentermap:entry-0']);
 });
 
+test('a building listed twice under variant operator names is one site', () => {
+	const [one] = readDirectory(
+		...directory('peeringdb', [
+			{
+				name: 'Datacenter Weidach',
+				operator: 'Vorarlberger Informatik- und Telekommunikationsdienstleistungsgesellschaft mbH',
+				address: 'Weidachstrasse 10, Bregenz, Vorarlberg 6900',
+				position: [9.73827, 47.488633]
+			}
+		])
+	);
+	const [two] = readDirectory(
+		...directory('datacentermap', [
+			{
+				name: 'Datacenter Weidach',
+				operator: 'VTG',
+				address: 'Weidachstraße 10, Bregenz, 6900',
+				position: [9.738252, 47.488631]
+			}
+		])
+	);
+	const sites = dedupe([one, two].filter(Boolean) as never[]).sites;
+	expect(sites).toHaveLength(1);
+	expect(sites[0]?.address.map(({ value }) => value)).toEqual([
+		'Weidachstrasse 10, Bregenz, Vorarlberg 6900',
+		'Weidachstraße 10, Bregenz, 6900'
+	]);
+});
+
+test('two nearby buildings with different house numbers stay apart', () => {
+	const [one] = readDirectory(
+		...directory('peeringdb', [
+			{
+				name: 'DC North',
+				operator: 'Operator One',
+				address: '42A Bluett Drive, NSW 2567',
+				position: [150.768119, -34.037143]
+			}
+		])
+	);
+	const [two] = readDirectory(
+		...directory('datacentermap', [
+			{
+				name: 'DC North',
+				operator: 'Operator Two',
+				address: '42B Bluett Drive, NSW 2567',
+				position: [150.768119, -34.037143]
+			}
+		])
+	);
+	expect(dedupe([one, two].filter(Boolean) as never[]).sites).toHaveLength(2);
+});
+
 test('a code with a two-letter prefix is the same code, and one digit more is not', () => {
 	expect(sharesCode(['edcphx1'], ['phx1'])).toBe(true);
 	expect(sharesCode(['phx1'], ['phx10'])).toBe(false);

@@ -4,10 +4,12 @@ import {
 	compareCodes,
 	compareNames,
 	compareOperators,
+	coreWords,
 	fitsCampus,
 	type Identity,
 	operatorKeys,
-	siteCodes
+	siteCodes,
+	words
 } from './identity.ts';
 import {
 	ADDRESS_WITHIN_M,
@@ -231,6 +233,144 @@ function identityOf({ members }: Cluster): Identity {
 
 const statusesOf = (members: SourceRecord[]) =>
 	new Set(members.flatMap(({ draft }) => draft.status.map(({ value }) => value)));
+
+const ADDRESS_STOP = new Set(
+	`road street st rd avenue ave drive dr lane ln way boulevard blvd place pl court ct north south east west`.split(
+		' '
+	)
+);
+
+interface AddressTokens {
+	numbers: string[];
+	streets: string[];
+}
+
+/** House number and street words from the first address segment; the city and postcode are ignored. */
+function addressTokens(record: SourceRecord): AddressTokens[] {
+	const out: AddressTokens[] = [];
+	for (const claim of record.draft.address) {
+		const parts = claim.value
+			.replaceAll('ß', 'ss')
+			.split(',')
+			.map((part) => part.trim())
+			.filter(Boolean);
+		const first = parts[0];
+		if (!first) continue;
+		let segment = first;
+		if (!(/\d/.test(segment) && /\p{L}/u.test(segment)) && parts[1]) segment += ` ${parts[1]}`;
+		const tokens = words(segment);
+		out.push({
+			numbers: tokens.filter((token) => /^\d{1,4}[a-z]?$/.test(token)),
+			streets: tokens.filter((token) => /\p{L}/u.test(token))
+		});
+	}
+	return out;
+}
+
+function numbersOf(record: SourceRecord): string[] {
+	return [...new Set(addressTokens(record).flatMap(({ numbers }) => numbers))];
+}
+
+function numberConflict(a: SourceRecord, b: SourceRecord): boolean {
+	const [x, y] = [numbersOf(a), numbersOf(b)];
+	return x.length > 0 && y.length > 0 && !x.some((number) => y.includes(number));
+}
+
+function sameAddress(a: SourceRecord, b: SourceRecord): boolean {
+	return addressTokens(a).some((one) =>
+		addressTokens(b).some((two) => {
+			if (!one.numbers.some((number) => two.numbers.includes(number))) return false;
+			const streets = new Set(one.streets.filter((token) => !ADDRESS_STOP.has(token)));
+			return two.streets.some((token) => !ADDRESS_STOP.has(token) && streets.has(token));
+		})
+	);
+}
+
+function clusterLabels(cluster: Cluster): string[] {
+	return cluster.members.flatMap(({ labels }) => labels);
+}
+
+function clusterNameKeys(cluster: Cluster): string[][] {
+	return clusterLabels(cluster)
+		.map((label) => [...new Set(coreWords(label))].sort())
+		.filter((tokens) => tokens.length > 0);
+}
+
+function sameName(a: Cluster, b: Cluster): boolean {
+	const one = new Set(clusterNameKeys(a).map((tokens) => tokens.join(' ')));
+	return clusterNameKeys(b).some((tokens) => one.has(tokens.join(' ')));
+}
+
+function containedName(a: Cluster, b: Cluster): boolean {
+	const one = clusterNameKeys(a);
+	const two = clusterNameKeys(b);
+	for (const x of one)
+		for (const y of two) {
+			const [small, large] = x.length <= y.length ? [x, y] : [y, x];
+			if (small.every((token) => large.includes(token))) return true;
+		}
+	return false;
+}
+
+function clusterCodes(cluster: Cluster): Set<string> {
+	return new Set(cluster.members.flatMap(({ labels }) => siteCodes(labels)));
+}
+
+function clusterOperatorWords(cluster: Cluster): Set<string> {
+	return new Set(
+		cluster.members
+			.flatMap(({ operatorKeys }) => operatorKeys)
+			.flatMap((key) => words(key))
+			.filter((word) => word.length >= 4)
+	);
+}
+
+function codeState(a: Set<string>, b: Set<string>): 'none' | 'same' | 'one' | 'conflict' {
+	if (a.size === 0 && b.size === 0) return 'none';
+	if (a.size > 0 && b.size > 0) {
+		for (const x of a) for (const y of b) if (x === y || sharesCode([x], [y])) return 'same';
+		return 'conflict';
+	}
+	return 'one';
+}
+
+/** Whether two mapped or listed sites describe one building, even when their sources disagree on the operator. */
+function sameBuilding(a: Cluster, b: Cluster): boolean {
+	if ([...a.members, ...b.members].some(({ draft }) => draft.kind !== 'site')) return false;
+	// Curated lists already had their say in the matching steps above.
+	if ([...a.members, ...b.members].some(({ draft }) => isCurated(draft))) return false;
+	if (statusesOf([...a.members, ...b.members]).size > 1) return false;
+	const bothMapped =
+		a.members.every(({ draft }) => isMapped(draft)) &&
+		b.members.every(({ draft }) => isMapped(draft));
+	const one = a.members[0] as SourceRecord;
+	const two = b.members[0] as SourceRecord;
+	const meters = distance(
+		a.members.find((member) => member.draft.location.precision !== 'country')?.draft.location
+			.position ?? one.draft.location.position,
+		b.members.find((member) => member.draft.location.precision !== 'country')?.draft.location
+			.position ?? two.draft.location.position
+	);
+	if (meters > LISTING_WITHIN_M) return false;
+	const aRecord = one;
+	const bRecord = two;
+	if (numberConflict(aRecord, bRecord)) return false;
+	const codes = codeState(clusterCodes(a), clusterCodes(b));
+	if (codes === 'conflict' || (codes === 'one' && meters > 8)) return false;
+	const exact = sameName(a, b);
+	const contains = containedName(a, b);
+	const address = sameAddress(aRecord, bRecord);
+	// Distinct mapped outlines stay apart unless name and street address are both identical.
+	if (exact && (address || (!bothMapped && meters <= 80))) return true;
+	if (address && meters <= 30) {
+		const aWords = clusterOperatorWords(a);
+		const bWords = clusterOperatorWords(b);
+		if ([...aWords].some((word) => bWords.has(word))) return true;
+	}
+	if (bothMapped || !contains) return false;
+	if (address && meters <= 80) return true;
+	return meters <= 10;
+}
 
 /** Withheld records are matched like any other. Only a withheld campus gives no operator to its sites. */
 export function dedupe(records: SourceRecord[], withheld = new Set<string>()): Deduped {
@@ -463,6 +603,74 @@ export function dedupe(records: SourceRecord[], withheld = new Set<string>()): D
 		}
 	}
 
+	// 7. One building listed under several source records: a duplicate of the same name or a
+	// shorter name at the same house number, even when two directories disagree on the operator.
+	const buildingClusters = [...new Set(clusterOf.values())].filter(
+		(cluster) => !dropped.has(cluster)
+	);
+	const parent = new Map<Cluster, Cluster>();
+	const find = (cluster: Cluster): Cluster => {
+		let root = cluster;
+		while (parent.get(root) !== root) root = parent.get(root) as Cluster;
+		let next = cluster;
+		while (parent.get(next) !== root) {
+			const step = parent.get(next) as Cluster;
+			parent.set(next, root);
+			next = step;
+		}
+		return root;
+	};
+	for (const cluster of buildingClusters) parent.set(cluster, cluster);
+	const positionOf = (cluster: Cluster) =>
+		cluster.members.toSorted(
+			(a, b) =>
+				PRECISIONS.indexOf(a.draft.location.precision) -
+					PRECISIONS.indexOf(b.draft.location.precision) ||
+				positionRank(a.draft) - positionRank(b.draft) ||
+				compareRefs(refOf(a), refOf(b))
+		)[0]?.draft.location.position ?? cluster.members[0]?.draft.location.position;
+	const SIZE = 0.003;
+	const grid = new Map<string, Cluster[]>();
+	for (const cluster of buildingClusters) {
+		const position = positionOf(cluster);
+		if (!position) continue;
+		const key = `${Math.floor(position[0] / SIZE)},${Math.floor(position[1] / SIZE)}`;
+		const list = grid.get(key);
+		if (list) list.push(cluster);
+		else grid.set(key, [cluster]);
+	}
+	const candidates: { a: Cluster; b: Cluster; meters: number }[] = [];
+	for (const [key, list] of grid) {
+		const [cx, cy] = key.split(',').map(Number) as [number, number];
+		const near: Cluster[] = [...list];
+		for (let dx = -1; dx <= 1; dx++)
+			for (let dy = -1; dy <= 1; dy++) {
+				if (dx === 0 && dy === 0) continue;
+				near.push(...(grid.get(`${cx + dx},${cy + dy}`) ?? []));
+			}
+		for (const a of list)
+			for (const b of near) {
+				if (a === b) continue;
+				const [one, two] = [positionOf(a), positionOf(b)];
+				if (!one || !two) continue;
+				const meters = distance(one, two);
+				if (meters <= LISTING_WITHIN_M) candidates.push({ a, b, meters });
+			}
+	}
+	candidates.sort(
+		(x, y) =>
+			x.meters - y.meters ||
+			compareRefs(refOf(x.a.members[0] as SourceRecord), refOf(y.a.members[0] as SourceRecord)) ||
+			compareRefs(refOf(x.b.members[0] as SourceRecord), refOf(y.b.members[0] as SourceRecord))
+	);
+	for (const { a, b } of candidates) {
+		const rootA = find(a);
+		const rootB = find(b);
+		if (rootA === rootB) continue;
+		if (!sameBuilding(rootA, rootB)) continue;
+		merge(rootA, rootB);
+		parent.set(rootB, rootA);
+	}
 	const published = [...new Set(clusterOf.values())].filter((cluster) => !dropped.has(cluster));
 	const publishedRefs = new Set(published.flatMap(({ members }) => members.map(refOf)));
 	return {

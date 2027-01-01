@@ -19,3 +19,4 @@ playwright-report/
 !.env.example
 .DS_Store
 *.local
+data/datasheets/

@@ -1,0 +1,356 @@
+{
+	"entries": [
+		{
+			"key": "adeo-datacenter-aps-official",
+			"reason": "staff photo, not a logo"
+		},
+		{
+			"key": "ampersand-srl-official",
+			"reason": "photo"
+		},
+		{
+			"key": "anh-doge-co-ltd-official",
+			"reason": "Anubis challenge image/cartoon"
+		},
+		{
+			"key": "ayera-technologies-inc-official",
+			"reason": "VMware vendor logo"
+		},
+		{
+			"key": "centerprise-international-official",
+			"reason": "CRN award badge"
+		},
+		{
+			"key": "cfts-official",
+			"reason": "open graph hero image"
+		},
+		{
+			"key": "chinese-university-of-hong-kong-official",
+			"reason": "anniversary/diversity banner"
+		},
+		{
+			"key": "city-of-burbank-official",
+			"reason": "promotional campaign graphic"
+		},
+		{
+			"key": "cloudlayer8-official",
+			"reason": "Deloitte award badge"
+		},
+		{
+			"key": "clouvider-limited-official",
+			"reason": "photo of data centre aisle"
+		},
+		{
+			"key": "company-official",
+			"reason": "promotional photo"
+		},
+		{
+			"key": "cork-internet-exchange-cix-official",
+			"reason": "network illustration"
+		},
+		{
+			"key": "csd-network-services-ltd-official",
+			"reason": "RIPE NCC membership badge"
+		},
+		{
+			"key": "datasite-official",
+			"reason": "Apple logo"
+		},
+		{
+			"key": "dawico-deutschland-gmbh-official",
+			"reason": "plain colour square icon"
+		},
+		{
+			"key": "dc-main-gmbh-official",
+			"reason": "Cisco vendor logo"
+		},
+		{
+			"key": "dnb-na-ringseiendom-as-official",
+			"reason": "stadium logo"
+		},
+		{
+			"key": "dns-net-internet-service-gmbh-official",
+			"reason": "hero banner image"
+		},
+		{
+			"key": "dts-service-gmbh-official",
+			"reason": "photo banner"
+		},
+		{
+			"key": "e-style-isp-llc-official",
+			"reason": "photo banner"
+		},
+		{
+			"key": "ekt-ag-official",
+			"reason": "wrong company mark"
+		},
+		{
+			"key": "enbitcon-gmbh-official",
+			"reason": "payment banner"
+		},
+		{
+			"key": "enmoe-network-official",
+			"reason": "hosting promotion banner"
+		},
+		{
+			"key": "epcan-gmbh-official",
+			"reason": "photo"
+		},
+		{
+			"key": "exascale-official",
+			"reason": "ISPA membership logo"
+		},
+		{
+			"key": "exata-tecnologia-da-informacao-ltda-epp-official",
+			"reason": "RGK4IT vendor logo"
+		},
+		{
+			"key": "filanco-ltd-official",
+			"reason": "wrong company mark"
+		},
+		{
+			"key": "frontier-science-technology-research-foundation-official",
+			"reason": "wrong organisation logo"
+		},
+		{
+			"key": "fuzion-a-s-official",
+			"reason": "KoloDC logo"
+		},
+		{
+			"key": "golden-west-telecommunications-coop-inc-official",
+			"reason": "photo"
+		},
+		{
+			"key": "graha-teknologi-nusantara-official",
+			"reason": "football club crest"
+		},
+		{
+			"key": "hedef-global-bilisim-teknolojileri-sanayi-ticaret-limited-si-official",
+			"reason": "cPanel/WHM vendor logo"
+		},
+		{
+			"key": "hopkinsville-electric-system-official",
+			"reason": "home page hero photo"
+		},
+		{
+			"key": "immofinanz-ag-official",
+			"reason": "myhive brand mark, not operator"
+		},
+		{
+			"key": "infynix-data-services-private-limited-official",
+			"reason": "Shadowfax logo"
+		},
+		{
+			"key": "intermart-inc-official",
+			"reason": "BluegrassNet logo"
+		},
+		{
+			"key": "internet-exchange-point-of-nigeria-ltd-official",
+			"reason": "unrelated company icon"
+		},
+		{
+			"key": "interphase-communications-inc-official",
+			"reason": "Nationwide Bandwidth logo"
+		},
+		{
+			"key": "interwerk-official",
+			"reason": "illustration/map"
+		},
+		{
+			"key": "interxion-official",
+			"reason": "Digital Realty parent logo, duplicate"
+		},
+		{
+			"key": "intuit-official",
+			"reason": "H5 Data Centers logo"
+		},
+		{
+			"key": "it-park-kazan-official",
+			"reason": "Skolkovo logo"
+		},
+		{
+			"key": "iwb-official",
+			"reason": "campaign photo"
+		},
+		{
+			"key": "jackson-technical-official",
+			"reason": "multi-logo banner"
+		},
+		{
+			"key": "jembatan-citra-nusantara-official",
+			"reason": "people photo"
+		},
+		{
+			"key": "jober-official",
+			"reason": "MSDC Surabaya logo"
+		},
+		{
+			"key": "ksc-commercial-internet-co-ltd-official",
+			"reason": "New Year banner"
+		},
+		{
+			"key": "kyberna-ag-official",
+			"reason": "thyssenkrupp logo"
+		},
+		{
+			"key": "leitwerk-rechenzentren-appenweier-lahr-official",
+			"reason": "Baden Cloud logo"
+		},
+		{
+			"key": "llc-tc-tel-center-official",
+			"reason": "plain green circle icon"
+		},
+		{
+			"key": "momit-srl-official",
+			"reason": "STACK Infrastructure logo"
+		},
+		{
+			"key": "mstn-cjsc-official",
+			"reason": "HostFlyer/ET Works logo"
+		},
+		{
+			"key": "netlen-internet-official",
+			"reason": "PeeringDB vendor logo"
+		},
+		{
+			"key": "nuri-koinot-llc-official",
+			"reason": "Xymo logo"
+		},
+		{
+			"key": "odn-onlinedienst-nordbayern-gmbh-co-kg-official",
+			"reason": "anniversary badge"
+		},
+		{
+			"key": "okay-telecom-ltd-official",
+			"reason": "ATLEX logo"
+		},
+		{
+			"key": "one-com-group-ab-and-its-subsidiaries-official",
+			"reason": "photo"
+		},
+		{
+			"key": "pecorari-cloud-official",
+			"reason": "Hunti logo"
+		},
+		{
+			"key": "phocea-dc-official",
+			"reason": "photo"
+		},
+		{
+			"key": "plus-line-ag-official",
+			"reason": "Fraport logo"
+		},
+		{
+			"key": "poznan-supercomputing-and-networking-center-official",
+			"reason": "campaign banner"
+		},
+		{
+			"key": "pt-atharva-telematika-persada-official",
+			"reason": "Nexcolo logo"
+		},
+		{
+			"key": "pt-data-buana-nusantara-official",
+			"reason": "stock illustration"
+		},
+		{
+			"key": "pt-jala-lintas-media-official",
+			"reason": "Mahavira logo"
+		},
+		{
+			"key": "pt-melvar-lintasnusa-official",
+			"reason": "Namahosting logo"
+		},
+		{
+			"key": "rackmill-rackmill-official",
+			"reason": "watercolour map image"
+		},
+		{
+			"key": "rvr-digital-net-pvt-ltd-official",
+			"reason": "iStore logo"
+		},
+		{
+			"key": "schwarz-it-kg-official",
+			"reason": "RISE with SAP campaign banner"
+		},
+		{
+			"key": "singapore-technologies-telemedia-official",
+			"reason": "Getty stock photo"
+		},
+		{
+			"key": "single-mode-networks-official",
+			"reason": "Creslow Park logo"
+		},
+		{
+			"key": "soluciones-corporativas-ip-scip-official",
+			"reason": "ParcBIT logo"
+		},
+		{
+			"key": "st-telecom-global-data-centres-official",
+			"reason": "Getty stock photo"
+		},
+		{
+			"key": "sternforth-ltd-official",
+			"reason": "DirectAdmin vendor logo"
+		},
+		{
+			"key": "tamares-telecom-ltd-official",
+			"reason": "building photo"
+		},
+		{
+			"key": "techavenue-group-official",
+			"reason": "IP Telecom logo"
+		},
+		{
+			"key": "techno-z-verbund-gmbh-official",
+			"reason": "building photo"
+		},
+		{
+			"key": "telcocenter-official",
+			"reason": "Digimium logo"
+		},
+		{
+			"key": "telekom-rendszerintegracio-zrt-official",
+			"reason": "photo"
+		},
+		{
+			"key": "telekomunikasi-indonesia-international-pte-ltd-official",
+			"reason": "office photo"
+		},
+		{
+			"key": "the-one-provider-group-pty-ltd-official",
+			"reason": "office photo"
+		},
+		{
+			"key": "the-professional-communications-pvt-ltd-official",
+			"reason": "Nova logo"
+		},
+		{
+			"key": "the-swig-company-official",
+			"reason": "building photo"
+		},
+		{
+			"key": "top-telecom-official",
+			"reason": "Core Telecom logo"
+		},
+		{
+			"key": "trac-official",
+			"reason": "Urwego Bank logo"
+		},
+		{
+			"key": "university-of-winnipeg-wikidata",
+			"reason": "unreadable low-resolution text logo"
+		},
+		{
+			"key": "vpls-official",
+			"reason": "Evocative logo"
+		},
+		{
+			"key": "webindustrie-official",
+			"reason": "wrong icon"
+		},
+		{
+			"key": "wnet-global-network-official",
+			"reason": "data centre photo"
+		}
+	]
+}
