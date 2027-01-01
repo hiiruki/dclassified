@@ -1,5 +1,6 @@
 // Uploads the prerendered site pages to R2, where the Worker in workers/dc-pages.js serves them.
 // Cloudflare Pages on the free plan holds 20,000 files, and one page per site outgrows that.
+// A file the bucket already holds with the same content is skipped.
 // `R2_PREFIX` changes the key prefix (default `dc`); `scripts/directories/photos.mjs` uses `photos`.
 import { createHash, createHmac } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -79,40 +80,83 @@ function sign(
 	};
 }
 
-async function put({ key, file }: { key: string; file: string }) {
-	const raw = readFileSync(file);
-	const gzipped = key.endsWith('.html');
-	const body = gzipped ? gzipSync(raw) : raw;
-	const path = `/${bucket}/${key.split('/').map(encodeURIComponent).join('/')}`;
-	const headersIn: Record<string, string> = gzipped
-		? { 'content-type': 'text/html; charset=utf-8', 'content-encoding': 'gzip' }
-		: { 'content-type': 'application/octet-stream' };
+async function send(
+	method: 'GET' | 'PUT',
+	path: string,
+	query = '',
+	headersIn: Record<string, string> = {},
+	body = Buffer.alloc(0)
+): Promise<string> {
 	for (let attempt = 0; ; attempt++) {
-		const { authorization, headers } = sign('PUT', path, '', headersIn, body);
-		const response = await fetch(`${origin}${path}`, {
-			method: 'PUT',
+		const { authorization, headers } = sign(method, path, query, headersIn, body);
+		const response = await fetch(`${origin}${path}${query && `?${query}`}`, {
+			method,
 			headers: { ...headers, authorization },
-			body
+			...(method === 'PUT' ? { body } : {})
 		});
-		if (response.ok) return;
-		const detail = (await response.text()).slice(0, 200);
+		const text = await response.text();
+		if (response.ok) return text;
 		if (attempt >= 4 || (response.status < 500 && response.status !== 429)) {
-			throw new Error(`${key}: ${response.status} ${detail}`);
+			throw new Error(`${method} ${path}: ${response.status} ${text.slice(0, 200)}`);
 		}
 		// R2 occasionally returns 500 InternalError under this fan-out; retry with a fresh signature.
 		await new Promise((resolve) => setTimeout(resolve, 250 * 2 ** attempt + Math.random() * 250));
 	}
 }
 
+/** Key to MD5 of everything under the prefix. R2 gives the MD5 of an object as its ETag. */
+async function stored(): Promise<Map<string, string>> {
+	const found = new Map<string, string>();
+	for (let token = ''; ;) {
+		// The signature needs the parameters in this order.
+		const query = [
+			...(token ? [`continuation-token=${encodeURIComponent(token)}`] : []),
+			'list-type=2',
+			`prefix=${encodeURIComponent(`${prefix}/`)}`
+		].join('&');
+		const xml = await send('GET', `/${bucket}`, query);
+		for (const [, item = ''] of xml.matchAll(/<Contents>(.*?)<\/Contents>/gs)) {
+			const key = /<Key>(.*?)<\/Key>/.exec(item)?.[1];
+			const md5 = /<ETag>(?:&quot;|")?([0-9a-f]{32})/.exec(item)?.[1];
+			if (key && md5) found.set(key, md5);
+		}
+		token = /<NextContinuationToken>(.*?)<\/NextContinuationToken>/.exec(xml)?.[1] ?? '';
+		if (!token) return found;
+	}
+}
+
+const before = await stored();
+
+/** Whether the file had to be sent. */
+async function put({ key, file }: { key: string; file: string }): Promise<boolean> {
+	const raw = readFileSync(file);
+	const gzipped = key.endsWith('.html');
+	const body = gzipped ? gzipSync(raw) : raw;
+	if (before.get(key) === createHash('md5').update(body).digest('hex')) return false;
+	const path = `/${bucket}/${key.split('/').map(encodeURIComponent).join('/')}`;
+	await send(
+		'PUT',
+		path,
+		'',
+		gzipped
+			? { 'content-type': 'text/html; charset=utf-8', 'content-encoding': 'gzip' }
+			: { 'content-type': 'application/octet-stream' },
+		body
+	);
+	return true;
+}
+
 let index = 0;
-let done = 0;
+let sent = 0;
 const workers = Array.from({ length: Number(process.env.R2_CONCURRENCY) || 192 }, async () => {
 	while (index < files.length) {
 		const file = files[index++];
-		if (file) await put(file);
-		done++;
-		if (done % 1000 === 0) console.log(`${done}/${files.length} uploaded`);
+		if (!file || !(await put(file))) continue;
+		sent++;
+		if (sent % 1000 === 0) console.log(`${sent} uploaded`);
 	}
 });
 await Promise.all(workers);
-console.log(`Uploaded ${files.length} files to ${bucket}`);
+console.log(
+	`${prefix}/: ${sent} of ${files.length} files uploaded to ${bucket}, the rest is unchanged`
+);

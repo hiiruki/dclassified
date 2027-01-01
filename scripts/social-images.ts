@@ -1,6 +1,16 @@
 // Pictures for link previews, made after `vite build`: `build/social/<CC>.png` for every country
 // with sites, `default.png`, and `build/og/<slug>.webp` for every indexed site.
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import {
+	constants,
+	copyFileSync,
+	existsSync,
+	mkdirSync,
+	readdirSync,
+	readFileSync,
+	rmSync,
+	writeFileSync
+} from 'node:fs';
 import { createServer } from 'node:http';
 import { basename, join } from 'node:path';
 import { chromium } from '@playwright/test';
@@ -26,6 +36,8 @@ import {
 
 const OUT = 'build/social';
 const OG = 'build/og';
+/** Site cards by the hash of what they show, kept between builds: drawing them all takes minutes. */
+const CARDS = 'node_modules/.cache/site-cards';
 /** Width of the text left of the map, and the advance of its font in em. */
 const COLUMN = 450;
 const ADVANCE = 0.58;
@@ -724,43 +736,64 @@ const workers = await Promise.all(
 	})
 );
 
-// Cards are deterministic for the same data, so a local rebuild keeps what is already there.
-const wanted = new Set(cards.map(({ slug }) => `${slug}.webp`));
-if (existsSync(OG)) {
-	for (const file of readdirSync(OG)) {
-		if (!wanted.has(file)) rmSync(`${OG}/${file}`, { recursive: true, force: true });
-	}
-}
+// A card is named after everything that shapes it: this file, the styles, the browser, the logo and
+// the facts.
+const drawing = createHash('sha256')
+	.update(read('social-images.ts'))
+	.update(STYLE)
+	.update(browser.version())
+	.digest('hex');
+const logoHashes = new Map(
+	[...new Set(cards.map(({ logo }) => logo).filter(Boolean))].map((slug) => [
+		slug,
+		createHash('sha256')
+			.update(readFileSync(`${logoDir}/${slug}.webp`))
+			.digest('hex')
+	])
+);
+const drawn = cards.map((card) => {
+	const hash = createHash('sha256')
+		.update(JSON.stringify([drawing, logoHashes.get(card.logo), card]))
+		.digest('hex');
+	return { slug: card.slug, card, file: `${CARDS}/${hash}.webp` };
+});
+mkdirSync(CARDS, { recursive: true });
+const wanted = new Set(drawn.map(({ file }) => basename(file)));
+for (const file of readdirSync(CARDS)) if (!wanted.has(file)) rmSync(`${CARDS}/${file}`);
+const missing = drawn.filter(({ file }) => !existsSync(file));
+rmSync(OG, { recursive: true, force: true });
 mkdirSync(OG, { recursive: true });
 const BATCH = 100;
 let cursor = 0;
 await Promise.all(
 	workers.map(async (worker) => {
 		for (;;) {
-			const start = cursor;
+			const batch = missing.slice(cursor, cursor + BATCH);
 			cursor += BATCH;
-			if (start >= cards.length) return;
-			const batch = cards
-				.slice(start, start + BATCH)
-				.filter(({ slug }) => !existsSync(`${OG}/${slug}.webp`));
-			if (batch.length === 0) continue;
+			if (batch.length === 0) return;
 			const urls = await worker.evaluate(
 				async (items) =>
 					(
 						window as unknown as { renderCards: (cards: typeof items) => Promise<string[]> }
 					).renderCards(items),
-				batch
+				batch.map(({ card }) => card)
 			);
 			urls.forEach((url, i) => {
-				const slug = batch[i]?.slug;
-				if (!slug) return;
+				const file = batch[i]?.file;
+				if (!file) return;
 				const base64 = url.slice(url.indexOf(',') + 1);
-				writeFileSync(`${OG}/${slug}.webp`, Buffer.from(base64, 'base64'));
+				writeFileSync(file, Buffer.from(base64, 'base64'));
 			});
 		}
 	})
 );
 
+for (const { slug, file } of drawn) {
+	copyFileSync(file, `${OG}/${slug}.webp`, constants.COPYFILE_FICLONE);
+}
+
 await browser.close();
 server.close();
-console.log(`${byCountry.size + 1} social images, ${cards.length} site cards`);
+console.log(
+	`${byCountry.size + 1} social images, ${cards.length} site cards, ${missing.length} of them drawn`
+);

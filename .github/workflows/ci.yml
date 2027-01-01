@@ -8,17 +8,26 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 jobs:
-  verify:
+  build:
+    # A release pull request only changes the version and the changelog of commits that were tested.
+    if: github.event_name == 'push' || !startsWith(github.head_ref, 'release-please--')
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # A newer commit replaces the build of an older one, and with it everything after that build.
+    # Once its tests have started an older commit finishes, so no deploy is cut off halfway.
+    concurrency:
+      group: build-${{ github.ref }}
+      cancel-in-progress: true
+    permissions:
+      actions: read # asks whether the parent of a release commit passed
+      contents: read
+    outputs:
+      test: ${{ steps.scope.outputs.test }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
@@ -31,32 +40,108 @@ jobs:
       - run: pnpm lint
       - run: pnpm check
       - run: pnpm test
-      - name: Install the browser for the social images and the tests
+      - run: pnpm exec impeccable detect src/
+      - name: Install the browser for the social images
         run: pnpm exec playwright install --with-deps --no-shell chromium
+      # Drawing all 25,000 cards takes seven minutes. An older cache still holds most of them, and the
+      # script draws the ones whose facts or logo changed.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/site-cards
+          key: site-cards-${{ hashFiles('static/data/**/*.json', 'data/ids.json', 'data/logos/operators/**', 'scripts/social-images.ts', 'src/lib/styles/tokens.css', 'pnpm-lock.yaml') }}
+          restore-keys: site-cards-
       - name: Build and check the file and size budget
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://dclassified.hiiruki.moe' }}
           REPO_URL: ${{ vars.REPO_URL || format('{0}/{1}', github.server_url, github.repository) }}
         run: pnpm build
-      - run: pnpm exec impeccable detect src/
-      - run: pnpm test:e2e
-      # Runners have no GPU and draw WebGL on the CPU, which inflates Total Blocking Time.
-      # It only warns. Loading, layout shift, accessibility, best practices and SEO can fail the run.
-      # Without these flags there is no WebGL at all, and the map page leads to the list.
-      - name: Lighthouse
-        run: pnpm lhci --collect.settings.chromeFlags="--use-angle=swiftshader --enable-unsafe-swiftshader"
+      # The preview server of the tests reads `.svelte-kit/output`, which holds the same pages as
+      # `build/`. The long window makes the second copy almost free: 50 MB instead of 2.5 GB.
+      - name: Pack the pages and the cards
+        run: |
+          tar --exclude build/og -I 'zstd -3 --long=31' -cf pages.tar.zst .svelte-kit/output build
+          tar -cf cards.tar build/og
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: build
-          path: build/
+          name: pages
+          path: pages.tar.zst
+          compression-level: 0
           if-no-files-found: error
           overwrite: true # when the job runs again
           retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push'
+        with:
+          name: cards
+          path: cards.tar
+          compression-level: 0
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+      # Last, so that the run of the parent has had time to finish.
+      - name: Skip the browser tests of a release whose parent passed them
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test=true
+          others=$(git diff --name-only HEAD^ HEAD |
+            grep -vxE 'CHANGELOG\.md|package\.json|\.release-please-manifest\.json' || true)
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ -z "$others" ] &&
+            [ "$(git show HEAD^:package.json | jq 'del(.version)')" = "$(jq 'del(.version)' package.json)" ]; then
+            runs="repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs"
+            passed=$(gh api "$runs?head_sha=$(git rev-parse HEAD^)&event=push&status=success" --jq .total_count)
+            if [ "$passed" -gt 0 ]; then
+              test=false
+              echo "::notice title=Browser tests skipped::Only the version changed since a commit that passed them."
+            fi
+          fi
+          echo "test=$test" >> "$GITHUB_OUTPUT"
+
+  test:
+    name: ${{ matrix.name }}
+    needs: build
+    if: needs.build.outputs.test == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: e2e 1, run: 'pnpm test:e2e --shard=1/4' }
+          - { name: e2e 2, run: 'pnpm test:e2e --shard=2/4' }
+          - { name: e2e 3, run: 'pnpm test:e2e --shard=3/4' }
+          - { name: e2e 4, run: 'pnpm test:e2e --shard=4/4' }
+          # Runners have no GPU and draw WebGL on the CPU, which inflates Total Blocking Time.
+          # It only warns. Loading, layout shift, accessibility, best practices and SEO can fail the run.
+          # Without these flags there is no WebGL at all, and the map page leads to the list.
+          - name: lighthouse
+            run: pnpm lhci --collect.settings.chromeFlags="--use-angle=swiftshader --enable-unsafe-swiftshader"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - name: Install the browser for the tests
+        if: startsWith(matrix.name, 'e2e')
+        run: pnpm exec playwright install --with-deps --no-shell chromium
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pages
+      - run: tar -I 'zstd -d --long=31' -xf pages.tar.zst
+      - run: ${{ matrix.run }}
       - name: Keep traces and Lighthouse reports of a failed run
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: reports
+          name: reports ${{ matrix.name }}
           path: |
             test-results/
             .lighthouseci/
@@ -66,15 +151,16 @@ jobs:
           retention-days: 7
 
   deploy:
-    needs: verify
-    # Fork pull requests have no secrets. Release pull requests only change the version and
-    # changelog; their merge to main deploys once, so skip their preview deploy.
+    needs: [build, test]
+    # Also when the tests were skipped, but never when one failed. Fork pull requests have no secrets.
     if: >-
-      github.event_name == 'push' ||
-      (github.event.pull_request.head.repo.full_name == github.repository &&
-      !startsWith(github.head_ref, 'release-please--'))
+      !cancelled() && !failure() && needs.build.result == 'success' &&
+      (github.event_name == 'push' ||
+      github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    concurrency:
+      group: deploy-${{ github.ref }}
     permissions: {}
     steps:
       - name: Look for the Cloudflare token
@@ -94,26 +180,35 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: steps.token.outputs.present
         with:
-          name: build
-          path: build
+          name: pages
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: steps.token.outputs.present && github.event_name == 'push'
+        with:
+          name: cards
+      - name: Unpack the site
+        if: steps.token.outputs.present
+        run: |
+          tar -I 'zstd -d --long=31' -xf pages.tar.zst build
+          if [ -f cards.tar ]; then tar -xf cards.tar; fi
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.token.outputs.present
         with:
           node-version: 26
           package-manager-cache: false
       # Site pages live in R2, served by the Worker in workers/dc-pages.js. Pages Free holds 20,000
-      # files, and one page per site outgrows that.
-      - name: Upload site pages to R2
-        if: steps.token.outputs.present
+      # files, and one page per site outgrows that. There is one bucket, and it is production.
+      - name: Upload site pages, cards and logos to R2
+        if: steps.token.outputs.present && github.event_name == 'push'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: |
-          node scripts/upload-dc-pages.ts build/dc build/404.html
+          R2_PREFIX=logos/operators node scripts/upload-dc-pages.ts data/logos/operators
+          R2_PREFIX=logos/color node scripts/upload-dc-pages.ts data/logos/color
           R2_PREFIX=og node scripts/upload-dc-pages.ts build/og
+          node scripts/upload-dc-pages.ts build/dc build/404.html
           R2_PREFIX=city node scripts/upload-dc-pages.ts build/city
-          rm -rf build/dc build/og build/city
       # Separate from the deploy step so package code never runs next to the token during install.
       - name: Install wrangler
         if: steps.token.outputs.present
@@ -127,5 +222,6 @@ jobs:
           BRANCH: ${{ github.event_name == 'push' && 'main' || format('pr-{0}', github.event.number) }}
           COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
+          rm -rf build/dc build/og build/city
           wrangler pages deploy build --project-name dclassified \
             --branch "$BRANCH" --commit-hash "$COMMIT" | tee -a "$GITHUB_STEP_SUMMARY"
