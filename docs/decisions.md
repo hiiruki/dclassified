@@ -647,8 +647,8 @@ few marks these rules read wrong.
 
 Four domains that sources still give as a site's website now show gambling or a sales page:
 datasitecolo.com, dcnetwork.ru, gtndatacenter.com and neutralpath.net. For two of them the collector
-had stored the new owner's text as the description of a site. The hosts are listed in `HIJACKED` in
-`pipeline/normalize.ts`, which drops the link whatever source gives it, and `pnpm verify:data` fails
+had stored the new owner's text as the description of a site. The hosts are listed in
+`data/lost-hosts.json`, and `pipeline/normalize.ts` drops the link whatever source gives it, and `pnpm verify:data` fails
 on such a description.
 
 ## 2027-01-01: one deploy does not do the same work twice
@@ -679,3 +679,38 @@ deploy writes 3,072 objects at most instead of 58,732. The Worker reads a whole 
 which costs one read as before. Reading a part of a larger pack would need two reads that have to
 agree while a deploy replaces it. Another host was not worth a second account. [r2.md](r2.md) has the
 numbers, the format and how to watch the usage.
+
+## 2027-01-02: every field of the dataset was checked
+
+After the logos and the gambling links, all 25,216 sites were searched for errors of every kind.
+What was wrong came from rules, not from single records, so the rules changed and nothing in
+`static/data/` was edited by hand.
+
+- **Sites that swallowed others.** A code such as `DFW1` joined listings without looking at the
+  operator, and more than 20 operators have a `DFW1`: one site held the listings of 21 companies, up
+  to 41 km apart. Chains of small distances also swallowed campuses such as Equinix DC1 to DC15.
+  Codes now count within one operator, a directory lists a site once, and two numbered buildings are
+  never one. About 1,000 buildings came back.
+- **Sites that were shown twice.** About 300 sites from operators' own lists stood beside the listing
+  of the same building. They now join it by code or by name.
+- **Buildings moved to the gate.** Two geocoders agree on a campus address, and agreed for each
+  building of the campus, which put 172 buildings on 30 points. A shared address no longer moves a
+  building, and neither does one without a number, where they agree on the middle of a street.
+- **Sites in the wrong place.** Where a directory and a geocoder disagreed, a second geocoder was
+  asked. That corrected 107 more positions, one of them by 480 km, and 19 sites went where two other
+  directories agree. The two are ArcGIS and Nominatim. Photon is no longer asked: it reads the same
+  OpenStreetMap data as Nominatim, so their agreement proved nothing.
+- **Text.** HTML codes, broken letters, lists read letter by letter, about 1,200 descriptions that
+  only say where to read more, and cities with a postcode or in several spellings.
+- **Facts that cannot be true.** Open since next year, planned for a past year, a PUE of 1, a
+  capacity of 2027 MW.
+- **Websites.** 3,134 hosts were looked up. 70 no longer exist, and nine more than the four known
+  ones belong to someone else or are for sale, among them a restaurant guide and a candy shop.
+  `data/lost-hosts.json` holds both, and `pnpm hosts` looks again, because a domain that is free
+  today can be a casino tomorrow.
+
+`pnpm verify:data` fails on the last three, and it now runs in CI and before a data refresh is
+proposed. It ran only by hand before, which is how the errors stayed.
+
+A wrong merge hides a site and mixes two sets of facts, while a duplicate is only untidy. In doubt
+two records stay apart and go to `data/review.json`.

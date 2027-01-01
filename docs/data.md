@@ -12,13 +12,14 @@ How `static/data/` is made. The code is in `pipeline/`, the schemas in `src/lib/
 | `data/operator-details.json` | Extra facts read on the operator's own site for a facility that already has its website URL: capacity, PUE, year built, tier, technical space, lot size, description, certifications, security and datasheet | Facts operators publish themselves, each entry links to its page and read date |
 | `data/operator-datasheets.json` | Facts read from the datasheet PDFs linked on those operator pages: capacity, PUE, year built, tier, technical space, lot size and certifications | Facts operators publish themselves, each entry links to the PDF and read date |
 | `data/datasheets.json` | Offline mirror index for every datasheet URL on active records: status, file path under `/datasheets/...`, size, SHA-256, content type, read date and optional resolved/archived URL | Public datasheet PDFs linked by operators; PDFs live in R2, not git |
-| `data/location-checks.json` | Independent geocoder checks for a site's address and position: source, result, distance, verdict and an agreed correction when two address-level sources agree | OpenStreetMap Nominatim/Photon, US Census Geocoder, BAN (France), postcodes.io (UK), Esri ArcGIS World Geocoder, optional Google Geocoding API via `GOOGLE_GEOCODING_API_KEY` |
+| `data/location-checks.json` | Independent geocoder checks for a site's address and position: source, result, distance, verdict and an agreed correction when two address-level sources agree | OpenStreetMap Nominatim, US Census Geocoder, BAN (France), postcodes.io (UK), Esri ArcGIS World Geocoder, optional Google Geocoding API via `GOOGLE_GEOCODING_API_KEY` |
 | `data/directories/peeringdb.json` | Interconnection facilities: position, operator, address, description, year built, counts of networks, carriers and exchanges | Public data from [PeeringDB](https://www.peeringdb.com/), each entry links to its page |
 | `data/directories/datacentermap.json` | Commercial sites: position, operator, address, status, description, capacity, PUE, year built, lot size, certifications, technical details, conveniences, security, a photograph | Public listings from [Data Center Map](https://www.datacentermap.com/), each entry links to its page |
 | `data/directories/baxtel.json` | Commercial sites: position, operator, city, status, year built, PUE, utility, lot size, photographs | Public listings from [Baxtel](https://baxtel.com/), each entry links to its page |
 | `data/directories/datacentreinfo.json` | Sites: address, city, capacity, PUE, tier, technical space, year opened, certifications, connectivity, technical details, sustainability, conveniences, security, description, datasheet. Position from OpenStreetMap's geocoder, at address or city precision; cities already in the dataset reuse their city centre | Public listings from [Data Centre Info](https://datacentreinfo.com/datacentres/), each entry links to its page |
 | `data/logos.json`, `data/logos-baxtel.json` | Operator logos, keyed by the provider pages of [Datacenters.com](https://www.datacenters.com/providers) and company pages of [Baxtel](https://baxtel.com/data-centers) | Public provider and company listings; the published map is in `static/data/logos.json` |
 | `data/logos-official.json` | Operator logos for companies missing from the catalogs above: the image an organisation uploaded to [PeeringDB](https://www.peeringdb.com/), the mark in the header of the operator's own website, the one on its [Data Center Map](https://www.datacentermap.com/) company page, or the P154 image of an exact Wikidata match on Wikimedia Commons | Public pages; each entry links to its page |
+| `data/lost-hosts.json` | Domains that sources still give as a website: `taken` now belong to someone else, `gone` no longer exist. `pnpm hosts` rewrites `gone` | DNS answers of Cloudflare and Google, own review |
 | `data/logos-rejected.json` | Images that were found but are not the operator's logo, with the reason. `pnpm verify:data` fails when one returns | Own review |
 | [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 5.1.2, 10m map units | Country of a position | Public domain |
 
@@ -102,18 +103,23 @@ refresh with `R2_PREFIX=datasheets node scripts/upload-dc-pages.ts pipeline/.cac
 the manifest and URL coverage, not the local cache.
 
 **Location checks.** `pnpm locations` (`scripts/validate-locations.ts`) checks a site's address
-against independent geocoders and stores the result in `data/location-checks.json`. Country
-sources are preferred where they exist: the US Census Geocoder, the French BAN and postcodes.io
-for the UK; ArcGIS World Geocoder and Nominatim/OSM cover other countries and cross-check flagged
-results, and Photon/OSM is a further second opinion. A facility with an applied correction is
-checked against its recorded pre-correction position, so re-running the script is repeatable. The Google
-Geocoding API is used only when `GOOGLE_GEOCODING_API_KEY` (or `GOOGLE_MAPS_API_KEY`) is set;
+against independent geocoders and stores the result in `data/location-checks.json`. Country sources
+are preferred where they exist: the US Census Geocoder, the French BAN and postcodes.io for the UK;
+ArcGIS World Geocoder and Nominatim/OSM cover other countries and cross-check flagged results. Both
+are asked where one is far from the position of a directory, or where the source knows only the
+city. A site that got another address is asked about again. A facility with an applied correction is
+checked against its recorded pre-correction position, so re-running the script is repeatable. The
+Google Geocoding API is used only when `GOOGLE_GEOCODING_API_KEY` (or `GOOGLE_MAPS_API_KEY`) is set;
 Google Maps is never scraped. Requests use a project user agent, are cached under
 `pipeline/.cache/location-checks/`, and are rate-limited. A location is corrected only when two
-independent address-level geocoders agree within 100 m, the old location came from a directory or
-only had city/country precision, and it differs by more than 150 m from their agreement. A
-corrected site is re-checked by `pnpm verify:data`; mismatches stay visible for review instead of
-silently overwriting OpenStreetMap or operator coordinates.
+independent address-level geocoders agree within 100 m (300 m when only the city was known), the old
+location came from a directory or only had city/country precision, and it differs by more than 150 m
+from their agreement. The address must have a number, because without one they agree on the middle
+of a street or a district. Buildings of one operator that share a campus address keep their own
+positions unless these are more than 2 km off, because the address is often only the gate. A
+position from one directory also gives way when two others agree on a place more than 1 km away and
+no geocoder confirms the first. A corrected site is re-checked by `pnpm verify:data`; mismatches
+stay visible for review instead of silently overwriting OpenStreetMap or operator coordinates.
 
 **Validation and cleansing.** `pnpm verify:data` (`scripts/verify-data.ts`) checks every
 generated schema and the consistency between `meta`, `quality`, the index, the profile, IDs and
@@ -122,10 +128,22 @@ withheld refs. Fact fields (`capacityMw`, `pue`, `yearBuilt`, `tier`, `technical
 older conflicting directory claims before validation, and the validator fails on any remaining
 conflict. It also checks claim URLs and dates, placeholder names and operators, cross-source
 conflicts, referenced photo files (local preview), and both logo variants against the catalog.
-Directory entries that are test/example listings or name a placeholder operator (`Page not found`,
-`Unknown Company`, `N/A`, `Data Center`) are skipped or left without an operator before dedupe.
-`scripts/sync-local-assets.ts` copies only photos and logos referenced by the published dataset
-into `static/` for local preview, so stale files do not linger.
+`pipeline/clean.ts` repairs every claim, active or removed. HTML codes, tags and broken letters are
+put right, postcodes are taken out of city names, and a city has one spelling per country. What
+says nothing or cannot be true is dropped, and the next claim is shown:
+
+- a description such as `Please see the profile for further details`, or one that is on the sites of
+  four operators or more
+- a list that was read letter by letter, and an address that is `Undisclosed`
+- a PUE of 1 or less, and a capacity that is the year next to it
+- a future year on an operating site, and a past year on one that is planned or under construction
+
+A listing of a whole campus does not give its capacity to one building when another listing names
+that building. The validator fails on the texts, lists and facts above, and CI runs it for every
+pull request and data refresh. Directory entries that are test/example listings or name a
+placeholder operator (`Page not found`, `Unknown Company`, `N/A`, `Data Center`) are skipped or left
+without an operator before dedupe. `scripts/sync-local-assets.ts` copies only photos and logos
+referenced by the published dataset into `static/` for local preview, so stale files do not linger.
 
 **Directory snapshots come from slow crawls, not from the refresh.** PeeringDB answers one API call;
 Data Center Map and Baxtel need a browser, paging and billions of requests that the weekly refresh
@@ -267,6 +285,11 @@ and by what is left of the name without the operator and words such as "data cen
 such as `AM3` makes two names the same. When each has a code the other lacks, they are different, also when
 they share one: `MIL01 DC05` and `MIL01 DC10`. Otherwise 80% of
 the words must match for "same" and 50% for "similar".
+
+A code only counts between records of one operator. Codes are often an airport and a number, and
+more than 20 operators have a `DFW1`. A directory lists a site once, so two of its listings are two
+sites unless name or address is the same. Listings of different directories are joined nearest first,
+and a group never takes in two numbered buildings such as `DC1` and `DC2`.
 
 | Situation | Result |
 |---|---|
