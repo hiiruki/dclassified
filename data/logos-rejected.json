@@ -85,6 +85,10 @@
 			"reason": "another company's or brand's mark"
 		},
 		{
+			"key": "arpac-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "artefact-official",
 			"reason": "not readable after cleaning"
 		},
@@ -313,11 +317,15 @@
 			"reason": "another company's or brand's mark"
 		},
 		{
-			"key": "carrier-connect-data-solutions-official",
-			"reason": "not readable after cleaning"
+			"key": "cdrom-sa-official",
+			"reason": "another company's or brand's mark"
 		},
 		{
 			"key": "cernet-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "chinacache-north-america-official",
 			"reason": "another company's or brand's mark"
 		},
 		{
@@ -431,10 +439,6 @@
 		{
 			"key": "datasite-official",
 			"reason": "Apple logo"
-		},
-		{
-			"key": "datasix-rechenzentrumsbetriebs-gmbh-official",
-			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "davey-holdings-llc-official",
@@ -621,6 +625,10 @@
 			"reason": "football club crest"
 		},
 		{
+			"key": "greenidge-generation-holdings-inc-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "grid-jet-datacentres",
 			"reason": "not readable after cleaning"
 		},
@@ -797,10 +805,6 @@
 			"reason": "not readable after cleaning"
 		},
 		{
-			"key": "khulna-colo-official",
-			"reason": "not readable after cleaning"
-		},
-		{
 			"key": "king-abdul-aziz-city-for-science-and-technology-official",
 			"reason": "another company's or brand's mark"
 		},
@@ -830,10 +834,6 @@
 		},
 		{
 			"key": "les-net-1996-inc-official",
-			"reason": "not readable after cleaning"
-		},
-		{
-			"key": "les-net-official",
 			"reason": "not readable after cleaning"
 		},
 		{
@@ -973,6 +973,10 @@
 			"reason": "another company's or brand's mark"
 		},
 		{
+			"key": "new-wave-industries-inc-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "news-press-gazette-company-official",
 			"reason": "another company's or brand's mark"
 		},
@@ -1035,6 +1039,10 @@
 		{
 			"key": "park-naukowo-technologiczny-w-opolu-sp-z-o-o-official",
 			"reason": "not readable after cleaning"
+		},
+		{
+			"key": "pcpd-official",
+			"reason": "another company's or brand's mark"
 		},
 		{
 			"key": "pecorari-cloud-official",
@@ -1121,10 +1129,6 @@
 			"reason": "another company's or brand's mark"
 		},
 		{
-			"key": "resolv-sarl-official",
-			"reason": "not readable after cleaning"
-		},
-		{
 			"key": "rivington-energy-datacentermap",
 			"reason": "not readable after cleaning"
 		},
@@ -1154,6 +1158,10 @@
 		},
 		{
 			"key": "secure-data-centre-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
+			"key": "service-und-rechenzentrum-deutel-gmbh-official",
 			"reason": "another company's or brand's mark"
 		},
 		{
@@ -1197,6 +1205,10 @@
 			"reason": "another company's or brand's mark"
 		},
 		{
+			"key": "solar-communications-official",
+			"reason": "another company's or brand's mark"
+		},
+		{
 			"key": "soluciones-corporativas-ip-scip-official",
 			"reason": "ParcBIT logo"
 		},
@@ -1230,10 +1242,6 @@
 		},
 		{
 			"key": "storespeed",
-			"reason": "not readable after cleaning"
-		},
-		{
-			"key": "sv-colo-official",
 			"reason": "not readable after cleaning"
 		},
 		{
@@ -1299,10 +1307,6 @@
 		{
 			"key": "teledata-peeringdb",
 			"reason": "name shared by different companies in two countries"
-		},
-		{
-			"key": "telefonica-brasil-s-a-official",
-			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "telekom-rendszerintegracio-zrt-official",
@@ -1383,14 +1387,6 @@
 		{
 			"key": "ubs-wikidata",
 			"reason": "another company's or brand's mark"
-		},
-		{
-			"key": "ukrcom-llc-official",
-			"reason": "not readable after cleaning"
-		},
-		{
-			"key": "unique-comm-group-ucg-official",
-			"reason": "not readable after cleaning"
 		},
 		{
 			"key": "unique-comm-official",
@@ -1490,10 +1486,6 @@
 		},
 		{
 			"key": "wnet-telecom",
-			"reason": "not readable after cleaning"
-		},
-		{
-			"key": "wwz-telekom-ag-official",
 			"reason": "not readable after cleaning"
 		},
 		{

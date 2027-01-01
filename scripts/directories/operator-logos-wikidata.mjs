@@ -120,7 +120,7 @@ for (const [operator, { item, logo, website }] of matches) {
 	const key = `${slugify(operator)}-wikidata`;
 	if (rejected.has(key)) continue;
 	if (!logo) {
-		websites[operator] = website;
+		if (website && !websites[operator]?.logo) websites[operator] = website;
 		continue;
 	}
 	const thumbnail = `${logo.replace(/^http:/, 'https:')}?width=512`;

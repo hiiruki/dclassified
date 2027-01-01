@@ -139,11 +139,20 @@ test('a shared common word or the same initials are not one brand', () => {
 		path: `/logos/operators/${key}.webp`
 	});
 	const logos = matchLogos(
-		['United States Postal Service', 'Eletronet S.A', 'Telkom', 'Unitel SA', 'Claro Peru'],
+		[
+			'United States Postal Service',
+			'Eletronet S.A',
+			'Telkom',
+			'Unitel SA',
+			'Claro Peru',
+			'XNet Information Systems, Inc.',
+			'Xnet'
+		],
 		{
 			...brands,
 			entries: [
 				entry('united', 'Datacenter United (DC United)'),
+				entry('xnet-linked', 'Xnet'),
 				entry('esa', 'ESA'),
 				entry('telkom-kenya', 'telkom kenya'),
 				entry('beeline', '"Unitel" LLC (Beeline Uzbekistan)'),
@@ -152,7 +161,7 @@ test('a shared common word or the same initials are not one brand', () => {
 			]
 		}
 	);
-	expect(Object.keys(logos).sort()).toEqual(['Claro Peru', 'Unitel SA']);
+	expect(Object.keys(logos).sort()).toEqual(['Claro Peru', 'Unitel SA', 'Xnet']);
 	// Both are named Unitel without their legal form; the exact name decides.
 	expect(logos['Unitel SA']?.path).toBe('/logos/operators/unitel.webp');
 });

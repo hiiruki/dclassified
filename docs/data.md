@@ -190,8 +190,14 @@ archived outside git under `pipeline/.cache/directories/logos-original/`.
 
 `scripts/directories/operator-logos.mjs` fills the gaps in `data/logos-official.json` and
 `scripts/directories/operator-logos-wikidata.mjs` adds Wikidata; run the first again afterwards, it
-reads the websites the second one found. Every new image is looked at before it is published, and a
-wrong one goes into `data/logos-rejected.json`, after which the next run tries the next source.
+reads the websites the second one found. For a mark missing from the header, give the operator's
+entry in `pipeline/.cache/operator-logos/websites.json` a `logo` image URL and the `page` that
+credits it instead of a website string. Use the operator's own artwork or a verified Wikimedia
+file. Run the collector with `--only="Operator name"` to replace a cached miss.
+
+Compare the original, mask on dark and colour version on light. Check the operator's identity,
+not just its name: a header can also carry marks of customers, partners and new owners.
+Rejected images go into `data/logos-rejected.json` so the next run tries the next source.
 
 The pipeline matches the catalogs to operator names and publishes `static/data/logos.json` (name to
 path and source page). An alias in `pipeline/logos.ts` comes first, then an entry with exactly the

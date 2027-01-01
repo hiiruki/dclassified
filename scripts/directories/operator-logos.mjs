@@ -1,7 +1,5 @@
-// Finds the logo of every operator the map shows without one: first the mark the organisation
-// uploaded to PeeringDB, then the mark in the header of its own website, then the one on its Data
-// Center Map company page. Websites come from the claims on the operator's sites and from its
-// PeeringDB organisation; no search engine and no bypass, a page behind a challenge is skipped. The
+// Finds missing marks from a reviewed image link, an organisation upload, the operator's website
+// or its Data Center Map company page. A page behind a challenge is skipped. The
 // mark is captured from the rendered page on a transparent ground, so SVG, inline SVG, CSS
 // backgrounds and bitmaps all take the same path. `logo-masks.mjs` then makes the mono and colour
 // variants.
@@ -146,14 +144,17 @@ async function loadTargets() {
 			targets.set(operator, target);
 		}
 	}
-	// Websites found by operator-logos-wikidata.mjs for an exact name match.
+	// Found by operator-logos-wikidata.mjs for an exact name match, or looked up by hand: a website, or
+	// `{website, logo, page}` with the image itself where the site is closed or does not show it.
 	const extra = existsSync(WEBSITES) ? readJson(WEBSITES) : {};
 	const organisations = await loadOrganisations();
 	const companies = loadCompanies();
 	return [...targets.values()]
 		.map((target) => {
 			const hosts = [...target.websites].sort((a, b) => b[1] - a[1]).map(([host]) => host);
-			if (extra[target.operator]) hosts.push(hostOf(extra[target.operator]));
+			const known = extra[target.operator];
+			const website = typeof known === 'string' ? known : known?.website;
+			if (website) hosts.unshift(hostOf(website));
 			const org = [...target.names]
 				.flatMap((name) => organisations.get(norm(name)) ?? [])
 				.find((o) => target.countries.has(o.country) || hosts.includes(hostOf(o.website)));
@@ -165,10 +166,11 @@ async function loadTargets() {
 				brand: brandWords(target.operator),
 				hosts: [...new Set(hosts)].filter((host) => host && !SKIP_HOSTS.test(host)).slice(0, 3),
 				org: org?.logo ? org : null,
+				link: known?.logo && (known.page || website) ? known : null,
 				company: [...target.names].map((name) => companies.get(name.toLowerCase())).find(Boolean)
 			};
 		})
-		.filter((target) => target.hosts.length > 0 || target.org || target.company)
+		.filter((target) => target.hosts.length > 0 || target.org || target.link || target.company)
 		.sort((a, b) => b.sites - a.sites || a.operator.localeCompare(b.operator))
 		.slice(0, limit);
 }
@@ -258,9 +260,11 @@ function pickLogo(brand) {
 	return { score: best.score, source: best.source };
 }
 
+/** A drawing that is only referenced with `<use>`, and a header that fades in, have to show too. */
 const HIDE = `*, *::before, *::after { visibility: hidden !important; transition: none !important; animation: none !important; }
 html, body { background: transparent !important; }
-[data-logo], [data-logo] * { visibility: visible !important; }
+[data-logo], [data-logo] *, symbol, symbol *, defs * { visibility: visible !important; }
+:has([data-logo]) { opacity: 1 !important; filter: none !important; }
 [data-logo] { background-color: transparent !important; }`;
 
 /** The marked element alone, on a transparent ground. */
@@ -325,9 +329,12 @@ async function fromUpload(context, upload) {
 			// Shown at a third of 1024 px, because the page is captured at three times its size.
 			const scale = 341 / Math.max(image.naturalWidth, image.naturalHeight);
 			image.style.width = `${image.naturalWidth * scale}px`;
-			return Math.max(image.naturalWidth, image.naturalHeight);
+			// Vector artwork can have a small intrinsic size without losing detail.
+			return (
+				/\.svg(?:[?#]|$)/i.test(url) || Math.max(image.naturalWidth, image.naturalHeight) >= 64
+			);
 		}, upload.logo);
-		if (loaded < 64) return null;
+		if (!loaded) return null;
 		return { ...upload, bytes: await capture(page), weak: false };
 	} catch {
 		return null;
@@ -336,8 +343,18 @@ async function fromUpload(context, upload) {
 	}
 }
 
-async function findLogo(context, { org, company, ...target }) {
+async function findLogo(context, { org, link, company, ...target }) {
 	const usable = (suffix) => !rejected.has(`${target.slug}-${suffix}`);
+	const linked =
+		link &&
+		usable('linked') &&
+		(await fromUpload(context, {
+			suffix: 'linked',
+			page: link.page ?? link.website,
+			logo: link.logo,
+			title: target.operator
+		}));
+	if (linked) return linked;
 	const own =
 		org &&
 		usable('peeringdb') &&

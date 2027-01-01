@@ -40,13 +40,27 @@ const CROPS = {
 };
 
 // Marks the rules below read wrong. `whole`: the second colour is part of the shape, so nothing is
-// cut out of it. `tile`: a sign on a ground that it crosses.
+// cut out of it. `tile`: a sign on a ground that it crosses. `light`: white on a ground of several
+// colours, which stays in the colour variant.
 const READ_AS = {
 	'baxtel-datagrid-new-zealand': 'whole',
 	'cypherpunk-technologies-inc-datacentermap': 'tile',
 	'internet-exchange-point-of-nigeria-ltd-peeringdb': 'whole',
 	'baxtel-teslawatt': 'tile',
-	'jazz-official': 'tile'
+	'jazz-official': 'tile',
+	'cls-holdings-linked': 'light',
+	'cybernet-linked': 'light',
+	'garden-state-backup-linked': 'tile',
+	'groupe-canal-official': 'light',
+	'internet-harbor-linked': 'light',
+	'laodc-official': 'light',
+	'les-net-official': 'tile',
+	'pacland-official': 'light',
+	'pt-data-buana-nusantara-linked': 'tile',
+	'resolv-sarl-official': 'tile',
+	'rivington-energy-official': 'light',
+	'unique-comm-group-ucg-official': 'tile',
+	'universite-claude-bernard-lyon-1-linked': 'light'
 };
 
 const args = process.argv.slice(2);
@@ -236,7 +250,14 @@ const pages = await Promise.all(
 				const colour = new Uint8ClampedArray(w * h);
 
 				if (useAlpha && solid.count === 0) return null;
-				if (useAlpha) {
+				if (readAs === 'light') {
+					// Keep the background under white lettering, including its outer margin.
+					for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+						const white = Math.min(data[i], data[i + 1], data[i + 2]) / 255;
+						mono[p] = data[i + 3] * Math.min(1, Math.max(0, (white - 0.68) / 0.22));
+						colour[p] = data[i + 3];
+					}
+				} else if (useAlpha) {
 					for (let i = 0, p = 0; i < data.length; i += 4, p++) {
 						mono[p] = data[i + 3];
 						colour[p] = data[i + 3];
@@ -250,14 +271,14 @@ const pages = await Promise.all(
 					const tile = mainColour(data, opaque);
 					const sameRim = [...shape.rim].filter((p) => distance(data, p, tile) < 0.25).length;
 					if (
-						readAs !== 'whole' &&
-						solid.count > area * 0.6 &&
-						shape.part.length > solid.count * 0.9 &&
-						shape.rim.size < shape.box.round * 1.95 &&
-						(readAs === 'tile' ||
-							solid.count > area * 0.97 ||
-							Math.min(...tile) > 235 ||
-							sameRim > shape.rim.size * 0.7)
+						readAs === 'tile' ||
+						(readAs !== 'whole' &&
+							solid.count > area * 0.6 &&
+							shape.part.length > solid.count * 0.9 &&
+							shape.rim.size < shape.box.round * 1.95 &&
+							(solid.count > area * 0.97 ||
+								Math.min(...tile) > 235 ||
+								sameRim > shape.rim.size * 0.7))
 					) {
 						const ink = new Uint8ClampedArray(w * h);
 						let marked = 0;

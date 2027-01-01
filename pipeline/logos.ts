@@ -103,6 +103,8 @@ const ALIASES: Record<string, string> = {
 	'the globe building': 'baxtel-globe-building',
 	'top systems': 'top-systems-data-centers',
 	'volt data centers': 'volt-data-center',
+	'pt dwi tunggal putra gsd division': 'dtp-official',
+	株式会社アット東京: 'at-tokyo-corporation-official',
 	// Telin's legal name; by its words alone it would take the neuCentrIX mark of its parent.
 	'telekomunikasi indonesia': 'telin',
 	'faculty of computer science and engineering ss cyril and methodius university in skopje':
@@ -127,6 +129,7 @@ const COMMON = new Set(
 const MISTAKEN = new Set([
 	'carrier connect data solutions|carrier-colo',
 	'cloudata|cloudata-indonesia-pt-official',
+	'datacenter dts|dts-communication-technologies-corporation-linked',
 	'dataspace partners|dataspace',
 	'dataspace psa|dataspace',
 	'dataspace pvt|dataspace',
@@ -136,6 +139,7 @@ const MISTAKEN = new Set([
 	'gigastream toyama|gigastream-plc',
 	'hewlett packard enterprise hpe|baxtel-hewlett-packard',
 	'ict|ict-canada-official',
+	'ict|ict-nwt-s-r-o-linked',
 	'ihost|ihost-al-official',
 	'ihost|ihost-chile',
 	'indiana data center|indiana-university-wikidata',
@@ -148,9 +152,11 @@ const MISTAKEN = new Set([
 	'nano|baxtel-nano-it',
 	'nuvu real estate|nuvu-co-datacentermap',
 	'pace dc|baxtel-pace-ai-infrastructure',
+	'regioit synaix|regioit-linked',
 	'rt software hosting|rt-dc-official',
 	'sc|sc-zeus-data-center',
 	'sirius technology|sirius',
+	'spectrum|spectrum-softtech-solutions-p-ltd-linked',
 	'swift|swift-networks-limited-official',
 	'teledata|teledata-mozambique',
 	'telenet|baxtel-telenet-latvia',
@@ -159,7 +165,8 @@ const MISTAKEN = new Set([
 	'tis dialog|tis-data-centers',
 	'viettel|viettel-cambodia-pte-ltd-peeringdb',
 	'university of oxford|baxtel-exeter-college-university-of-oxford',
-	'university of southampton|university-of-southampton-science-park'
+	'university of southampton|university-of-southampton-science-park',
+	'xnet information systems|xnet-linked'
 ]);
 
 const keyOf = (name: string) => nameWithoutLegalForm(tidy(name));
