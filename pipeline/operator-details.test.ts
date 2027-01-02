@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Facility, OperatorDetails } from '../src/lib/data/schema.ts';
-import { attachOperatorDetails } from './operator-details.ts';
+import { attachOperatorDetails, attachSiteFacts } from './operator-details.ts';
 
 const source = { source: 'https://example.com/page', accessed: '2026-12-31' };
 
@@ -35,6 +35,28 @@ test('operator page facts fill only missing fields', () => {
 	});
 	expect(facility.certifications?.[0]?.value).toEqual(['ISO 27001']);
 	expect(facility.security).toBeUndefined();
+});
+
+test('a register row fills its own site only, in front of a directory claim', () => {
+	const directory = { source: 'https://www.datacentermap.com/x/', accessed: '2026-01-01' };
+	const own = site('https://op.test/', {
+		refs: ['osm:way/1', 'baxtel:a'],
+		capacityMw: [{ value: 5, ...source }],
+		pue: [{ value: 1.2, ...directory }]
+	});
+	const other = site('https://op.test/', { refs: ['osm:way/2'] });
+	const row = {
+		ref: 'baxtel:a',
+		source: 'https://register.test/',
+		accessed: '2027-01-02',
+		evidence: 'A: NAL-IT 4000 kW, PUE 1.41',
+		capacityMw: 4,
+		pue: 1.41
+	};
+	expect(attachSiteFacts([own, other], [row])).toBe(1);
+	expect(own.pue?.map(({ value }) => value)).toEqual([1.41, 1.2]);
+	expect(own.capacityMw.map(({ value }) => value)).toEqual([5]);
+	expect(other.pue).toBeUndefined();
 });
 
 test('operator page facts are skipped when the page URL is shared by two sites', () => {

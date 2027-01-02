@@ -1,4 +1,9 @@
-import type { Facility, OperatorDetail, OperatorDetails } from '../src/lib/data/schema.ts';
+import type {
+	Facility,
+	OperatorDetail,
+	OperatorDetails,
+	SiteFacts
+} from '../src/lib/data/schema.ts';
 import { operatorPhotoPath } from './photos.ts';
 
 const FIELDS = [
@@ -31,10 +36,40 @@ function sameValue(left: unknown, right: unknown) {
 }
 
 /**
- * Adds facts read on a site's own page. An empty field is filled; a claim taken from a directory
- * snapshot is replaced in front by the operator's own value, while curated, OSM and other
- * operator claims keep their place. A page URL shared by more than one site is skipped.
+ * An empty field is filled; a claim taken from a directory snapshot is replaced in front by the
+ * operator's own value, while curated, OSM and other operator claims keep their place.
  */
+function attachFields(
+	facility: Facility,
+	detail: Pick<OperatorDetail, 'source' | 'accessed'> & Partial<OperatorDetail>
+): boolean {
+	let changed = false;
+	for (const field of FIELDS) {
+		const value = detail[field];
+		if (value === undefined || (Array.isArray(value) && value.length === 0)) continue;
+		const existing: { value: unknown; source: string }[] = facility[field] ?? [];
+		if (existing.some((entry) => sameValue(entry.value, value) || !isDirectoryClaim(entry))) {
+			continue;
+		}
+		const claim = { value, source: detail.source, accessed: detail.accessed };
+		(facility as unknown as Record<string, unknown>)[field] = [claim, ...existing];
+		changed = true;
+	}
+	return changed;
+}
+
+/** Adds facts from registers, filings and lists of sites, each tied to one site by its ref. */
+export function attachSiteFacts(active: Facility[], facts: SiteFacts): number {
+	const byRef = Map.groupBy(facts, ({ ref }) => ref);
+	return active.filter(
+		(facility) =>
+			facility.refs
+				.flatMap((ref) => byRef.get(ref) ?? [])
+				.filter((fact) => attachFields(facility, fact)).length > 0
+	).length;
+}
+
+/** Adds facts read on a site's own page. A page URL shared by more than one site is skipped. */
 export function attachOperatorDetails(active: Facility[], details: OperatorDetails): number {
 	const byWebsite = new Map<string, OperatorDetail[]>();
 	for (const detail of details) {
@@ -59,21 +94,7 @@ export function attachOperatorDetails(active: Facility[], details: OperatorDetai
 
 		let changed = false;
 		for (const detail of entries) {
-			for (const field of FIELDS) {
-				const value = detail[field];
-				if (value === undefined || (Array.isArray(value) && value.length === 0)) continue;
-				const existing = facility[field];
-				const claim = { value, source: detail.source, accessed: detail.accessed };
-				if (Array.isArray(existing) && existing.length > 0) {
-					if (existing.some((entry) => sameValue(entry.value, value))) continue;
-					if (existing.some((entry) => !isDirectoryClaim(entry))) continue;
-					(facility as unknown as Record<string, unknown>)[field] = [claim, ...existing];
-					changed = true;
-					continue;
-				}
-				(facility as unknown as Record<string, unknown>)[field] = [claim];
-				changed = true;
-			}
+			if (attachFields(facility, detail)) changed = true;
 			if (detail.photos?.length) {
 				const photos = detail.photos
 					.map((url, index) => operatorPhotoPath(url, detail.website, index))

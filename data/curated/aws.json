@@ -12,7 +12,12 @@
 			"position": [18.4239, -33.9253],
 			"positionSource": "https://www.wikidata.org/wiki/Q5465",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.19,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "ap-east-1",
@@ -51,7 +56,12 @@
 			"position": [139.6917, 35.6894],
 			"positionSource": "https://www.wikidata.org/wiki/Q1490",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.25,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "ap-northeast-2",
@@ -77,7 +87,12 @@
 			"position": [135.5021, 34.6938],
 			"positionSource": "https://www.wikidata.org/wiki/Q35765",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.46,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "ap-south-1",
@@ -90,7 +105,12 @@
 			"position": [72.8775, 19.0758],
 			"positionSource": "https://www.wikidata.org/wiki/Q1156",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.4,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "ap-south-2",
@@ -103,7 +123,12 @@
 			"position": [78.4747, 17.3617],
 			"positionSource": "https://www.wikidata.org/wiki/Q1361",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.43,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "ap-southeast-1",
@@ -116,7 +141,12 @@
 			"position": [103.8, 1.3],
 			"positionSource": "https://www.wikidata.org/wiki/Q334",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.3,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "ap-southeast-2",
@@ -129,7 +159,12 @@
 			"position": [151.21, -33.8678],
 			"positionSource": "https://www.wikidata.org/wiki/Q3130",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.14,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "ap-southeast-3",
@@ -142,7 +177,12 @@
 			"position": [106.8269, -6.1753],
 			"positionSource": "https://www.wikidata.org/wiki/Q3630",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.29,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "ap-southeast-4",
@@ -155,7 +195,12 @@
 			"position": [144.9631, -37.8142],
 			"positionSource": "https://www.wikidata.org/wiki/Q3141",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.07,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "ap-southeast-5",
@@ -191,7 +236,12 @@
 			"position": [101, 14],
 			"positionSource": "https://www.wikidata.org/wiki/Q869",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.38,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "ca-central-1",
@@ -203,7 +253,12 @@
 			"position": [-109, 56],
 			"positionSource": "https://www.wikidata.org/wiki/Q16",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.19,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "ca-west-1",
@@ -216,7 +271,12 @@
 			"position": [-114.0625, 51.0475],
 			"positionSource": "https://www.wikidata.org/wiki/Q36312",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.13,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "cn-north-1",
@@ -241,7 +301,12 @@
 			"position": [103.4519, 35.8447],
 			"positionSource": "https://www.wikidata.org/wiki/Q148",
 			"source": "https://docs.amazonaws.cn/en_us/general/latest/gr/endpoints-Ningxia.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.25,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "eu-central-1",
@@ -254,7 +319,12 @@
 			"position": [8.6822, 50.1106],
 			"positionSource": "https://www.wikidata.org/wiki/Q1794",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.24,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "eu-central-2",
@@ -280,7 +350,12 @@
 			"position": [18.0686, 59.3294],
 			"positionSource": "https://www.wikidata.org/wiki/Q1754",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.09,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "eu-south-1",
@@ -305,7 +380,12 @@
 			"position": [-3.5, 40.2],
 			"positionSource": "https://www.wikidata.org/wiki/Q29",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.06,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "eu-west-1",
@@ -317,7 +397,12 @@
 			"position": [-8, 53],
 			"positionSource": "https://www.wikidata.org/wiki/Q27",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.1,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "eu-west-2",
@@ -330,7 +415,12 @@
 			"position": [-0.1275, 51.5072],
 			"positionSource": "https://www.wikidata.org/wiki/Q84",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.23,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "eu-west-3",
@@ -343,7 +433,12 @@
 			"position": [2.3522, 48.8567],
 			"positionSource": "https://www.wikidata.org/wiki/Q90",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.35,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "eusc-de-east-1",
@@ -369,7 +464,12 @@
 			"position": [34.78, 32.08],
 			"positionSource": "https://www.wikidata.org/wiki/Q33935",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.27,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "me-central-1",
@@ -381,7 +481,12 @@
 			"position": [54.3, 24.4],
 			"positionSource": "https://www.wikidata.org/wiki/Q878",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.25,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "me-south-1",
@@ -393,7 +498,12 @@
 			"position": [50.5511, 26.0675],
 			"positionSource": "https://www.wikidata.org/wiki/Q398",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.33,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "mx-central-1",
@@ -418,7 +528,12 @@
 			"position": [-46.6339, -23.5504],
 			"positionSource": "https://www.wikidata.org/wiki/Q174",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.14,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "sa-west-1",
@@ -455,7 +570,12 @@
 			"position": [-98.5795, 39.8282],
 			"positionSource": "https://www.wikidata.org/wiki/Q30",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.15,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "us-east-2",
@@ -467,7 +587,12 @@
 			"position": [-98.5795, 39.8282],
 			"positionSource": "https://www.wikidata.org/wiki/Q30",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.12,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "us-gov-east-1",
@@ -503,7 +628,12 @@
 			"position": [-98.5795, 39.8282],
 			"positionSource": "https://www.wikidata.org/wiki/Q30",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.18,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "us-west-2",
@@ -515,7 +645,12 @@
 			"position": [-98.5795, 39.8282],
 			"positionSource": "https://www.wikidata.org/wiki/Q30",
 			"source": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.12,
+				"source": "https://sustainability.aboutamazon.com/content/dam/sustainability-marketing-site/12-the-cloud/aws-pue-wue.csv",
+				"accessed": "2027-01-02"
+			}
 		}
 	]
 }

@@ -10,6 +10,8 @@ How `static/data/` is made. The code is in `pipeline/`, the schemas in `src/lib/
 | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) | Label and official website of an operator | CC0 |
 | `data/curated/*.json` | Facts operators publish themselves, each with a source link and a date | Facts, see the link on each |
 | `data/operator-details.json` | Extra facts read on the operator's own site for a facility that already has its website URL: capacity, PUE, year built, tier, technical space, lot size, description, certifications, security and datasheet | Facts operators publish themselves, each entry links to its page and read date |
+| `data/site-facts.json` | Capacity, PUE, tier, year built and technical space of one site, read on a page about many: the [German data center register](https://rechenzentrumsregister.bund.de/de/annual-reports/), the [Dutch reports under the Energy Efficiency Directive](https://www.rvo.nl/onderwerpen/energiebesparingsplicht/eed-auditplicht/rapportageplicht-datacentra), filings and operators' own lists. Keyed by ref, with the passage or row as `evidence` | Facts that authorities and operators publish, each entry links to its source and read date |
+| `data/directory-facts.json` | The same fields, read from the running text of a directory listing that has no field for them. `quote` is the exact passage; the fact drops out when the listing no longer has it | As the listing |
 | `data/operator-datasheets.json` | Facts read from the datasheet PDFs linked on those operator pages: capacity, PUE, year built, tier, technical space, lot size and certifications | Facts operators publish themselves, each entry links to the PDF and read date |
 | `data/datasheets.json` | Offline mirror index for every datasheet URL on active records: status, file path under `/datasheets/...`, size, SHA-256, content type, read date and optional resolved/archived URL | Public datasheet PDFs linked by operators; PDFs live in R2, not git |
 | `data/location-checks.json` | Independent geocoder checks for a site's address and position: source, result, distance, verdict and an agreed correction when two address-level sources agree | OpenStreetMap Nominatim, US Census Geocoder, BAN (France), postcodes.io (UK), Esri ArcGIS World Geocoder, optional Google Geocoding API via `GOOGLE_GEOCODING_API_KEY` |
@@ -83,6 +85,14 @@ claim (Datacenter Map, Data Centre Info, Baxtel or PeeringDB), the operator's va
 front and the directory claim stays after it; curated, OSM and other operator claims keep their
 place. Run `node scripts/operator-pages.mjs` (add `--force` to refresh the
 cache; `--dry-run` lists the targets) and then `node pipeline/run.ts --offline`.
+
+**Registers, filings and lists.** `data/site-facts.json` is applied before the operator pages with
+the same precedence. In the registers, IT power is the non-redundant connected load of the IT
+(`NAL-IT`, `itPowerDemandInstalled`) and only fills an empty capacity. The Dutch file gives total and
+IT energy; their quotient, which is how the directive defines PUE, is rounded to two decimals.
+Values that cannot describe a running site are left out: a PUE above 2.6, a load of 1 kW, an IT load
+below 15% of the site's. PUE of an AWS region or a Google campus stands in its curated entry as
+`pue` with a source of its own. Microsoft publishes PUE per continent only, so its sites have none.
 
 **Operator datasheets.** `scripts/operator-datasheets.mjs` follows the datasheet PDF links found on
 operator pages, caches the PDFs under `pipeline/.cache/operator-datasheets/` and writes the facts

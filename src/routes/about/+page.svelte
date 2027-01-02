@@ -131,6 +131,20 @@
 				<dd>Facts, each with a link to the page and the date it was read</dd>
 			</div>
 			<div>
+				<dt>Public registers</dt>
+				<dd>
+					IT power, PUE and computer room area that operators report by law to
+					<a href="https://rechenzentrumsregister.bund.de/de/annual-reports/">Germany</a>
+					and
+					<a
+						href="https://www.rvo.nl/onderwerpen/energiebesparingsplicht/eed-auditplicht/rapportageplicht-datacentra"
+					>
+						the Netherlands
+					</a>
+				</dd>
+				<dd>Facts, each links to the register</dd>
+			</div>
+			<div>
 				<dt><a href="https://www.peeringdb.com/">PeeringDB</a></dt>
 				<dd>
 					Interconnection facilities, their operators, addresses, notes, year built and counts of

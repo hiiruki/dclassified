@@ -93,6 +93,11 @@ const FAMILIES: readonly FamilyDefinition[] = [
 		key: 'datacentreinfo',
 		label: 'Data Centre Info',
 		match: (host) => host === 'datacentreinfo.com' || host.endsWith('.datacentreinfo.com')
+	},
+	{
+		key: 'registers',
+		label: 'Public registers',
+		match: (host) => host === 'rechenzentrumsregister.bund.de' || host === 'rvo.nl'
 	}
 ];
 

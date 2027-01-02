@@ -1,0 +1,4618 @@
+[
+	{
+		"ref": "baxtel:ada-lcy12",
+		"source": "https://adainfrastructure.com/en-US/docklands",
+		"accessed": "2027-01-02",
+		"evidence": "Three 70 MW data center buildings",
+		"capacityMw": 70
+	},
+	{
+		"ref": "baxtel:ada-lcy13",
+		"source": "https://adainfrastructure.com/en-US/docklands",
+		"accessed": "2027-01-02",
+		"evidence": "Three 70 MW data center buildings",
+		"capacityMw": 70
+	},
+	{
+		"ref": "baxtel:ada-rio-de-janeiro",
+		"source": "https://adainfrastructure.com/en-US/rio-de-janeiro",
+		"accessed": "2027-01-02",
+		"evidence": "50 MW Total IT Load",
+		"capacityMw": 50
+	},
+	{
+		"ref": "baxtel:ada-tke1-bldg1",
+		"source": "https://adainfrastructure.com/en-US/tokyo-east-1",
+		"accessed": "2027-01-02",
+		"evidence": "Building 1 (TKE1-1) will provide 20 MW IT Load",
+		"capacityMw": 20
+	},
+	{
+		"ref": "baxtel:ada-tkw1-dc2",
+		"source": "https://adainfrastructure.com/en-US/tokyo-west-1",
+		"accessed": "2027-01-02",
+		"evidence": "Building 2 (TKW1-2) will provide 10 MW IT",
+		"capacityMw": 10
+	},
+	{
+		"ref": "baxtel:ada-tkw1-dc3",
+		"source": "https://adainfrastructure.com/en-US/insights/news/GLPs-new-global-data-center-business-breaks-ground-on-its-first-campus-in-Tokyo-Japan",
+		"accessed": "2027-01-02",
+		"evidence": "Buildings 2 and 3 representing 10 MW and 11 MW IT load, respectively",
+		"capacityMw": 11
+	},
+	{
+		"ref": "baxtel:ada-tokyo-east-2",
+		"source": "https://adainfrastructure.com/en-US/tokyo-east-2",
+		"accessed": "2027-01-02",
+		"evidence": "190 MW Total IT load 2028 Customer Ready",
+		"capacityMw": 190,
+		"yearBuilt": 2028
+	},
+	{
+		"ref": "baxtel:ada-tokyo-west-2",
+		"source": "https://adainfrastructure.com/en-US/tokyo-west-2",
+		"accessed": "2027-01-02",
+		"evidence": "295 MW Total IT Load 2028 Customer Ready",
+		"capacityMw": 295,
+		"yearBuilt": 2028
+	},
+	{
+		"ref": "baxtel:airbus-hamburg-finkenwerder",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "AI Hamburg Hauptrechenzentrum, Airbus Operations GmbH, 21129: NAL-IT 2640 kW, PUE 1.9",
+		"capacityMw": 2.64,
+		"pue": 1.9
+	},
+	{
+		"ref": "baxtel:airbus-hamburg-finkenwerder-backup",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "AI Hamburg Backuprechenzentrum, Airbus Operations GmbH, 21129: NAL-IT 384 kW, PUE 2.14",
+		"capacityMw": 0.384,
+		"pue": 2.14
+	},
+	{
+		"ref": "baxtel:airbus-taufkirchen-dcgs",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "DCGS (Data Centre Germany South) Geb. 79, Airbus Defence and Space GmbH, 82024: NAL-IT 3750 kW, PUE 1.11",
+		"capacityMw": 3.75,
+		"pue": 1.11
+	},
+	{
+		"ref": "baxtel:airtrunk-osaka-osk1",
+		"source": "https://airtrunk.com/airtrunk-to-build-second-osaka-hyperscale-data-centre-to-support-ai-growth/",
+		"accessed": "2027-01-02",
+		"evidence": "the existing OSK1 facility in West Osaka (20MW)",
+		"capacityMw": 20
+	},
+	{
+		"ref": "baxtel:airtrunk-osaka-osk2",
+		"source": "https://airtrunk.com/airtrunk-to-build-second-osaka-hyperscale-data-centre-to-support-ai-growth/",
+		"accessed": "2027-01-02",
+		"evidence": "OSK2 will deliver up to 100MW of total campus IT capacity",
+		"capacityMw": 100
+	},
+	{
+		"ref": "baxtel:airtrunk-tokyo-tok1",
+		"source": "https://airtrunk.com/location/tok1-east-tokyo/",
+		"accessed": "2027-01-02",
+		"evidence": "Efficiency Design PUE of 1.15",
+		"pue": 1.15
+	},
+	{
+		"ref": "baxtel:airtrunk-tokyo-tok2",
+		"source": "https://airtrunk.com/location/tok2-west-tokyo/",
+		"accessed": "2027-01-02",
+		"evidence": "Efficiency Design PUE of 1.15",
+		"pue": 1.15
+	},
+	{
+		"ref": "baxtel:aleph-alpha-bayreuth-alpha-one",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Alpha Layer GTS (Alpha One), Aleph Alpha GmbH, 95448: NAL-IT 685 kW, PUE 1.02",
+		"capacityMw": 0.685,
+		"pue": 1.02
+	},
+	{
+		"ref": "baxtel:applied-digital-delta-forge-2",
+		"source": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000048/apld-20260531.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Delta Forge 2 is a 210 MW critical IT load campus located in our southern region, comprising a single building under construction",
+		"capacityMw": 210
+	},
+	{
+		"ref": "baxtel:applied-digital-pf1-bldg2",
+		"source": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm",
+		"accessed": "2027-01-02",
+		"evidence": "second HPC data center at our Polaris Forge 1 campus, which reached its full 150MW of capacity",
+		"capacityMw": 150
+	},
+	{
+		"ref": "baxtel:ark-brussels-campus",
+		"source": "https://www.ark-d-c.com/locations/brussels",
+		"accessed": "2027-01-02",
+		"evidence": "24 MW Total compute capacity",
+		"capacityMw": 24
+	},
+	{
+		"ref": "baxtel:ascenty-bogota-1",
+		"source": "https://ascenty.com/data-centers/localizacao/colombia/bogota/bogota-1/",
+		"accessed": "2027-01-02",
+		"evidence": "Capacidade de energia da unidade 10 MW",
+		"capacityMw": 10
+	},
+	{
+		"ref": "baxtel:ascenty-fortaleza",
+		"source": "https://ascenty.com/data-centers/localizacao/brasil/ceara/fortaleza-1/",
+		"accessed": "2027-01-02",
+		"evidence": "Capacidade de energia da unidade 10 MW",
+		"capacityMw": 10
+	},
+	{
+		"ref": "baxtel:ascenty-paulinia",
+		"source": "https://ascenty.com/data-centers/localizacao/brasil/sao-paulo-interior/paulinia-1/",
+		"accessed": "2027-01-02",
+		"evidence": "Capacidade de energia da unidade 13 MW",
+		"capacityMw": 13
+	},
+	{
+		"ref": "baxtel:ascenty-queretaro-2",
+		"source": "https://ascenty.com/data-centers/localizacao/mexico/queretaro/queretaro-2/",
+		"accessed": "2027-01-02",
+		"evidence": "Capacidade de energia da unidade 31 MW",
+		"capacityMw": 31
+	},
+	{
+		"ref": "baxtel:ascenty-queretaro-3",
+		"source": "https://ascenty.com/data-centers/localizacao/mexico/queretaro/queretaro-3/",
+		"accessed": "2027-01-02",
+		"evidence": "Capacidade de energia da unidade 25 MW",
+		"capacityMw": 25
+	},
+	{
+		"ref": "baxtel:ascenty-spo06",
+		"source": "https://ascenty.com/data-centers/localizacao/brasil/sao-paulo-capital/sao-paulo-6/",
+		"accessed": "2027-01-02",
+		"evidence": "Capacidade de energia da unidade 18 MW",
+		"capacityMw": 18
+	},
+	{
+		"ref": "baxtel:atruvia-karlsruhe-durlach-rzo",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RZO, Atruvia AG, 76227: NAL-IT 2240 kW, PUE 1.56",
+		"capacityMw": 2.24,
+		"pue": 1.56
+	},
+	{
+		"ref": "baxtel:atruvia-munster-rz1",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RZ1, Atruvia AG, 48163: NAL-IT 5000 kW, PUE 1.53",
+		"capacityMw": 5,
+		"pue": 1.53
+	},
+	{
+		"ref": "baxtel:atruvia-rheinstetten-rzr",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RZR, Atruvia AG, 76287: NAL-IT 3400 kW, PUE 1.72",
+		"capacityMw": 3.4,
+		"pue": 1.72
+	},
+	{
+		"ref": "baxtel:basf-ludwigshafen-j650",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "J650 - BASF Hub-Site und DRDC, BASF Digital Solutions GmbH, 67056: NAL-IT 2500 kW, PUE 1.41",
+		"capacityMw": 2.5,
+		"pue": 1.41
+	},
+	{
+		"ref": "baxtel:bdx-taipei-tpe1",
+		"source": "https://www.bdxworld.com/locations/tpe1/",
+		"accessed": "2027-01-02",
+		"evidence": "TPE1 is a dedicated hyperscale facility delivering 12MW capacity",
+		"capacityMw": 12
+	},
+	{
+		"ref": "baxtel:bit-bit-2bcd-galileilaan",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-BIT-2BCD BIT-2BCD, BIT BV: 8556145 kWh total, 6470288 kWh IT, 1200 m² computer room",
+		"pue": 1.32,
+		"technicalSpace": "1,200m²"
+	},
+	{
+		"ref": "baxtel:bitdeer-cyberjaya-a101",
+		"source": "https://www.sec.gov/Archives/edgar/data/1899123/000121390026117797/ea031140301ex99-1.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Malaysia – A101 10 (Cyberjaya) 2.5 Online",
+		"capacityMw": 2.5
+	},
+	{
+		"ref": "baxtel:bitdeer-cyberjaya-a102",
+		"source": "https://www.sec.gov/Archives/edgar/data/1899123/000121390026117797/ea031140301ex99-1.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Malaysia – A102 10 (Cyberjaya) 9.5",
+		"capacityMw": 9.5
+	},
+	{
+		"ref": "baxtel:bitdeer-fox-creek-ab",
+		"source": "https://www.sec.gov/Archives/edgar/data/1899123/000121390026049770/ea0282628-20f_bitdeer.htm",
+		"accessed": "2027-01-02",
+		"evidence": "to purchase a fully licensed and permitted 101 MW site and gas-fired power project situated on 19 acres of land near Fox Creek, Alberta, Canada",
+		"capacityMw": 101
+	},
+	{
+		"ref": "baxtel:bitdeer-gedu-bhutan",
+		"source": "https://www.sec.gov/Archives/edgar/data/1899123/000121390026049770/ea0282628-20f_bitdeer.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Gedu, Bhutan 100 Online",
+		"capacityMw": 100
+	},
+	{
+		"ref": "baxtel:bitdeer-knoxville-tn",
+		"source": "https://www.sec.gov/Archives/edgar/data/1899123/000121390026049770/ea0282628-20f_bitdeer.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Knoxville, Tennessee became operational in May 2020 and had 86 MW electrical capacity in use as of March 31, 2026",
+		"capacityMw": 86
+	},
+	{
+		"ref": "baxtel:bosch-abstatt-abt-102",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Abt 102/A/U2 A078, Robert Bosch GmbH, 74232: NAL-IT 1200 kW, PUE 1.38",
+		"capacityMw": 1.2,
+		"pue": 1.38
+	},
+	{
+		"ref": "baxtel:bosch-renningen-rng-133",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Rng133, Robert Bosch GmbH, 71272: NAL-IT 1790 kW, PUE 1.24",
+		"capacityMw": 1.79,
+		"pue": 1.24
+	},
+	{
+		"ref": "baxtel:bosch-schwieberdingen-si-518",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Si518, Robert Bosch GmbH, 71701: NAL-IT 1790 kW, PUE 1.25",
+		"capacityMw": 1.79,
+		"pue": 1.25
+	},
+	{
+		"ref": "baxtel:buzz-hpc-toronto-campus",
+		"source": "https://www.hivedigitaltechnologies.com/static/hivesite/filings/000106299326002783/exhibit99-1.htm",
+		"accessed": "2027-01-02",
+		"evidence": "in the Greater Toronto Area (\"GTA\") with approximately 320 megawatts (\"MW\") of utility capacity",
+		"capacityMw": 320
+	},
+	{
+		"ref": "baxtel:cdc-hobsonville-2",
+		"source": "https://cdc.com/locations/new-zealand/",
+		"accessed": "2027-01-02",
+		"evidence": "Our second campus in the Hobsonville precinct provides 54 MW of operating capacity",
+		"capacityMw": 54
+	},
+	{
+		"ref": "baxtel:cdc-silverdale-akl1",
+		"source": "https://cdc.com/locations/new-zealand/",
+		"accessed": "2027-01-02",
+		"evidence": "Our Silverdale Campus One provides 22 MW of operating capacity",
+		"capacityMw": 22
+	},
+	{
+		"ref": "baxtel:cipher-digital-barber-lake",
+		"source": "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000050/cifr-20260930.htm",
+		"accessed": "2027-01-02",
+		"evidence": "the 300 MW Barber Lake Facility for Fluidstack USA II Inc.",
+		"capacityMw": 300
+	},
+	{
+		"ref": "baxtel:cipher-digital-reveille-tx",
+		"source": "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000025/exh992cipherdigital_busi.htm",
+		"accessed": "2027-01-02",
+		"evidence": "ERCOT interconnection approved for 70 gross MW",
+		"capacityMw": 70
+	},
+	{
+		"ref": "baxtel:cipher-digital-stingray",
+		"source": "https://www.sec.gov/Archives/edgar/data/1819989/000095010326008635/dp248110_ex9901.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Developing Stingray (70 MW Critical IT Load), leased to AWS",
+		"capacityMw": 70
+	},
+	{
+		"ref": "baxtel:cirion-bogota-2",
+		"source": "https://lp.ciriontechnologies.com/hubfs/Other%20Files/Downloadable%20Assets/data-sheet-web/cirion-technologies-data-center-spec-sheet-bog2-eng.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space 2073 m² / 22313 ft²",
+		"technicalSpace": "2,073m²"
+	},
+	{
+		"ref": "baxtel:cirion-bogota-2",
+		"source": "https://www.ciriontechnologies.com/en/data-center/our-data-centers/bogota-2/",
+		"accessed": "2027-01-02",
+		"evidence": "Power: 7 MW installed Capacity BP: 653 racks",
+		"capacityMw": 7
+	},
+	{
+		"ref": "baxtel:cirion-quito-2",
+		"source": "https://lp.ciriontechnologies.com/hubfs/Other%20Files/Downloadable%20Assets/data-sheet-web/cirion-technologies-data-center-spec-sheet-qui2-eng.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space 265 m² / 2852 ft²",
+		"technicalSpace": "265m²"
+	},
+	{
+		"ref": "baxtel:cirion-quito-2",
+		"source": "https://lp.ciriontechnologies.com/hubfs/Other%20Files/Downloadable%20Assets/data-sheet-web/cirion-technologies-data-center-spec-sheet-qui2-eng.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Tier III Constructed Facility",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "baxtel:cirion-quito-2",
+		"source": "https://www.ciriontechnologies.com/en/data-center/our-data-centers/quito-2/",
+		"accessed": "2027-01-02",
+		"evidence": "Power: 1 MW installed Capacity BP: 100 racks",
+		"capacityMw": 1
+	},
+	{
+		"ref": "baxtel:cleanspark-sandersville-ai-campus",
+		"source": "https://www.sec.gov/Archives/edgar/data/827876/000119312526476040/clsk-20260930.htm",
+		"accessed": "2027-01-02",
+		"evidence": "for 175 MW of critical information technology load at our Sandersville, Georgia campus",
+		"capacityMw": 175
+	},
+	{
+		"ref": "baxtel:cloudhq-amsterdam-ams",
+		"source": "https://cloudhq.com/facilities/ams-campus/",
+		"accessed": "2027-01-02",
+		"evidence": "Location Schiphol-Rijk, Amsterdam RFS Date Q3 2030 Total Critical IT Load 72 MW",
+		"capacityMw": 72,
+		"yearBuilt": 2030
+	},
+	{
+		"ref": "baxtel:cloudhq-bangkok-bkk",
+		"source": "https://cloudhq.com/facilities/bkk-campus/",
+		"accessed": "2027-01-02",
+		"evidence": "Location Bangkok RFS Date Q4 2027 Total Critical IT Load 108 MW",
+		"capacityMw": 108,
+		"yearBuilt": 2027
+	},
+	{
+		"ref": "baxtel:cloudhq-chaska-mn",
+		"source": "https://cloudhq.com/facilities/msp-campus/",
+		"accessed": "2027-01-02",
+		"evidence": "Location Chaska, Minnesota RFS Date Q1 2030 Total Critical IT Load 180 MW",
+		"capacityMw": 180,
+		"yearBuilt": 2030
+	},
+	{
+		"ref": "baxtel:colt-inzai-1",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/inzai",
+		"accessed": "2027-01-02",
+		"evidence": "Delivering 8MW of IT power, this site has",
+		"capacityMw": 8
+	},
+	{
+		"ref": "baxtel:colt-inzai-3",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/inzai-3",
+		"accessed": "2027-01-02",
+		"evidence": "Delivering 27MW of IT power, this site has",
+		"capacityMw": 27
+	},
+	{
+		"ref": "baxtel:colt-inzai-4",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/inzai-4",
+		"accessed": "2027-01-02",
+		"evidence": "will deliver 20MW of IT power",
+		"capacityMw": 20
+	},
+	{
+		"ref": "baxtel:colt-inzai-5",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/inzai-5",
+		"accessed": "2027-01-02",
+		"evidence": "this hyperscale data centre will offer 32MW of IT power",
+		"capacityMw": 32
+	},
+	{
+		"ref": "baxtel:colt-les-ulis-par1",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-europe/paris-south-west",
+		"accessed": "2027-01-02",
+		"evidence": "provides 24MW of IT power across a gross technical site area of 9,384",
+		"capacityMw": 24
+	},
+	{
+		"ref": "baxtel:colt-powergate",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-europe/london-west",
+		"accessed": "2027-01-02",
+		"evidence": "Delivering 9.4MW of IT power, the site spans",
+		"capacityMw": 9.4
+	},
+	{
+		"ref": "baxtel:compass-hoffman-estates",
+		"source": "https://www.compassdatacenters.com/data-center-markets/",
+		"accessed": "2027-01-02",
+		"evidence": "This 200 MW campus, located 30 miles west of Chicago in Hoffman Estates",
+		"capacityMw": 200
+	},
+	{
+		"ref": "baxtel:coreweave-austin-tx",
+		"source": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026031246/q1fy26earningsdeck.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Austin, TX Leased power: ~20MW",
+		"capacityMw": 20
+	},
+	{
+		"ref": "baxtel:coreweave-pf1-bldg1",
+		"source": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000048/apld-20260531.htm",
+		"accessed": "2027-01-02",
+		"evidence": "The ELN-02 Lease is for the full capacity of our 100 MW data center that was completed and became operational in October 2025",
+		"capacityMw": 100
+	},
+	{
+		"ref": "baxtel:coreweave-pf1-bldg2",
+		"source": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm",
+		"accessed": "2027-01-02",
+		"evidence": "second HPC data center at our Polaris Forge 1 campus, which reached its full 150MW of capacity",
+		"capacityMw": 150
+	},
+	{
+		"ref": "baxtel:coreweave-pf1-bldg3",
+		"source": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Our third HPC building at our Polaris Forge 1 campus, which is expected to provide an additional 150MW of capacity",
+		"capacityMw": 150
+	},
+	{
+		"ref": "baxtel:crusoe-tordal",
+		"source": "https://www.crusoe.ai/resources/newsroom/polar-crusoe-partnership-expansion",
+		"accessed": "2027-01-02",
+		"evidence": "DRA01 is now live, providing 12MW of IT capacity",
+		"capacityMw": 12
+	},
+	{
+		"ref": "baxtel:crusoe-tordal-dra02",
+		"source": "https://www.crusoe.ai/resources/newsroom/polar-crusoe-partnership-expansion",
+		"accessed": "2027-01-02",
+		"evidence": "plans to deliver an additional 40MW of critical, liquid-cooled IT capacity",
+		"capacityMw": 40
+	},
+	{
+		"ref": "baxtel:ctrls-chennai-dc3",
+		"source": "https://www.ctrls.com/datacenters-in-india/",
+		"accessed": "2027-01-02",
+		"evidence": "Chennai DC 3 No of Racks: 3,500 Built Up Area: 2,96,343 Sq.ft Power Capacity: 20 MW",
+		"capacityMw": 20
+	},
+	{
+		"ref": "baxtel:ctrls-lucknow",
+		"source": "https://www.ctrls.com/datacenters-in-india/",
+		"accessed": "2027-01-02",
+		"evidence": "Lucknow Edge DC No of Racks: 49 IT Power Capacity: 0.20 MW",
+		"capacityMw": 0.2
+	},
+	{
+		"ref": "baxtel:ctrls-nodia",
+		"source": "https://www.ctrls.com/datacenter-noida/",
+		"accessed": "2027-01-02",
+		"evidence": "Floors: B1 + G + 7 + T Capacity: 8 MW IT Load",
+		"capacityMw": 8
+	},
+	{
+		"ref": "baxtel:ctrls-patna-1",
+		"source": "https://www.ctrls.com/datacenters-in-india/",
+		"accessed": "2027-01-02",
+		"evidence": "Patna Edge DC 1 No of Racks: 109 IT Power Capacity: 0.50 MW",
+		"capacityMw": 0.5
+	},
+	{
+		"ref": "baxtel:cyrusone-frankfurt-v",
+		"source": "https://www.cyrusone.com/data-centers/emea/frankfurt-germany-fra5",
+		"accessed": "2027-01-02",
+		"evidence": "54 MW of IT capacity",
+		"capacityMw": 54
+	},
+	{
+		"ref": "baxtel:databank-111-8th",
+		"source": "https://www.databank.com/data-centers/new-york-city/eighth-avenue/",
+		"accessed": "2027-01-02",
+		"evidence": "0.68 MW Critical IT Load",
+		"capacityMw": 0.68
+	},
+	{
+		"ref": "baxtel:datev-nuremberg-rz1",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RZ1, DATEV e.G., 90429: NAL-IT 1980 kW, PUE 1.45",
+		"capacityMw": 1.98,
+		"pue": 1.45
+	},
+	{
+		"ref": "baxtel:dc-blox-montgomery-al",
+		"source": "https://www.dcblox.com/data-centers/montgomery/",
+		"accessed": "2027-01-02",
+		"evidence": "1.25 MW currently installed critical IT load",
+		"capacityMw": 1.25
+	},
+	{
+		"ref": "baxtel:dc-blox-montgomery-al",
+		"source": "https://www.dcblox.com/data-centers/montgomery/",
+		"accessed": "2027-01-02",
+		"evidence": "Power usage effectiveness (PUE): 1.5",
+		"pue": 1.5
+	},
+	{
+		"ref": "baxtel:dcc-duisburg-rheinhausen",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RZ 1 - Rheinhausen, DCC Duisburg CityCom GmbH, 47229: NAL-IT 580 kW, PUE 1.46",
+		"capacityMw": 0.58,
+		"pue": 1.46
+	},
+	{
+		"ref": "baxtel:dcc-duisburg-wedau",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RZ 1 - Wedau, DCC Duisburg CityCom GmbH, 47279: NAL-IT VnV kW, PUE 1.55",
+		"pue": 1.55
+	},
+	{
+		"ref": "baxtel:demando-kaiserslautern",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RZ Demando, Demando GmbH, 67657: NAL-IT 300 kW, PUE 1.22",
+		"capacityMw": 0.3,
+		"pue": 1.22
+	},
+	{
+		"ref": "baxtel:digital-edge-comspace-i-ty02",
+		"source": "https://www.digitaledgedc.com/data-centers/japan/tyo2",
+		"accessed": "2027-01-02",
+		"evidence": "highest carrier density. Capacity 1MW",
+		"capacityMw": 1
+	},
+	{
+		"ref": "baxtel:digital-edge-comspace-ii-ty03",
+		"source": "https://www.digitaledgedc.com/data-centers/japan/tyo3",
+		"accessed": "2027-01-02",
+		"evidence": "Capacity 3.9MW Rack Density",
+		"capacityMw": 3.9
+	},
+	{
+		"ref": "baxtel:digital-edge-johor-campus",
+		"source": "https://www.digitaledgedc.com/data-centers/malaysia/mys1",
+		"accessed": "2027-01-02",
+		"evidence": "Johor Bahru, Malaysia Capacity 300MW",
+		"capacityMw": 300
+	},
+	{
+		"ref": "baxtel:digital-edge-palava-mumbai",
+		"source": "https://www.digitaledgedc.com/data-centers/india/palava-campus",
+		"accessed": "2027-01-02",
+		"evidence": "300MW IT load AI-ready hyperscale campus",
+		"capacityMw": 300
+	},
+	{
+		"ref": "baxtel:digital-edge-sejong-gangnam",
+		"source": "https://www.digitaledgedc.com/data-centers/south-korea/sel1",
+		"accessed": "2027-01-02",
+		"evidence": "dark fiber capacity. Capacity 2.4MW",
+		"capacityMw": 2.4
+	},
+	{
+		"ref": "baxtel:digital-edge-tokyo-ty01",
+		"source": "https://www.digitaledgedc.com/data-centers/japan/tyo1",
+		"accessed": "2027-01-02",
+		"evidence": "telecommunications hubs Capacity 3.76 MW Rack Density",
+		"capacityMw": 3.76
+	},
+	{
+		"ref": "baxtel:digital-edge-ty07",
+		"source": "https://www.digitaledgedc.com/data-centers/japan/tyo7",
+		"accessed": "2027-01-02",
+		"evidence": "Capacity 4.8MW Rack Density",
+		"capacityMw": 4.8
+	},
+	{
+		"ref": "baxtel:dkrz-hamburg",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "DKRZ GmbH, Deutsches Klimarechenzentrum GmbH, 20146: NAL-IT 4500 kW, PUE 1.11",
+		"capacityMw": 4.5,
+		"pue": 1.11
+	},
+	{
+		"ref": "baxtel:edf-noe",
+		"source": "https://opendata.edf.fr/api/explore/v2.1/catalog/datasets/performance-energetique-des-centres-de-donnees-edf/records?limit=5&select=nom_du_centre_de_donnees%20as%20nom,consommation_delectricite_annuelle_kwh%20as%20total_kwh,consommation_delectricite_annuelle_des_equipements_informatiques_kwh%20as%20informatique_kwh,puissance_informatique_installee_kw",
+		"accessed": "2027-01-02",
+		"evidence": "\"puissance_informatique_installee_kw\":3305,\"nom\":\"Noé\"",
+		"capacityMw": 3.305
+	},
+	{
+		"ref": "baxtel:edf-noe",
+		"source": "https://opendata.edf.fr/api/explore/v2.1/catalog/datasets/performance-energetique-des-centres-de-donnees-edf/records?limit=5&select=nom_du_centre_de_donnees%20as%20nom,consommation_delectricite_annuelle_kwh%20as%20total_kwh,consommation_delectricite_annuelle_des_equipements_informatiques_kwh%20as%20informatique_kwh,puissance_informatique_installee_kw",
+		"accessed": "2027-01-02",
+		"evidence": "\"nom\":\"Noé\",\"total_kwh\":42827589,\"informatique_kwh\":26722315",
+		"pue": 1.6
+	},
+	{
+		"ref": "baxtel:edgeconnex-aus01",
+		"source": "https://www.edgeconnex.com/locations/americas/austin-texas/",
+		"accessed": "2027-01-02",
+		"evidence": "AUS01: 96 MW first building",
+		"capacityMw": 96
+	},
+	{
+		"ref": "baxtel:edgeconnex-bukit-jalil",
+		"source": "https://www.edgeconnex.com/wp-content/uploads/2026/03/Kuala-Lumpur-Data-Sheet-Q1-update.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "First phase for Bukit Jalil planned for 22.4 MW with expansion to 67 MW",
+		"capacityMw": 67
+	},
+	{
+		"ref": "baxtel:edgeconnex-fyresdal-campus",
+		"source": "https://go.edgeconnex.com/hubfs/Fyresdal%20Assets%20(Monika)/Economic%20impact%20analysis%20of%20EdgeConneX%20datacentre%20in%20Fyresdal.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "with a planned operational capacity of 365 MW",
+		"capacityMw": 365
+	},
+	{
+		"ref": "baxtel:edgeconnex-osaka-yawata",
+		"source": "https://www.edgeconnex.com/locations/asia-pacific/japan/",
+		"accessed": "2027-01-02",
+		"evidence": "108 MW at full buildout",
+		"capacityMw": 108
+	},
+	{
+		"ref": "baxtel:edgeconnex-warsaw-2",
+		"source": "https://www.edgeconnex.com/wp-content/uploads/2026/03/Warsaw-Data-Sheet-Q1-update.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "12.3 MW N+1, scalable to 31.5 MW",
+		"capacityMw": 12.3
+	},
+	{
+		"ref": "baxtel:edgeconnex-warsaw-3",
+		"source": "https://www.edgeconnex.com/wp-content/uploads/2026/03/Warsaw-Data-Sheet-Q1-update.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "10.8 MW N+1, scalable to 12 MW",
+		"capacityMw": 10.8
+	},
+	{
+		"ref": "baxtel:elea-belem-para",
+		"source": "https://eleadatacenters.com/datacenters/bel1-belem/",
+		"accessed": "2027-01-02",
+		"evidence": "o data center BEL1 contará com capacidade de 7,5 MW",
+		"capacityMw": 7.5
+	},
+	{
+		"ref": "baxtel:empyrion-bangkok-th1",
+		"source": "https://empyriondigital.com/thailand/th1-bangkok-data-centre/",
+		"accessed": "2027-01-02",
+		"evidence": "20 MW data centre to be ready for service by Q3 2027",
+		"capacityMw": 20,
+		"yearBuilt": 2027
+	},
+	{
+		"ref": "baxtel:empyrion-dodid-singapore",
+		"source": "https://empyriondigital.com/singapore/sg1-dodid-data-centre/",
+		"accessed": "2027-01-02",
+		"evidence": "71 Tagore Lane location 7.7 MW IT capacity",
+		"capacityMw": 7.7
+	},
+	{
+		"ref": "baxtel:empyrion-taipei",
+		"source": "https://empyriondigital.com/taiwan/tw1-taipei-data-centre/",
+		"accessed": "2027-01-02",
+		"evidence": "7 MW data centre to be ready for service in Q4 2027",
+		"capacityMw": 7
+	},
+	{
+		"ref": "baxtel:empyrion-tokyo-jp1",
+		"source": "https://empyriondigital.com/japan/jp1-tokyo-data-centre/",
+		"accessed": "2027-01-02",
+		"evidence": "25 MW data centre to be ready for service in Q4 2028",
+		"capacityMw": 25
+	},
+	{
+		"ref": "baxtel:esr-group-cosmosquare-os1",
+		"source": "https://www.esr.com/our-properties/data-centres/",
+		"accessed": "2027-01-02",
+		"evidence": "Boasting a robust 19.2MW IT load capacity, the facility is ready for service by May 2025",
+		"capacityMw": 19.2
+	},
+	{
+		"ref": "baxtel:esr-group-rabale-mu1",
+		"source": "https://www.esr.com/our-properties/data-centres/",
+		"accessed": "2027-01-02",
+		"evidence": "Rabale MU1 Data Centre boasts a substantial 35MW IT load capacity",
+		"capacityMw": 35
+	},
+	{
+		"ref": "baxtel:esr-hong-kong-1",
+		"source": "https://www.esr.com/our-properties/data-centres/",
+		"accessed": "2027-01-02",
+		"evidence": "Kwai Chung HK1 Data Centre boasts a significant IT load capacity of 22MW",
+		"capacityMw": 22
+	},
+	{
+		"ref": "baxtel:fi-ts-fellbach-wps1",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "FEL WPS1, Finanz Informatik Technologie Service GmbH & Co. KG, 70736: NAL-IT 1180 kW, PUE 2.29",
+		"capacityMw": 1.18,
+		"pue": 2.29
+	},
+	{
+		"ref": "baxtel:flexential-richmond-1",
+		"source": "https://www.flexential.com/data-centers/va/richmond/data-center",
+		"accessed": "2027-01-02",
+		"evidence": "2.80 MW critical load UPS capacity",
+		"capacityMw": 2.8
+	},
+	{
+		"ref": "baxtel:flexential-richmond-1",
+		"source": "https://www.flexential.com/data-centers/va/richmond/data-center",
+		"accessed": "2027-01-02",
+		"evidence": "100% power SLA 1.5 PUE rating",
+		"pue": 1.5
+	},
+	{
+		"ref": "baxtel:flexential-talty-texas",
+		"source": "https://www.flexential.com/data-centers/tx/dallas/talty1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "36 MW critical load UPS capacity",
+		"capacityMw": 36
+	},
+	{
+		"ref": "baxtel:fluidstack-abernathy-campus",
+		"source": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071671/wulf-20260930.htm",
+		"accessed": "2027-01-02",
+		"evidence": "The Abernathy HPC Campus is designed for 168 MW of critical IT load, representing the full build-out of the site",
+		"capacityMw": 168
+	},
+	{
+		"ref": "baxtel:fluidstack-barber-lake",
+		"source": "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000050/cifr-20260930.htm",
+		"accessed": "2027-01-02",
+		"evidence": "the 300 MW Barber Lake Facility for Fluidstack USA II Inc.",
+		"capacityMw": 300
+	},
+	{
+		"ref": "baxtel:fluidstack-river-bend",
+		"source": "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm",
+		"accessed": "2027-01-02",
+		"evidence": "245 MW critical IT capacity data center and related substation infrastructure at the Company's River Bend site",
+		"capacityMw": 245
+	},
+	{
+		"ref": "baxtel:global-switch-paris-north",
+		"source": "https://www.globalswitch.com/data-centres/paris/",
+		"accessed": "2027-01-02",
+		"evidence": "Paris North 24 MW 7-9 rue Petit",
+		"capacityMw": 24
+	},
+	{
+		"ref": "baxtel:goodman-artarmon",
+		"source": "https://au.goodman.com/data-centres/sydney/syd01",
+		"accessed": "2027-01-02",
+		"evidence": "the first phase will be ready for service in 2028",
+		"yearBuilt": 2028
+	},
+	{
+		"ref": "baxtel:goodman-artarmon",
+		"source": "https://au.goodman.com/data-centres/sydney/syd01",
+		"accessed": "2027-01-02",
+		"evidence": "delivering 61MW of total IT capacity across five 12.2MW data halls",
+		"capacityMw": 61
+	},
+	{
+		"ref": "baxtel:goodman-fra02-b",
+		"source": "https://de.goodman.com/en/data-centres/frankfurt/fra02",
+		"accessed": "2027-01-02",
+		"evidence": "Two buildings (27 MW IT each)",
+		"capacityMw": 27
+	},
+	{
+		"ref": "baxtel:goodman-madrid-01",
+		"source": "https://es.goodman.com/en/data-centres/madrid/mad01",
+		"accessed": "2027-01-02",
+		"evidence": "MAD01 offers 11.7 MW of critical IT capacity across two buildings",
+		"capacityMw": 11.7
+	},
+	{
+		"ref": "baxtel:goodman-par01-a",
+		"source": "https://fr.goodman.com/en/data-centres/paris/par01",
+		"accessed": "2027-01-02",
+		"evidence": "three high‑performance blocks of 24 MW IT each",
+		"capacityMw": 24
+	},
+	{
+		"ref": "baxtel:goodman-par01-b",
+		"source": "https://fr.goodman.com/en/data-centres/paris/par01",
+		"accessed": "2027-01-02",
+		"evidence": "three high‑performance blocks of 24 MW IT each",
+		"capacityMw": 24
+	},
+	{
+		"ref": "baxtel:goodman-par02-a",
+		"source": "https://fr.goodman.com/en/data-centres/paris/par02",
+		"accessed": "2027-01-02",
+		"evidence": "108 MW IT: 54 MW IT per building",
+		"capacityMw": 54
+	},
+	{
+		"ref": "baxtel:goodman-par02-b",
+		"source": "https://fr.goodman.com/en/data-centres/paris/par02",
+		"accessed": "2027-01-02",
+		"evidence": "108 MW IT: 54 MW IT per building",
+		"capacityMw": 54
+	},
+	{
+		"ref": "baxtel:google-fredericia-denmark",
+		"source": "https://datacenters.google/efficiency/",
+		"accessed": "2027-01-02",
+		"evidence": "Fredericia, Denmark 1.06 1.06",
+		"pue": 1.06
+	},
+	{
+		"ref": "baxtel:green-mountain-osl2-dc4",
+		"source": "https://greenmountain.no/data-center/osl-hamar/",
+		"accessed": "2027-01-02",
+		"evidence": "accomodate five buildings, each with a capacity of 30 MW",
+		"capacityMw": 30
+	},
+	{
+		"ref": "baxtel:green-mountain-osl2-dc5",
+		"source": "https://greenmountain.no/data-center/osl-hamar/",
+		"accessed": "2027-01-02",
+		"evidence": "accomodate five buildings, each with a capacity of 30 MW",
+		"capacityMw": 30
+	},
+	{
+		"ref": "baxtel:greenhouse-datacenters-dc3",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-GHDC3 Greenhouse Datacenters DC3, Greenhouse Datacenters: 1500 kW IT, 330567 kWh total, 166365 kWh IT, 585 m² computer room",
+		"capacityMw": 1.5,
+		"pue": 1.99,
+		"technicalSpace": "585m²"
+	},
+	{
+		"ref": "baxtel:gwdg-gottingen-fmz",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Göttinger Rechenzentrum (RZGö) - Fernmeldezentrale (FMZ), Gesellschaft für wissenschaftliche Datenverarbeitung mbH Göttingen (GWDG), 37075: NAL-IT 1270 kW, PUE 1.26",
+		"capacityMw": 1.27,
+		"pue": 1.26
+	},
+	{
+		"ref": "baxtel:gwdg-gottingen-mdc",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Göttinger Rechenzentrum (RZGö) - Modular Data Center (MDC), Gesellschaft für wissenschaftliche Datenverarbeitung mbH Göttingen (GWDG), 37077: NAL-IT 2125 kW, PUE 1.14",
+		"capacityMw": 2.125,
+		"pue": 1.14
+	},
+	{
+		"ref": "baxtel:gwdg-gottingen-rzgo",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Göttinger Rechenzentrum (RZGö), Gesellschaft für wissenschaftliche Datenverarbeitung mbH Göttingen (GWDG), 37077: NAL-IT 3600 kW, PUE 1.2",
+		"capacityMw": 3.6,
+		"pue": 1.2
+	},
+	{
+		"ref": "baxtel:hive-boden",
+		"source": "https://www.sec.gov/Archives/edgar/data/1720424/000106299326002973/form10k.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Boden, Sweden leased facility 1,313 PH/s 1,609 PH/s 1,680 PH/s 11.6 MW 32.0 MW",
+		"capacityMw": 32
+	},
+	{
+		"ref": "baxtel:hive-montreal",
+		"source": "https://www.sec.gov/Archives/edgar/data/1720424/000106299326002973/form10k.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Montreal, Canada hosted facility 1 N/A N/A N/A 1.4 MW 1.4 MW",
+		"capacityMw": 1.4
+	},
+	{
+		"ref": "baxtel:hive-notviken",
+		"source": "https://www.sec.gov/Archives/edgar/data/1720424/000106299326002973/form10k.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Notviken, Sweden leased facility 30 PH/s 36 PH/s 52 PH/s 0.6 MW 1.5 MW",
+		"capacityMw": 1.5
+	},
+	{
+		"ref": "baxtel:hive-toronto",
+		"source": "https://www.sec.gov/Archives/edgar/data/1720424/000106299326002973/form10k.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Toronto, Canada owned facility 66 PH/s 66 PH/s 71 PH/s 1.0 MW 5.5 MW",
+		"capacityMw": 5.5
+	},
+	{
+		"ref": "baxtel:hive-valenzuela-paraguay",
+		"source": "https://www.sec.gov/Archives/edgar/data/1720424/000106299326002973/form10k.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Valenzuela, Paraguay owned facility 6,809 PH/s 6,705 PH/s 6,667 PH/s 103.3 MW 107.0 MW",
+		"capacityMw": 107
+	},
+	{
+		"ref": "baxtel:hut-8-beacon-point-1",
+		"source": "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm",
+		"accessed": "2027-01-02",
+		"evidence": "352 MW critical IT capacity data center and related substation infrastructure at the Company's Beacon Point site",
+		"capacityMw": 352
+	},
+	{
+		"ref": "baxtel:hut-8-beacon-point-2",
+		"source": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926090025/hut-20260630x10q.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Beacon Point Phase 2 comprises 352 MW of additional critical IT capacity",
+		"capacityMw": 352
+	},
+	{
+		"ref": "baxtel:hut-8-mccamey-tx",
+		"source": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm",
+		"accessed": "2027-01-02",
+		"evidence": "The King Mountain JV has 280 MW of behind-the-meter self-mining and hosting operations located at a wind farm in McCamey, Texas",
+		"capacityMw": 280
+	},
+	{
+		"ref": "baxtel:hut-8-niagara-falls-ny",
+		"source": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Alpha 100% Niagara Falls, NY NYISO (5) grid ASIC compute 50 MW",
+		"capacityMw": 50
+	},
+	{
+		"ref": "baxtel:hut-8-river-bend-1",
+		"source": "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm",
+		"accessed": "2027-01-02",
+		"evidence": "245 MW critical IT capacity data center and related substation infrastructure at the Company's River Bend site",
+		"capacityMw": 245
+	},
+	{
+		"ref": "baxtel:hut-8-salt-creek-tx",
+		"source": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Salt Creek 100% Orla, TX ERCOT (2) grid ASIC compute 63 MW",
+		"capacityMw": 63
+	},
+	{
+		"ref": "baxtel:hut-8-vega-tx",
+		"source": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm",
+		"accessed": "2027-01-02",
+		"evidence": "The single-building facility, spanning 162,000 square feet, is powered by 205 MW of nameplate capacity",
+		"capacityMw": 205
+	},
+	{
+		"ref": "baxtel:ibm-ehningen",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "IBM R&D System Tec, IBM Research & Develpoment GmbH, 71139: NAL-IT 3600 kW, PUE 1.7",
+		"capacityMw": 3.6,
+		"pue": 1.7
+	},
+	{
+		"ref": "baxtel:iren-badajoz-baz-01",
+		"source": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Badajoz, Extremadura, Spain 300",
+		"capacityMw": 300
+	},
+	{
+		"ref": "baxtel:iren-childress-tx",
+		"source": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Childress (Texas, USA) 750",
+		"capacityMw": 750
+	},
+	{
+		"ref": "baxtel:iren-kiowa",
+		"source": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Kiowa (Oklahoma, USA) 1,600",
+		"capacityMw": 1600
+	},
+	{
+		"ref": "baxtel:iren-sweetwater-2",
+		"source": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Sweetwater 2 (Texas, USA) 600",
+		"capacityMw": 600
+	},
+	{
+		"ref": "baxtel:iron-mountain-bengaluru",
+		"source": "https://www.ironmountain.com/data-centers/locations/bengaluru-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "4.1MW total capacity with redundant power infrastructure",
+		"capacityMw": 4.1
+	},
+	{
+		"ref": "baxtel:iron-mountain-hyderabad",
+		"source": "https://www.ironmountain.com/data-centers/locations/hyderabad-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "5.7 MW IT load capacity in its first buildout",
+		"capacityMw": 5.7
+	},
+	{
+		"ref": "baxtel:iron-mountain-mumbai-3",
+		"source": "https://www.ironmountain.com/data-centers/locations/apac/mumbai/mum-3",
+		"accessed": "2027-01-02",
+		"evidence": "facility delivers 85 MW of IT load capacity",
+		"capacityMw": 85
+	},
+	{
+		"ref": "baxtel:kao-data-manchester",
+		"source": "https://kaodata.com/locations/manchester/",
+		"accessed": "2027-01-02",
+		"evidence": "KMAN-01 (33MW Under Development)",
+		"capacityMw": 33
+	},
+	{
+		"ref": "baxtel:kao-data-northolt",
+		"source": "https://kaodata.com/locations/northolt/",
+		"accessed": "2027-01-02",
+		"evidence": "KLON-05 provides 4MW of Tier 3 equivalent, concurrently maintainable colocation, all operated at a low PUE of 1.25",
+		"capacityMw": 4,
+		"pue": 1.25
+	},
+	{
+		"ref": "baxtel:keel-infrastructure-farnham-quebec",
+		"source": "https://www.sec.gov/Archives/edgar/data/1812477/000121390026037514/ea0282809-10k_bitfarms.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Farnham, Québec, Canada 10 MW",
+		"capacityMw": 10
+	},
+	{
+		"ref": "baxtel:keel-infrastructure-panther-creek-hpc-ai-dc",
+		"source": "https://www.sec.gov/Archives/edgar/data/1812477/000121390026037514/ea0282809-10k_bitfarms.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Panther Creek Pennsylvania 60 * 350 350",
+		"capacityMw": 350
+	},
+	{
+		"ref": "baxtel:keel-infrastructure-paso-pe",
+		"source": "https://www.sec.gov/Archives/edgar/data/1812477/000121390026037494/ea028330101ex99-6.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Paso Pe Guaira Department Paraguay 70 MW",
+		"capacityMw": 70
+	},
+	{
+		"ref": "baxtel:keel-moses-lake-wa",
+		"source": "https://www.sec.gov/Archives/edgar/data/1812477/000121390026037514/ea0282809-10k_bitfarms.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Moses Lake, Washington, United States 18 MW",
+		"capacityMw": 18
+	},
+	{
+		"ref": "baxtel:khazna-cairo",
+		"source": "https://khaznadatacenters.com/press-release/khazna-data-centers-and-benya-group-ink-historic-deal-to-establish-egypts-first-premier-hyper-scale-data-center-during-cairo-ict-2023/",
+		"accessed": "2027-01-02",
+		"evidence": "The data center will provide an additional 25 MW of IT load",
+		"capacityMw": 25
+	},
+	{
+		"ref": "baxtel:khazna-ferrera-erbognone-lombardy",
+		"source": "https://khaznadatacenters.com/press-release/khazna-data-centers-and-eni-partner-to-develop-500-mw-ai-data-center-campus-near-milan/",
+		"accessed": "2027-01-02",
+		"evidence": "a total IT capacity of 500 MW in Ferrera Erbognone, Lombardy",
+		"capacityMw": 500
+	},
+	{
+		"ref": "baxtel:kio-mex8",
+		"source": "https://kiodatacenters.com/blog/novedades/kio-data-centers-anuncia-el-inicio-de-construccion-de-su-nuevo-centro-de-datos-en-la-cdmx",
+		"accessed": "2027-01-02",
+		"evidence": "sumará 4 MW de capacidad instalada en la ciudad",
+		"capacityMw": 4
+	},
+	{
+		"ref": "baxtel:kpn-amsterdam-dc2",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-NL-Asd-Drs Amsterdam, KPN BV: 1961 kW IT, 23585821 kWh total, 17215928 kWh IT, 14041 m² computer room",
+		"capacityMw": 1.961,
+		"pue": 1.37,
+		"technicalSpace": "14,041m²"
+	},
+	{
+		"ref": "baxtel:lancium-childress-campus",
+		"source": "https://www.crusoe.ai/resources/newsroom/crusoe-and-lancium-announce-1-gigawatt-ai-data-center-campus-in-childress-texas",
+		"accessed": "2027-01-02",
+		"evidence": "a 270-acre, 1 GW AI data center in Childress, TX",
+		"capacityMw": 1000
+	},
+	{
+		"ref": "baxtel:leibniz-universitat-hannover-luis",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Leibniz Universität IT Services (LUIS), Leibniz Universität IT Services, 30159: NAL-IT 1440 kW, PUE 1.63",
+		"capacityMw": 1.44,
+		"pue": 1.63
+	},
+	{
+		"ref": "baxtel:lew-telnet-augsburg-1",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "LEW TelNet Rechenzentrum Augsburg 1, LEW TelNet GmbH, 86154: NAL-IT 400 kW, PUE 1.42",
+		"capacityMw": 0.4,
+		"pue": 1.42
+	},
+	{
+		"ref": "baxtel:lew-telnet-green-data-center-augsburg",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "LEW Green Data Center - Bauabschnitt 1, LEW TelNet GmbH, 86154: NAL-IT 900 kW, PUE 3.29",
+		"capacityMw": 0.9
+	},
+	{
+		"ref": "baxtel:marathon-digital-granbury-tx",
+		"source": "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Our Granbury, Texas site supports approximately 300 megawatt (“MW”) of total capacity",
+		"capacityMw": 300
+	},
+	{
+		"ref": "baxtel:max-planck-society-aei-hannover",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Atlas Computer Cluster, Max-Planck-Institut für Gravitationsphysik, AEI, 30167: NAL-IT 1600 kW, PUE 1.39",
+		"capacityMw": 1.6,
+		"pue": 1.39
+	},
+	{
+		"ref": "baxtel:max-planck-society-mpi-pks-dresden",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "MPI PKS Nöthnitzer Str. 38, Max-Planck-Institut für Physik komplexer Systeme, 01187: NAL-IT 1300 kW, PUE 1.18",
+		"capacityMw": 1.3,
+		"pue": 1.18
+	},
+	{
+		"ref": "baxtel:max-planck-society-saarbrucken-mpi-inf",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "MPI-INF E1 4 U18, Max-Planck-Institut für Informatik, 66123: NAL-IT 100 kW, PUE 1.71",
+		"pue": 1.71
+	},
+	{
+		"ref": "baxtel:max-planck-society-saarbrucken-mpi-sws",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "MPI-SWS E1 5 U04, Max-Planck-Institut für Softwaresysteme in Saarbrücken, 66123: NAL-IT 170 kW, PUE 1.24",
+		"capacityMw": 0.17,
+		"pue": 1.24
+	},
+	{
+		"ref": "baxtel:mercedes-benz-sindelfingen-bau-11-2",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Bau 11/2, Mercedes-Benz AG, 71059: NAL-IT 1000 kW, PUE 1.28",
+		"capacityMw": 1,
+		"pue": 1.28
+	},
+	{
+		"ref": "baxtel:mercedes-benz-sindelfingen-bau-20",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Geb. 20 RZ SR 301 / SR 303, Mercedes-Benz AG, 71059: NAL-IT 1600 kW, PUE 1",
+		"capacityMw": 1.6
+	},
+	{
+		"ref": "baxtel:mercedes-benz-sindelfingen-rz-88-1",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RZ 88/1, Mercedes-Benz AG, 71063: NAL-IT 4000 kW, PUE 1.31",
+		"capacityMw": 4,
+		"pue": 1.31
+	},
+	{
+		"ref": "baxtel:mercedes-benz-unterturkheim-edc5",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RZ EDC5, Mercedes-Benz Group AG, 70327: NAL-IT 1680 kW, PUE 4.97",
+		"capacityMw": 1.68
+	},
+	{
+		"ref": "baxtel:merlin-madrid-getafe",
+		"source": "https://ir.merlinproperties.com/wp-content/uploads/2026/11/Executive-Summary-9M26.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Madrid 104 MW (20 MW)",
+		"capacityMw": 20
+	},
+	{
+		"ref": "baxtel:merlin-madrid-getafe-2",
+		"source": "https://ir.merlinproperties.com/wp-content/uploads/2026/11/Executive-Summary-9M26.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "MAD-GET 02 (48 MW): demolition works approaching completion",
+		"capacityMw": 48
+	},
+	{
+		"ref": "baxtel:merlin-magallon",
+		"source": "https://ir.merlinproperties.com/wp-content/uploads/2026/11/Executive-Summary-9M26.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "ZGZ-MAGA 01 (96 MW): planning (DIGA) submitted",
+		"capacityMw": 96
+	},
+	{
+		"ref": "baxtel:merlin-zaragoza-wind",
+		"source": "https://ir.merlinproperties.com/wp-content/uploads/2026/11/Executive-Summary-9M26.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "ZGZ-WIND 01 (144 MW): power granted",
+		"capacityMw": 144
+	},
+	{
+		"ref": "baxtel:meta-sturgeon-county",
+		"source": "https://about.fb.com/news/2026/07/breaking-ground-on-metas-first-data-center-in-canada",
+		"accessed": "2027-01-02",
+		"evidence": "a new 1GW, AI-optimized data center in Alberta, Canada",
+		"capacityMw": 1000
+	},
+	{
+		"ref": "baxtel:nebius-bethune-france",
+		"source": "https://nebius.com/newsroom/nebius-to-construct-310-mw-ai-factory-in-finland",
+		"accessed": "2027-01-02",
+		"evidence": "near Lille, France, that will have capacity of 240 MW when fully deployed",
+		"capacityMw": 240
+	},
+	{
+		"ref": "baxtel:nebius-highridge-ai-campus",
+		"source": "https://nebius.com/schuylkillcountypa",
+		"accessed": "2027-01-02",
+		"evidence": "The facility is designed to deliver 1.2 GW of capacity upon full buildout",
+		"capacityMw": 1200
+	},
+	{
+		"ref": "baxtel:novva-west-jordan-3",
+		"source": "https://www.novva.com/media-center/cim-group-novva-data-centers-secure-2b-to-expand-sustainable-data-centers-in-the-western-u-s/",
+		"accessed": "2027-01-02",
+		"evidence": "Phase 3 started construction in January 2024 and will also feature a 318,000-square-foot data center with 72MW critical IT capacity",
+		"capacityMw": 72
+	},
+	{
+		"ref": "baxtel:ntt-chennai-2",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/chennai-data-centers/chennai-2-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Power 34.8MW of critical IT load in building A and B",
+		"capacityMw": 34.8
+	},
+	{
+		"ref": "baxtel:ntt-chennai-dc1",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/chennai-data-centers/chennai-1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "2MW of critical IT load, power options from 3–6kVA, UPS systems with N+N redundancy",
+		"capacityMw": 2
+	},
+	{
+		"ref": "baxtel:ntt-hempstead4",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/emea/london-data-centers/hemel-hempstead-4-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "12MW of critical IT load, dual dedicated 11,000V",
+		"capacityMw": 12
+	},
+	{
+		"ref": "baxtel:ntt-vienna",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/emea/vienna-1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Maximum IT load of 15.4MW, two separate UPS systems",
+		"capacityMw": 15.4
+	},
+	{
+		"ref": "baxtel:ntt-vikhroli-phase-iv",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-vikhroli-iv-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Power 3MW of critical IT load",
+		"capacityMw": 3
+	},
+	{
+		"ref": "baxtel:nxtra-data-bhubaneshwar",
+		"source": "https://www.nxtra.in/data-center-kolkata-bhubaneshwar",
+		"accessed": "2027-01-02",
+		"evidence": "1.8 MW of IT power 500 racks",
+		"capacityMw": 1.8
+	},
+	{
+		"ref": "baxtel:odata-chile-st01",
+		"source": "https://odatadc.com/localidades-chile/",
+		"accessed": "2027-01-02",
+		"evidence": "Área total de 60.000 m² Projetado conforme padrão Tier III",
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "baxtel:odata-dc-bg02",
+		"source": "https://odatadc.com/imprensa/odata-anuncia-expansao-na-colombia-de-13-bilhoes-de-dolares-impulsionando-o-desenvolvimento-digital-no-pais/",
+		"accessed": "2027-01-02",
+		"evidence": "os campi comportarão uma capacidade de 24MW e 120MW, respectivamente",
+		"capacityMw": 24
+	},
+	{
+		"ref": "baxtel:odata-dc-bg03",
+		"source": "https://odatadc.com/imprensa/odata-anuncia-expansao-na-colombia-de-13-bilhoes-de-dolares-impulsionando-o-desenvolvimento-digital-no-pais/",
+		"accessed": "2027-01-02",
+		"evidence": "os campi comportarão uma capacidade de 24MW e 120MW, respectivamente",
+		"capacityMw": 120
+	},
+	{
+		"ref": "baxtel:odata-qr03-dc4",
+		"source": "https://odatadc.com/localidades-mexico/",
+		"accessed": "2027-01-02",
+		"evidence": "Área total de 275.000 m² Projetado conforme padrão Tier III",
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "baxtel:oediv-bielefeld-rz3",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Rechenzentrum 3, OEDIV Oetker Daten- und Informationsverarbeitung KG, 33719: NAL-IT 1150 kW, PUE 1.28",
+		"capacityMw": 1.15,
+		"pue": 1.28
+	},
+	{
+		"ref": "baxtel:ostfalia-wolfenbuttel",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Rechenzentrum - Ostfalia/HBK-BS/3LM, Ostfalia Hochschule für angewandte Wissenschaften - Hochschule Braunschweig/Wolfenbüttel, 38302: NAL-IT 305 kW, PUE 1.5",
+		"capacityMw": 0.305,
+		"pue": 1.5
+	},
+	{
+		"ref": "baxtel:ovh-roubaix",
+		"source": "https://corporate.ovhcloud.com/sites/default/files/2026-11/ovhcloud_2026_urd_en_mel_26_11_13_16h.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Roubaix 124.7 98.4 1.27 2",
+		"pue": 1.27
+	},
+	{
+		"ref": "baxtel:paderborn-university-pc2-building-x",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "HPC Rechenzentrum X, Universität Paderborn, 33100: NAL-IT 2000 kW, PUE 1.13",
+		"capacityMw": 2,
+		"pue": 1.13
+	},
+	{
+		"ref": "baxtel:penta-infra-cologne",
+		"source": "https://penta-infra.com/data-centers/cologne/",
+		"accessed": "2027-01-02",
+		"evidence": "500 m² IT space Optimized",
+		"technicalSpace": "500m²"
+	},
+	{
+		"ref": "baxtel:penta-infra-dusseldorf",
+		"source": "https://penta-infra.com/data-centers/duesseldorf/",
+		"accessed": "2027-01-02",
+		"evidence": "1.942 m² IT space",
+		"technicalSpace": "1,942m²"
+	},
+	{
+		"ref": "baxtel:penta-infra-dusseldorf",
+		"source": "https://penta-infra.com/data-centers/duesseldorf/",
+		"accessed": "2027-01-02",
+		"evidence": "2,4 MW IT capacity",
+		"capacityMw": 2.4
+	},
+	{
+		"ref": "baxtel:penta-infra-glostrup",
+		"source": "https://penta-infra.com/data-centers/copenhagen/",
+		"accessed": "2027-01-02",
+		"evidence": "1,6 MW IT capacity",
+		"capacityMw": 1.6
+	},
+	{
+		"ref": "baxtel:penta-infra-glostrup",
+		"source": "https://penta-infra.com/data-centers/copenhagen/",
+		"accessed": "2027-01-02",
+		"evidence": "1.000 m² IT space",
+		"technicalSpace": "1,000m²"
+	},
+	{
+		"ref": "baxtel:penta-infra-haarlem",
+		"source": "https://penta-infra.com/data-centers/amsterdam/",
+		"accessed": "2027-01-02",
+		"evidence": "Penta Infra AMS01 offers 8 MW of critical IT capacity",
+		"capacityMw": 8
+	},
+	{
+		"ref": "baxtel:penta-infra-hamburg",
+		"source": "https://penta-infra.com/data-centers/hamburg/",
+		"accessed": "2027-01-02",
+		"evidence": "4,4 MW IT capacity",
+		"capacityMw": 4.4
+	},
+	{
+		"ref": "baxtel:penta-infra-hamburg",
+		"source": "https://penta-infra.com/data-centers/hamburg/",
+		"accessed": "2027-01-02",
+		"evidence": "2.500 m² IT space",
+		"technicalSpace": "2,500m²"
+	},
+	{
+		"ref": "baxtel:powerhouse-charlotte-nc",
+		"source": "https://www.powerhousedata.com/data-center/powerhouse-charlotte",
+		"accessed": "2027-01-02",
+		"evidence": "Max Utility Power: 380 MW Delivery: Q2 2027",
+		"yearBuilt": 2027
+	},
+	{
+		"ref": "baxtel:powerhouse-pax-1",
+		"source": "https://www.powerhousedata.com/data-center/pax-1",
+		"accessed": "2027-01-02",
+		"evidence": "Max Utility Power: 1.35 GW Delivery: Phase 1 - Q2 2027",
+		"yearBuilt": 2027
+	},
+	{
+		"ref": "baxtel:princeton-pdg-ch1",
+		"source": "https://princetondg.com/where-we-operate/",
+		"accessed": "2027-01-02",
+		"evidence": "(Kolkata-Chennai Highway) of the Golden Quadrilateral. Capacity 72 MW",
+		"capacityMw": 72
+	},
+	{
+		"ref": "baxtel:princeton-pdg-hy1",
+		"source": "https://princetondg.com/where-we-operate/",
+		"accessed": "2027-01-02",
+		"evidence": "It offers airport access and sits outside active flight paths. Capacity 90 MW",
+		"capacityMw": 90
+	},
+	{
+		"ref": "baxtel:princeton-pdg-jh2",
+		"source": "https://princetondg.com/where-we-operate/",
+		"accessed": "2027-01-02",
+		"evidence": "Senai Highway, and Jalan Kulai-Sedenak. Capacity 300 MW",
+		"capacityMw": 300
+	},
+	{
+		"ref": "baxtel:princeton-pdg-mu2",
+		"source": "https://princetondg.com/where-we-operate/",
+		"accessed": "2027-01-02",
+		"evidence": "leading data center market, with access to major transport hubs. Capacity 120 MW",
+		"capacityMw": 120
+	},
+	{
+		"ref": "baxtel:princeton-pdg-nt1",
+		"source": "https://princetondg.com/where-we-operate/",
+		"accessed": "2027-01-02",
+		"evidence": "Development Zone (Comprehensive Bonded Zone, Area A). Capacity 64 MW",
+		"capacityMw": 64
+	},
+	{
+		"ref": "baxtel:pure-dc-brent-cross-2",
+		"source": "https://puredc.com/london-brent-cross",
+		"accessed": "2027-01-02",
+		"evidence": "Building 2 (70MW) is currently under construction",
+		"capacityMw": 70
+	},
+	{
+		"ref": "baxtel:pure-dc-jakarta",
+		"source": "https://puredc.com/jakarta",
+		"accessed": "2027-01-02",
+		"evidence": "Our 20MW site in Bekasi",
+		"capacityMw": 20
+	},
+	{
+		"ref": "baxtel:rabobank-boxtel",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-Boxtel Datacenter Boxtel, Rabobank: 800 kW IT, 10886812 kWh total, 5406981 kWh IT, 6500 m² computer room",
+		"capacityMw": 0.8,
+		"pue": 2.01,
+		"technicalSpace": "6,500m²"
+	},
+	{
+		"ref": "baxtel:raxio-dar-es-salaam-tanzania",
+		"source": "https://www.raxiogroup.com/data-centres/tanzania/",
+		"accessed": "2027-01-02",
+		"evidence": "6 MW IT Power 7 Security Lay",
+		"capacityMw": 6
+	},
+	{
+		"ref": "baxtel:raxio-ivory-coast-cl1",
+		"source": "https://www.raxiogroup.com/data-centres/cote-divoire/",
+		"accessed": "2027-01-02",
+		"evidence": "3 MW IT Power 7 Security Lay",
+		"capacityMw": 3
+	},
+	{
+		"ref": "baxtel:raxio-ivory-coast-cl1",
+		"source": "https://www.raxiogroup.com/data-centres/cote-divoire/",
+		"accessed": "2027-01-02",
+		"evidence": "Environmental sustainable, with PUE of 1.3",
+		"pue": 1.3
+	},
+	{
+		"ref": "baxtel:raxio-kinshasa",
+		"source": "https://www.raxiogroup.com/data-centres/dr-congo/",
+		"accessed": "2027-01-02",
+		"evidence": "Uptime Institute Tier III certified",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "baxtel:raxio-kinshasa",
+		"source": "https://www.raxiogroup.com/data-centres/dr-congo/",
+		"accessed": "2027-01-02",
+		"evidence": "1.5 MW IT Power 7 Security Lay",
+		"capacityMw": 1.5
+	},
+	{
+		"ref": "baxtel:raxio-kinshasa",
+		"source": "https://www.raxiogroup.com/data-centres/dr-congo/",
+		"accessed": "2027-01-02",
+		"evidence": "Environmental Sustainable with PUE of 1.3",
+		"pue": 1.3
+	},
+	{
+		"ref": "baxtel:raxio-mozambique",
+		"source": "https://www.raxiogroup.com/data-centres/mozambique/",
+		"accessed": "2027-01-02",
+		"evidence": "Uptime Institute Tier III certified",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "baxtel:rewe-digital-koln-dcb",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "DCB - REWE digital GmbH, REWE digital GmbH, 51149: NAL-IT 1600 kW, PUE 1.71",
+		"capacityMw": 1.6,
+		"pue": 1.71
+	},
+	{
+		"ref": "baxtel:rewe-digital-koln-dcp",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "DCP - REWE digital GmbH, REWE digital GmbH, 51149: NAL-IT 1632 kW, PUE 1.44",
+		"capacityMw": 1.632,
+		"pue": 1.44
+	},
+	{
+		"ref": "baxtel:riot-corsicana-campus",
+		"source": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm",
+		"accessed": "2027-01-02",
+		"evidence": "The premises are expected to provide 910 MW of critical IT load capacity",
+		"capacityMw": 910
+	},
+	{
+		"ref": "baxtel:riot-rockdale-tx",
+		"source": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm",
+		"accessed": "2027-01-02",
+		"evidence": "The Rockdale Facility currently provides up to approximately 700 megawatts (“MW”) of developed capacity",
+		"capacityMw": 700
+	},
+	{
+		"ref": "baxtel:rowan-cinco-tx",
+		"source": "https://rowan.digital/portfolio/cinco-texas",
+		"accessed": "2027-01-02",
+		"evidence": "Cinco is a 300 MW campus proving that scale, speed, and sustainability can coexist.",
+		"capacityMw": 300
+	},
+	{
+		"ref": "baxtel:rowan-percheron",
+		"source": "https://rowan.digital/portfolio/percheron",
+		"accessed": "2027-01-02",
+		"evidence": "Percheron is a 300 MW hyperscale campus in Oregon’s Columbia River Gorge",
+		"capacityMw": 300
+	},
+	{
+		"ref": "baxtel:rwth-aachen-it-center",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RWTH Aachen University IT-Center, Rheinisch-Westfälische Technische Hochschule (RWTH) Aachen, 52074: NAL-IT 3000 kW, PUE 1.25",
+		"capacityMw": 3,
+		"pue": 1.25
+	},
+	{
+		"ref": "baxtel:sabey-austin-1b",
+		"source": "https://sabeydatacenters.com/news/sdc-announces-launch-of-austin-building-b-expanding-presence-in-key-technology-hub",
+		"accessed": "2027-01-02",
+		"evidence": "This three-story facility is designed to deliver a total of 54 megawatts of power capacity",
+		"capacityMw": 54
+	},
+	{
+		"ref": "baxtel:sabey-intergate-columbia-building-e",
+		"source": "https://info.sabeydatacenters.com/hubfs/SDC%20Downloadables/SDC%20Cutsheets/SDC%20Columbia%2009242024.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Building E, which will add 18MW of critical capacity to the campus",
+		"capacityMw": 18
+	},
+	{
+		"ref": "baxtel:scala-sgrutb11",
+		"source": "https://scaladatacenters.com/data-centers/",
+		"accessed": "2027-01-02",
+		"evidence": "LOCALIZAÇÃO: Barueri | São Paulo ÁREA CONSTRUÍDA: 6.988 m² CAPACIDADE DE TI: 12MW",
+		"capacityMw": 12
+	},
+	{
+		"ref": "baxtel:sify-rabale-dc3",
+		"source": "https://nsearchives.nseindia.com/corporate/Registration_17102025141743_DRHP_Fillingversion.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Rabale Tower 3 24.00 24.00 24.00 100.00%",
+		"capacityMw": 24
+	},
+	{
+		"ref": "baxtel:skybox-northern-virginia",
+		"source": "https://skyboxdatacenters.com/locations/skybox-nova",
+		"accessed": "2027-01-02",
+		"evidence": "NOVA provides extensive flexible configurations with 30 MW of power and 210,500 SF",
+		"capacityMw": 30
+	},
+	{
+		"ref": "baxtel:skybox-powercampus-dallas",
+		"source": "https://skyboxdatacenters.com/locations/dallas",
+		"accessed": "2027-01-02",
+		"evidence": "PowerCampus® DALLAS Lancaster, TX 1,000,000 SF 200 MW Critical Load",
+		"capacityMw": 200
+	},
+	{
+		"ref": "baxtel:soluna-dorothy-3a",
+		"source": "https://www.sec.gov/Archives/edgar/data/64463/000162828026074138/slnh-20260930.htm",
+		"accessed": "2027-01-02",
+		"evidence": "(Dorothy 3A) 50 MW CIT / 75 MW gross",
+		"capacityMw": 50
+	},
+	{
+		"ref": "baxtel:soluna-kati-2-ai-campus",
+		"source": "https://www.sec.gov/Archives/edgar/data/64463/000162828026074138/slnh-20260930.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Kati 2 Willacy County, TX Approximately 350 MW",
+		"capacityMw": 350
+	},
+	{
+		"ref": "baxtel:stack-gen03",
+		"source": "https://www.stackinfra.com/locations/emea/geneva/gen03/",
+		"accessed": "2027-01-02",
+		"evidence": "12MW on 2.8 acres and served by 100% renewable power.",
+		"capacityMw": 12
+	},
+	{
+		"ref": "baxtel:stack-mil01a",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil01/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL01A 12MW 156,723 SQ FT",
+		"capacityMw": 12
+	},
+	{
+		"ref": "baxtel:stack-mil01b",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil01/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL01B 12MW 209,466 SQ FT",
+		"capacityMw": 12
+	},
+	{
+		"ref": "baxtel:stack-mil01c",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil01/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL01C 3MW 28,955 SQ FT",
+		"capacityMw": 3
+	},
+	{
+		"ref": "baxtel:stack-mil05a",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil05/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL05A 48MW 296,858 SQ FT",
+		"capacityMw": 48
+	},
+	{
+		"ref": "baxtel:stack-mil05b",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil05/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL05B 12MW 76,316 SQ FT",
+		"capacityMw": 12
+	},
+	{
+		"ref": "baxtel:stack-mil07",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil07/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL07 is a cutting-edge 12MW campus on 6 acres",
+		"capacityMw": 12
+	},
+	{
+		"ref": "baxtel:stack-osaka-kix01",
+		"source": "https://www.stackinfra.com/locations/asia-pacific/osaka/kix01/",
+		"accessed": "2027-01-02",
+		"evidence": "Located in Osaka’s eastern suburb of Keihanna, this 72MW data center campus will comprise three buildings",
+		"capacityMw": 72
+	},
+	{
+		"ref": "baxtel:stack-zur03",
+		"source": "https://www.stackinfra.com/locations/emea/zurich/zur03/",
+		"accessed": "2027-01-02",
+		"evidence": "ZUR03 is ideally located to provide capacity in a country where securing land and power is challenging. 30MW",
+		"capacityMw": 30
+	},
+	{
+		"ref": "baxtel:stream-mspa1",
+		"source": "https://www.streamdatacenters.com/locations/minneapolis/",
+		"accessed": "2027-01-02",
+		"evidence": "The Tier III Design-certified facility supports 2.4 MW of 2N critical load",
+		"capacityMw": 2.4,
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "baxtel:stt-ahmedabad-1",
+		"source": "https://www.sttgdc.com/in-en/locations/ahmedabad",
+		"accessed": "2027-01-02",
+		"evidence": "STTGDC AMD1 supports a power capacity of ~3MW IT load",
+		"capacityMw": 3
+	},
+	{
+		"ref": "baxtel:stt-bangalore-3",
+		"source": "https://www.sttgdc.com/in-en/locations/bengaluru",
+		"accessed": "2027-01-02",
+		"evidence": "BLR3 offers operational excellence, structural and technical redundancy, modular capacity building, and high data payload processing for improved controls and reduced risks. Schedule a DC Tour IT Load (MW) 18",
+		"capacityMw": 18
+	},
+	{
+		"ref": "baxtel:stt-chennai-2",
+		"source": "https://www.sttgdc.com/in-en/locations/chennai",
+		"accessed": "2027-01-02",
+		"evidence": "with a total power capacity of 25.5MW of IT load",
+		"capacityMw": 25.5
+	},
+	{
+		"ref": "baxtel:stt-chennai-3",
+		"source": "https://www.sttgdc.com/in-en/locations/chennai",
+		"accessed": "2027-01-02",
+		"evidence": "STTGDC CHN3 Chennai, Tamil Nadu, India Schedule a DC Tour IT Load (MW) 15",
+		"capacityMw": 15
+	},
+	{
+		"ref": "baxtel:stt-chennai-4",
+		"source": "https://www.sttgdc.com/in-en/locations/chennai",
+		"accessed": "2027-01-02",
+		"evidence": "STTGDC CHN4 Chennai, Tamil Nadu, India Schedule a DC Tour IT Load (MW) 17",
+		"capacityMw": 17
+	},
+	{
+		"ref": "baxtel:stt-delhi-2",
+		"source": "https://www.sttgdc.com/in-en/locations/delhi",
+		"accessed": "2027-01-02",
+		"evidence": "DEL2 at Greater Kailash 1, complete with direct fibre paths and connectivity, is the preferred site of cloud service providers, network service providers and enterprise customers. Schedule a DC Tour IT Load (MW) 1",
+		"capacityMw": 1
+	},
+	{
+		"ref": "baxtel:stt-delhi-3",
+		"source": "https://www.sttgdc.com/in-en/locations/delhi",
+		"accessed": "2027-01-02",
+		"evidence": "Greater Kailash is the only enterprise grade data centre in Delhi and a preferred site by government organisations. It has been awarded the Design Management Award by UBS Forums. Schedule a DC Tour IT Load (MW) 10",
+		"capacityMw": 10
+	},
+	{
+		"ref": "baxtel:stt-fairview-1",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-07/stt_fairview_1_factsheet_v20250603.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "115kV utility power supplies 28MW of IT load",
+		"capacityMw": 28
+	},
+	{
+		"ref": "baxtel:stt-fairview-2",
+		"source": "https://www.sttgdc.com/ph-en/locations/manila",
+		"accessed": "2027-01-02",
+		"evidence": "the Philippines, the facility will incorporate a range of sustainable features, including embodied carbon reductions, liquid cooling readiness and AI readiness, built to global industry standards. IT Load (MW) 32",
+		"capacityMw": 32
+	},
+	{
+		"ref": "baxtel:stt-hyderabad-1",
+		"source": "https://www.sttgdc.com/in-en/locations/hyderabad",
+		"accessed": "2027-01-02",
+		"evidence": "with a robust 4MW IT load capacity",
+		"capacityMw": 4
+	},
+	{
+		"ref": "baxtel:stt-jakarta-2",
+		"source": "https://www.sttgdc.com/id-en/locations/jakarta",
+		"accessed": "2027-01-02",
+		"evidence": "International Industrial Centre (GIIC). As part of a campus designed to deliver more than 360MW of IT capacity, STTGDC JKT will contribute to the growth of Indonesia’s digital transformation. IT Load (MW) 24",
+		"capacityMw": 24
+	},
+	{
+		"ref": "baxtel:stt-jakarta-3",
+		"source": "https://www.sttgdc.com/id-en/locations/jakarta",
+		"accessed": "2027-01-02",
+		"evidence": "Industrial Centre (GIIC), STTGDC JKT3 is part of the STTGDC Jakarta Data Centre Campus and contributes to its planned capacity of over 360MW, supporting Indonesia’s growing digital economy. IT Load (MW) 24",
+		"capacityMw": 24
+	},
+	{
+		"ref": "baxtel:stt-jakarta-4",
+		"source": "https://www.sttgdc.com/id-en/locations/jakarta",
+		"accessed": "2027-01-02",
+		"evidence": "Industrial Centre (GIIC), STTGDC JKT4 is built to the highest industry standards to enable the burgeoning digital economy growth in Indonesia and the region with a future scale within the campus. IT Load (MW) 48",
+		"capacityMw": 48
+	},
+	{
+		"ref": "baxtel:stt-jakarta-5",
+		"source": "https://www.sttgdc.com/id-en/locations/jakarta",
+		"accessed": "2027-01-02",
+		"evidence": "planned capacity of over 360MW. Designed as a liquid cooling-ready facility, it is purpose-built to support next-generation, high-density AI workloads driving Indonesia’s growing digital economy. IT Load (MW) 40",
+		"capacityMw": 40
+	},
+	{
+		"ref": "baxtel:stt-jakarta-6",
+		"source": "https://www.sttgdc.com/id-en/locations/jakarta",
+		"accessed": "2027-01-02",
+		"evidence": "planned capacity of over 360MW. Designed as a liquid cooling-ready facility, it is purpose-built to support next-generation, high-density AI workloads driving Indonesia’s growing digital economy. IT Load (MW) 40",
+		"capacityMw": 40
+	},
+	{
+		"ref": "baxtel:stt-kolkata-2",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2026-02/STT-GDC-India-Kolkata-2-factsheet.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Total Power Capacity: 6 MW of IT load",
+		"capacityMw": 6
+	},
+	{
+		"ref": "baxtel:stt-mumbai-3",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-05/stt-gdc-india-mumbai-factsheet-3.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "IT Load Capacity: 9MW",
+		"capacityMw": 9
+	},
+	{
+		"ref": "baxtel:stt-navi-mumbai-1",
+		"source": "https://www.sttgdc.com/in-en/locations/mumbai",
+		"accessed": "2027-01-02",
+		"evidence": "India's multi-megawatt capacity expansion plan, the latest Mumbai campus located in MIDC Mahape, Navi Mumbai features two data centres designed to deliver unrivalled performance. Schedule a DC Tour IT Load (MW) 28",
+		"capacityMw": 28
+	},
+	{
+		"ref": "baxtel:stt-navi-mumbai-2",
+		"source": "https://www.sttgdc.com/in-en/locations/mumbai",
+		"accessed": "2027-01-02",
+		"evidence": "India's multi-megawatt capacity expansion plan, the latest Mumbai campus located in MIDC Mahape, Navi Mumbai features two data centres designed to deliver unrivalled performance. Schedule a DC Tour IT Load (MW) 49",
+		"capacityMw": 49
+	},
+	{
+		"ref": "baxtel:stt-navi-mumbai-3",
+		"source": "https://www.sttgdc.com/in-en/locations/mumbai",
+		"accessed": "2027-01-02",
+		"evidence": "India's multi-megawatt capacity expansion plan, the latest Mumbai campus located in MIDC Mahape, Navi Mumbai features two data centres designed to deliver unrivalled performance. Schedule a DC Tour IT Load (MW) 42",
+		"capacityMw": 42
+	},
+	{
+		"ref": "baxtel:stt-navi-mumbai-4",
+		"source": "https://www.sttgdc.com/in-en/locations/mumbai",
+		"accessed": "2027-01-02",
+		"evidence": "multi-megawatt capacity expansion plan, the latest Mumbai campus located in MIDC Mahape, Navi Mumbai features two data centres designed to deliver unrivalled performance. --> Schedule a DC Tour IT Load (MW) 36",
+		"capacityMw": 36
+	},
+	{
+		"ref": "baxtel:stt-noida-2",
+		"source": "https://www.sttgdc.com/in-en/locations/noida",
+		"accessed": "2027-01-02",
+		"evidence": "STTGDC NOI2 Noida, Uttar Pradesh, India Schedule a DC Tour IT Load (MW) 22",
+		"capacityMw": 22
+	},
+	{
+		"ref": "baxtel:stt-pune-1",
+		"source": "https://www.sttgdc.com/in-en/locations/pune",
+		"accessed": "2027-01-02",
+		"evidence": "a fully equipped, state-of-the-art facility featuring a robust network and connectivity capabilities, offering carrier-neutral colocation and network interconnectivity solutions. Schedule a DC Tour IT Load (MW) 9",
+		"capacityMw": 9
+	},
+	{
+		"ref": "baxtel:stt-pune-2",
+		"source": "https://www.sttgdc.com/in-en/locations/pune",
+		"accessed": "2027-01-02",
+		"evidence": "STTGDC PNQ2 Pune, Maharashtra, India Schedule a DC Tour IT Load (MW) 15",
+		"capacityMw": 15
+	},
+	{
+		"ref": "baxtel:stt-pune-3",
+		"source": "https://www.sttgdc.com/in-en/locations/pune",
+		"accessed": "2027-01-02",
+		"evidence": "STTGDC PNQ3 Pune, Maharashtra, India Schedule a DC Tour IT Load (MW) 15",
+		"capacityMw": 15
+	},
+	{
+		"ref": "baxtel:stt-pune-4",
+		"source": "https://www.sttgdc.com/in-en/locations/pune",
+		"accessed": "2027-01-02",
+		"evidence": "STTGDC PNQ4 Pune, Maharashtra, India Schedule a DC Tour IT Load (MW) 18",
+		"capacityMw": 18
+	},
+	{
+		"ref": "baxtel:stt-pune-5",
+		"source": "https://www.sttgdc.com/in-en/locations/pune",
+		"accessed": "2027-01-02",
+		"evidence": "STTGDC PNQ5 DOWNLOAD FACTSHEET Pune, Maharashtra, India Schedule a DC Tour IT Load (MW) 24",
+		"capacityMw": 24
+	},
+	{
+		"ref": "baxtel:stt-singapore-4",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-05/stt_singapore_4_factsheet-vmay2025.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Design PUE of 1.49 at full load",
+		"pue": 1.49
+	},
+	{
+		"ref": "baxtel:stt-singapore-5",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2026-03/STT_Singapore_5_Factsheet_vMarch2026.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "COOLING Design PUE: 1.62",
+		"pue": 1.62
+	},
+	{
+		"ref": "baxtel:stt-singapore-6",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-05/stt_singapore_6_factsheet-vmay2025.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "COOLING Design PUE of 1.3",
+		"pue": 1.3
+	},
+	{
+		"ref": "baxtel:stt-singapore-6",
+		"source": "https://www.sttgdc.com/sg-en/locations/singapore",
+		"accessed": "2027-01-02",
+		"evidence": "DOWNLOAD FACTSHEET Loyang, Singapore STTGDC SIN6 is located in the east of Singapore, the facility is built to the highest industry standards to meet the demands of the evolving digital landscape. IT Load (MW) 40",
+		"capacityMw": 40
+	},
+	{
+		"ref": "baxtel:techno-digital-gurgaon-edc",
+		"source": "https://techno.co.in/public/uploads/2/2026-11/techno_electric_investor_presentation_q2_fy27.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Gurgaon EDC North 0.4 MW Live",
+		"capacityMw": 0.4
+	},
+	{
+		"ref": "baxtel:techno-digital-kolkata",
+		"source": "https://techno.co.in/public/uploads/2/2026-11/techno_electric_investor_presentation_q2_fy27.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Kolkata Campus East 12 MW Under Construction",
+		"capacityMw": 12
+	},
+	{
+		"ref": "baxtel:techno-digital-noida-dc",
+		"source": "https://techno.co.in/public/uploads/2/2026-11/techno_electric_investor_presentation_q2_fy27.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Noida Campus North 10 MW Under Construction",
+		"capacityMw": 10
+	},
+	{
+		"ref": "baxtel:tecto-porto-alegre-poa1",
+		"source": "https://tecto.com/radar-tecto/tecto-anuncia-novo-data-center-no-nordeste/",
+		"accessed": "2027-01-02",
+		"evidence": "TPOA1, em Porto Alegre (RS) com 20MW",
+		"capacityMw": 20
+	},
+	{
+		"ref": "baxtel:telehouse-chelsea-center-85-10th-avenue",
+		"source": "https://www.telehouse.net/data-centre-services/usa/new-york/telehouse-new-york-chelsea/",
+		"accessed": "2027-01-02",
+		"evidence": "Current PUE level at 1.69",
+		"pue": 1.69
+	},
+	{
+		"ref": "baxtel:teraco-jb7",
+		"source": "https://www.teraco.co.za/news/teraco-announces-jb7-and-a-new-r8-billion-syndicated-loan/",
+		"accessed": "2027-01-02",
+		"evidence": "hyperscale data centre with 40 megawatts (MW) of critical power load",
+		"capacityMw": 40
+	},
+	{
+		"ref": "baxtel:terawulf-cb-3",
+		"source": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000162/terawulfq22026investorpr.htm",
+		"accessed": "2027-01-02",
+		"evidence": "CB - 2B (21 MW) ➢ CB - 3 (42 MW)",
+		"capacityMw": 42
+	},
+	{
+		"ref": "baxtel:terawulf-cb-5",
+		"source": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000162/terawulfq22026investorpr.htm",
+		"accessed": "2027-01-02",
+		"evidence": "CB - 5 (168 MW, Q127)",
+		"capacityMw": 168
+	},
+	{
+		"ref": "baxtel:terawulf-wulf-den",
+		"source": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000162/terawulfq22026investorpr.htm",
+		"accessed": "2027-01-02",
+		"evidence": "WULF Den (2 MW)",
+		"capacityMw": 2
+	},
+	{
+		"ref": "baxtel:thuringer-landesrechenzentrum-erfurt",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Thüringer Landesrechenzentrum, Thüringer Landesrechenzentrum, 99099: NAL-IT 640 kW, PUE 2.38",
+		"capacityMw": 0.64,
+		"pue": 2.38
+	},
+	{
+		"ref": "baxtel:tu-dortmund-oh12",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "DataCenter OH12, Technische Unversität Dortmund, 44227: NAL-IT VnV kW, PUE 1.43",
+		"pue": 1.43
+	},
+	{
+		"ref": "baxtel:tu-dresden-lehmann-zentrum-rechenzentrum-lzr",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Lehmann-Zentrum - Rechenzentrum (LZR), Staatsbetrieb Sächsisches Immobilien- und Baumanagement, 01069: NAL-IT 4500 kW, PUE 1.16",
+		"capacityMw": 4.5,
+		"pue": 1.16
+	},
+	{
+		"ref": "baxtel:tu-ilmenau-unirz-grace-hopper-bau",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "UniRZ Grace-Hopper-Bau, Technische Universität Ilmenau, 98693: NAL-IT 1000 kW, PUE 1.84",
+		"capacityMw": 1,
+		"pue": 1.84
+	},
+	{
+		"ref": "baxtel:verizon-amsterdam-nap",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-NAP NAP, Verizon Nederland B.V.: 721 kW IT, 6796451 kWh total, 3241165 kWh IT, 2640 m² computer room",
+		"capacityMw": 0.721,
+		"pue": 2.1,
+		"technicalSpace": "2,640m²"
+	},
+	{
+		"ref": "baxtel:virtus-london-19",
+		"source": "https://virtusdatacentres.com/locations/slough-data-centres-london19",
+		"accessed": "2027-01-02",
+		"evidence": "delivering 33.5MW of IT load",
+		"capacityMw": 33.5
+	},
+	{
+		"ref": "baxtel:vodafone-munich-ma909",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "MA909, Vodafone GmbH, 80997: NAL-IT 1200 kW, PUE 1.26",
+		"capacityMw": 1.2,
+		"pue": 1.26
+	},
+	{
+		"ref": "baxtel:vodafone-ratingen",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "DC Ratingen, Vodafone Group Services GmbH, 40885: NAL-IT 12000 kW, PUE 1.38",
+		"capacityMw": 12,
+		"pue": 1.38
+	},
+	{
+		"ref": "baxtel:volkswagen-wolfsburg-ivb-3",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "IVB 3, Volkswagen AG, 38436: NAL-IT 1008 kW, PUE 1.93",
+		"capacityMw": 1.008,
+		"pue": 1.93
+	},
+	{
+		"ref": "baxtel:volkswagen-wolfsburg-ivb-4",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "IVB 4, Volkswagen AG, 38436: NAL-IT 4000 kW, PUE 1.32",
+		"capacityMw": 4,
+		"pue": 1.32
+	},
+	{
+		"ref": "baxtel:volkswagen-wolfsburg-ivb-5",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "IVB 5, Volkswagen AG, 38436: NAL-IT 4000 kW, PUE 1.24",
+		"capacityMw": 4,
+		"pue": 1.24
+	},
+	{
+		"ref": "baxtel:yondr-manassas",
+		"source": "https://www.yondrgroup.com/newsroom/press-release/yondr-and-cerberus-acquire-40-acre-site-for-72mw-northern-virginia-data-center/",
+		"accessed": "2027-01-02",
+		"evidence": "The site will enable construction of a 72MW data center campus, expected to become operational in 2029",
+		"capacityMw": 72,
+		"yearBuilt": 2029
+	},
+	{
+		"ref": "curated:atnorth/ice03",
+		"source": "https://www.atnorth.com/nordic-data-centers/iceland-data-centers/akureyri-mega-site/",
+		"accessed": "2027-01-02",
+		"evidence": "ICE03 is a tier 3 data center campus",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "curated:bdx/hkg2",
+		"source": "https://www.bdxworld.com/bdx-data-center-spotlight-introducing-hkg2-hong-kong-new-territories-data-center/",
+		"accessed": "2027-01-02",
+		"evidence": "Power capacity: 3.5MW PUE: 1.53 Tier:",
+		"pue": 1.53
+	},
+	{
+		"ref": "curated:ctrls/chennai-datacenter-park",
+		"source": "https://www.ctrls.com/datacenter-chennai/",
+		"accessed": "2027-01-02",
+		"evidence": "Ultra-low PUE of 1.35 with a 700KW solar façade",
+		"pue": 1.35
+	},
+	{
+		"ref": "curated:edgeconnex/bog01",
+		"source": "https://www.edgeconnex.com/locations/americas/bogota-data-center-edgeconnex/",
+		"accessed": "2027-01-02",
+		"evidence": "BOG01: 9.6 MW in planning",
+		"capacityMw": 9.6
+	},
+	{
+		"ref": "curated:edgeconnex/bog11",
+		"source": "https://www.edgeconnex.com/wp-content/uploads/2026/03/Bogota-Data-Sheet-Q1-update.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "BOG11: 9.6 MW currently under construction",
+		"capacityMw": 9.6
+	},
+	{
+		"ref": "curated:edgeconnex/jakarta",
+		"source": "https://www.edgeconnex.com/wp-content/uploads/2026/03/Jakarta-Data-Sheet-Q1-update.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "6 MW existing facility with potential for expansion",
+		"capacityMw": 6
+	},
+	{
+		"ref": "curated:edgeconnex/kyotanabe",
+		"source": "https://www.edgeconnex.com/locations/asia-pacific/japan/",
+		"accessed": "2027-01-02",
+		"evidence": "142 MW at full buildout",
+		"capacityMw": 142
+	},
+	{
+		"ref": "curated:edgeconnex/milan",
+		"source": "https://www.edgeconnex.com/wp-content/uploads/2026/03/Milan-Data-Sheet-Q1-update.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Planned to support approximately 60 MW of IT load",
+		"capacityMw": 60
+	},
+	{
+		"ref": "curated:edgeconnex/muc01",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "EdgeConneX MUC01, EdgeconneX, 80339: NAL-IT 2000 kW, PUE 1.36",
+		"pue": 1.36
+	},
+	{
+		"ref": "curated:edgeconnex/yawata",
+		"source": "https://www.edgeconnex.com/locations/asia-pacific/japan/",
+		"accessed": "2027-01-02",
+		"evidence": "108 MW at full buildout",
+		"capacityMw": 108
+	},
+	{
+		"ref": "curated:kio/sdo1",
+		"source": "https://content.kiodatacenters.com/wp-content/uploads/2026/06/SPEC-SHEET_SDO-1_ESP.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Empezó operaciones en 2014",
+		"yearBuilt": 2014
+	},
+	{
+		"ref": "curated:northc/munich-1",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "München 1, NorthC Deutschland GMBH, 81541: NAL-IT 1200 kW, PUE 1.29",
+		"pue": 1.29
+	},
+	{
+		"ref": "datacentermap:10274",
+		"source": "https://corporate.ovhcloud.com/sites/default/files/2026-11/ovhcloud_2026_urd_en_mel_26_11_13_16h.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Ożarów 22.1 17.7 1.25 2",
+		"pue": 1.25
+	},
+	{
+		"ref": "datacentermap:10773",
+		"source": "https://corporate.ovhcloud.com/sites/default/files/2026-11/ovhcloud_2026_urd_en_mel_26_11_13_16h.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Hillsboro 18.3 14.3 1.28 2",
+		"pue": 1.28
+	},
+	{
+		"ref": "datacentermap:10854",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-DC1B Green Box Computing BV Site 2, Green Box Computing BV: 13042 m² computer room",
+		"technicalSpace": "13,042m²"
+	},
+	{
+		"ref": "datacentermap:11200",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-Switch3 AMS3, Switch Datacenters Amsterdam 3 B.V.: 2950 kW IT, 25451400 kWh total, 21144070 kWh IT, 5000 m² computer room",
+		"pue": 1.2,
+		"technicalSpace": "5,000m²"
+	},
+	{
+		"ref": "datacentermap:11929",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Rechenzentrum Weimarer Straße München, M-net Telekommunikations GmBH, 80807: NAL-IT 1500 kW, PUE 1.49",
+		"capacityMw": 1.5,
+		"pue": 1.49
+	},
+	{
+		"ref": "datacentermap:12298",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "LF2 2H20 Converted Leased 5,458",
+		"technicalSpace": "5,458m²"
+	},
+	{
+		"ref": "datacentermap:12299",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "LF3 1H21 Purpose-Built Owned 11,664",
+		"technicalSpace": "11,664m²"
+	},
+	{
+		"ref": "datacentermap:12605",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Hamburg-Notkestraße, q.beyond AG, 22607: NAL-IT 400 kW, PUE 1.73",
+		"pue": 1.73
+	},
+	{
+		"ref": "datacentermap:13219",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "CD1 1H17 Purpose-Built Owned 6,262",
+		"technicalSpace": "6,262m²"
+	},
+	{
+		"ref": "datacentermap:13223",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "BJ1 2H15 Converted Leased 2,435",
+		"technicalSpace": "2,435m²"
+	},
+	{
+		"ref": "datacentermap:13224",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "BJ2 2H17 Converted Leased 5,819",
+		"technicalSpace": "5,819m²"
+	},
+	{
+		"ref": "datacentermap:13225",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "BJ3 2H17 Converted Leased 3,144",
+		"technicalSpace": "3,144m²"
+	},
+	{
+		"ref": "datacentermap:13226",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "BJ4 1H19 Converted Leased 4,695",
+		"technicalSpace": "4,695m²"
+	},
+	{
+		"ref": "datacentermap:13227",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "BJ5 1H19 Converted Leased 13,366",
+		"technicalSpace": "13,366m²"
+	},
+	{
+		"ref": "datacentermap:13228",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "BJ6 2H19 Converted Leased 5,965",
+		"technicalSpace": "5,965m²"
+	},
+	{
+		"ref": "datacentermap:13229",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "BJ7 2H20 Converted Leased 10,246",
+		"technicalSpace": "10,246m²"
+	},
+	{
+		"ref": "datacentermap:13230",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "BJ8 1H21 Converted Leased 10,911",
+		"technicalSpace": "10,911m²"
+	},
+	{
+		"ref": "datacentermap:13232",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "BJ9 2H19 Converted Leased 8,029",
+		"technicalSpace": "8,029m²"
+	},
+	{
+		"ref": "datacentermap:13233",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "BJ10 1H20 Converted Leased 6,440",
+		"technicalSpace": "6,440m²"
+	},
+	{
+		"ref": "datacentermap:13234",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "BJ11 1H20 Converted Leased 6,832",
+		"technicalSpace": "6,832m²"
+	},
+	{
+		"ref": "datacentermap:13235",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "BJ12 1H20 Converted Leased 7,016",
+		"technicalSpace": "7,016m²"
+	},
+	{
+		"ref": "datacentermap:13246",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "KS1 2H10 Purpose-Built Owned 6,546",
+		"technicalSpace": "6,546m²"
+	},
+	{
+		"ref": "datacentermap:13247",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "KS2 1H20 Purpose-Built Owned 7,771",
+		"technicalSpace": "7,771m²"
+	},
+	{
+		"ref": "datacentermap:13248",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "KS3 2H20 Purpose-Built Owned 7,410",
+		"technicalSpace": "7,410m²"
+	},
+	{
+		"ref": "datacentermap:13251",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "LF6 1H20 Converted Leased 3,787",
+		"technicalSpace": "3,787m²"
+	},
+	{
+		"ref": "datacentermap:13252",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "LF7 1H20 Converted Leased 5,558",
+		"technicalSpace": "5,558m²"
+	},
+	{
+		"ref": "datacentermap:13254",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "LF9 1H21 Converted Leased 10,830",
+		"technicalSpace": "10,830m²"
+	},
+	{
+		"ref": "datacentermap:13261",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SH2 2H15 Purpose-Built Leased 7,712",
+		"technicalSpace": "7,712m²"
+	},
+	{
+		"ref": "datacentermap:13262",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SH3 2H16 Purpose-Built Leased 7,950",
+		"technicalSpace": "7,950m²"
+	},
+	{
+		"ref": "datacentermap:13263",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SH4 2H17 Purpose-Built Leased 8,395",
+		"technicalSpace": "8,395m²"
+	},
+	{
+		"ref": "datacentermap:13264",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SH5 1H18 Converted Leased 2,062",
+		"technicalSpace": "2,062m²"
+	},
+	{
+		"ref": "datacentermap:13265",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SH6 2H18 Purpose-Built Leased 7,620",
+		"technicalSpace": "7,620m²"
+	},
+	{
+		"ref": "datacentermap:13266",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SH7 2H19 Purpose-Built Leased 6,365",
+		"technicalSpace": "6,365m²"
+	},
+	{
+		"ref": "datacentermap:13267",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SH8 2H18 Converted Leased 4,924",
+		"technicalSpace": "4,924m²"
+	},
+	{
+		"ref": "datacentermap:13268",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SH9 1H19 Converted Leased 3,330",
+		"technicalSpace": "3,330m²"
+	},
+	{
+		"ref": "datacentermap:13269",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SH10 1H19 Converted Leased 3,745",
+		"technicalSpace": "3,745m²"
+	},
+	{
+		"ref": "datacentermap:13270",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SH11 1H18 Converted Leased 4,515",
+		"technicalSpace": "4,515m²"
+	},
+	{
+		"ref": "datacentermap:13271",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SH12 1H21 Purpose-Built Leased 3,653",
+		"technicalSpace": "3,653m²"
+	},
+	{
+		"ref": "datacentermap:13272",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SH13 2H20 Converted Leased 6,634",
+		"technicalSpace": "6,634m²"
+	},
+	{
+		"ref": "datacentermap:13274",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SH16 2H20 Purpose-Built Owned 3,734",
+		"technicalSpace": "3,734m²"
+	},
+	{
+		"ref": "datacentermap:13641",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "GZ1 1H16 Converted Leased 6,548",
+		"technicalSpace": "6,548m²"
+	},
+	{
+		"ref": "datacentermap:13642",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "GZ2 2H17 Converted Leased 6,131",
+		"technicalSpace": "6,131m²"
+	},
+	{
+		"ref": "datacentermap:13643",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465923041218/gds-20221231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "GZ3 2H19 Purpose-Built Lease 11,071",
+		"technicalSpace": "11,071m²"
+	},
+	{
+		"ref": "datacentermap:13644",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "GZ4 2H21 Converted Leased 7,000",
+		"technicalSpace": "7,000m²"
+	},
+	{
+		"ref": "datacentermap:13646",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "GZ6 2H19 Converted Leased 6,608",
+		"technicalSpace": "6,608m²"
+	},
+	{
+		"ref": "datacentermap:13648",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SZ2 1H16 Converted Leased 4,308",
+		"technicalSpace": "4,308m²"
+	},
+	{
+		"ref": "datacentermap:13650",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SZ3 2H16 Converted Leased 2,678",
+		"technicalSpace": "2,678m²"
+	},
+	{
+		"ref": "datacentermap:13652",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SZ5 2H19 Converted Leased 20,583",
+		"technicalSpace": "20,583m²"
+	},
+	{
+		"ref": "datacentermap:13689",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Datacenter MCHP, Atos Information Technology GmbH, 81739: NAL-IT 1300 kW, PUE 1.6",
+		"capacityMw": 1.3,
+		"pue": 1.6
+	},
+	{
+		"ref": "datacentermap:14197",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Green IT-Cube, GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291: NAL-IT 8000 kW, PUE 1.06",
+		"pue": 1.06
+	},
+	{
+		"ref": "datacentermap:14257",
+		"source": "https://puredc.com/dublin",
+		"accessed": "2027-01-02",
+		"evidence": "DUB01 (14MW), DUB02 (24MW), DUB03 (16MW)",
+		"capacityMw": 24
+	},
+	{
+		"ref": "datacentermap:14258",
+		"source": "https://puredc.com/dublin",
+		"accessed": "2027-01-02",
+		"evidence": "DUB01 (14MW), DUB02 (24MW), DUB03 (16MW)",
+		"capacityMw": 16
+	},
+	{
+		"ref": "datacentermap:14261",
+		"source": "https://puredc.com/jakarta",
+		"accessed": "2027-01-02",
+		"evidence": "PUE: 1.43 average annualaised power usage effectiveness",
+		"pue": 1.43
+	},
+	{
+		"ref": "datacentermap:14549",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Amadeus GmbH, Amadeus GmbH, 85435: NAL-IT 7950 kW, PUE 1.33",
+		"capacityMw": 7.95,
+		"pue": 1.33
+	},
+	{
+		"ref": "datacentermap:14584",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "ecotel communication ag, ecotel communication ag, 60314: NAL-IT 305 kW, PUE 1.97",
+		"capacityMw": 0.305,
+		"pue": 1.97
+	},
+	{
+		"ref": "datacentermap:14596",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Datacenter FTH W, Atos Information Technology GmbH, 90766: NAL-IT 2400 kW, PUE 1.34",
+		"capacityMw": 2.4,
+		"pue": 1.34
+	},
+	{
+		"ref": "datacentermap:14871",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "DC Leipzig 2, envia TEL GmbH, 04425: NAL-IT 2244 kW, PUE 1.53",
+		"capacityMw": 2.244,
+		"pue": 1.53
+	},
+	{
+		"ref": "datacentermap:15108",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Oldenburg RZ1, EWE TEL GmbH, 26133: NAL-IT 1000 kW, PUE 1.64",
+		"capacityMw": 1,
+		"pue": 1.64
+	},
+	{
+		"ref": "datacentermap:15214",
+		"source": "https://opendata.edf.fr/datasets/performance-energetique-des-centres-de-donnees-edf",
+		"accessed": "2027-01-02",
+		"evidence": "Val-de-Reuil, 2025: puissance informatique installée 3305 kW, 42827589 kWh total, 26722315 kWh IT, salles 4600 m²",
+		"pue": 1.6,
+		"technicalSpace": "4,600m²"
+	},
+	{
+		"ref": "datacentermap:15607",
+		"source": "https://www.ironmountain.com/data-centers/locations/na/richmond",
+		"accessed": "2027-01-02",
+		"evidence": "RCH-2 will add 48 MW across 4 data halls beginning in 2028",
+		"capacityMw": 48,
+		"yearBuilt": 2028
+	},
+	{
+		"ref": "datacentermap:15608",
+		"source": "https://www.ironmountain.com/data-centers/locations/na/richmond",
+		"accessed": "2027-01-02",
+		"evidence": "RCH-3 will provide 60 MW across 6 data halls starting later in 2028",
+		"capacityMw": 60,
+		"yearBuilt": 2028
+	},
+	{
+		"ref": "datacentermap:15609",
+		"source": "https://www.ironmountain.com/data-centers/locations/na/richmond",
+		"accessed": "2027-01-02",
+		"evidence": "RCH-4 will also provide 60 MW of capacity across 5 data halls",
+		"capacityMw": 60
+	},
+	{
+		"ref": "datacentermap:15956",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "MPCDF Garching, Max Planck Computing and Data Facility, 85748: NAL-IT 750 kW, PUE 1.14",
+		"pue": 1.14
+	},
+	{
+		"ref": "datacentermap:16175",
+		"source": "https://www.data4group.com/en/news-data4/in-northern-france-data4-launches-its-largest-data-center-campus-to-support-europes-ai-growth/",
+		"accessed": "2027-01-02",
+		"evidence": "the future campus will ultimately deliver 700 MW of capacity",
+		"capacityMw": 700
+	},
+	{
+		"ref": "datacentermap:16497",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/americas/phoenix-data-centers/phoenix-ph4-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Our PH4 data center offers 36MW of critical IT load",
+		"capacityMw": 36
+	},
+	{
+		"ref": "datacentermap:16615",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Standort Halle, Gisa GmbH, 06112: NAL-IT 400 kW, PUE 1.21",
+		"capacityMw": 0.4,
+		"pue": 1.21
+	},
+	{
+		"ref": "datacentermap:16858",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "FSN1-DC11, Hetzner Online GmbH, 08223: NAL-IT 1200 kW, PUE 1.15",
+		"capacityMw": 1.2,
+		"pue": 1.15
+	},
+	{
+		"ref": "datacentermap:16870",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "NBG1-DC1, Hetzner Online GmbH, 90431: NAL-IT 1200 kW, PUE 1.14",
+		"capacityMw": 1.2,
+		"pue": 1.14
+	},
+	{
+		"ref": "datacentermap:16977",
+		"source": "https://www.aruba.it/documents/certifications/it/dati-di-efficienza-energetica.aspx",
+		"accessed": "2027-01-02",
+		"evidence": "|Superficie coperta sala dati|Allegato II-1c|1287 m²|1044 m²|7592 m²|4630 m²|5264 m²|4062 m²",
+		"technicalSpace": "7,592m²"
+	},
+	{
+		"ref": "datacentermap:16978",
+		"source": "https://www.aruba.it/documents/certifications/it/dati-di-efficienza-energetica.aspx",
+		"accessed": "2027-01-02",
+		"evidence": "|Superficie coperta sala dati|Allegato II-1c|1287 m²|1044 m²|7592 m²|4630 m²|5264 m²|4062 m²",
+		"technicalSpace": "4,630m²"
+	},
+	{
+		"ref": "datacentermap:18073",
+		"source": "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm",
+		"accessed": "2027-01-02",
+		"evidence": "located in Garden City, Texas with 132 megawatts of operational capacity",
+		"capacityMw": 132
+	},
+	{
+		"ref": "datacentermap:19327",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "FRA11, Vantage Data Centers Germany GmbH, 63067: NAL-IT 16000 kW, PUE 1.3",
+		"capacityMw": 16,
+		"pue": 1.3
+	},
+	{
+		"ref": "datacentermap:4201",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SZ1 2H14 Converted Leased 4,286",
+		"technicalSpace": "4,286m²"
+	},
+	{
+		"ref": "datacentermap:4205",
+		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
+		"accessed": "2027-01-02",
+		"evidence": "SH1 2H11 Purpose-Built Leased 6,432",
+		"technicalSpace": "6,432m²"
+	},
+	{
+		"ref": "datacentermap:5097",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Contabo-NBG, Contabo GmbH, 90475: NAL-IT 1000 kW, PUE 3.01",
+		"capacityMw": 1
+	},
+	{
+		"ref": "datacentermap:6412",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Datacenter Saar1, Net-Build Datacenter GmbH, 66793: NAL-IT 800 kW, PUE 1.09",
+		"pue": 1.09
+	},
+	{
+		"ref": "datacentermap:7650",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Hamburg-Grasweg, q.beyond AG, 22303: NAL-IT 2800 kW, PUE 1.49",
+		"pue": 1.49
+	},
+	{
+		"ref": "datacentermap:8181",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Penta Düsseldorf, Penta Datacenter Holding B.V., 40667: NAL-IT VnV kW, PUE 1.63",
+		"pue": 1.63
+	},
+	{
+		"ref": "datacentermap:8703",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Penta Kölm, Penta Datacenter Holding B.V., 51105: NAL-IT VnV kW, PUE 1.32",
+		"pue": 1.32
+	},
+	{
+		"ref": "datacentermap:9638",
+		"source": "https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/pdf/Penta_Paris_D236-3_Publication_FR-EN.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "| Power Usage Effectiveness | PUE | 1.7640155797906103 |",
+		"pue": 1.76
+	},
+	{
+		"ref": "datacentreinfo:atnorth-copenhagen",
+		"source": "https://www.atnorth.com/nordic-data-centers/denmark-data-centers/",
+		"accessed": "2027-01-02",
+		"evidence": "this Tier 3 data center provides 30MW capacity",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "datacentreinfo:atnorth-stockholm-metro",
+		"source": "https://www.atnorth.com/nordic-data-centers/sweden-data-centers/",
+		"accessed": "2027-01-02",
+		"evidence": "SWE01 is a Tier 3 data center",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "datacentreinfo:colt-in-asia-tokyo-data-center-1",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/tokyo-shiohama",
+		"accessed": "2027-01-02",
+		"evidence": "this data centre offers 5.6MW of IT power",
+		"capacityMw": 5.6
+	},
+	{
+		"ref": "datacentreinfo:green-mountain-osl-enebakk",
+		"source": "https://greenmountain.no/data-center/osl-enebakk/",
+		"accessed": "2027-01-02",
+		"evidence": "75 MW Total IT Capacity 1.2",
+		"pue": 1.2
+	},
+	{
+		"ref": "datacentreinfo:green-mountain-svg-rennesoy",
+		"source": "https://greenmountain.no/data-center/svg-rennesoy/",
+		"accessed": "2027-01-02",
+		"evidence": "25 MW Total IT Capacity 1.18 Average PUE",
+		"pue": 1.18
+	},
+	{
+		"ref": "datacentreinfo:green-mountain-svg-rennesoy",
+		"source": "https://greenmountain.no/data-center/svg-rennesoy/",
+		"accessed": "2027-01-02",
+		"evidence": "unique Tier III certified mountain hall data center",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "datacentreinfo:ntt-data-netmagic-vikhroli",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-vikhroli-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Power 2.4MW of critical IT load",
+		"capacityMw": 2.4
+	},
+	{
+		"ref": "datacentreinfo:penta-infra-lej01",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Penta Leipzig, Penta Datacenter Holding B.V., 04179: NAL-IT VnV kW, PUE 1.29",
+		"pue": 1.29
+	},
+	{
+		"ref": "datacentreinfo:sify-vashi",
+		"source": "https://nsearchives.nseindia.com/corporate/Registration_17102025141743_DRHP_Fillingversion.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "commissioned in September 2000 by our Promoter",
+		"yearBuilt": 2000
+	},
+	{
+		"ref": "datacentreinfo:st-telemedia-gdc-amd1",
+		"source": "https://www.sttgdc.com/in-en/locations/ahmedabad",
+		"accessed": "2027-01-02",
+		"evidence": "STTGDC AMD1 supports a power capacity of ~3MW IT load",
+		"capacityMw": 3
+	},
+	{
+		"ref": "datacentreinfo:st-telemedia-gdc-chn1",
+		"source": "https://www.sttgdc.com/in-en/locations/chennai",
+		"accessed": "2027-01-02",
+		"evidence": "covers 80,000 sq. ft. with a total IT load capacity of 2.5MW",
+		"capacityMw": 2.5
+	},
+	{
+		"ref": "datacentreinfo:st-telemedia-gdc-chn2",
+		"source": "https://www.sttgdc.com/in-en/locations/chennai",
+		"accessed": "2027-01-02",
+		"evidence": "with a total power capacity of 25.5MW of IT load",
+		"capacityMw": 25.5
+	},
+	{
+		"ref": "datacentreinfo:st-telemedia-gdc-hyd1",
+		"source": "https://www.sttgdc.com/in-en/locations/hyderabad",
+		"accessed": "2027-01-02",
+		"evidence": "with a robust 4MW IT load capacity",
+		"capacityMw": 4
+	},
+	{
+		"ref": "datacentreinfo:st-telemedia-gdc-pnq1",
+		"source": "https://www.sttgdc.com/in-en/locations/pune",
+		"accessed": "2027-01-02",
+		"evidence": "a fully equipped, state-of-the-art facility featuring a robust network and connectivity capabilities, offering carrier-neutral colocation and network interconnectivity solutions. Schedule a DC Tour IT Load (MW) 9",
+		"capacityMw": 9
+	},
+	{
+		"ref": "datacentreinfo:st-telemedia-gdc-tyo1",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-04/stt_tokyo_1_factsheet_vapril2025.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "intake of 66kV utility supplies 32.4MW of IT Load",
+		"capacityMw": 32.4
+	},
+	{
+		"ref": "datacentreinfo:st-telemedia-gdc-vng-hcmc1",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2026-11/STTGDC_STTGDC_VNG_HCMC1_vOct2026.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "utility power supplies and sub-stations 11.2 MW of IT Load",
+		"capacityMw": 11.2
+	},
+	{
+		"ref": "datacentreinfo:st-telemedia-gdc-vng-hcmc1",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2026-11/STTGDC_STTGDC_VNG_HCMC1_vOct2026.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Uptime Tier III (Facility)",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "datacentreinfo:teraco-johannesburg-bredell-campus",
+		"source": "https://www.teraco.co.za/news/teraco-announces-jb7-and-a-new-r8-billion-syndicated-loan/",
+		"accessed": "2027-01-02",
+		"evidence": "Bredell Campus JB2/JB4 (63MW)",
+		"capacityMw": 63
+	},
+	{
+		"ref": "datacentreinfo:web-werks-noida",
+		"source": "https://www.webwerks.in/noida-dc-brochure",
+		"accessed": "2027-01-02",
+		"evidence": "1 MW Total Power (Phase 1)",
+		"capacityMw": 1
+	},
+	{
+		"ref": "osm:node/11045422647",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Regionales Rechenzentrum Karlsruhe im Informationsverbund der civillent GmbH, Komm.ONE AöR, 76185: NAL-IT VnV kW, PUE 2.09",
+		"pue": 2.09
+	},
+	{
+		"ref": "osm:node/11748636180",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Iron Mountain FRA-2, Iron Mountain (Deutschland) Data Centre 2 GmbH, 60437: NAL-IT 9800 kW, PUE 1.38",
+		"pue": 1.38
+	},
+	{
+		"ref": "osm:node/12042899692",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "AtlasEdge Technology Services SH GmbH - HAM002, Atlasedge Technology Services SH GmbH, 22926: NAL-IT 1200 kW, PUE 1.33",
+		"capacityMw": 1.2,
+		"pue": 1.33
+	},
+	{
+		"ref": "osm:node/13392428894",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-H140-142 Nikhef Housing, Nikhef Housing: 730 kW IT, 7664511 kWh total, 5895778 kWh IT, 800 m² computer room, operational since 1992",
+		"pue": 1.3,
+		"yearBuilt": 1992,
+		"technicalSpace": "800m²"
+	},
+	{
+		"ref": "osm:node/13574491231",
+		"source": "https://www.northcdatacenters.com/en/northc-datacenters/munich/",
+		"accessed": "2027-01-02",
+		"evidence": "Installed electrical capacity 2 MW",
+		"capacityMw": 2
+	},
+	{
+		"ref": "osm:node/13574591148",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Düsseldorf 1, NorthC Deutschland GMBH, 40599: NAL-IT VnV kW, PUE 1.4",
+		"pue": 1.4
+	},
+	{
+		"ref": "osm:node/14105340924",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-GHDC1 Greenhouse Datacenters DC1, Greenhouse Datacenters: 700 kW IT, 4362690 kWh total, 3322688 kWh IT, 750 m² computer room",
+		"pue": 1.31,
+		"technicalSpace": "750m²"
+	},
+	{
+		"ref": "osm:node/14261912876",
+		"source": "https://ir.merlinproperties.com/wp-content/uploads/2026/11/Executive-Summary-9M26.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Basque Country 118 MW (22 MW) (96 MW)",
+		"capacityMw": 22
+	},
+	{
+		"ref": "osm:node/14265747424",
+		"source": "https://www.stackinfra.com/locations/americas/northern-virginia/loudoun-county/",
+		"accessed": "2027-01-02",
+		"evidence": "will deliver 180MW of capacity across two, two-story facilities.",
+		"capacityMw": 180
+	},
+	{
+		"ref": "osm:node/14366024671",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-11/STT_Bangkok_3_Factsheet_Oct_2025.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "COOLING Design PUE of 1.5",
+		"pue": 1.5
+	},
+	{
+		"ref": "osm:node/14366024671",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-11/STT_Bangkok_3_Factsheet_Oct_2025.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Uptime Institute Tier III (Design)",
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "osm:node/14366024671",
+		"source": "https://www.sttgdc.com/th-en/locations/bangkok",
+		"accessed": "2027-01-02",
+		"evidence": "as a interconnection hub with carrier density and low latency capabilities, making it an ideal choice for businesses needing fast and dependable access to data, applications, and cloud services. IT Load (MW) 2",
+		"capacityMw": 2
+	},
+	{
+		"ref": "osm:node/2738103875",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-nLT-AMS1 AMS1/Gyroscoopweg, EI Data Center Netherlands BV: 450 kW IT, 5269360 kWh total, 3704211 kWh IT, 1100 m² computer room",
+		"pue": 1.42
+	},
+	{
+		"ref": "osm:node/2837888139",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-NL1 Kolodc NL1 Dronten, Serverius B.V.: 814 kW IT, 9572945 kWh total, 7176121 kWh IT, 855 m² computer room",
+		"pue": 1.33,
+		"technicalSpace": "855m²"
+	},
+	{
+		"ref": "osm:node/2853597662",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-AMS9 AMS09, Interxion Science Park BV: 2500 kW IT, 11870576 kWh total, 8488997 kWh IT, 2632 m² computer room",
+		"pue": 1.4
+	},
+	{
+		"ref": "osm:node/2862656047",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-AMS-02 NorthC Amsterdam 2, NorthC Datacenters B.V.: 5900 m² computer room, operational since 2000",
+		"yearBuilt": 2000,
+		"technicalSpace": "5,900m²"
+	},
+	{
+		"ref": "osm:node/3918634315",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-EIN-01 NorthC Eindhoven, NorthC Datacenters B.V.: 1250 m² computer room, operational since 2015",
+		"yearBuilt": 2015
+	},
+	{
+		"ref": "osm:node/4242731538",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Nürnberg 1, NorthC Deutschland GMBH, 90475: NAL-IT 4400 kW, PUE 1.52",
+		"pue": 1.52
+	},
+	{
+		"ref": "osm:node/4353923475",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-AMS15 AMS15, Digital Hoofddorp BV: 14000 kW IT, 83735150 kWh total, 68576187 kWh IT, 7232 m² computer room",
+		"pue": 1.22
+	},
+	{
+		"ref": "osm:node/4530651158",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-AMS8 AMS08, Interxion Nederland BV: 14800 kW IT, 87914947 kWh total, 76810348 kWh IT, 8208 m² computer room",
+		"pue": 1.14
+	},
+	{
+		"ref": "osm:node/6371060723",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-AMS16 AMS16, Digital Hoofddorp 2 BV: 2000 kW IT, 9086800 kWh total, 6112535 kWh IT, 6564 m² computer room, operational since 2017",
+		"pue": 1.49,
+		"yearBuilt": 2017
+	},
+	{
+		"ref": "osm:node/9006976458",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-AMS10 AMS10, Interxion Nederland BV: 31450 kW IT, 166896011 kWh total, 147854182 kWh IT, 14390 m² computer room",
+		"pue": 1.13
+	},
+	{
+		"ref": "osm:node/9190480200",
+		"source": "https://www.streamdatacenters.com/locations/houston-the-woodlands/",
+		"accessed": "2027-01-02",
+		"evidence": "7.8 MW of 2N Critical Load",
+		"capacityMw": 7.8
+	},
+	{
+		"ref": "osm:relation/3945245",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-UTR1 Eurofiber Datacenter Utrecht 1, Eurofiber Cloud Infra B.V.: 949 kW IT, 10991000 kWh total, 7957060 kWh IT, 2000 m² computer room",
+		"pue": 1.38
+	},
+	{
+		"ref": "osm:relation/4645970",
+		"source": "https://corporate.ovhcloud.com/sites/default/files/2026-11/ovhcloud_2026_urd_en_mel_26_11_13_16h.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Hillsboro 18.3 14.3 1.28 2",
+		"pue": 1.28
+	},
+	{
+		"ref": "osm:relation/7513782",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "HLRS, Universität Stuttgart, 70569: NAL-IT 6050 kW, PUE 1.21",
+		"capacityMw": 6.05,
+		"pue": 1.21
+	},
+	{
+		"ref": "osm:way/1005216757",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "AtlasEdge Technology Services NRW GmbH - LEV001, AtlasEdge Technology Services NRW GmbH, 51381: NAL-IT 1400 kW, PUE 1.25",
+		"pue": 1.25
+	},
+	{
+		"ref": "osm:way/1016166666",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Rechenzentrum CA31 - IN-Campus, IN-Campus GmbH, 85053: NAL-IT 2000 kW, PUE 1.32",
+		"capacityMw": 2,
+		"pue": 1.32
+	},
+	{
+		"ref": "osm:way/105283862",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "DCRN I, PFALZKOM GmbH, 67112: NAL-IT 1000 kW, PUE 1.39",
+		"capacityMw": 1,
+		"pue": 1.39
+	},
+	{
+		"ref": "osm:way/1053522066",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "BER11, Vantage Data Centers Germany GmbH, 14974: NAL-IT 16000 kW, PUE 1.27",
+		"capacityMw": 16,
+		"pue": 1.27
+	},
+	{
+		"ref": "osm:way/1062506404",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "FSN1-DC16, Hetzner Online GmbH, 08223: NAL-IT 1200 kW, PUE 1.11",
+		"capacityMw": 1.2,
+		"pue": 1.11
+	},
+	{
+		"ref": "osm:way/1092751673",
+		"source": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Medicine Hat 100% Medicine Hat, AB CCGT (3) + AESO (4) grid ASIC compute 67 MW",
+		"capacityMw": 67
+	},
+	{
+		"ref": "osm:way/1095945301",
+		"source": "https://odatadc.com/localidades-chile/",
+		"accessed": "2027-01-02",
+		"evidence": "Área total de 60.000 m² Projetado conforme padrão Tier III",
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "osm:way/1109152125",
+		"source": "https://lp.ciriontechnologies.com/hubfs/Other%20Files/Downloadable%20Assets/data-sheet-web/cirion-technologies-data-center-spec-sheet-san1-eng.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space 2037 m² / 21926 ft²",
+		"technicalSpace": "2,037m²"
+	},
+	{
+		"ref": "osm:way/1121454054",
+		"source": "https://delivery-p112322-e1154416.adobeaemcloud.com/adobe/assets/deliver/urn:aaid:aem:4afc090b-ec94-4b53-92a2-ff692e254681/Green-Bond-Allocation-Report-2023_EN-LTR.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Ultra-low design average annual PUE of 1.23",
+		"pue": 1.23
+	},
+	{
+		"ref": "osm:way/1125965808",
+		"source": "https://puredc.com/dublin",
+		"accessed": "2027-01-02",
+		"evidence": "DUB01 (14MW), DUB02 (24MW), DUB03 (16MW)",
+		"capacityMw": 14
+	},
+	{
+		"ref": "osm:way/1132430543",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "nexspace HD1, nexspace TradeCo I GmbH, 69124: NAL-IT 600 kW, PUE 2.33",
+		"pue": 2.33
+	},
+	{
+		"ref": "osm:way/1145623809",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "FRA21, Vantage Data Centers Germany GmbH, 65479: NAL-IT 1 kW, PUE 1.25",
+		"pue": 1.25
+	},
+	{
+		"ref": "osm:way/1235869010",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-GTDC Switch Datacenters AMS4, GTDC B.V.: 14000 kW IT, 28288000 kWh total, 22539883 kWh IT, 4606 m² computer room",
+		"pue": 1.26,
+		"technicalSpace": "4,606m²"
+	},
+	{
+		"ref": "osm:way/1248124929",
+		"source": "https://greenmountain.no/data-center/osl-hamar/",
+		"accessed": "2027-01-02",
+		"evidence": "each with a capacity of 30 MW. The initial three buildings are now fully complete and in operation",
+		"capacityMw": 30
+	},
+	{
+		"ref": "osm:way/1248124930",
+		"source": "https://greenmountain.no/data-center/osl-hamar/",
+		"accessed": "2027-01-02",
+		"evidence": "each with a capacity of 30 MW. The initial three buildings are now fully complete and in operation",
+		"capacityMw": 30
+	},
+	{
+		"ref": "osm:way/1248124931",
+		"source": "https://greenmountain.no/data-center/osl-hamar/",
+		"accessed": "2027-01-02",
+		"evidence": "each with a capacity of 30 MW. The initial three buildings are now fully complete and in operation",
+		"capacityMw": 30
+	},
+	{
+		"ref": "osm:way/1251320340",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "BER12, Vantage Data Centers Germany GmbH, 14974: NAL-IT 1 kW, PUE 1.68",
+		"pue": 1.68
+	},
+	{
+		"ref": "osm:way/1251320341",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "BER13, Vantage Data Centers Germany GmbH, 14974: NAL-IT 16000 kW, PUE 1.41",
+		"pue": 1.41
+	},
+	{
+		"ref": "osm:way/1295098902",
+		"source": "https://odatadc.com/localidades-chile/",
+		"accessed": "2027-01-02",
+		"evidence": "Área total de 70.000 m² Projetado conforme padrão Tier III",
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "osm:way/1309117123",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "FRA02, maincubes FRA02 Immobilien GmbH & Co. KG, 65824: NAL-IT 7300 kW, PUE 1.43",
+		"pue": 1.43
+	},
+	{
+		"ref": "osm:way/1319184206",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/inzai-2",
+		"accessed": "2027-01-02",
+		"evidence": "Delivering 15MW of IT power, this site has",
+		"capacityMw": 15
+	},
+	{
+		"ref": "osm:way/1319704150",
+		"source": "https://adainfrastructure.com/en-US/docklands",
+		"accessed": "2027-01-02",
+		"evidence": "Three 70 MW data center buildings",
+		"capacityMw": 70
+	},
+	{
+		"ref": "osm:way/1359150050",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "FRA43 / FKQ B1, SDC FKQ Services GmbH (Handelnd für den Betreiber / ohne Anerkennung einer eigenen Betreibereigenschaft), 65933: NAL-IT 56000 kW, PUE 4.09",
+		"capacityMw": 56
+	},
+	{
+		"ref": "osm:way/1379421123",
+		"source": "https://www.flexential.com/data-centers/nv/las-vegas/downtown-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "1.37 MW critical load UPS capacity",
+		"capacityMw": 1.37
+	},
+	{
+		"ref": "osm:way/1422191471",
+		"source": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000048/apld-20260531.htm",
+		"accessed": "2027-01-02",
+		"evidence": "The ELN-02 Lease is for the full capacity of our 100 MW data center that was completed and became operational in October 2025",
+		"capacityMw": 100,
+		"yearBuilt": 2025
+	},
+	{
+		"ref": "osm:way/1433631456",
+		"source": "https://odatadc.com/localidades-mexico/",
+		"accessed": "2027-01-02",
+		"evidence": "Área total de 275.000 m² Projetado conforme padrão Tier III",
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "osm:way/1433637473",
+		"source": "https://odatadc.com/localidades-mexico/",
+		"accessed": "2027-01-02",
+		"evidence": "Área total de 52.350 m² Projetado conforme padrão Tier III",
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "osm:way/1443807295",
+		"source": "https://odatadc.com/localidades-mexico/",
+		"accessed": "2027-01-02",
+		"evidence": "Área total de 15.535 m² Projetado conforme padrão Tier III",
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "osm:way/1448054817",
+		"source": "https://ascenty.com/data-centers/localizacao/mexico/queretaro/queretaro-1/",
+		"accessed": "2027-01-02",
+		"evidence": "Capacidade de energia da unidade 25 MW",
+		"capacityMw": 25
+	},
+	{
+		"ref": "osm:way/1448065060",
+		"source": "https://content.kiodatacenters.com/wp-content/uploads/2026/06/SPEC-SHEET_MEX-2_ESP.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Inició operaciones en 2011",
+		"yearBuilt": 2011
+	},
+	{
+		"ref": "osm:way/1448065060",
+		"source": "https://kiodatacenters.com/ubicaciones/mexico-santa-fe-2",
+		"accessed": "2027-01-02",
+		"evidence": "Diseño nivel Tier IV",
+		"tier": "Tier IV (design)"
+	},
+	{
+		"ref": "osm:way/1448123115",
+		"source": "https://cloudhq.com/facilities/qro-campus/",
+		"accessed": "2027-01-02",
+		"evidence": "Location Colon, Mexico RFS Date Q1 2028",
+		"yearBuilt": 2028
+	},
+	{
+		"ref": "osm:way/1448123638",
+		"source": "https://odatadc.com/localidades-mexico/",
+		"accessed": "2027-01-02",
+		"evidence": "Área total de 22.373 m² Projetado conforme padrão Tier III",
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "osm:way/1448297728",
+		"source": "https://content.kiodatacenters.com/wp-content/uploads/2026/03/SPEC-SHEET_MER-1_ESP.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Inició operaciones en 2019",
+		"yearBuilt": 2019
+	},
+	{
+		"ref": "osm:way/1481581947",
+		"source": "https://www.cyrusone.com/data-centers/north-america/aurora-il-chi9",
+		"accessed": "2027-01-02",
+		"evidence": "CHI9 data center provides 24 MW of IT capacity within a 45 MW facility",
+		"capacityMw": 24
+	},
+	{
+		"ref": "osm:way/1481787911",
+		"source": "https://www.yondrgroup.com/newsroom/press-release/yondr-groups-second-data-center-at-100mw-london-campus-goes-live/",
+		"accessed": "2027-01-02",
+		"evidence": "annualised power usage effectiveness (PUE) of 1.21",
+		"pue": 1.21
+	},
+	{
+		"ref": "osm:way/1517230843",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-Switch2 AMS2, Switch datacenters Amsterdam 2 B.V.: 800 kW IT, 3433136 kWh total, 2219670 kWh IT, 1462 m² computer room",
+		"pue": 1.55
+	},
+	{
+		"ref": "osm:way/1536001837",
+		"source": "https://www.ctrls.com/datacenter-chennai/",
+		"accessed": "2027-01-02",
+		"evidence": "Ultra-low PUE of 1.35 with a 700KW solar façade",
+		"pue": 1.35
+	},
+	{
+		"ref": "osm:way/1547603657",
+		"source": "https://www.stackinfra.com/locations/asia-pacific/melbourne/mel01/",
+		"accessed": "2027-01-02",
+		"evidence": "MEL01C 506,000 SQ FT 54MW",
+		"capacityMw": 54
+	},
+	{
+		"ref": "osm:way/1547603658",
+		"source": "https://www.stackinfra.com/locations/asia-pacific/melbourne/mel01/",
+		"accessed": "2027-01-02",
+		"evidence": "MEL01D 506,000 SQ FT 54MW",
+		"capacityMw": 54
+	},
+	{
+		"ref": "osm:way/1552255808",
+		"source": "https://nabiax.com/en/our-data-centers/spain/alcala-data-center/",
+		"accessed": "2027-01-02",
+		"evidence": "IT Rooms 6 Surface 6.000 m2",
+		"technicalSpace": "6,000m²"
+	},
+	{
+		"ref": "osm:way/168961578",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "FRA1, Colt Data Centre Services Germany GmbH, 60314: NAL-IT 1250 kW, PUE 1.23",
+		"pue": 1.23
+	},
+	{
+		"ref": "osm:way/190427363",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "GRASS-MERKUR GmbH Co KG, GRASS-MERKUR GmbH CO KG, 30559: NAL-IT 1600 kW, PUE 1.22",
+		"capacityMw": 1.6,
+		"pue": 1.22
+	},
+	{
+		"ref": "osm:way/195293320",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Berlin 2, NorthC Deutschland GMBH, 12347: NAL-IT 2816 kW, PUE 1.83",
+		"pue": 1.83
+	},
+	{
+		"ref": "osm:way/200593314",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Leibniz-Rechenzentrum der Bayerischen Akademie der Wissenschaften, Leibniz Rechenzentrum der Bayerischen Akademie der Wissenschaften, 85748: NAL-IT 9250 kW, PUE 1.24",
+		"capacityMw": 9.25,
+		"pue": 1.24
+	},
+	{
+		"ref": "osm:way/204971297",
+		"source": "https://lp.ciriontechnologies.com/hubfs/Other%20Files/Downloadable%20Assets/data-sheet-web/cirion-technologies-data-center-spec-sheet-bue1-eng.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space 2541 m² / 27351 ft²",
+		"technicalSpace": "2,541m²"
+	},
+	{
+		"ref": "osm:way/216811192",
+		"source": "https://corporate.ovhcloud.com/sites/default/files/2026-11/ovhcloud_2026_urd_en_mel_26_11_13_16h.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Ożarów 22.1 17.7 1.25 2",
+		"pue": 1.25
+	},
+	{
+		"ref": "osm:way/225745958",
+		"source": "https://corporate.ovhcloud.com/sites/default/files/2026-11/ovhcloud_2026_urd_en_mel_26_11_13_16h.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Vint Hill 43.0 29.9 1.44 2",
+		"pue": 1.44
+	},
+	{
+		"ref": "osm:way/226250681",
+		"source": "https://opendata.edf.fr/datasets/performance-energetique-des-centres-de-donnees-edf",
+		"accessed": "2027-01-02",
+		"evidence": "Pacy-sur-Eure, 2025: puissance informatique installée 3025 kW, 28315547 kWh total, 17062871 kWh IT, salles 4498 m²",
+		"capacityMw": 3.025,
+		"pue": 1.66,
+		"technicalSpace": "4,498m²"
+	},
+	{
+		"ref": "osm:way/229184178",
+		"source": "https://corporate.ovhcloud.com/sites/default/files/2026-11/ovhcloud_2026_urd_en_mel_26_11_13_16h.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Limburg 47.6 40.5 1.18 2",
+		"pue": 1.18
+	},
+	{
+		"ref": "osm:way/230210322",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Oldenburg RZ2, EWE TEL GmbH, 26135: NAL-IT 1500 kW, PUE 1.83",
+		"capacityMw": 1.5,
+		"pue": 1.83
+	},
+	{
+		"ref": "osm:way/232770352",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "SAP ROT13, SAP SE, 68789: NAL-IT 11890 kW, PUE 1.42",
+		"capacityMw": 11.89,
+		"pue": 1.42
+	},
+	{
+		"ref": "osm:way/248865761",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Frankfurt 3, NorthC Deutschland GMBH, 60326: NAL-IT 1586 kW, PUE 1.71",
+		"pue": 1.71
+	},
+	{
+		"ref": "osm:way/258148708",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "IPC4, TelemaxX, 76229: NAL-IT 4000 kW, PUE 1.5",
+		"capacityMw": 4,
+		"pue": 1.5
+	},
+	{
+		"ref": "osm:way/26225758",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Kyndryl Data Center DC Schwalbach, Kyndryl Deutschland GmbH, 65760: NAL-IT 1880 kW, PUE 1.88",
+		"pue": 1.88
+	},
+	{
+		"ref": "osm:way/262712514",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-NL3-Sev KoloDC NL3 Apeldoorn, Serverius B.V.: 504 kW IT, 2626739 kWh total, 1931426 kWh IT, 208 m² computer room",
+		"pue": 1.36,
+		"technicalSpace": "208m²"
+	},
+	{
+		"ref": "osm:way/263802879",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-AER-01 NorthC Datacenters Almere, NorthC Datacenters B.V.: 6870 m² computer room, operational since 2008",
+		"yearBuilt": 2008
+	},
+	{
+		"ref": "osm:way/269241992",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-nLT-AMS2 AMS2/Koolhovenlaan, EI Data Center Netherlands BV: 960 kW IT, 11639275 kWh total, 7759517 kWh IT, 1444 m² computer room",
+		"pue": 1.5
+	},
+	{
+		"ref": "osm:way/269242039",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-AMS3 AMS03, Interxion Nederland BV: 2710 kW IT, 14617828 kWh total, 9928586 kWh IT, 3142 m² computer room",
+		"pue": 1.47
+	},
+	{
+		"ref": "osm:way/269242129",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-02 AMS02, EdgeConneX: 4622 m² computer room",
+		"technicalSpace": "4,622m²"
+	},
+	{
+		"ref": "osm:way/269242399",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-AMS5 AMS05, Interxion Nederland BV: 6900 kW IT, 32844798 kWh total, 23122897 kWh IT, 4322 m² computer room",
+		"pue": 1.42
+	},
+	{
+		"ref": "osm:way/269242742",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-AMS6 AMS06, Interxion Nederland BV: 10300 kW IT, 69054394 kWh total, 51991592 kWh IT, 4436 m² computer room",
+		"pue": 1.33
+	},
+	{
+		"ref": "osm:way/269243197",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-AMS7 AMS07, Interxion Nederland BV: 15000 kW IT, 32676659 kWh total, 23750761 kWh IT, 8229 m² computer room",
+		"pue": 1.38
+	},
+	{
+		"ref": "osm:way/27100275",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "München 2, NorthC Deutschland GMBH, 81829: NAL-IT 2120 kW, PUE 1.23",
+		"pue": 1.23
+	},
+	{
+		"ref": "osm:way/274562779",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Green-IT Housingcenter, Universität Bremen, Dez. 8-BI, 28359: NAL-IT 800 kW, PUE 1.64",
+		"capacityMw": 0.8,
+		"pue": 1.64
+	},
+	{
+		"ref": "osm:way/279860375",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-AMS18 AMS18, Digital Realty Netherlands 11 BV: 6000 kW IT, 23076105 kWh total, 14150561 kWh IT, 2709 m² computer room",
+		"pue": 1.63
+	},
+	{
+		"ref": "osm:way/280129257",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-RTD1 Eurofiber Datacenter Rotterdam 1, Eurofiber Cloud Infra B.V.: 748 kW IT, 8203000 kWh total, 5661240 kWh IT, 1800 m² computer room",
+		"pue": 1.45
+	},
+	{
+		"ref": "osm:way/282381343",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-KBW KBW, Verizon Nederland B.V.: 768 kW IT, 6424186 kWh total, 3049656 kWh IT, 2931 m² computer room, operational since 2001",
+		"capacityMw": 0.768,
+		"pue": 2.11,
+		"yearBuilt": 2001,
+		"technicalSpace": "2,931m²"
+	},
+	{
+		"ref": "osm:way/282381349",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-AM7 AM7, Equinix Netherlands BV: 16938 m² computer room",
+		"technicalSpace": "16,938m²"
+	},
+	{
+		"ref": "osm:way/28521879",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RS Colocation Services Germany GmbH - BER001, PENTA Hamburg GmbH, 10553: NAL-IT VnV kW, PUE 2.08",
+		"pue": 2.08
+	},
+	{
+		"ref": "osm:way/289045423",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "MRZ1, Mittwald CM Service GmbH & Co. KG, 32339: NAL-IT 300 kW, PUE 1.35",
+		"capacityMw": 0.3,
+		"pue": 1.35
+	},
+	{
+		"ref": "osm:way/29120456",
+		"source": "https://corporate.ovhcloud.com/sites/default/files/2026-11/ovhcloud_2026_urd_en_mel_26_11_13_16h.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Erith 21.5 18.0 1.19 2",
+		"pue": 1.19
+	},
+	{
+		"ref": "osm:way/295731026",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-AMS17 AMS17, Digital Realty Netherlands 11 BV: 7000 kW IT, 41235621 kWh total, 33410149 kWh IT, 7630 m² computer room",
+		"pue": 1.23
+	},
+	{
+		"ref": "osm:way/334161493",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "IPC3, TelemaxX, 76227: NAL-IT 1600 kW, PUE 1.32",
+		"capacityMw": 1.6,
+		"pue": 1.32
+	},
+	{
+		"ref": "osm:way/33503496",
+		"source": "https://www.verne.co/about-us/sustainability",
+		"accessed": "2027-01-02",
+		"evidence": "A 6 MW data center in Central London opened in 2013 under the brand name Volta Data Centres.",
+		"capacityMw": 6
+	},
+	{
+		"ref": "osm:way/34943239",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "IPHH3, IPHH Internet Port Hamburg GmbH, 20537: NAL-IT 1000 kW, PUE 1.35",
+		"pue": 1.35
+	},
+	{
+		"ref": "osm:way/34990467",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Hamburg 1, NorthC Deutschland GMBH, 20537: NAL-IT 1924 kW, PUE 1.36",
+		"pue": 1.36
+	},
+	{
+		"ref": "osm:way/35973807",
+		"source": "https://www.verne.co/about-us/sustainability",
+		"accessed": "2027-01-02",
+		"evidence": "Scope 3 78.63 tCO2e PUE 1.2",
+		"pue": 1.2
+	},
+	{
+		"ref": "osm:way/38246899",
+		"source": "https://puredc.com/london-brent-cross",
+		"accessed": "2027-01-02",
+		"evidence": "Building 1 (20MW) is fully operational",
+		"capacityMw": 20
+	},
+	{
+		"ref": "osm:way/38246899",
+		"source": "https://puredc.com/london-brent-cross",
+		"accessed": "2027-01-02",
+		"evidence": "PUE: 1.29 average annualised power usage effectiveness",
+		"pue": 1.29
+	},
+	{
+		"ref": "osm:way/38754141",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Kyndryl Data Center DC Oberursel, Kyndryl Deutschland GmbH, 61440: NAL-IT 1884 kW, PUE 1.92",
+		"pue": 1.92
+	},
+	{
+		"ref": "osm:way/410035541",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "KÜS DATA Rechenzentrum, KÜS Data GmbH, 66679: NAL-IT 270 kW, PUE 1.32",
+		"capacityMw": 0.27,
+		"pue": 1.32
+	},
+	{
+		"ref": "osm:way/413681245",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "MUC5, noris network AG, 85609: NAL-IT 6000 kW, PUE 1.18",
+		"capacityMw": 6,
+		"pue": 1.18
+	},
+	{
+		"ref": "osm:way/435324552",
+		"source": "https://www.cyrusone.com/data-centers/north-america/sterling-va-nva1-nva3",
+		"accessed": "2027-01-02",
+		"evidence": "With 420,000 sq. ft. of IT technical space and 44 MW of IT capacity",
+		"capacityMw": 44
+	},
+	{
+		"ref": "osm:way/437827192",
+		"source": "https://nabiax.com/en/our-data-centers/spain/alcala-data-center/",
+		"accessed": "2027-01-02",
+		"evidence": "IT Rooms 7 Surface 4.800 m2",
+		"technicalSpace": "4,800m²"
+	},
+	{
+		"ref": "osm:way/452352450",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-DC1A Green Box Computing BV Site, Green Box Computing BV: 102736 m² computer room",
+		"technicalSpace": "102,736m²"
+	},
+	{
+		"ref": "osm:way/51763539",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "IPC1, TelemaxX, 76189: NAL-IT 250 kW, PUE 1.59",
+		"capacityMw": 0.25,
+		"pue": 1.59
+	},
+	{
+		"ref": "osm:way/549728082",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "IPC5, TelemaxX, 76297: NAL-IT 2000 kW, PUE 1.77",
+		"capacityMw": 2,
+		"pue": 1.77
+	},
+	{
+		"ref": "osm:way/551480895",
+		"source": "https://corporate.ovhcloud.com/sites/default/files/2026-11/ovhcloud_2026_urd_en_mel_26_11_13_16h.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Gravelines 140.5 116.6 1.21 2",
+		"pue": 1.21
+	},
+	{
+		"ref": "osm:way/590889274",
+		"source": "https://www.bdxworld.com/bdx-data-center-spotlight-introducing-sin1-singapores-newest-data-center/",
+		"accessed": "2027-01-02",
+		"evidence": "Power capacity: 12 MWA PUE: 1.53 Tier:",
+		"pue": 1.53
+	},
+	{
+		"ref": "osm:way/643236943",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "WDF51, SAP SE, 69190: NAL-IT 8000 kW, PUE 1.27",
+		"capacityMw": 8,
+		"pue": 1.27
+	},
+	{
+		"ref": "osm:way/660060853",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RZ Huckarde, DOKOM Gesellschaft für Telekommunikation mbH, 44369: NAL-IT 428 kW, PUE 1.48",
+		"capacityMw": 0.428,
+		"pue": 1.48
+	},
+	{
+		"ref": "osm:way/688146819",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "LEITWERK Rechenzentren Appenweier GmbH, LEITWERK Rechenzentren Appenweier GmbH, 77767: NAL-IT 600 kW, PUE 1.25",
+		"capacityMw": 0.6,
+		"pue": 1.25
+	},
+	{
+		"ref": "osm:way/700854459",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-001 QTS Groningen DC1, QTS Groningen | DC1 B.V.: operational since 2001",
+		"yearBuilt": 2001
+	},
+	{
+		"ref": "osm:way/708140435",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-IR-AMS-1 AMS-1, Iron Mountain (Nederland) Data Centre BV: 12924 kW IT, 113652000 kWh total, 82356521 kWh IT, 8113 m² computer room",
+		"pue": 1.38
+	},
+	{
+		"ref": "osm:way/710298085",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/emea/amsterdam-1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Amsterdam 1 provides 20.7MW of critical IT load",
+		"capacityMw": 20.7
+	},
+	{
+		"ref": "osm:way/723105663",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "NBG6, noris network AG, 90471: NAL-IT 4550 kW, PUE 1.24",
+		"capacityMw": 4.55,
+		"pue": 1.24
+	},
+	{
+		"ref": "osm:way/739640528",
+		"source": "https://kiodatacenters.com/ubicaciones/mex-6-lerma",
+		"accessed": "2027-01-02",
+		"evidence": "( 2,440 m² totales disponibles)",
+		"technicalSpace": "2,440m²"
+	},
+	{
+		"ref": "osm:way/758138835",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-C0001 Cyrusone AMS1, Cyrusone AMS 3 BV: 27000 kW IT, 36197890 kWh total, 21207825 kWh IT, 14675 m² computer room",
+		"pue": 1.71
+	},
+	{
+		"ref": "osm:way/764604919",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "FRA01, maincubes one GmbH, 63067: NAL-IT 6000 kW, PUE 1.34",
+		"pue": 1.34
+	},
+	{
+		"ref": "osm:way/771374487",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "DCRN II, PFALZKOM GmbH, 67112: NAL-IT 1000 kW, PUE 1.26",
+		"capacityMw": 1,
+		"pue": 1.26
+	},
+	{
+		"ref": "osm:way/803856364",
+		"source": "https://www.africadatacentres.com/samrand-2/",
+		"accessed": "2027-01-02",
+		"evidence": "A purpose-built Tier IV facility by Africa Data Centres",
+		"tier": "Tier IV (built to)"
+	},
+	{
+		"ref": "osm:way/803856364",
+		"source": "https://www.africadatacentres.com/samrand-2/",
+		"accessed": "2027-01-02",
+		"evidence": "4 data halls with 6000m² (square meters) of white space",
+		"technicalSpace": "6,000m²"
+	},
+	{
+		"ref": "osm:way/809428256",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-OIB-15-034 OIB.15.034, SSC-ICT: 3000 kW IT, 10678505 kWh total, 7500000 kWh IT, operational since 2014",
+		"capacityMw": 3,
+		"pue": 1.42,
+		"yearBuilt": 2014
+	},
+	{
+		"ref": "osm:way/881232573",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "AtlasEdge Technology Services NRW GmbH - DUS001, AtlasEdge Technology Services NRW GmbH, 40724: NAL-IT 3000 kW, PUE 1.26",
+		"capacityMw": 3,
+		"pue": 1.26
+	},
+	{
+		"ref": "osm:way/882664393",
+		"source": "https://newsroom.equinix.com/2025-03-17-Equinix-Issues-its-First-Green-Bonds-in-Singapore,-Raising-SGD-500-Million-to-Advance-Sustainability-Initiatives",
+		"accessed": "2027-01-02",
+		"evidence": "SG5 facility incorporates innovative sustainable design including a low design average annual power usage effectiveness (PUE) of 1.32",
+		"pue": 1.32
+	},
+	{
+		"ref": "osm:way/897348404",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "EVF-Datacenter, Energieversorgung Filstal GmbH & Co. KG, 73037: NAL-IT 400 kW, PUE 1.47",
+		"pue": 1.47
+	},
+	{
+		"ref": "osm:way/933269953",
+		"source": "https://www.stackinfra.com/locations/emea/zurich/zur01/",
+		"accessed": "2027-01-02",
+		"evidence": "ZUR01A 10MW 160,877 SQ FT",
+		"capacityMw": 10
+	},
+	{
+		"ref": "osm:way/974080218",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RZ Ilmenau, Thüringer Netkom GmbH, 98693: NAL-IT 688 kW, PUE 1.24",
+		"capacityMw": 0.688,
+		"pue": 1.24
+	},
+	{
+		"ref": "peeringdb:fac/10062",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "GELSEN-NET DataCenter GE-Resse, GELSEN-NET Kommunikationsgesellschaft mbH, 45892: NAL-IT 171 kW, PUE 1.42",
+		"capacityMw": 0.171,
+		"pue": 1.42
+	},
+	{
+		"ref": "peeringdb:fac/10373",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RZ Hörde, DOKOM Gesellschaft für Telekommunikation mbH, 44263: NAL-IT 290 kW, PUE 1.47",
+		"capacityMw": 0.29,
+		"pue": 1.47
+	},
+	{
+		"ref": "peeringdb:fac/11263",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-11/STT_Bangkok_1_Fact_Sheet_20251022_0.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "COOLING Design PUE of 1.4",
+		"pue": 1.4
+	},
+	{
+		"ref": "peeringdb:fac/11263",
+		"source": "https://www.sttgdc.com/th-en/locations/bangkok",
+		"accessed": "2027-01-02",
+		"evidence": "in Hua Mak. As part of the STTGDC Bangkok hyperscale data centre campus, it is NVIDIA DGX Ready and supports advanced AI workload with immersion cooling and direct-to-chip cooling technologies. IT Load (MW) 23",
+		"capacityMw": 23
+	},
+	{
+		"ref": "peeringdb:fac/11684",
+		"source": "https://ascenty.com/data-centers/localizacao/mexico/queretaro/queretaro-1/",
+		"accessed": "2027-01-02",
+		"evidence": "Capacidade de energia da unidade 25 MW",
+		"capacityMw": 25
+	},
+	{
+		"ref": "peeringdb:fac/11685",
+		"source": "https://ascenty.com/data-centers/localizacao/mexico/queretaro/queretaro-2/",
+		"accessed": "2027-01-02",
+		"evidence": "Capacidade de energia da unidade 31 MW",
+		"capacityMw": 31
+	},
+	{
+		"ref": "peeringdb:fac/12262",
+		"source": "https://khaznadatacenters.com/press-release/khazna-data-centers-fuels-uaes-digital-future-with-the-launch-of-hyperscale-ai-ready-data-center-in-masdar-city/",
+		"accessed": "2027-01-02",
+		"evidence": "AUH6 will provide 31.8MW of IT load",
+		"capacityMw": 31.8
+	},
+	{
+		"ref": "peeringdb:fac/12502",
+		"source": "https://cdc.com/locations/new-zealand/",
+		"accessed": "2027-01-02",
+		"evidence": "Our Silverdale Campus One provides 22 MW of operating capacity",
+		"capacityMw": 22
+	},
+	{
+		"ref": "peeringdb:fac/12507",
+		"source": "https://penta-infra.com/data-centers/berlin/",
+		"accessed": "2027-01-02",
+		"evidence": "1.800 m² IT space",
+		"technicalSpace": "1,800m²"
+	},
+	{
+		"ref": "peeringdb:fac/12507",
+		"source": "https://penta-infra.com/data-centers/berlin/",
+		"accessed": "2027-01-02",
+		"evidence": "2,7 MW IT capacity",
+		"capacityMw": 2.7
+	},
+	{
+		"ref": "peeringdb:fac/12625",
+		"source": "https://www.bdxworld.com/bdx-data-center-spotlight-introducing-hkg1-premier-hong-kong-data-center/",
+		"accessed": "2027-01-02",
+		"evidence": "Power capacity: 4.5MW PUE: 1.8 Tier:",
+		"pue": 1.8
+	},
+	{
+		"ref": "peeringdb:fac/12653",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "msr1001, 1&1 Versatel GmbH, 48155: NAL-IT 692 kW, PUE 1.25",
+		"capacityMw": 0.692,
+		"pue": 1.25
+	},
+	{
+		"ref": "peeringdb:fac/1322",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Werkhaus, firstcolo Datacenters GmbH, 60388: NAL-IT 922 kW, PUE 1.34",
+		"capacityMw": 0.922,
+		"pue": 1.34
+	},
+	{
+		"ref": "peeringdb:fac/13553",
+		"source": "https://www.ironmountain.com/data-centers/locations/bengaluru-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "4.1MW total capacity with redundant power infrastructure",
+		"capacityMw": 4.1
+	},
+	{
+		"ref": "peeringdb:fac/13647",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/mumbai-data-centers/navi-mumbai-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Navi Mumbai Data Center (NAV1A), is spread across 37,000m 2 and has the capacity to host 5,000 racks and 30MW of IT power",
+		"capacityMw": 30
+	},
+	{
+		"ref": "peeringdb:fac/13720",
+		"source": "https://ascenty.com/data-centers/localizacao/brasil/sao-paulo-capital/sao-paulo-4/",
+		"accessed": "2027-01-02",
+		"evidence": "Capacidade de energia da unidade 9 MW",
+		"capacityMw": 9
+	},
+	{
+		"ref": "peeringdb:fac/14049",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2026-11/STTGDC_Factsheet_STTGDC_JKT1_vOct2026.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Design PUE of 1.41",
+		"pue": 1.41
+	},
+	{
+		"ref": "peeringdb:fac/14049",
+		"source": "https://www.sttgdc.com/id-en/locations/jakarta",
+		"accessed": "2027-01-02",
+		"evidence": "Industrial Centre (GIIC), STTGDC JKT1 is built to the highest industry standards to enable the burgeoning digital economy growth in Indonesia and the region with a future scale within the campus. IT Load (MW) 18",
+		"capacityMw": 18
+	},
+	{
+		"ref": "peeringdb:fac/14099",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-05/stt_singapore_6_factsheet-vmay2025.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "COOLING Design PUE of 1.3",
+		"pue": 1.3
+	},
+	{
+		"ref": "peeringdb:fac/14099",
+		"source": "https://www.sttgdc.com/sg-en/locations/singapore",
+		"accessed": "2027-01-02",
+		"evidence": "DOWNLOAD FACTSHEET Loyang, Singapore STTGDC SIN6 is located in the east of Singapore, the facility is built to the highest industry standards to meet the demands of the evolving digital landscape. IT Load (MW) 40",
+		"capacityMw": 40
+	},
+	{
+		"ref": "peeringdb:fac/14125",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "ScaleUp Rechenzentrum NUE1, ODN OnlineDienst Nordbayern GmbH & Co. KG, 90763: NAL-IT 500 kW, PUE 1.3",
+		"capacityMw": 0.5,
+		"pue": 1.3
+	},
+	{
+		"ref": "peeringdb:fac/14354",
+		"source": "https://www.ctrls.com/datacenters-in-india/",
+		"accessed": "2027-01-02",
+		"evidence": "Chennai DC 1 No of Racks: 3,500 Built Up Area: 2,96,343 Sq.ft Power Capacity: 20 MW",
+		"capacityMw": 20
+	},
+	{
+		"ref": "peeringdb:fac/14516",
+		"source": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Vaughan 100% Toronto, ON Grid (utility tariff) Cloud and colocation 0.6 MW",
+		"capacityMw": 0.6
+	},
+	{
+		"ref": "peeringdb:fac/14569",
+		"source": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Mississauga 100% Toronto, ON Grid (utility tariff) Cloud and colocation 0.9 MW",
+		"capacityMw": 0.9
+	},
+	{
+		"ref": "peeringdb:fac/14570",
+		"source": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm",
+		"accessed": "2027-01-02",
+		"evidence": "Kelowna 100% Kelowna, BC Grid (utility tariff) Cloud and colocation 1.1 MW",
+		"capacityMw": 1.1
+	},
+	{
+		"ref": "peeringdb:fac/14684",
+		"source": "https://lp.ciriontechnologies.com/hubfs/Other%20Files/Downloadable%20Assets/data-sheet-web/cirion-technologies-data-center-spec-sheet-bog2-eng.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space 2073 m² / 22313 ft²",
+		"technicalSpace": "2,073m²"
+	},
+	{
+		"ref": "peeringdb:fac/14882",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-12/STT_Kuala_Lumpur_1_Factsheet_v20251201.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "33kV utility power supplies 14MW of IT Load",
+		"capacityMw": 14
+	},
+	{
+		"ref": "peeringdb:fac/14897",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2026-11/STTGDC_STTGDC_VNG_HCMC1_vOct2026.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "utility power supplies and sub-stations 11.2 MW of IT Load",
+		"capacityMw": 11.2
+	},
+	{
+		"ref": "peeringdb:fac/14897",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2026-11/STTGDC_STTGDC_VNG_HCMC1_vOct2026.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Uptime Tier III (Facility)",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "peeringdb:fac/15128",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-04/stt_tokyo_1_factsheet_vapril2025.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "intake of 66kV utility supplies 32.4MW of IT Load",
+		"capacityMw": 32.4
+	},
+	{
+		"ref": "peeringdb:fac/15130",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2026-07/STT_Seoul_1_Factsheet_vJuly2026_EN.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "22.9kV utility power supplies 30MW of IT Load",
+		"capacityMw": 30
+	},
+	{
+		"ref": "peeringdb:fac/15138",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-07/stt_fairview_1_factsheet_v20250603.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "115kV utility power supplies 28MW of IT load",
+		"capacityMw": 28
+	},
+	{
+		"ref": "peeringdb:fac/15188",
+		"source": "https://www.sttgdc.com/ph-en/locations/davao",
+		"accessed": "2027-01-02",
+		"evidence": "Premier data centre located in Davao City and is directly connected to the US via the SEA-US Submarine Cable System. This data centre is designed for companies that want the lowest latency. IT Load (MW) 0.5",
+		"capacityMw": 0.5
+	},
+	{
+		"ref": "peeringdb:fac/15254",
+		"source": "https://ir.merlinproperties.com/wp-content/uploads/2026/11/Executive-Summary-9M26.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Madrid 104 MW (20 MW)",
+		"capacityMw": 20
+	},
+	{
+		"ref": "peeringdb:fac/15457",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "Portus Data Centers Muenchen GmbH, Portus Data Centers Muenchen GmbH, 85551: NAL-IT 1500 kW, PUE 1.42",
+		"pue": 1.42
+	},
+	{
+		"ref": "peeringdb:fac/15550",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RZ1 tal.de GmbH, tal.de GmbH, 42109: NAL-IT 1500 kW, PUE 1.32",
+		"pue": 1.32
+	},
+	{
+		"ref": "peeringdb:fac/15758",
+		"source": "https://elementcritical.com/data-centers/houston-one/",
+		"accessed": "2027-01-02",
+		"evidence": "118,248 sq. ft. | 40 MW",
+		"capacityMw": 40
+	},
+	{
+		"ref": "peeringdb:fac/15846",
+		"source": "https://www.digitaledgedc.com/data-centers/india/bom",
+		"accessed": "2027-01-02",
+		"evidence": "BOM1: 1.33 Annual Design PUE",
+		"pue": 1.33
+	},
+	{
+		"ref": "peeringdb:fac/15847",
+		"source": "https://www.digitaledgedc.com/data-centers/japan/osa2",
+		"accessed": "2027-01-02",
+		"evidence": "Capacity 2.4MW Rack Density",
+		"capacityMw": 2.4
+	},
+	{
+		"ref": "peeringdb:fac/16304",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "AtlasEdge Technology Services Stuttgart GmbH - STR001, AE Technology Services Stuttgart GmbH, 71034: NAL-IT 1200 kW, PUE 2.22",
+		"capacityMw": 1.2,
+		"pue": 2.22
+	},
+	{
+		"ref": "peeringdb:fac/16948",
+		"source": "https://ascenty.com/data-centers/localizacao/brasil/sao-paulo-capital/sao-paulo-5/",
+		"accessed": "2027-01-02",
+		"evidence": "Capacidade de energia da unidade 8 MW",
+		"capacityMw": 8
+	},
+	{
+		"ref": "peeringdb:fac/17611",
+		"source": "https://www.sttgdc.com/in-en/locations/jaipur",
+		"accessed": "2027-01-02",
+		"evidence": "over a built-up area of 95,300 sqft, STTGDC JAI1 is a purpose-built, enterprise-grade data centre designed to support scalable and resilient digital infrastructure requirements. Schedule a DC Tour IT Load (MW) 6",
+		"capacityMw": 6
+	},
+	{
+		"ref": "peeringdb:fac/1785",
+		"source": "https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/pdf/Penta_Paris_D236-3_Publication_FR-EN.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "| Installed IT power demand | PDIT | 3600 | kW |",
+		"capacityMw": 3.6
+	},
+	{
+		"ref": "peeringdb:fac/1785",
+		"source": "https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/pdf/Penta_Paris_D236-3_Publication_FR-EN.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "| Power Usage Effectiveness | PUE | 1.7640155797906103 |",
+		"pue": 1.76
+	},
+	{
+		"ref": "peeringdb:fac/1826",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-NL2 KoloDC NL2 Meppel, Serverius B.V.: 710 kW IT, 8562568 kWh total, 6296006 kWh IT, 529 m² computer room, operational since 2014",
+		"capacityMw": 0.71,
+		"pue": 1.36,
+		"yearBuilt": 2014,
+		"technicalSpace": "529m²"
+	},
+	{
+		"ref": "peeringdb:fac/1986",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "AtlasEdge Technology Services Stuttgart GmbH - NB8, AE Technology Services Stuttgart GmbH, 70173: NAL-IT 160 kW, PUE 1.89",
+		"capacityMw": 0.16,
+		"pue": 1.89
+	},
+	{
+		"ref": "peeringdb:fac/2003",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-vikhroli-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Power 2.4MW of critical IT load",
+		"capacityMw": 2.4
+	},
+	{
+		"ref": "peeringdb:fac/2357",
+		"source": "https://www.cyrusone.com/data-centers/north-america/norwalk-ct",
+		"accessed": "2027-01-02",
+		"evidence": "The NYM5 data center offers 4 MW of IT capacity",
+		"capacityMw": 4
+	},
+	{
+		"ref": "peeringdb:fac/2363",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/emea/vienna-1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Maximum IT load of 15.4MW, two separate UPS systems",
+		"capacityMw": 15.4
+	},
+	{
+		"ref": "peeringdb:fac/2401",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "AtlasEdge Technology Services Stuttgart GmbH - GRP10, AE Technology Services Stuttgart GmbH, 70563: NAL-IT 1400 kW, PUE 2.9",
+		"capacityMw": 1.4
+	},
+	{
+		"ref": "peeringdb:fac/2411",
+		"source": "https://nsearchives.nseindia.com/corporate/Registration_17102025141743_DRHP_Fillingversion.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "data center with a built IT power capacity of 10.96 MW, as of June 30, 2025",
+		"capacityMw": 10.96
+	},
+	{
+		"ref": "peeringdb:fac/2418",
+		"source": "https://www.stackinfra.com/locations/americas/portland/por02/",
+		"accessed": "2027-01-02",
+		"evidence": "POR02 enables seamless connectivity to Asia, positioning it as a gateway for global operations. 24 MW",
+		"capacityMw": 24
+	},
+	{
+		"ref": "peeringdb:fac/2437",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-RTD2 Eurofiber Datacenter Rotterdam 2, Eurofiber Cloud Infra B.V.: 537 kW IT, 1200 m² computer room",
+		"capacityMw": 0.537
+	},
+	{
+		"ref": "peeringdb:fac/2444",
+		"source": "https://www.flexential.com/data-centers/or/portland/hillsboro1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "5.30 MW critical load UPS capacity",
+		"capacityMw": 5.3
+	},
+	{
+		"ref": "peeringdb:fac/2444",
+		"source": "https://www.flexential.com/data-centers/or/portland/hillsboro1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "100% power SLA 1.4 PUE rating",
+		"pue": 1.4
+	},
+	{
+		"ref": "peeringdb:fac/2831",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/emea/frankfurt-data-centers/frankfurt-3-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "60.5MW of critical IT load, average power density of 2",
+		"capacityMw": 60.5
+	},
+	{
+		"ref": "peeringdb:fac/3535",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-05/stt_singapore_1_factsheet-vmay2025.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Design PUE of 1.4 2N resilient",
+		"pue": 1.4
+	},
+	{
+		"ref": "peeringdb:fac/3535",
+		"source": "https://www.sttgdc.com/sg-en/locations/singapore",
+		"accessed": "2027-01-02",
+		"evidence": "FACTSHEET Defu, Singapore STTGDC SIN1 is located in the east of Singapore, in the Defu Industrial Estate that is undergoing redevelopment into a green and sustainable industrial park of tomorrow. IT Load (MW) 13",
+		"capacityMw": 13
+	},
+	{
+		"ref": "peeringdb:fac/3536",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-05/stt_singapore_4_factsheet-vmay2025.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Design PUE of 1.49 at full load",
+		"pue": 1.49
+	},
+	{
+		"ref": "peeringdb:fac/3716",
+		"source": "https://t5datacenters.com/resources/t5-data-centers-opens-doors-to-t5dallas-iii-data-center/",
+		"accessed": "2027-01-02",
+		"evidence": "The original T5@Dallas facility is a 311,000 square foot/21.0 megawatt building",
+		"capacityMw": 21
+	},
+	{
+		"ref": "peeringdb:fac/4078",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "RS Colocation Services Germany GmbH - HAM001, PENTA Hamburg GmbH, 22335: NAL-IT VnV kW, PUE 1.64",
+		"pue": 1.64
+	},
+	{
+		"ref": "peeringdb:fac/412",
+		"source": "https://www.verizon.com/business/resources/terms/verizon-fr-data-center-environmental-performance-public-disclosure-june2026.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Power Usage Effectiveness (PUE) [58] 1.64",
+		"pue": 1.64
+	},
+	{
+		"ref": "peeringdb:fac/4228",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-5-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Mumbai 5 offers 12.5MW of critical IT load",
+		"capacityMw": 12.5
+	},
+	{
+		"ref": "peeringdb:fac/4257",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2026-03/STT_Singapore_5_Factsheet_vMarch2026.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "COOLING Design PUE: 1.62",
+		"pue": 1.62
+	},
+	{
+		"ref": "peeringdb:fac/4425",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-PDC1 PDC1, Previder BV: 530 kW IT, 5703451 kWh total, 4633451 kWh IT, 4500 m² computer room",
+		"pue": 1.23,
+		"technicalSpace": "4,500m²"
+	},
+	{
+		"ref": "peeringdb:fac/4701",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/chennai-data-centers/chennai-1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "2MW of critical IT load, power options from 3–6kVA, UPS systems with N+N redundancy",
+		"capacityMw": 2
+	},
+	{
+		"ref": "peeringdb:fac/4924",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "DC Leipzig 1, envia TEL GmbH, 04425: NAL-IT 1330 kW, PUE 1.43",
+		"capacityMw": 1.33,
+		"pue": 1.43
+	},
+	{
+		"ref": "peeringdb:fac/5156",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "CGN3, plusserver GmbH, 51149: NAL-IT 2160 kW, PUE 1.47",
+		"pue": 1.47
+	},
+	{
+		"ref": "peeringdb:fac/5157",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "DUS6, plusserver GmbH, 40599: NAL-IT 800 kW, PUE 1.39",
+		"pue": 1.39
+	},
+	{
+		"ref": "peeringdb:fac/5276",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-NL-6199 Datacenter Maastricht, Datacenter Maastricht: 650 kW IT, 7709680 kWh total, 5675363 kWh IT, 2077 m² computer room",
+		"capacityMw": 0.65,
+		"pue": 1.36,
+		"technicalSpace": "2,077m²"
+	},
+	{
+		"ref": "peeringdb:fac/5343",
+		"source": "https://greenmountain.no/data-center/svg-rennesoy/",
+		"accessed": "2027-01-02",
+		"evidence": "25 MW Total IT Capacity 1.18 Average PUE",
+		"capacityMw": 25,
+		"pue": 1.18
+	},
+	{
+		"ref": "peeringdb:fac/5343",
+		"source": "https://greenmountain.no/data-center/svg-rennesoy/",
+		"accessed": "2027-01-02",
+		"evidence": "unique Tier III certified mountain hall data center",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "peeringdb:fac/59",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "ITENOS FRA1, ITENOS GmbH, 60326: NAL-IT 5100 kW, PUE 1.51",
+		"capacityMw": 5.1,
+		"pue": 1.51
+	},
+	{
+		"ref": "peeringdb:fac/6593",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-GHDC2 Greenhouse Datacenters DC2, Greenhouse Datacenters: 1500 kW IT, 9918505 kWh total, 8700443 kWh IT, 895 m² computer room",
+		"pue": 1.14
+	},
+	{
+		"ref": "peeringdb:fac/6726",
+		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2025-05/stt_singapore_2_factsheet-vmay2025.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Design PUE of 1.4 2N resilient",
+		"pue": 1.4
+	},
+	{
+		"ref": "peeringdb:fac/6726",
+		"source": "https://www.sttgdc.com/sg-en/locations/singapore",
+		"accessed": "2027-01-02",
+		"evidence": "FACTSHEET Defu, Singapore STTGDC SIN2 is located in the east of Singapore, in the Defu Industrial Estate that is undergoing redevelopment into a green and sustainable industrial park of tomorrow. IT Load (MW) 12",
+		"capacityMw": 12
+	},
+	{
+		"ref": "peeringdb:fac/6777",
+		"source": "https://www.sttgdc.com/in-en/locations/pune",
+		"accessed": "2027-01-02",
+		"evidence": "a fully equipped, state-of-the-art facility featuring a robust network and connectivity capabilities, offering carrier-neutral colocation and network interconnectivity solutions. Schedule a DC Tour IT Load (MW) 9",
+		"capacityMw": 9
+	},
+	{
+		"ref": "peeringdb:fac/6778",
+		"source": "https://www.sttgdc.com/in-en/locations/chennai",
+		"accessed": "2027-01-02",
+		"evidence": "covers 80,000 sq. ft. with a total IT load capacity of 2.5MW",
+		"capacityMw": 2.5
+	},
+	{
+		"ref": "peeringdb:fac/6779",
+		"source": "https://www.sttgdc.com/in-en/locations/chennai",
+		"accessed": "2027-01-02",
+		"evidence": "with a total power capacity of 25.5MW of IT load",
+		"capacityMw": 25.5
+	},
+	{
+		"ref": "peeringdb:fac/6781",
+		"source": "https://www.sttgdc.com/in-en/locations/hyderabad",
+		"accessed": "2027-01-02",
+		"evidence": "with a robust 4MW IT load capacity",
+		"capacityMw": 4
+	},
+	{
+		"ref": "peeringdb:fac/6837",
+		"source": "https://www.teraco.co.za/news/teraco-announces-jb7-and-a-new-r8-billion-syndicated-loan/",
+		"accessed": "2027-01-02",
+		"evidence": "Bredell Campus JB2/JB4 (63MW)",
+		"capacityMw": 63
+	},
+	{
+		"ref": "peeringdb:fac/700",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "GFR DataCenter Bochum, GLASFASER RUHR GmbH & Co. KG, 44793: NAL-IT 400 kW, PUE 2.22",
+		"capacityMw": 0.4,
+		"pue": 2.22
+	},
+	{
+		"ref": "peeringdb:fac/7160",
+		"source": "https://penta-infra.com/data-centers/leeuwarden-01/",
+		"accessed": "2027-01-02",
+		"evidence": "400 m² IT space Optimized",
+		"technicalSpace": "400m²"
+	},
+	{
+		"ref": "peeringdb:fac/7161",
+		"source": "https://penta-infra.com/data-centers/leeuwarden-02/",
+		"accessed": "2027-01-02",
+		"evidence": "400 m² IT space Optimized",
+		"technicalSpace": "400m²"
+	},
+	{
+		"ref": "peeringdb:fac/7579",
+		"source": "https://ascenty.com/data-centers/localizacao/brasil/sao-paulo-capital/sao-paulo-1/",
+		"accessed": "2027-01-02",
+		"evidence": "Capacidade de energia da unidade 6 MW",
+		"capacityMw": 6
+	},
+	{
+		"ref": "peeringdb:fac/7580",
+		"source": "https://ascenty.com/data-centers/localizacao/brasil/sao-paulo-capital/sao-paulo-2/",
+		"accessed": "2027-01-02",
+		"evidence": "Capacidade de energia da unidade 14 MW",
+		"capacityMw": 14
+	},
+	{
+		"ref": "peeringdb:fac/7581",
+		"source": "https://ascenty.com/data-centers/localizacao/brasil/sao-paulo-capital/sao-paulo-3/",
+		"accessed": "2027-01-02",
+		"evidence": "Capacidade de energia da unidade 4 MW",
+		"capacityMw": 4
+	},
+	{
+		"ref": "peeringdb:fac/7988",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/bengaluru-data-centers/bengaluru-2-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Power 4.5MW of critical IT load",
+		"capacityMw": 4.5
+	},
+	{
+		"ref": "peeringdb:fac/7989",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/bengaluru-data-centers/bengaluru-3-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Bengaluru 3 provides 12MW of critical IT load",
+		"capacityMw": 12
+	},
+	{
+		"ref": "peeringdb:fac/8083",
+		"source": "https://www.streamdatacenters.com/locations/minneapolis/",
+		"accessed": "2027-01-02",
+		"evidence": "In June of 2014, construction was completed on 75,800 square feet and 7.2 MW of turnkey capacity in this Stream Private Data Center",
+		"yearBuilt": 2014
+	},
+	{
+		"ref": "peeringdb:fac/8083",
+		"source": "https://www.streamdatacenters.com/locations/minneapolis/",
+		"accessed": "2027-01-02",
+		"evidence": "The greenfield development rendered Uptime Tier III Design and LEED Silver certification",
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "peeringdb:fac/848",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-nlrtm1 Smartdc Rotterdam 1, Smartdc B.V.: 1800 kW IT, 15868205 kWh total, 11075588 kWh IT, 1653 m² computer room, operational since 2009",
+		"capacityMw": 1.8,
+		"pue": 1.43,
+		"yearBuilt": 2009
+	},
+	{
+		"ref": "peeringdb:fac/850",
+		"source": "https://www.teraco.co.za/news/teraco-completes-significant-jb4-hyperscale-data-centre-expansion-incorporating-new-sustainability-designs/",
+		"accessed": "2027-01-02",
+		"evidence": "Isando Campus (JB1/JB3/JB5: 70MW)",
+		"capacityMw": 70
+	},
+	{
+		"ref": "peeringdb:fac/8639",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "HOF1, noris network AG, 95030: NAL-IT 100 kW, PUE 1.75",
+		"pue": 1.75
+	},
+	{
+		"ref": "peeringdb:fac/8953",
+		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
+		"accessed": "2027-01-02",
+		"evidence": "HAM6, plusserver GmbH, 21107: NAL-IT 504 kW, PUE 1.48",
+		"capacityMw": 0.504,
+		"pue": 1.48
+	},
+	{
+		"ref": "peeringdb:fac/9014",
+		"source": "https://princetondg.com/where-we-operate/",
+		"accessed": "2027-01-02",
+		"evidence": "Nanjing Lukou International Airport, approximately 25 km away. Capacity 43 MW",
+		"capacityMw": 43
+	},
+	{
+		"ref": "peeringdb:fac/9123",
+		"source": "https://nsearchives.nseindia.com/corporate/Registration_17102025141743_DRHP_Fillingversion.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Center has a built IT power capacity of 14.4 MW as of June 30, 2025",
+		"capacityMw": 14.4
+	},
+	{
+		"ref": "peeringdb:fac/980",
+		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
+		"accessed": "2027-01-02",
+		"evidence": "NL-PDC2 PDC2, Previder BV: 730 kW IT, 8431180 kWh total, 6720180 kWh IT, 1600 m² computer room",
+		"pue": 1.25,
+		"technicalSpace": "1,600m²"
+	},
+	{
+		"ref": "peeringdb:fac/9814",
+		"source": "https://airtrunk.com/location/hkg1-hong-kong/",
+		"accessed": "2027-01-02",
+		"evidence": "Efficiency Design PUE of 1.35",
+		"pue": 1.35
+	},
+	{
+		"ref": "peeringdb:fac/9868",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-6-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Power 19.2MW of critical IT load",
+		"capacityMw": 19.2
+	},
+	{
+		"ref": "peeringdb:fac/9869",
+		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-7-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Power 25.6MW of critical IT load",
+		"capacityMw": 25.6
+	}
+]

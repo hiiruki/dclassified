@@ -66,7 +66,9 @@ const SOURCE_NAMES: Record<string, string> = {
 	'datacentermap.com': 'Data Center Map',
 	'baxtel.com': 'Baxtel',
 	'datacentreinfo.com': 'Data Centre Info',
-	'datacenters.com': 'Datacenters.com'
+	'datacenters.com': 'Datacenters.com',
+	'rechenzentrumsregister.bund.de': 'German data center register',
+	'rvo.nl': 'Netherlands Enterprise Agency'
 };
 
 export function sourceLabel(url: string): string {

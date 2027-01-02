@@ -10,13 +10,14 @@ import {
 import { fileURLToPath } from 'node:url';
 import * as v from 'valibot';
 import { repairCity, repairText } from '../pipeline/clean.ts';
-import { isPlaceholderOperator } from '../pipeline/directories.ts';
+import { isPlaceholderOperator, isQuoted } from '../pipeline/directories.ts';
 import { isLostHost } from '../pipeline/normalize.ts';
 import {
 	ChangeLogSchema,
 	CuratedFileSchema,
 	DatasheetArchiveSchema,
 	DetailsSchema,
+	DirectoryFactsSchema,
 	DirectoryFileSchema,
 	IdMapSchema,
 	LocationCheckFileSchema,
@@ -28,6 +29,7 @@ import {
 	OsmRejectedSchema,
 	QualitySchema,
 	SearchIndexSchema,
+	SiteFactsSchema,
 	SiteIndexSchema,
 	SiteProfileSchema,
 	WithheldSchema,
@@ -107,8 +109,24 @@ const logoCatalogs = [
 for (const name of jsonFiles('data/curated/')) {
 	readSchema(`data/curated/${name}`, CuratedFileSchema);
 }
+const listingOf = new Map<string, Parameters<typeof isQuoted>[0]>();
 for (const name of jsonFiles('data/directories/')) {
-	readSchema(`data/directories/${name}`, DirectoryFileSchema);
+	const file = readSchema(`data/directories/${name}`, DirectoryFileSchema);
+	for (const entry of file?.entries ?? []) {
+		listingOf.set(`${name.slice(0, -'.json'.length)}:${entry.key}`, entry);
+	}
+}
+const factKeys = new Set<string>();
+for (const fact of readSchema('data/directory-facts.json', DirectoryFactsSchema) ?? []) {
+	const { ref, quote, ...values } = fact;
+	for (const field of Object.keys(values)) {
+		if (factKeys.has(`${ref} ${field}`)) fail(`data/directory-facts.json repeats ${ref} ${field}`);
+		factKeys.add(`${ref} ${field}`);
+	}
+	const listing = listingOf.get(ref);
+	if (!listing || !isQuoted(listing, quote)) {
+		warn(`directory fact of ${ref}: the listing no longer says "${quote}"`);
+	}
 }
 
 const all: Facility[] = [];
@@ -359,6 +377,19 @@ for (const [name, list] of [
 		if ((websiteCounts.get(entry.website) ?? 0) !== 1) {
 			warn(`${name} ${entry.website} is shared by several sites`);
 		}
+	}
+}
+
+const activeRefs = new Set(active.flatMap(({ refs }) => refs));
+const siteFactKeys = new Set<string>();
+for (const fact of readSchema('data/site-facts.json', SiteFactsSchema) ?? []) {
+	const { ref, source, accessed, evidence: _evidence, ...values } = fact;
+	if (!activeRefs.has(ref)) warn(`site fact of ${ref} belongs to no active site`);
+	if (isLostHost(source)) fail(`site fact of ${ref}: ${source} is a lost domain`);
+	if (!validDate(accessed) || accessed > today) fail(`site fact of ${ref}: date ${accessed}`);
+	for (const field of Object.keys(values)) {
+		if (siteFactKeys.has(`${ref} ${field}`)) fail(`data/site-facts.json repeats ${ref} ${field}`);
+		siteFactKeys.add(`${ref} ${field}`);
 	}
 }
 

@@ -1,5 +1,6 @@
 import {
 	type CuratedFile,
+	type DirectoryFacts,
 	type DirectoryFile,
 	type Facility,
 	FacilitySchema,
@@ -7,6 +8,7 @@ import {
 	type LocationCheckFile,
 	type OperatorDetails,
 	type OperatorWebsites,
+	type SiteFacts,
 	type Withheld
 } from '../src/lib/data/schema.ts';
 import type { LocateCountry } from './country.ts';
@@ -25,7 +27,7 @@ import {
 } from './clean.ts';
 import { attachLocationChecks, outvotePositions } from './location.ts';
 import { attachOperatorWebsites } from './websites.ts';
-import { attachOperatorDetails } from './operator-details.ts';
+import { attachOperatorDetails, attachSiteFacts } from './operator-details.ts';
 import { DraftSchema, validate } from './validate.ts';
 import { withhold } from './withheld.ts';
 
@@ -36,6 +38,8 @@ export interface Sources {
 	curated: Map<string, CuratedFile>;
 	/** File name without `.json` to content: one file per commercial directory. */
 	directories?: Map<string, DirectoryFile>;
+	directoryFacts?: DirectoryFacts;
+	siteFacts?: SiteFacts;
 	operatorPages?: OperatorDetails;
 	operatorDatasheets?: OperatorDetails;
 	operatorWebsites?: OperatorWebsites;
@@ -56,6 +60,8 @@ export function build(
 		wikidata,
 		curated,
 		directories = new Map(),
+		directoryFacts = [],
+		siteFacts = [],
 		operatorPages = [],
 		operatorDatasheets = [],
 		operatorWebsites,
@@ -67,7 +73,8 @@ export function build(
 ) {
 	const { records, skipped, qids } = normalize(osm.data, osm.fetched, locate);
 	for (const [name, file] of curated) records.push(...readCurated(name, file, qids));
-	const listings = [...directories].flatMap(([name, file]) => readDirectory(name, file));
+	const factsOf = Map.groupBy(directoryFacts, ({ ref }) => ref);
+	const listings = [...directories].flatMap(([name, file]) => readDirectory(name, file, factsOf));
 	records.push(...listings);
 	validate(
 		DraftSchema,
@@ -98,6 +105,7 @@ export function build(
 	const websitesFilled = attachOperatorWebsites(facilities, operatorWebsites);
 	const left = gone.filter(({ id }) => !open.heldIds.has(id));
 	const all = [...facilities, ...keepRemoved(left, previous)].sort((a, b) => a.id - b.id);
+	const filledFacts = attachSiteFacts(facilities, siteFacts);
 	const filledPages = attachOperatorDetails(facilities, operatorPages);
 	const filledSheets = attachOperatorDetails(facilities, operatorDatasheets);
 	const filled = filledPages + filledSheets;
@@ -146,6 +154,7 @@ export function build(
 		matched,
 		merged,
 		websitesFilled,
+		filledFacts,
 		filled,
 		cleaned,
 		locationCorrected,

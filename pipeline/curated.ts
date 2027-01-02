@@ -28,6 +28,7 @@ export function readCurated(
 				country: entry.country,
 				status: claims(entry.status),
 				capacityMw: claims(entry.capacityMw),
+				...(entry.pue ? { pue: [entry.pue] } : {}),
 				website: claims(entry.website),
 				location: {
 					position: round(entry.position, 6),

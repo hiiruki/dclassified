@@ -37,7 +37,12 @@
 			"position": [-79.95, 33.2],
 			"positionSource": "https://www.wikidata.org/wiki/Q495105",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.1,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "canelones-uruguay",
@@ -78,7 +83,12 @@
 			"position": [120.4908, 23.9536],
 			"positionSource": "https://www.wikidata.org/wiki/Q133865",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.13,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "chesterfield-county-virginia",
@@ -130,7 +140,12 @@
 			"position": [-83.0006, 39.9622],
 			"positionSource": "https://www.wikidata.org/wiki/Q16567",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.06,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "council-bluffs-iowa",
@@ -182,7 +197,12 @@
 			"position": [-84.77, 33.7],
 			"positionSource": "https://www.wikidata.org/wiki/Q486325",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.09,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "dublin-ireland",
@@ -196,7 +216,12 @@
 			"position": [-6.2603, 53.3497],
 			"positionSource": "https://www.wikidata.org/wiki/Q1761",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.08,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "eemshaven-netherlands",
@@ -210,7 +235,12 @@
 			"position": [6.8311, 53.4483],
 			"positionSource": "https://www.wikidata.org/wiki/Q1295378",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.07,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "farciennes-belgium",
@@ -264,7 +294,12 @@
 			"position": [9.7597, 55.5644],
 			"positionSource": "https://www.wikidata.org/wiki/Q21181",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.06,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "groningen-netherlands",
@@ -291,7 +326,12 @@
 			"position": [27.1981, 60.5697],
 			"positionSource": "https://www.wikidata.org/wiki/Q367780",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.09,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "hanau-germany",
@@ -332,7 +372,12 @@
 			"position": [-114.9814, 36.0317],
 			"positionSource": "https://www.wikidata.org/wiki/Q49267",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.09,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "hermantown-minnesota",
@@ -373,7 +418,12 @@
 			"position": [140.1457, 35.8323],
 			"positionSource": "https://www.wikidata.org/wiki/Q637901",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.1,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "jackson-county-alabama",
@@ -387,7 +437,12 @@
 			"position": [-86, 34.7833],
 			"positionSource": "https://www.wikidata.org/wiki/Q366959",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.11,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "kajaani-finland",
@@ -453,7 +508,12 @@
 			"position": [-82.6053, 39.7193],
 			"positionSource": "https://www.wikidata.org/wiki/Q986005",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.04,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "lenoir-north-carolina",
@@ -467,7 +527,12 @@
 			"position": [-81.53, 35.9083],
 			"positionSource": "https://www.wikidata.org/wiki/Q2028342",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.1,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "lincoln-nebraska",
@@ -547,7 +612,12 @@
 			"position": [-96.9892, 32.48],
 			"positionSource": "https://www.wikidata.org/wiki/Q750795",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.11,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "montgomery-county-tennessee",
@@ -561,7 +631,12 @@
 			"position": [-87.38, 36.5],
 			"positionSource": "https://www.wikidata.org/wiki/Q502345",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.09,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "morgan-county-indiana",
@@ -615,7 +690,12 @@
 			"position": [-82.8206, 40.0786],
 			"positionSource": "https://www.wikidata.org/wiki/Q2372892",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.07,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "new-florence-missouri",
@@ -641,7 +721,12 @@
 			"position": [-95.9375, 41.2586],
 			"positionSource": "https://www.wikidata.org/wiki/Q43199",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.05,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "pampa-texas",
@@ -667,7 +752,12 @@
 			"position": [-96.0408, 41.1558],
 			"positionSource": "https://www.wikidata.org/wiki/Q960468",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.09,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "pine-island-minnesota",
@@ -719,7 +809,12 @@
 			"position": [-95.3139, 36.2997],
 			"positionSource": "https://www.wikidata.org/wiki/Q2019260",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.11,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "puncak-alam-selangor-malaysia",
@@ -746,7 +841,12 @@
 			"position": [-70.75, -33.3667],
 			"positionSource": "https://www.wikidata.org/wiki/Q51612",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.08,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "red-oak-texas",
@@ -813,7 +913,12 @@
 			"position": [3.8167, 50.45],
 			"positionSource": "https://www.wikidata.org/wiki/Q668950",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.08,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "stillwater-oklahoma",
@@ -840,7 +945,12 @@
 			"position": [-119.53, 39.45],
 			"positionSource": "https://www.wikidata.org/wiki/Q484431",
 			"source": "https://datacenters.google/locations/",
-			"accessed": "2026-12-27"
+			"accessed": "2026-12-27",
+			"pue": {
+				"value": 1.15,
+				"source": "https://datacenters.google/efficiency/",
+				"accessed": "2027-01-02"
+			}
 		},
 		{
 			"key": "sungai-buloh-selangor-malaysia",

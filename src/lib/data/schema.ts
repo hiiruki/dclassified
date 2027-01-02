@@ -293,6 +293,38 @@ export const DirectoryFileSchema = v.strictObject({
 });
 export type DirectoryFile = v.InferOutput<typeof DirectoryFileSchema>;
 
+const KEY_FACTS = {
+	capacityMw: v.optional(v.pipe(v.number(), v.gtValue(0))),
+	pue: v.optional(v.pipe(v.number(), v.gtValue(1), v.maxValue(10))),
+	tier: v.optional(Text),
+	yearBuilt: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1800), v.maxValue(2100))),
+	technicalSpace: v.optional(Text)
+};
+
+/**
+ * `data/directory-facts.json`: facts a listing states in its text but not in a field of its own.
+ * `quote` is the passage that states them. A fact counts only while the listing still has it.
+ */
+export const DirectoryFactsSchema = v.array(
+	v.strictObject({ ref: Ref, quote: Text, ...KEY_FACTS })
+);
+export type DirectoryFacts = v.InferOutput<typeof DirectoryFactsSchema>;
+
+/**
+ * `data/site-facts.json`: facts about one site from a page about many, such as a public register,
+ * a filing or a list of an operator's sites. `evidence` is the passage or table row.
+ */
+export const SiteFactsSchema = v.array(
+	v.strictObject({
+		ref: Ref,
+		source: WebUrl,
+		accessed: IsoDate,
+		evidence: Text,
+		...KEY_FACTS
+	})
+);
+export type SiteFacts = v.InferOutput<typeof SiteFactsSchema>;
+
 /**
  * `data/logos.json` and `data/logos-baxtel.json`: operator logos from the provider directories,
  * mirrored under `/logos/` by scripts/directories/logo-masks.mjs. `path` is the monochrome copy
@@ -342,6 +374,14 @@ export const CuratedFileSchema = v.strictObject({
 			country: CountryCode,
 			status: v.picklist(STATUSES),
 			capacityMw: v.optional(v.pipe(v.number(), v.gtValue(0))),
+			/** Published apart from the list of sites, so it has a source of its own. */
+			pue: v.optional(
+				v.strictObject({
+					value: v.pipe(v.number(), v.gtValue(1), v.maxValue(10)),
+					source: WebUrl,
+					accessed: IsoDate
+				})
+			),
 			website: v.optional(WebUrl),
 			precision: v.picklist(PRECISIONS),
 			position: LonLat,

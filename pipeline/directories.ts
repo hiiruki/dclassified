@@ -1,4 +1,4 @@
-import type { DirectoryFile } from '../src/lib/data/schema.ts';
+import type { DirectoryFacts, DirectoryFile } from '../src/lib/data/schema.ts';
 import { round } from './geo.ts';
 import { operatorKeys } from './identity.ts';
 import { isLostHost, type SourceRecord } from './normalize.ts';
@@ -24,13 +24,37 @@ function streetIn(address: string | undefined): Street | null {
 	return streetFirst ? streetOf(streetFirst[1] ?? null, streetFirst[2] ?? null) : null;
 }
 
+type Listing = DirectoryFile['entries'][number];
+
+/** Whether the listing still has the passage a fact was read from. */
+export function isQuoted(
+	{ description = '', technical = [], sustainability = [], connectivity = [] }: Listing,
+	quote: string
+): boolean {
+	return [description, ...technical, ...sustainability, ...connectivity].some((text) =>
+		text.includes(quote)
+	);
+}
+
+/** Fills the empty fields of a listing with what its own text states. */
+function withFacts(listing: Listing, facts: DirectoryFacts = []): Listing {
+	return facts
+		.filter(({ quote }) => isQuoted(listing, quote))
+		.reduce((entry, { ref: _ref, quote: _quote, ...values }) => ({ ...values, ...entry }), listing);
+}
+
 /** Turns a directory file into records. `name` is the file name without `.json`, the ref prefix. */
-export function readDirectory(name: string, { accessed, entries }: DirectoryFile): SourceRecord[] {
+export function readDirectory(
+	name: string,
+	{ accessed, entries }: DirectoryFile,
+	facts: Map<string, DirectoryFacts> = new Map()
+): SourceRecord[] {
 	const keys = new Set(entries.map(({ key }) => key));
 	if (keys.size !== entries.length) throw new Error(`data/directories/${name}.json repeats a key`);
 	const listings = entries.filter(({ name: label }) => !PLACEHOLDER_NAME.test(label.trim()));
 
-	return listings.map((entry) => {
+	return listings.map((listing) => {
+		const entry = withFacts(listing, facts.get(`${name}:${listing.key}`));
 		const {
 			url,
 			name: label,

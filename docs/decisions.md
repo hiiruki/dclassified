@@ -789,3 +789,31 @@ That is not used: it is open-ended, twelve times the earlier figure without an a
 and the same page counts three sites where the FAQ counts two. The 2 MW in one listing is what the
 site can grow to. No source gives a PUE for this site, QuoVadis Bermuda or Layer3, and none gives a
 capacity for the last two, so those fields stay empty.
+
+## 2027-01-02: capacity, PUE and more from registers, filings and listing text
+
+Capacity was empty on 20,157 of 25,341 sites and PUE on 24,283. Four kinds of source now fill part
+of that. Two authorities publish per data center under the Energy Efficiency Directive: the German
+data center register (134 entries used) and the Netherlands Enterprise Agency (46). Both name the
+operator or the postcode, so each row was matched by hand. Operators' site lists, factsheets and
+filings give most of the other 460 entries in `data/site-facts.json`. 3,983 operator pages were read
+for the same fields. 2,158 facts were already in the running text of directory listings; they sit in
+`data/directory-facts.json` with the exact quote, and drop out when the listing no longer has it.
+AWS publishes PUE per region and Google per campus, and both stand in their curated entries.
+
+Every passage was fetched again and found in its source, then checked a second time against the
+record. Left out: campus totals and campus PUE on one building, "up to" and "10 MW+" figures of
+running sites, PUE targets, limits, fleet averages and the PUE of a site that is not running,
+generator and UPS sizes, and power leased by one of several customers. Microsoft gives PUE per
+continent only. Vantage's site and the California Energy Commission refused our reader, so nothing
+was taken from them.
+
+| Field | Empty before | Empty after |
+|---|---|---|
+| Capacity | 20,157 | 19,530 |
+| PUE | 24,283 | 23,997 |
+| Tier | 22,379 | 21,705 |
+| Year built | 15,970 | 15,586 |
+| Technical space | 23,706 | 22,717 |
+
+Most operators publish none of these per site, so most of the remaining fields stay empty.

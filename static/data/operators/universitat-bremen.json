@@ -1,4 +1,4 @@
 [
-{"id":2297,"slug":"housingcenter-2297","name":"Housingcenter","operator":"Universität Bremen","city":"Bremen","country":"DE","status":"operating","precision":"building","position":[8.852646,53.109797],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.uni-bremen.de/"},
+{"id":2297,"slug":"housingcenter-2297","name":"Housingcenter","operator":"Universität Bremen","city":"Bremen","country":"DE","status":"operating","precision":"building","position":[8.852646,53.109797],"capacityMw":0.8,"pue":1.64,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.uni-bremen.de/"},
 {"id":5337,"slug":"housingcenter-c-5337","name":"Housingcenter C","operator":"Universität Bremen","city":null,"country":"DE","status":"operating","precision":"building","position":[8.855448,53.105643],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.uni-bremen.de/"}
 ]

@@ -1,4 +1,4 @@
 [
-{"id":8462,"slug":"agile-silver-spring-8462","name":"Agile Silver Spring","operator":"Agile Data Sites","city":"Silver Spring","country":"US","status":"operating","precision":"address","position":[-76.964548,39.058289],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://agiledatasites.com/"},
+{"id":8462,"slug":"agile-silver-spring-8462","name":"Agile Silver Spring","operator":"Agile Data Sites","city":"Silver Spring","country":"US","status":"operating","precision":"address","position":[-76.964548,39.058289],"capacityMw":10,"pue":null,"yearBuilt":2009,"tier":null,"security":[],"description":null,"website":"https://agiledatasites.com/"},
 {"id":8463,"slug":"agile-aurora-8463","name":"Agile Aurora","operator":"Agile Data Sites","city":"Aurora","country":"US","status":"operating","precision":"address","position":[-88.217055,41.772203],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://agiledatasites.com/colocation/data-center-locations/aurora-chicago"}
 ]

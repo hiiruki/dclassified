@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import type { DirectoryFile } from '../src/lib/data/schema.ts';
+import type { DirectoryFacts, DirectoryFile } from '../src/lib/data/schema.ts';
 import { readDirectory } from './directories.ts';
 
 const file: DirectoryFile = {
@@ -28,6 +28,24 @@ const file: DirectoryFile = {
 		}
 	]
 };
+
+test('a quoted fact fills an empty field, and only while the listing still says it', () => {
+	const ref = 'datacentreinfo:neutradc-surabaya';
+	const quote = 'A four-storey data centre';
+	const read = (facts: DirectoryFacts) =>
+		readDirectory('datacentreinfo', file, new Map([[ref, facts]]))[0]?.draft;
+
+	const filled = read([{ ref, quote, pue: 1.4, capacityMw: 9 }]);
+	expect(filled?.pue).toEqual([
+		{
+			value: 1.4,
+			source: 'https://datacentreinfo.com/neutradc-surabaya/',
+			accessed: '2026-12-29'
+		}
+	]);
+	expect(filled?.capacityMw[0]?.value).toBe(3);
+	expect(read([{ ref, quote: 'A five-storey data centre', pue: 1.4 }])?.pue).toBeUndefined();
+});
 
 test('directory entries keep position quality, position source and their facts', () => {
 	const [record] = readDirectory('datacentreinfo', file);

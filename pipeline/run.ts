@@ -6,6 +6,7 @@ import {
 	ChangeLogSchema,
 	CuratedFileSchema,
 	DetailsSchema,
+	DirectoryFactsSchema,
 	DirectoryFileSchema,
 	IdMapSchema,
 	LocationCheckFileSchema,
@@ -15,6 +16,7 @@ import {
 	OperatorDetailsSchema,
 	OperatorWebsitesSchema,
 	SearchIndexSchema,
+	SiteFactsSchema,
 	SiteIndexSchema,
 	WithheldSchema
 } from '../src/lib/data/schema.ts';
@@ -82,6 +84,8 @@ for (const name of await jsonFiles('data/directories/')) {
 	const file = await readData(`data/directories/${name}`, DirectoryFileSchema);
 	if (file) directories.set(basename(name, '.json'), file);
 }
+const directoryFacts = (await readData('data/directory-facts.json', DirectoryFactsSchema)) ?? [];
+const siteFacts = (await readData('data/site-facts.json', SiteFactsSchema)) ?? [];
 const operatorPages = (await readData('data/operator-details.json', OperatorDetailsSchema)) ?? [];
 const operatorDatasheets =
 	(await readData('data/operator-datasheets.json', OperatorDetailsSchema)) ?? [];
@@ -127,6 +131,8 @@ const result = build(
 		curated,
 		directories,
 		operatorPages,
+		directoryFacts,
+		siteFacts,
 		operatorDatasheets,
 		operatorWebsites: operatorWebsites ?? undefined,
 		locationChecks,
@@ -142,6 +148,7 @@ const {
 	matched,
 	merged,
 	websitesFilled,
+	filledFacts,
 	filled,
 	cleaned,
 	locationCorrected,
@@ -173,6 +180,8 @@ const summary = summarize(meta, metaBefore, differences, result.ids, [
 	`${Object.keys(logos).length} operator logos matched to ${logoFile?.entries.length ?? 0} provider logos`,
 	countOld(curated.values(), osm.fetched),
 	`${websitesFilled} sites filled with an operator website`,
+	`${directoryFacts.length} facts read from the text of directory listings`,
+	`${filledFacts} sites filled from ${siteFacts.length} entries of registers, filings and site lists`,
 	`${filled} sites filled from ${operatorPages.length} operator pages and ${operatorDatasheets.length} datasheets`,
 	`${cleaned} conflicting directory claims removed`,
 	`${locationCorrected} locations corrected by two independent geocoders`,
