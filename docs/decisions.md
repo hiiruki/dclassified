@@ -841,7 +841,18 @@ Sakura and IDC Frontier. 56 facts were added on 51 sites: 8 capacity, 22 tier, 1
 9 technical space. No new PUE was found per site. One value was corrected: DCI Adelaide 01 lists
 1,750 m² of technical space on the operator's page, not the 6,000 m² building footprint.
 
-Kept the wording of the operator: "Tier III (built to)" when a site is built to a Tier standard
-without a certificate, and "+ ft²" when TierPoint gives a lower bound for its raised floor.
-Left out figures on pages that describe a partner's building (DataCanopy pages for NTT and
-CyrusOne sites) and facts that a second check could not tie to the named building.
+## 2027-01-02: Sify, African operators and remaining site lists
+
+A third pass covered operators and registers the earlier rounds had not reached. 25 fields were
+filled on 19 sites: 9 technical space, 6 year built, 5 capacity and 5 tier. No PUE is published
+per site by these operators. The sources were Sify's 2025-26 annual report (Rabale T4 built
+capacity 8.10 MW), Teraco's Isando campus list (32,000 m² white space), iColo/Digital Realty's
+site pages, NBO2 press release and property factsheet (6.4 MW, 3,600 m² whitespace, 2026,
+designed to Uptime Institute Tier III), Wingu's Ethiopia pages, Africa Data Centres' Accra and
+Kigali announcements, Raxio's country pages, AirTrunk's location pages (data hall areas) and
+ODATA's location pages (designed to Tier III standard).
+
+Kept out: Mapletree's lettable and gross floor areas (not technical space), PDG campus totals
+where the record is one building or an aggregate of several sites, Keppel's gross floor areas,
+QTS and CoreSite pages without a per-building power figure, GDS and VNET aggregate capacities,
+and Equinix fleet PUE. No new source yielded a running-site PUE for a single building.

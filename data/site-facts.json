@@ -58,6 +58,20 @@
 		"yearBuilt": 2028
 	},
 	{
+		"ref": "baxtel:adc-accra-acc1",
+		"source": "https://www.africadatacentres.com/africa-data-centres-continues-expansion-into-west-africa-with-ghana-acquisition/",
+		"accessed": "2027-01-02",
+		"evidence": "Africa Data Centres, part of the Cassava Technologies group, a pan-African technology group, is pleased to announce that it is building a 30MW data centre facility in Accra, Ghana.",
+		"capacityMw": 30
+	},
+	{
+		"ref": "baxtel:adc-kigali-kgl1",
+		"source": "https://www.africadatacentres.com/africa-data-centres-to-build-its-first-data-centre-in-kigali-rwanda/",
+		"accessed": "2027-01-02",
+		"evidence": "The data centre will have 2MW of IT load and will be purpose-built to meet growing demand in the region.",
+		"capacityMw": 2
+	},
+	{
 		"ref": "baxtel:airbus-hamburg-finkenwerder",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -82,6 +96,13 @@
 		"pue": 1.11
 	},
 	{
+		"ref": "baxtel:airtrunk-johor-bahru-jhb1",
+		"source": "https://airtrunk.com/location/jhb1-johor/",
+		"accessed": "2027-01-02",
+		"evidence": "Set on 10.3ha, with 21,900m² of technical data hall area, 370m² of office and storage area and 20 data halls",
+		"technicalSpace": "21,900m²"
+	},
+	{
 		"ref": "baxtel:airtrunk-osaka-osk1",
 		"source": "https://airtrunk.com/airtrunk-to-build-second-osaka-hyperscale-data-centre-to-support-ai-growth/",
 		"accessed": "2027-01-02",
@@ -101,6 +122,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "Efficiency Design PUE of 1.15",
 		"pue": 1.15
+	},
+	{
+		"ref": "baxtel:airtrunk-tokyo-tok1",
+		"source": "https://airtrunk.com/location/tok1-east-tokyo/",
+		"accessed": "2027-01-02",
+		"evidence": "Set on 13ha, with 80,000m² of data hall area, 9,600m² of office and storage area and 102 data halls",
+		"technicalSpace": "80,000m²"
 	},
 	{
 		"ref": "baxtel:airtrunk-tokyo-tok2",
@@ -1691,6 +1719,13 @@
 		"capacityMw": 6
 	},
 	{
+		"ref": "baxtel:raxio-dar-es-salaam-tanzania",
+		"source": "https://www.raxiogroup.com/data-centres/tanzania/",
+		"accessed": "2027-01-02",
+		"evidence": "4,000m² of white space",
+		"technicalSpace": "4,000m²"
+	},
+	{
 		"ref": "baxtel:raxio-ivory-coast-cl1",
 		"source": "https://www.raxiogroup.com/data-centres/cote-divoire/",
 		"accessed": "2027-01-02",
@@ -1703,6 +1738,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "Environmental sustainable, with PUE of 1.3",
 		"pue": 1.3
+	},
+	{
+		"ref": "baxtel:raxio-ivory-coast-cl1",
+		"source": "https://www.raxiogroup.com/data-centres/cote-divoire/",
+		"accessed": "2027-01-02",
+		"evidence": "2000 m² of white space",
+		"technicalSpace": "2,000m²"
 	},
 	{
 		"ref": "baxtel:raxio-kinshasa",
@@ -1731,6 +1773,20 @@
 		"accessed": "2027-01-02",
 		"evidence": "Uptime Institute Tier III certified",
 		"tier": "Tier III"
+	},
+	{
+		"ref": "baxtel:raxio-mozambique",
+		"source": "https://www.raxiogroup.com/data-centres/mozambique/",
+		"accessed": "2027-01-02",
+		"evidence": "Raxio Mozambique can house up to 400 racks and deliver 3MW of IT power.",
+		"capacityMw": 3
+	},
+	{
+		"ref": "baxtel:raxio-mozambique",
+		"source": "https://www.raxiogroup.com/data-centres/mozambique/",
+		"accessed": "2027-01-02",
+		"evidence": "2,000 sqm of white space",
+		"technicalSpace": "2,000m²"
 	},
 	{
 		"ref": "baxtel:rewe-digital-koln-dcb",
@@ -2572,6 +2628,13 @@
 		"pue": 1.49
 	},
 	{
+		"ref": "datacentermap:12017",
+		"source": "https://www.wingu.africa/markets/ethiopia",
+		"accessed": "2027-01-02",
+		"evidence": "Since launching operations in August 2022, followed by our Phase 2 expansion in June 2023",
+		"yearBuilt": 2022
+	},
+	{
 		"ref": "datacentermap:12220",
 		"source": "https://thesee-datacenter.fr/en/datacenters/tdc02-voisins-le-bretonneux",
 		"accessed": "2027-01-02",
@@ -3107,6 +3170,13 @@
 		"description": "Aruba’s January 2026 filing describes changes to the design of DC-D at its Ponte San Pietro campus."
 	},
 	{
+		"ref": "datacentermap:17719",
+		"source": "https://odatadc.com/en/Brazilian-locations/",
+		"accessed": "2027-01-02",
+		"evidence": "Data Center SP02 ... Designed to Tier III standard.",
+		"tier": "Tier III (design)"
+	},
+	{
 		"ref": "datacentermap:18073",
 		"source": "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm",
 		"accessed": "2027-01-02",
@@ -3120,6 +3190,27 @@
 		"evidence": "FRA11, Vantage Data Centers Germany GmbH, 63067: NAL-IT 16000 kW, PUE 1.3",
 		"capacityMw": 16,
 		"pue": 1.3
+	},
+	{
+		"ref": "datacentermap:20070",
+		"source": "https://odatadc.com/en/Mexico-locations/",
+		"accessed": "2027-01-02",
+		"evidence": "Data Center QR03 ... Designed to Tier III standard.",
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "datacentermap:20071",
+		"source": "https://odatadc.com/en/Mexico-locations/",
+		"accessed": "2027-01-02",
+		"evidence": "Data Center QR03 ... Designed to Tier III standard.",
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "datacentermap:20939",
+		"source": "https://sifyinfinitspaces.com/wp-content/uploads/2026/06/SISL_Annual-Report_2025-26.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Rabale T4 Data Center Built Capacity 8.10 MW",
+		"capacityMw": 8.1
 	},
 	{
 		"ref": "datacentermap:3055",
@@ -4479,6 +4570,13 @@
 		"pue": 1.42
 	},
 	{
+		"ref": "peeringdb:fac/10232",
+		"source": "https://www.icolo.io/location/mba2/",
+		"accessed": "2027-01-02",
+		"evidence": "Situated in Nyali, our second facility in the Kenyan coastal town was launched in 2022.",
+		"yearBuilt": 2022
+	},
+	{
 		"ref": "peeringdb:fac/10373",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -4633,6 +4731,20 @@
 		"pue": 1.34
 	},
 	{
+		"ref": "peeringdb:fac/13445",
+		"source": "https://www.wingu.africa/latest-news/wingu-announces-ethiopias-first-carrier-neutral-data-centre",
+		"accessed": "2027-01-02",
+		"evidence": "On Wednesday, 23rd of March Wingu hosted a launch of its Tier 3 facility which is designed to host up to 800 racks on completion of all phases, with a maximum power requirement of up to 10MW.",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "peeringdb:fac/13445",
+		"source": "https://www.wingu.africa/markets/ethiopia",
+		"accessed": "2027-01-02",
+		"evidence": "Since launching operations in August 2022, followed by our Phase 2 expansion in June 2023",
+		"yearBuilt": 2022
+	},
+	{
 		"ref": "peeringdb:fac/13553",
 		"source": "https://www.ironmountain.com/data-centers/locations/bengaluru-data-center",
 		"accessed": "2027-01-02",
@@ -4688,6 +4800,28 @@
 		"evidence": "ScaleUp Rechenzentrum NUE1, ODN OnlineDienst Nordbayern GmbH & Co. KG, 90763: NAL-IT 500 kW, PUE 1.3",
 		"capacityMw": 0.5,
 		"pue": 1.3
+	},
+	{
+		"ref": "peeringdb:fac/14166",
+		"source": "https://investor.digitalrealty.com/news-releases/news-release-details/digital-realty-strengthens-nairobi-east-africa-digital-gateway",
+		"accessed": "2027-01-02",
+		"evidence": "September 7, 2026: today announced the opening of the 6.4-megawatt (MW) Nairobi Two Data Center (NBO2), expanding its Nairobi campus.",
+		"capacityMw": 6.4,
+		"yearBuilt": 2026
+	},
+	{
+		"ref": "peeringdb:fac/14166",
+		"source": "https://go2.digitalrealty.com/rs/087-YZJ-646/images/DS_Digital_Realty_2608_NB02_Property_Factsheet.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Whitespace: 3,600 m²",
+		"technicalSpace": "3,600m²"
+	},
+	{
+		"ref": "peeringdb:fac/14166",
+		"source": "https://go2.digitalrealty.com/rs/087-YZJ-646/images/DS_Digital_Realty_2608_NB02_Property_Factsheet.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Designed to Uptime Institute Tier III standard",
+		"tier": "Tier III (design)"
 	},
 	{
 		"ref": "peeringdb:fac/14354",
@@ -5117,6 +5251,13 @@
 		"pue": 1.43
 	},
 	{
+		"ref": "peeringdb:fac/5019",
+		"source": "https://www.icolo.io/location/mba1/",
+		"accessed": "2027-01-02",
+		"evidence": "Miritini is currently home to MBA1 which has been operational since 2017.",
+		"yearBuilt": 2017
+	},
+	{
 		"ref": "peeringdb:fac/5156",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -5175,6 +5316,20 @@
 		"evidence": "ITENOS FRA1, ITENOS GmbH, 60326: NAL-IT 5100 kW, PUE 1.51",
 		"capacityMw": 5.1,
 		"pue": 1.51
+	},
+	{
+		"ref": "peeringdb:fac/6448",
+		"source": "https://www.icolo.io/location/nbo1/",
+		"accessed": "2027-01-02",
+		"evidence": "NBO1 launched in September 2019 as the first truly carrier-neutral data center in Nairobi.",
+		"yearBuilt": 2019
+	},
+	{
+		"ref": "peeringdb:fac/6448",
+		"source": "https://www.icolo.io/wp-content/uploads/2022/02/NBO1_Technical-Specification-Sheet.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "TECHNICAL SPACE Data Center Floor: 624sqm Meet Me Rooms: 80sqm Energy Centers: 190sqm",
+		"technicalSpace": "624m²"
 	},
 	{
 		"ref": "peeringdb:fac/6593",
@@ -5334,6 +5489,13 @@
 		"capacityMw": 70
 	},
 	{
+		"ref": "peeringdb:fac/850",
+		"source": "https://www.teraco.co.za/blog/powering-africas-digital-future-from-the-heart-of-teraco/",
+		"accessed": "2027-01-02",
+		"evidence": "Isando Campus (JB1/JB3/JB5): This hyper-connected campus boasts a total critical IT load of 70MW and 32,000m² of white space.",
+		"technicalSpace": "32,000m²"
+	},
+	{
 		"ref": "peeringdb:fac/8507",
 		"source": "https://chayora.com/en/chayora-launches-next-generation-of-high-density-data-center-solution-ingenuity",
 		"accessed": "2027-01-02",
@@ -5398,6 +5560,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "Efficiency Design PUE of 1.35",
 		"pue": 1.35
+	},
+	{
+		"ref": "peeringdb:fac/9815",
+		"source": "https://airtrunk.com/location/sgp1-singapore/",
+		"accessed": "2027-01-02",
+		"evidence": "Set on 1.5ha, with 20,000m² of technical data hall area, 4,000m² of office and storage area and 18 data halls",
+		"technicalSpace": "20,000m²"
 	},
 	{
 		"ref": "peeringdb:fac/9868",
