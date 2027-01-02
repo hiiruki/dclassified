@@ -444,6 +444,27 @@
 		"capacityMw": 200
 	},
 	{
+		"ref": "baxtel:converge-ict-angeles-city-pampanga",
+		"source": "https://corporate.convergeict.com/newsroom/converge-completes-national-digital-infrastructure-propels-ph-as-vital-hub-in-global-digital-economy",
+		"evidence": "With 12MW capacity which is easily scalable, the Pampanga data center will soon be powered by renewable energy",
+		"accessed": "2027-01-02",
+		"capacityMw": 12
+	},
+	{
+		"ref": "baxtel:converge-ict-caloocan",
+		"source": "https://corporate.convergeict.com/newsroom/converge-achieves-full-tier-iii-certification-for-caloocan-dc-the-ph-s-most-advanced-under-uptime-institute",
+		"evidence": "The company’s Caloocan Data Center is a 300-rack, 3-megawatt facility",
+		"accessed": "2027-01-02",
+		"capacityMw": 3
+	},
+	{
+		"ref": "baxtel:converge-ict-caloocan",
+		"source": "https://corporate.convergeict.com/newsroom/converge-achieves-full-tier-iii-certification-for-caloocan-dc-the-ph-s-most-advanced-under-uptime-institute",
+		"evidence": "has secured full certification as a Tier III facility for its Caloocan Data Center under global data center authority Uptime Institute",
+		"accessed": "2027-01-02",
+		"tier": "Tier III"
+	},
+	{
 		"ref": "baxtel:coreweave-austin-tx",
 		"source": "https://www.sec.gov/Archives/edgar/data/1839341/000162828026031246/q1fy26earningsdeck.htm",
 		"accessed": "2027-01-02",
@@ -526,6 +547,20 @@
 		"accessed": "2027-01-02",
 		"evidence": "0.68 MW Critical IT Load",
 		"capacityMw": 0.68
+	},
+	{
+		"ref": "baxtel:datacanopy-lithia-springs-atlanta",
+		"source": "https://datacanopy.com/data-centers/atlanta-ga/",
+		"evidence": "10 MW Critical Power",
+		"accessed": "2027-01-02",
+		"capacityMw": 10
+	},
+	{
+		"ref": "baxtel:datacanopy-lithia-springs-atlanta",
+		"source": "https://datacanopy.com/data-centers/atlanta-ga/",
+		"evidence": "Critical Space: 19,500 SF",
+		"accessed": "2027-01-02",
+		"technicalSpace": "1,812m²"
 	},
 	{
 		"ref": "baxtel:datev-nuremberg-rz1",
@@ -931,6 +966,13 @@
 		"capacityMw": 1.5
 	},
 	{
+		"ref": "baxtel:hive-stockholm",
+		"source": "https://www.hivedigitaltechnologies.com/operations/sweden/",
+		"evidence": "title: 'Stockholm', details: [ ['Capacity', '0.4 MW'], ['Use', 'BUZZ HPC AI infrastructure']",
+		"accessed": "2027-01-02",
+		"capacityMw": 0.4
+	},
+	{
 		"ref": "baxtel:hive-toronto",
 		"source": "https://www.sec.gov/Archives/edgar/data/1720424/000106299326002973/form10k.htm",
 		"accessed": "2027-01-02",
@@ -1108,6 +1150,13 @@
 		"capacityMw": 500
 	},
 	{
+		"ref": "baxtel:kinx-gwacheon-idc",
+		"source": "https://www.kinx.net/infrastructure/dc/gwacheon/",
+		"evidence": "Tier 3 이상 수준의 99.999% 가용성을 확보했습니다.",
+		"accessed": "2027-01-02",
+		"tier": "Tier III"
+	},
+	{
 		"ref": "baxtel:kio-mex8",
 		"source": "https://kiodatacenters.com/blog/novedades/kio-data-centers-anuncia-el-inicio-de-construccion-de-su-nuevo-centro-de-datos-en-la-cdmx",
 		"accessed": "2027-01-02",
@@ -1269,6 +1318,20 @@
 		"accessed": "2027-01-02",
 		"evidence": "The facility is designed to deliver 1.2 GW of capacity upon full buildout",
 		"capacityMw": 1200
+	},
+	{
+		"ref": "baxtel:neterra-sdc-ruse",
+		"source": "https://sdc.bg/sdc-ruse",
+		"evidence": "SDC Ruse - Tier III Data Center",
+		"accessed": "2027-01-02",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "baxtel:neucentrix-batam",
+		"source": "https://neucentrix.co.id/id/insight/1622091600000-welcoming-neucentrix's-newest-tier-3-data-centers:-neucentrix-batam-and-neucentrix-jakarta-karet",
+		"evidence": "dua data center neuCentrIX, yaitu neuCentrIX Batam dan neuCentrIX Jakarta Karet, kini berstatus Tier 3 . Berlokasi di dua kota bisnis dan komersial paling strategis di tanah air, kedua data center ini juga telah mendapatkan ANSI/TIA-942 Design Certification Tier 3",
+		"accessed": "2027-01-02",
+		"tier": "Tier III (design)"
 	},
 	{
 		"ref": "baxtel:nextstream-lince",
@@ -2101,6 +2164,20 @@
 		"pue": 1.69
 	},
 	{
+		"ref": "baxtel:telekom-malaysia-ipdc-1",
+		"source": "https://www.tm.com.my/news/tm-one-conferred-best-data-centre-services-provider-at-telecom-asia-awards-2018",
+		"evidence": "The IPDC, which has been accredited with Tier-III Constructed Facilities by the Uptime Institute",
+		"accessed": "2027-01-02",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "baxtel:telekom-malaysia-kvdc-1",
+		"source": "https://www.tm.com.my/news/tm-one-unveils-its-latest-state-of-the-art-klang-valley-core-data-centre",
+		"evidence": "This KVDC is certified by the Uptime Institute as Tier III in design and in constructed facility",
+		"accessed": "2027-01-02",
+		"tier": "Tier III"
+	},
+	{
 		"ref": "baxtel:teraco-jb7",
 		"source": "https://www.teraco.co.za/news/teraco-announces-jb7-and-a-new-r8-billion-syndicated-loan/",
 		"accessed": "2027-01-02",
@@ -2302,6 +2379,62 @@
 		"pue": 1.35
 	},
 	{
+		"ref": "curated:dci-indonesia/h1-jk2",
+		"source": "https://d2gr9f68xie3i0.cloudfront.net/uploads/media_libraries/1774859795115-bpn28p.pdf#page=104",
+		"evidence": "Gedung pusat data JK2 mulai beroperasi dan memperoleh sertifikat Tier IV Facility dari Uptime Institute",
+		"accessed": "2027-01-02",
+		"tier": "Tier IV"
+	},
+	{
+		"ref": "curated:digitalocean/blr1",
+		"source": "https://www.digitalocean.com/blog/introducing-our-bangalore-region-blr1",
+		"evidence": "Today we are excited to announce the launch of our first datacenter in India and our twelfth globally. Developers can now launch Droplets in our newest region, Bangalore (BLR1)!",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2016
+	},
+	{
+		"ref": "curated:digitalocean/fra1",
+		"source": "https://www.digitalocean.com/blog/introducing-our-new-european-region-frankfurt",
+		"evidence": "We’re opening the new German region for business! Our new FRA1 facility, located in Frankfurt am Main, Germany, gives us an unparalleled opportunity to serve the growing German startup community",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2015
+	},
+	{
+		"ref": "curated:digitalocean/lon1",
+		"source": "https://investors.digitalocean.com/news/news-details/2014/DigitalOcean-Opens-New-Data-Center-Location-in-London-to-Service-U-K--Developers/default.aspx",
+		"evidence": "NEW YORK (July 15, 2014) – In an effort to meet the growing demands of the United Kingdom's rapidly burgeoning technology and information sector, DigitalOcean today announced it is expanding its European presence with a new London data center [LON1].",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2014
+	},
+	{
+		"ref": "curated:digitalocean/nyc3",
+		"source": "https://www.digitalocean.com/blog/announcing-nyc3-with-ipv6-support",
+		"evidence": "NYC3 is live! To keep up with the high demand for capacity on the East Coast, we’ve opened a new datacenter location in New York: NYC3.",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2014
+	},
+	{
+		"ref": "curated:digitalocean/sfo2",
+		"source": "https://www.digitalocean.com/blog/announcing-sfo2",
+		"evidence": "Great news: SFO2 is now live! It will be our second West Coast datacenter joining SFO1, one of our most popular.",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2016
+	},
+	{
+		"ref": "curated:digitalocean/sgp1",
+		"source": "https://investors.digitalocean.com/news/news-details/2014/DigitalOcean-Announces-Singapore-Datacenter-To-Meet-Rising-Demand-in-Asia/default.aspx",
+		"evidence": "January 29, 2014 New York, NY – DigitalOcean, the world's fastest growing cloud hosting provider built for developers, is excited to announce the opening of their Singapore datacenter (SGP1).",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2014
+	},
+	{
+		"ref": "curated:digitalocean/tor1",
+		"source": "https://investors.digitalocean.com/news/news-details/2015/DigitalOcean-Launches-Datacenter-In-Toronto/default.aspx",
+		"evidence": "NEW YORK – (September 23, 2015) – DigitalOcean, the world's fastest growing cloud infrastructure provider for developers, today announced the launch of a new datacenter in Toronto, Canada (TOR1).",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2015
+	},
+	{
 		"ref": "curated:edgeconnex/bog01",
 		"source": "https://www.edgeconnex.com/locations/americas/bogota-data-center-edgeconnex/",
 		"accessed": "2027-01-02",
@@ -2402,12 +2535,33 @@
 		"technicalSpace": "13,042m²"
 	},
 	{
+		"ref": "datacentermap:11154",
+		"source": "https://www.idcf.jp/company/about/history/",
+		"evidence": "2008年10月 アジアン・フロンティア（北九州データセンター）運用開始",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2008
+	},
+	{
 		"ref": "datacentermap:11200",
 		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
 		"accessed": "2027-01-02",
 		"evidence": "NL-Switch3 AMS3, Switch Datacenters Amsterdam 3 B.V.: 2950 kW IT, 25451400 kWh total, 21144070 kWh IT, 5000 m² computer room",
 		"pue": 1.2,
 		"technicalSpace": "5,000m²"
+	},
+	{
+		"ref": "datacentermap:11231",
+		"source": "https://www.tm.com.my/news/tm-one-conferred-best-data-centre-services-provider-at-telecom-asia-awards-2018",
+		"evidence": "TM One launched its state-of-the-art IPDC located in Nusajaya Technology Park, Iskandar Puteri, Johor in November 2017. The IPDC, which has been accredited with Tier-III Constructed Facilities by the Uptime Institute",
+		"accessed": "2027-01-02",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "datacentermap:11231",
+		"source": "https://www.tm.com.my/news/tm-one-conferred-best-data-centre-services-provider-at-telecom-asia-awards-2018",
+		"evidence": "TM One launched its state-of-the-art IPDC located in Nusajaya Technology Park, Iskandar Puteri, Johor in November 2017. The IPDC, which has been accredited with Tier-III Constructed Facilities by the Uptime Institute",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2017
 	},
 	{
 		"ref": "datacentermap:11929",
@@ -2423,6 +2577,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "This operational site provides 1.2 MW of IT power across more than 2,000 m² of IT space.",
 		"capacityMw": 1.2
+	},
+	{
+		"ref": "datacentermap:12254",
+		"source": "https://www.sakura.ad.jp/corporate/corp/history/",
+		"evidence": "2011年 11月 北海道石狩市に石狩データセンターを開設",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2011
 	},
 	{
 		"ref": "datacentermap:12268",
@@ -2675,6 +2836,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "SH16 2H20 Purpose-Built Owned 3,734",
 		"technicalSpace": "3,734m²"
+	},
+	{
+		"ref": "datacentermap:13339",
+		"source": "https://www.cra.cz/ict-reseni/datova-centra",
+		"evidence": "DC Lužice Datové centrum s certifikací TIER III a IT příkonem 900 kW.",
+		"accessed": "2027-01-02",
+		"capacityMw": 0.9
 	},
 	{
 		"ref": "datacentermap:13641",
@@ -2982,11 +3150,32 @@
 		"capacityMw": 1
 	},
 	{
+		"ref": "datacentermap:5338",
+		"source": "https://tenpeaks.co.nz/data-centres/south",
+		"evidence": "As our first major Tier 3 Auckland data centre campus, the site currently operates with a capacity of 12.3MW across two pods.",
+		"accessed": "2027-01-02",
+		"capacityMw": 12.3
+	},
+	{
 		"ref": "datacentermap:6412",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
 		"evidence": "Datacenter Saar1, Net-Build Datacenter GmbH, 66793: NAL-IT 800 kW, PUE 1.09",
 		"pue": 1.09
+	},
+	{
+		"ref": "datacentermap:647",
+		"source": "https://www.tierpoint.com/data-centers/oklahoma/oklahoma-city/",
+		"evidence": "69,000+ total square feet, 34,000+ square feet of raised floor space",
+		"accessed": "2027-01-02",
+		"technicalSpace": "34,000+ ft²"
+	},
+	{
+		"ref": "datacentermap:6550",
+		"source": "https://www.hivelocity.net/products/colocation/tampa-2",
+		"evidence": "30,200 square feet of raised floor data center space",
+		"accessed": "2027-01-02",
+		"technicalSpace": "2,806m²"
 	},
 	{
 		"ref": "datacentermap:7650",
@@ -3027,11 +3216,32 @@
 		"capacityMw": 3
 	},
 	{
+		"ref": "datacentermap:9454",
+		"source": "https://www.tierpoint.com/data-centers/new-york/new-york-hawthorne/",
+		"evidence": "172,000+ total square feet, 28,000+ square feet of raised floor space",
+		"accessed": "2027-01-02",
+		"technicalSpace": "28,000+ ft²"
+	},
+	{
 		"ref": "datacentermap:9638",
 		"source": "https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/pdf/Penta_Paris_D236-3_Publication_FR-EN.xlsx",
 		"accessed": "2027-01-02",
 		"evidence": "| Power Usage Effectiveness | PUE | 1.7640155797906103 |",
 		"pue": 1.76
+	},
+	{
+		"ref": "datacentermap:9782",
+		"source": "https://neucentrix.co.id/id/insight/1622091600000-welcoming-neucentrix's-newest-tier-3-data-centers:-neucentrix-batam-and-neucentrix-jakarta-karet",
+		"evidence": "dua data center neuCentrIX, yaitu neuCentrIX Batam dan neuCentrIX Jakarta Karet, kini berstatus Tier 3 . Berlokasi di dua kota bisnis dan komersial paling strategis di tanah air, kedua data center ini juga telah mendapatkan ANSI/TIA-942 Design Certification Tier 3",
+		"accessed": "2027-01-02",
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "datacentermap:9793",
+		"source": "https://neucentrix.co.id/id/insight/1622091600000-welcoming-neucentrix's-newest-tier-3-data-centers:-neucentrix-batam-and-neucentrix-jakarta-karet",
+		"evidence": "dua data center neuCentrIX, yaitu neuCentrIX Batam dan neuCentrIX Jakarta Karet, kini berstatus Tier 3 . Berlokasi di dua kota bisnis dan komersial paling strategis di tanah air, kedua data center ini juga telah mendapatkan ANSI/TIA-942 Design Certification Tier 3",
+		"accessed": "2027-01-02",
+		"tier": "Tier III (design)"
 	},
 	{
 		"ref": "datacentermap:9923",
@@ -3087,6 +3297,20 @@
 		"source": "https://greenmountain.no/data-center/svg-rennesoy/",
 		"accessed": "2027-01-02",
 		"evidence": "unique Tier III certified mountain hall data center",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "datacentreinfo:kinx-gwacheon",
+		"source": "https://company.kinx.net/",
+		"evidence": "2024 10월 과천 IDC 오픈",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2024
+	},
+	{
+		"ref": "datacentreinfo:kinx-gwacheon",
+		"source": "https://www.kinx.net/infrastructure/dc/gwacheon/",
+		"evidence": "Tier 3 이상 수준의 99.999% 가용성을 확보했습니다.",
+		"accessed": "2027-01-02",
 		"tier": "Tier III"
 	},
 	{
@@ -3201,6 +3425,13 @@
 		"evidence": "AtlasEdge Technology Services SH GmbH - HAM002, Atlasedge Technology Services SH GmbH, 22926: NAL-IT 1200 kW, PUE 1.33",
 		"capacityMw": 1.2,
 		"pue": 1.33
+	},
+	{
+		"ref": "osm:node/13252574597",
+		"source": "https://www.hivedigitaltechnologies.com/operations/canada/",
+		"evidence": "HIVE operates a state-of-the-art 30 MW data center in Lachute, Quebec",
+		"accessed": "2027-01-02",
+		"capacityMw": 30
 	},
 	{
 		"ref": "osm:node/13392428894",
@@ -3467,6 +3698,20 @@
 		"technicalSpace": "4,606m²"
 	},
 	{
+		"ref": "osm:way/1239264177",
+		"source": "https://www.idcf.jp/pdf/pressrelease/gj8pas0000003k2c-att/IDCF20130424_kitakyushu_dc_no5.pdf",
+		"evidence": "本データセンターは2008年9月に1号棟が竣工し、この度5号棟が完成いたしました。",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2008
+	},
+	{
+		"ref": "osm:way/1239264181",
+		"source": "https://www.idcf.jp/pdf/pressrelease/gj8pas0000003k2c-att/IDCF20130424_kitakyushu_dc_no5.pdf",
+		"evidence": "「北九州データセンター（アジアン・フロンティア）」の5号棟が2013年4月に竣工し、5月1日より稼働を開始いたします。",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2013
+	},
+	{
 		"ref": "osm:way/1248124929",
 		"source": "https://greenmountain.no/data-center/osl-hamar/",
 		"accessed": "2027-01-02",
@@ -3674,17 +3919,17 @@
 	},
 	{
 		"ref": "osm:way/1552255808",
-		"source": "https://nabiax.com/en/our-data-centers/spain/alcala-data-center/",
-		"accessed": "2027-01-02",
-		"evidence": "IT Rooms 6 Surface 6.000 m2",
-		"technicalSpace": "6,000m²"
-	},
-	{
-		"ref": "osm:way/1552255808",
 		"source": "https://nabiax.com/en/our-data-centers/spain/alcala-data-center",
 		"accessed": "2027-01-02",
 		"evidence": "The first phase is Tier IV certified by Uptime Institute , while the second has been designed and built under Tier III standards.",
 		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "osm:way/1552255808",
+		"source": "https://nabiax.com/en/our-data-centers/spain/alcala-data-center/",
+		"accessed": "2027-01-02",
+		"evidence": "IT Rooms 6 Surface 6.000 m2",
+		"technicalSpace": "6,000m²"
 	},
 	{
 		"ref": "osm:way/168961578",
@@ -4018,6 +4263,13 @@
 		"technicalSpace": "102,736m²"
 	},
 	{
+		"ref": "osm:way/483307714",
+		"source": "https://www.tierpoint.com/data-centers/texas/dallas-allen/",
+		"evidence": "29,000+ total square feet, 16,000+ square feet of raised floor space",
+		"accessed": "2027-01-02",
+		"technicalSpace": "16,000+ ft²"
+	},
+	{
 		"ref": "osm:way/51763539",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -4077,6 +4329,13 @@
 		"evidence": "RZ Huckarde, DOKOM Gesellschaft für Telekommunikation mbH, 44369: NAL-IT 428 kW, PUE 1.48",
 		"capacityMw": 0.428,
 		"pue": 1.48
+	},
+	{
+		"ref": "osm:way/667796922",
+		"source": "https://www.firstlight.net/services/cloud-data-center/data-center/",
+		"evidence": "Located in a former NATO command and control facility, this modern colocation facility offers security, reliability and direct access to low latency fiber Key Specifications: 52,000 square feet Tier 3 standard",
+		"accessed": "2027-01-02",
+		"tier": "Tier III (built to)"
 	},
 	{
 		"ref": "osm:way/688146819",
@@ -4205,6 +4464,13 @@
 		"pue": 1.24
 	},
 	{
+		"ref": "osm:way/975063975",
+		"source": "https://datacanopy.com/data-centers/atlanta-ga/",
+		"evidence": "Critical Space: 19,500 SF",
+		"accessed": "2027-01-02",
+		"technicalSpace": "1,812m²"
+	},
+	{
 		"ref": "peeringdb:fac/10062",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -4219,6 +4485,13 @@
 		"evidence": "RZ Hörde, DOKOM Gesellschaft für Telekommunikation mbH, 44263: NAL-IT 290 kW, PUE 1.47",
 		"capacityMw": 0.29,
 		"pue": 1.47
+	},
+	{
+		"ref": "peeringdb:fac/11144",
+		"source": "https://neucentrix.co.id/id/insight/1622091600000-welcoming-neucentrix's-newest-tier-3-data-centers:-neucentrix-batam-and-neucentrix-jakarta-karet",
+		"evidence": "dua data center neuCentrIX, yaitu neuCentrIX Batam dan neuCentrIX Jakarta Karet, kini berstatus Tier 3 . Berlokasi di dua kota bisnis dan komersial paling strategis di tanah air, kedua data center ini juga telah mendapatkan ANSI/TIA-942 Design Certification Tier 3",
+		"accessed": "2027-01-02",
+		"tier": "Tier III (design)"
 	},
 	{
 		"ref": "peeringdb:fac/11263",
@@ -4259,6 +4532,13 @@
 		"capacityMw": 31
 	},
 	{
+		"ref": "peeringdb:fac/12164",
+		"source": "https://neucentrix.co.id/id/insight/1622091600000-welcoming-neucentrix's-newest-tier-3-data-centers:-neucentrix-batam-and-neucentrix-jakarta-karet",
+		"evidence": "dua data center neuCentrIX, yaitu neuCentrIX Batam dan neuCentrIX Jakarta Karet, kini berstatus Tier 3 . Berlokasi di dua kota bisnis dan komersial paling strategis di tanah air, kedua data center ini juga telah mendapatkan ANSI/TIA-942 Design Certification Tier 3",
+		"accessed": "2027-01-02",
+		"tier": "Tier III (design)"
+	},
+	{
 		"ref": "peeringdb:fac/12262",
 		"source": "https://khaznadatacenters.com/press-release/khazna-data-centers-fuels-uaes-digital-future-with-the-launch-of-hyperscale-ai-ready-data-center-in-masdar-city/",
 		"accessed": "2027-01-02",
@@ -4267,18 +4547,18 @@
 	},
 	{
 		"ref": "peeringdb:fac/12345",
-		"source": "https://chayora.com/en/decoding-computing-power-needs-embracing-the-data-center-revolution-in-the-aigc-era",
-		"accessed": "2027-01-02",
-		"evidence": "For example, the cooling system at the Chayora Tianjin Data Center utilizes innovative pre-cooling technology to extend natural cooling, lowering the annual average PUE to 1.19 and offering customers 100% renewable energy options.",
-		"pue": 1.19
-	},
-	{
-		"ref": "peeringdb:fac/12345",
 		"source": "https://chayora.com/en/chayora-launches-next-generation-of-high-density-data-center-solution-ingenuity",
 		"accessed": "2027-01-02",
 		"evidence": "Chayora’s Tianjin Data Center Campus, officially launched in October 2020, is the only data center in China to have obtained Uptime Institute’s Tier III Certificates across its design, facility, and operations categories.",
 		"tier": "Tier III",
 		"yearBuilt": 2020
+	},
+	{
+		"ref": "peeringdb:fac/12345",
+		"source": "https://chayora.com/en/decoding-computing-power-needs-embracing-the-data-center-revolution-in-the-aigc-era",
+		"accessed": "2027-01-02",
+		"evidence": "For example, the cooling system at the Chayora Tianjin Data Center utilizes innovative pre-cooling technology to extend natural cooling, lowering the annual average PUE to 1.19 and offering customers 100% renewable energy options.",
+		"pue": 1.19
 	},
 	{
 		"ref": "peeringdb:fac/12502",
@@ -4302,6 +4582,20 @@
 		"capacityMw": 2.7
 	},
 	{
+		"ref": "peeringdb:fac/12574",
+		"source": "https://www.iij.ad.jp/biz/dc/shiroi.html",
+		"evidence": "白井データセンターキャンパスは、2019年にIIJが千葉県白井（しろい）市に開設した大規模データセンターです。",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2019
+	},
+	{
+		"ref": "peeringdb:fac/12588",
+		"source": "https://dcidatacenters.com/locations/adelaide-01/",
+		"evidence": "Modern 6,000m2 purpose-built data centre with1,750m2 technical space",
+		"accessed": "2027-01-02",
+		"technicalSpace": "1,750m²"
+	},
+	{
 		"ref": "peeringdb:fac/12625",
 		"source": "https://www.bdxworld.com/bdx-data-center-spotlight-introducing-hkg1-premier-hong-kong-data-center/",
 		"accessed": "2027-01-02",
@@ -4315,6 +4609,20 @@
 		"evidence": "msr1001, 1&1 Versatel GmbH, 48155: NAL-IT 692 kW, PUE 1.25",
 		"capacityMw": 0.692,
 		"pue": 1.25
+	},
+	{
+		"ref": "peeringdb:fac/12975",
+		"source": "https://www.kt-idc.com/ktidc/viewktidc_introduce_total?idcType=mokdong1",
+		"evidence": "모든 인프라설비를 Tier4 레벨로 구축한 대표 데이터센터입니다.",
+		"accessed": "2027-01-02",
+		"tier": "Tier IV (built to)"
+	},
+	{
+		"ref": "peeringdb:fac/1309",
+		"source": "https://www.hivelocity.net/products/colocation/tampa-1",
+		"evidence": "15,000 square feet of raised floor data center space",
+		"accessed": "2027-01-02",
+		"technicalSpace": "1,394m²"
 	},
 	{
 		"ref": "peeringdb:fac/1322",
@@ -4396,6 +4704,13 @@
 		"pue": 1.43
 	},
 	{
+		"ref": "peeringdb:fac/14488",
+		"source": "https://www.tierpoint.com/data-centers/texas/fort-worth/",
+		"evidence": "208,000+ total square feet, 45,000+ square feet of raised floor space",
+		"accessed": "2027-01-02",
+		"technicalSpace": "45,000+ ft²"
+	},
+	{
 		"ref": "peeringdb:fac/14516",
 		"source": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm",
 		"accessed": "2027-01-02",
@@ -4454,6 +4769,27 @@
 		"accessed": "2027-01-02",
 		"evidence": "Uptime Tier III (Facility)",
 		"tier": "Tier III"
+	},
+	{
+		"ref": "peeringdb:fac/14931",
+		"source": "https://neucentrix.co.id/id/insight/1624435860000-neucentrix-added-another-tier-3-data-center-to-the-list:-neucentrix-jakarta-meruya",
+		"evidence": "neuCentrIX Jakarta Meruya akhirnya menerima ANSI/TIA-942 Design Certification Tier 3",
+		"accessed": "2027-01-02",
+		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "peeringdb:fac/14943",
+		"source": "https://fornix.fpt.work/en/about-dc/",
+		"evidence": "FPT Fornix DC, Hanoi Independent building for DC Number of floors 8 Total area 1200 ㎡ Number of racks 6 x 250 Certification Standard ISO 9001:2015/ 27001:2013/ 27017:2015 PCI DSS Tier 3 Uptime Facility",
+		"accessed": "2027-01-02",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "peeringdb:fac/14972",
+		"source": "https://www.telkom.co.id/minio/show/data/lampiran/1778861459016_original_PERUSAHAAN-PERSEROAN-PERSERO-PT-TELEKOMUNIKASI-INDONESIA-TBK-20260515-20-F-EDGAR.pdf#page=82",
+		"evidence": "NeutraDC also operates one Hyperscale Data Center, classified as Tier 3 or Tier 4, located in Cikarang, with a current IT load capacity of 10 MW.",
+		"accessed": "2027-01-02",
+		"capacityMw": 10
 	},
 	{
 		"ref": "peeringdb:fac/15054",
@@ -4667,6 +5003,13 @@
 		"pue": 1.4
 	},
 	{
+		"ref": "peeringdb:fac/2491",
+		"source": "https://www.kt-idc.com/ktidc/viewktidc_introduce_total?idcType=mokdong2",
+		"evidence": "목동DC 2센터는 글로벌 서비스의 전초기지로 불리울 만큼 준공 당시 많은 화제를 불러일으켰습니다. 당시 KT의 주요 임원진과 더불어 국회의원, 국내외 기업 임원들이 참석한 가운데 센터 소개 및 DC 사업비전 등을 설명하는 개관식이 진행되었습니다. (2016.10.12)",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2016
+	},
+	{
 		"ref": "peeringdb:fac/2831",
 		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/emea/frankfurt-data-centers/frankfurt-3-data-center",
 		"accessed": "2027-01-02",
@@ -4679,6 +5022,20 @@
 		"accessed": "2027-01-02",
 		"evidence": "Kalenderjahr: 2025 | Gesamtenergieverbrauch: 6388721 kWh | Stromverbrauch der Informationstechnologie: 4790893 kWh",
 		"pue": 1.33
+	},
+	{
+		"ref": "peeringdb:fac/3457",
+		"source": "https://www.firstlight.net/services/cloud-data-center/data-center/",
+		"evidence": "Bedford, NH Key Specifications: 7,248 square feet Tier 2 standard",
+		"accessed": "2027-01-02",
+		"tier": "Tier II (built to)"
+	},
+	{
+		"ref": "peeringdb:fac/3459",
+		"source": "https://www.firstlight.net/services/cloud-data-center/data-center/",
+		"evidence": "Rockland, MA Key Specifications: 3,260 square feet Tier 2 standard",
+		"accessed": "2027-01-02",
+		"tier": "Tier II (built to)"
 	},
 	{
 		"ref": "peeringdb:fac/3535",
@@ -4798,6 +5155,20 @@
 		"tier": "Tier III"
 	},
 	{
+		"ref": "peeringdb:fac/5643",
+		"source": "https://www.tm.com.my/news/tm-one-conferred-best-data-centre-services-provider-at-telecom-asia-awards-2018",
+		"evidence": "TM One launched its state-of-the-art IPDC located in Nusajaya Technology Park, Iskandar Puteri, Johor in November 2017. The IPDC, which has been accredited with Tier-III Constructed Facilities by the Uptime Institute",
+		"accessed": "2027-01-02",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "peeringdb:fac/5643",
+		"source": "https://www.tm.com.my/news/tm-one-conferred-best-data-centre-services-provider-at-telecom-asia-awards-2018",
+		"evidence": "TM One launched its state-of-the-art IPDC located in Nusajaya Technology Park, Iskandar Puteri, Johor in November 2017. The IPDC, which has been accredited with Tier-III Constructed Facilities by the Uptime Institute",
+		"accessed": "2027-01-02",
+		"yearBuilt": 2017
+	},
+	{
 		"ref": "peeringdb:fac/59",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -4868,6 +5239,20 @@
 		"evidence": "GFR DataCenter Bochum, GLASFASER RUHR GmbH & Co. KG, 44793: NAL-IT 400 kW, PUE 2.22",
 		"capacityMw": 0.4,
 		"pue": 2.22
+	},
+	{
+		"ref": "peeringdb:fac/7020",
+		"source": "https://www.lintasarta.net/en/products-services/lintasarta-infrastructure-solutions/lintasarta-data-center/",
+		"evidence": "Technopark Certified with Tier 3 Standard",
+		"accessed": "2027-01-02",
+		"tier": "Tier III"
+	},
+	{
+		"ref": "peeringdb:fac/7022",
+		"source": "https://www.lintasarta.net/en/products-services/lintasarta-infrastructure-solutions/lintasarta-data-center/",
+		"evidence": "TB Simatupang Comply with Tier 3 Standard",
+		"accessed": "2027-01-02",
+		"tier": "Tier III (built to)"
 	},
 	{
 		"ref": "peeringdb:fac/7160",
@@ -4950,18 +5335,25 @@
 	},
 	{
 		"ref": "peeringdb:fac/8507",
+		"source": "https://chayora.com/en/chayora-launches-next-generation-of-high-density-data-center-solution-ingenuity",
+		"accessed": "2027-01-02",
+		"evidence": "Chayora’s Tianjin Data Center Campus, officially launched in October 2020, is the only data center in China to have obtained Uptime Institute’s Tier III Certificates across its design, facility, and operations categories.",
+		"tier": "Tier III",
+		"yearBuilt": 2020
+	},
+	{
+		"ref": "peeringdb:fac/8507",
 		"source": "https://chayora.com/en/decoding-computing-power-needs-embracing-the-data-center-revolution-in-the-aigc-era",
 		"accessed": "2027-01-02",
 		"evidence": "For example, the cooling system at the Chayora Tianjin Data Center utilizes innovative pre-cooling technology to extend natural cooling, lowering the annual average PUE to 1.19 and offering customers 100% renewable energy options.",
 		"pue": 1.19
 	},
 	{
-		"ref": "peeringdb:fac/8507",
-		"source": "https://chayora.com/en/chayora-launches-next-generation-of-high-density-data-center-solution-ingenuity",
+		"ref": "peeringdb:fac/8598",
+		"source": "https://www.tierpoint.com/data-centers/north-carolina/raleigh-rtp/",
+		"evidence": "70,000+ total square feet, 34,000+ square feet of raised floor space",
 		"accessed": "2027-01-02",
-		"evidence": "Chayora’s Tianjin Data Center Campus, officially launched in October 2020, is the only data center in China to have obtained Uptime Institute’s Tier III Certificates across its design, facility, and operations categories.",
-		"tier": "Tier III",
-		"yearBuilt": 2020
+		"technicalSpace": "34,000+ ft²"
 	},
 	{
 		"ref": "peeringdb:fac/8639",

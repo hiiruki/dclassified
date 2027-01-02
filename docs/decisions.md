@@ -831,3 +831,17 @@ reports 7.4 MW in service and 18 MW at full build-out. [Nscale Glomfjord](https:
 reports 30 MW in service and 60 MW after expansion. The map uses the operating figure in both cases.
 For Austrian sites reporting annual energy totals, PUE is total energy divided by IT energy for the
 same year, rounded to two decimals.
+
+## 2027-01-02: operator fact sheets and annual reports
+
+A second pass read operator fact sheets, regional pages and filings that the first pass had not
+reached: TierPoint, TenPeaks, DCI and Telkom filings, DigitalOcean's launch notes, FirstLight,
+Hivelocity, HIVE, KINX, KT Cloud, TM One, neuCentrIX, Lintasarta, Converge, CRA, Neterra, IIJ,
+Sakura and IDC Frontier. 56 facts were added on 51 sites: 8 capacity, 22 tier, 16 year built and
+9 technical space. No new PUE was found per site. One value was corrected: DCI Adelaide 01 lists
+1,750 m² of technical space on the operator's page, not the 6,000 m² building footprint.
+
+Kept the wording of the operator: "Tier III (built to)" when a site is built to a Tier standard
+without a certificate, and "+ ft²" when TierPoint gives a lower bound for its raised floor.
+Left out figures on pages that describe a partner's building (DataCanopy pages for NTT and
+CyrusOne sites) and facts that a second check could not tie to the named building.
