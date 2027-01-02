@@ -756,6 +756,6 @@ The change log stamped entries with the Overpass snapshot date and kept only the
 entries. Runs on one snapshot all looked alike, a large refresh erased the earlier history, and
 sites marked removed in the new records were skipped because they stayed in the detail files.
 Entries now use the run date, removals are detected when the removed date appears, and every run
-is appended without dropping old entries; `/changes` shows the full record while the Atom feed
-still carries the latest 100. The recorded 5,000 entries before the website fill are restored and
-the 9,186 website changes are dated 2027-01-02.
+is appended without dropping old entries. `/changes` shows 500 entries per page with links through
+the full record, while the Atom feed carries the latest 100. The recorded 5,000 entries before the
+website fill are restored and the 9,186 website changes are dated 2027-01-02.
