@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.12.0](https://github.com/hiiruki/dclassified/compare/v1.11.0...v1.12.0) (2027-01-02)
+
+
+### Features
+
+* **data:** fill site areas from CyrusOne, DataBank and EdgeConneX ([069cb7f](https://github.com/hiiruki/dclassified/commit/069cb7f7836ff8b90db7888fd11bc1d48c91d4f8ce654566a350a81dc00c2d2c))
+* **data:** fill technical space from STACK and Digital Realty pages ([f5789f5](https://github.com/hiiruki/dclassified/commit/f5789f5cb01783758a1a51968fef4331b9b4382617a9ac7b5b1e408bc88f3a3a))
+
 ## [1.11.0](https://github.com/hiiruki/dclassified/compare/v1.10.0...v1.11.0) (2027-01-02)
 
 
