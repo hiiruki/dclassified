@@ -1271,6 +1271,37 @@
 		"capacityMw": 1200
 	},
 	{
+		"ref": "baxtel:nextstream-lince",
+		"source": "https://nextstream.com/data-centers.html?lang=en",
+		"accessed": "2027-01-02",
+		"evidence": "LIMLI01:{ addr:'Jr. Manuel Candamo 441, Lince, Lima',\n      it:0.65, free:0.57, pot:'1,22 MW', built:3755, space:1730, type:'V', floors:'4 + rooftop',\n      hallsTxt:'3 CPD + 5 telecom', cert:'Tier III Design",
+		"capacityMw": 0.65,
+		"tier": "Tier III (design)",
+		"technicalSpace": "1,730m²"
+	},
+	{
+		"ref": "baxtel:nextstream-paine-1",
+		"source": "https://nextstream.com/data-centers.html?lang=en",
+		"accessed": "2027-01-02",
+		"evidence": "code:'SCLPA01', city:'Paine I, Santiago', kw:1770",
+		"capacityMw": 1.77
+	},
+	{
+		"ref": "baxtel:nextstream-tambore",
+		"source": "https://nextstream.com/data-centers.html?lang=en",
+		"accessed": "2027-01-02",
+		"evidence": "GRUTB01:{ addr:'Marcos Penteado de Ulhôa Rodrigues 1690, Tamboré III, Santana de Parnaíba, SP',\n      it:7.6, free:2.5, pot:'+72 MW', energy:'108+ MW (2x 88 kV, 230 kV próximo)', land:72000, built:34000, space:5000",
+		"capacityMw": 7.6,
+		"technicalSpace": "5,000m²"
+	},
+	{
+		"ref": "baxtel:novva-tahoe-reno",
+		"source": "https://www.novva.com/media-center/launch-of-tahoe-reno-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "announces the launch of its 300,000 square foot, 60 MW data center in Storey County, Nevada . The 20-acre campus, called Novva Tahoe Reno",
+		"capacityMw": 60
+	},
+	{
 		"ref": "baxtel:novva-west-jordan-3",
 		"source": "https://www.novva.com/media-center/cim-group-novva-data-centers-secure-2b-to-expand-sustainable-data-centers-in-the-western-u-s/",
 		"accessed": "2027-01-02",
@@ -1320,6 +1351,29 @@
 		"capacityMw": 1.8
 	},
 	{
+		"ref": "baxtel:oadc-bryanston-jnb2",
+		"source": "https://openaccessdc.net/johannesburg-data-centres",
+		"accessed": "2027-01-02",
+		"evidence": "Bryanston (JNB2): 3MW Site Load",
+		"capacityMw": 3
+	},
+	{
+		"ref": "baxtel:oadc-east-london-els1",
+		"source": "https://openaccessdc.net/east-london",
+		"accessed": "2027-01-02",
+		"evidence": "Technical Space 68m² Cooling Redundancy N + 1 Site Load 1MW",
+		"capacityMw": 1,
+		"technicalSpace": "68m²"
+	},
+	{
+		"ref": "baxtel:oadc-gqeberha-plz1",
+		"source": "https://openaccessdc.net/gqeberha",
+		"accessed": "2027-01-02",
+		"evidence": "Technical Space 95m² Cooling Redundancy N + 1 Site Load 1MW",
+		"capacityMw": 1,
+		"technicalSpace": "95m²"
+	},
+	{
 		"ref": "baxtel:odata-chile-st01",
 		"source": "https://odatadc.com/localidades-chile/",
 		"accessed": "2027-01-02",
@@ -1354,6 +1408,52 @@
 		"evidence": "Rechenzentrum 3, OEDIV Oetker Daten- und Informationsverarbeitung KG, 33719: NAL-IT 1150 kW, PUE 1.28",
 		"capacityMw": 1.15,
 		"pue": 1.28
+	},
+	{
+		"ref": "baxtel:oracle-pf2-bldg1",
+		"source": "https://ir.applieddigital.com/news-events/press-releases/detail/166/applied-digital-achieves-initial-25-mw-ready-for-service-in",
+		"accessed": "2027-01-02",
+		"evidence": "today announced it has completed base-build commissioning for the first 75 MW of its initial 150 MW data center building at Polaris Forge 2 in Harwood, North Dakota.",
+		"capacityMw": 150
+	},
+	{
+		"ref": "baxtel:oracle-red-oak-databank-dfw10",
+		"source": "https://databank.com/data-centers/dallas/",
+		"accessed": "2027-01-02",
+		"evidence": "DFW10 Data Center Red Oak Data Center 3330 Batchler Rd., Red Oak, TX 75154 Visit Data Center Schedule a Tour Directions IT Square Ft 200,000 Critical IT Load 60",
+		"capacityMw": 60,
+		"technicalSpace": "18,581m²"
+	},
+	{
+		"ref": "baxtel:oracle-red-oak-databank-dfw11",
+		"source": "https://databank.com/data-centers/dallas/",
+		"accessed": "2027-01-02",
+		"evidence": "DFW11 Data Center Red Oak Data Center 3320 Batchler Rd., Red Oak, TX 75154 Visit Data Center Schedule a Tour Directions IT Square Ft 200,000 Critical IT Load 60",
+		"capacityMw": 60,
+		"technicalSpace": "18,581m²"
+	},
+	{
+		"ref": "baxtel:oracle-red-oak-databank-dfw12",
+		"source": "https://databank.com/data-centers/dallas/",
+		"accessed": "2027-01-02",
+		"evidence": "DFW12 Data Center Red Oak Data Center 3440 Batchler Rd., Red Oak, TX 75154 Visit Data Center Schedule a Tour Directions IT Square Ft 200,000 Critical IT Load 60",
+		"capacityMw": 60,
+		"technicalSpace": "18,581m²"
+	},
+	{
+		"ref": "baxtel:oracle-red-oak-databank-dfw9",
+		"source": "https://databank.com/data-centers/dallas/",
+		"accessed": "2027-01-02",
+		"evidence": "DFW9 Data Center Red Oak Data Center 3080 Batchler Rd., Red Oak, TX 75154 Visit Data Center Schedule a Tour Directions IT Square Ft 200,000 Critical IT Load 60",
+		"capacityMw": 60,
+		"technicalSpace": "18,581m²"
+	},
+	{
+		"ref": "baxtel:orange-amilly",
+		"source": "https://newsroom.orange.com/two-new-orange-data-centers/?lang=eng",
+		"accessed": "2027-01-02",
+		"evidence": "By commissioning two new data centers, in Amilly in the Centre-Val de Loire region and in Val-de-Reuil in Normandy, where the first data center has been in operation since 2012, Orange is placing the energy efficiency of its infrastructures at the heart of its Net Zero Carbon goal by 2040. The two identical buildings will cover 16,000 sq. m., including 5,000 sq. m. of computer rooms.",
+		"technicalSpace": "5,000m²"
 	},
 	{
 		"ref": "baxtel:ostfalia-wolfenbuttel",
@@ -1447,6 +1547,20 @@
 		"accessed": "2027-01-02",
 		"evidence": "Max Utility Power: 1.35 GW Delivery: Phase 1 - Q2 2027",
 		"yearBuilt": 2027
+	},
+	{
+		"ref": "baxtel:prime-1231-comstock",
+		"source": "https://primedatacenters.com/wp-content/uploads/2025/06/PDC_Silicon_Valley_TechSheets_SJC04.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "NAME | SJC04 | 1231 Comstock | STATUS | Development | CAPACITY | 9MW",
+		"capacityMw": 9
+	},
+	{
+		"ref": "baxtel:prime-vernon",
+		"source": "https://primedatacenters.com/locations/los-angeles/",
+		"accessed": "2027-01-02",
+		"evidence": "No of buildings | 1 hyperscale data center | Critical IT Load | 33MW",
+		"capacityMw": 33
 	},
 	{
 		"ref": "baxtel:princeton-pdg-ch1",
@@ -2046,6 +2160,20 @@
 		"pue": 1.84
 	},
 	{
+		"ref": "baxtel:vantage-kul14",
+		"source": "https://vantage-dc.com/news/vantage-data-centers-launches-fully-leased-16mw-facility-in-kuala-lumpur/",
+		"accessed": "2027-01-02",
+		"evidence": "The 16MW KUL14 data center is fully leased to a single customer",
+		"capacityMw": 16
+	},
+	{
+		"ref": "baxtel:vantage-taipei-tpe11",
+		"source": "https://vantage-dc.com/news/vantage-data-centers-opens-first-taipei-facility/",
+		"accessed": "2027-01-02",
+		"evidence": "Located in the Taoyuan district of Taiwan, the 16MW facility can accommodate both cloud and high-density deployments",
+		"capacityMw": 16
+	},
+	{
 		"ref": "baxtel:verizon-amsterdam-nap",
 		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
 		"accessed": "2027-01-02",
@@ -2108,6 +2236,49 @@
 		"evidence": "The site will enable construction of a 72MW data center campus, expected to become operational in 2029",
 		"capacityMw": 72,
 		"yearBuilt": 2029
+	},
+	{
+		"ref": "curated:aruba/it1",
+		"source": "https://www.aruba.it/documents/certifications/it/dati-di-efficienza-energetica.aspx",
+		"accessed": "2027-01-02",
+		"evidence": "IT 1 | 01/04/2011 | PD IT = 2000 KW | 1287 m²",
+		"capacityMw": 2,
+		"yearBuilt": 2011,
+		"technicalSpace": "1,287m²",
+		"description": "Aruba opened IT1 in Arezzo in April 2011. Its 2025 report lists 2 MW of installed IT power and 1,287 m² of data hall space."
+	},
+	{
+		"ref": "curated:aruba/it2",
+		"source": "https://www.aruba.it/documents/certifications/it/dati-di-efficienza-energetica.aspx",
+		"accessed": "2027-01-02",
+		"evidence": "IT 2 | 01/03/2003 | PD IT =1200 KW | 1044 m²",
+		"capacityMw": 1.2,
+		"yearBuilt": 2003,
+		"technicalSpace": "1,044m²",
+		"description": "Aruba opened IT2 in Arezzo in March 2003. Its 2025 report lists 1.2 MW of installed IT power and 1,044 m² of data hall space."
+	},
+	{
+		"ref": "curated:aruba/it3-dc-c",
+		"source": "https://www.aruba.it/documents/certifications/it/dati-di-efficienza-energetica.aspx",
+		"accessed": "2027-01-02",
+		"evidence": "DC C IT3 | 01/12/2022 | PD IT = 3000 KW | 5264 m²",
+		"technicalSpace": "5,264m²",
+		"description": "DC-C opened in December 2022 at Ponte San Pietro. Aruba reported 3 MW of installed IT power and 5,264 m² of data hall space in 2025."
+	},
+	{
+		"ref": "curated:aruba/it4",
+		"source": "https://va.mite.gov.it/File/Documento/1278525",
+		"accessed": "2027-01-02",
+		"evidence": "Durante il completamento della realizzazione del secondo Data Center DC B",
+		"description": "DC-B is the second building at Aruba’s IT4 campus in Rome. Aruba describes it as under construction."
+	},
+	{
+		"ref": "curated:aruba/it4-dc-a",
+		"source": "https://www.aruba.it/documents/certifications/it/dati-di-efficienza-energetica.aspx",
+		"accessed": "2027-01-02",
+		"evidence": "DC A IT4 | 03/10/2024 | PD IT = 3000 KW | 4062 m²",
+		"technicalSpace": "4,062m²",
+		"description": "DC-A opened in Rome in October 2024. Aruba reported 3 MW of installed IT power and 4,062 m² of data hall space for this building in 2025."
 	},
 	{
 		"ref": "curated:atnorth/ice03",
@@ -2194,11 +2365,27 @@
 		"pue": 1.29
 	},
 	{
+		"ref": "curated:sunevision/mega-idc",
+		"source": "https://www.sunevision.com/mega-idc",
+		"accessed": "2027-01-02",
+		"evidence": "Phase One of MEGA IDC, launched successfully in 2024, offers around 500,000 sq. ft. of GFA and 50MW power capacity.",
+		"capacityMw": 50
+	},
+	{
 		"ref": "datacentermap:10274",
 		"source": "https://corporate.ovhcloud.com/sites/default/files/2026-11/ovhcloud_2026_urd_en_mel_26_11_13_16h.pdf",
 		"accessed": "2027-01-02",
 		"evidence": "Ożarów 22.1 17.7 1.25 2",
 		"pue": 1.25
+	},
+	{
+		"ref": "datacentermap:10348",
+		"source": "https://www.nexeren.com/nos-datacenters",
+		"accessed": "2027-01-02",
+		"evidence": "RVS Vienne (38) 217 m² – 78 baies – 250 KW IT – PUE 1,26 – TIER IV",
+		"capacityMw": 0.25,
+		"pue": 1.26,
+		"technicalSpace": "217m²"
 	},
 	{
 		"ref": "datacentermap:10773",
@@ -2229,6 +2416,20 @@
 		"evidence": "Rechenzentrum Weimarer Straße München, M-net Telekommunikations GmBH, 80807: NAL-IT 1500 kW, PUE 1.49",
 		"capacityMw": 1.5,
 		"pue": 1.49
+	},
+	{
+		"ref": "datacentermap:12220",
+		"source": "https://thesee-datacenter.fr/en/datacenters/tdc02-voisins-le-bretonneux",
+		"accessed": "2027-01-02",
+		"evidence": "This operational site provides 1.2 MW of IT power across more than 2,000 m² of IT space.",
+		"capacityMw": 1.2
+	},
+	{
+		"ref": "datacentermap:12268",
+		"source": "https://newsroom.orange.com/two-new-orange-data-centers/?lang=eng",
+		"accessed": "2027-01-02",
+		"evidence": "By commissioning two new data centers, in Amilly in the Centre-Val de Loire region and in Val-de-Reuil in Normandy, where the first data center has been in operation since 2012, Orange is placing the energy efficiency of its infrastructures at the heart of its Net Zero Carbon goal by 2040. The two identical buildings will cover 16,000 sq. m., including 5,000 sq. m. of computer rooms.",
+		"technicalSpace": "5,000m²"
 	},
 	{
 		"ref": "datacentermap:12298",
@@ -2540,6 +2741,13 @@
 		"pue": 1.6
 	},
 	{
+		"ref": "datacentermap:13696",
+		"source": "https://www.nscale.com/ai-infrastructure/glomfjord",
+		"accessed": "2027-01-02",
+		"evidence": "30MW operational capacity expandable to 60MW.",
+		"capacityMw": 30
+	},
+	{
 		"ref": "datacentermap:14197",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -2653,6 +2861,30 @@
 		"capacityMw": 700
 	},
 	{
+		"ref": "datacentermap:16240",
+		"source": "https://openaccessdc.net/gqeberha",
+		"accessed": "2027-01-02",
+		"evidence": "Technical Space 95m² Cooling Redundancy N + 1 Site Load 1MW",
+		"capacityMw": 1,
+		"technicalSpace": "95m²"
+	},
+	{
+		"ref": "datacentermap:16241",
+		"source": "https://openaccessdc.net/bloemfontein",
+		"accessed": "2027-01-02",
+		"evidence": "Technical Space 130m² Cooling Redundancy N + 1 Site Load 1MW",
+		"capacityMw": 1,
+		"technicalSpace": "130m²"
+	},
+	{
+		"ref": "datacentermap:16242",
+		"source": "https://openaccessdc.net/east-london",
+		"accessed": "2027-01-02",
+		"evidence": "Technical Space 68m² Cooling Redundancy N + 1 Site Load 1MW",
+		"capacityMw": 1,
+		"technicalSpace": "68m²"
+	},
+	{
 		"ref": "datacentermap:16497",
 		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/americas/phoenix-data-centers/phoenix-ph4-data-center",
 		"accessed": "2027-01-02",
@@ -2687,15 +2919,24 @@
 		"ref": "datacentermap:16977",
 		"source": "https://www.aruba.it/documents/certifications/it/dati-di-efficienza-energetica.aspx",
 		"accessed": "2027-01-02",
-		"evidence": "|Superficie coperta sala dati|Allegato II-1c|1287 m²|1044 m²|7592 m²|4630 m²|5264 m²|4062 m²",
-		"technicalSpace": "7,592m²"
+		"evidence": "DC A IT3 | 01/01/2017 | PD IT =12000 KW | 7592 m²",
+		"technicalSpace": "7,592m²",
+		"description": "DC-A opened in January 2017 at Ponte San Pietro. Aruba reported 12 MW of installed IT power and 7,592 m² of data hall space in 2025."
 	},
 	{
 		"ref": "datacentermap:16978",
 		"source": "https://www.aruba.it/documents/certifications/it/dati-di-efficienza-energetica.aspx",
 		"accessed": "2027-01-02",
-		"evidence": "|Superficie coperta sala dati|Allegato II-1c|1287 m²|1044 m²|7592 m²|4630 m²|5264 m²|4062 m²",
-		"technicalSpace": "4,630m²"
+		"evidence": "DC B IT3 | 01/06/2022 | PD IT = 8000 KW | 4630 m²",
+		"technicalSpace": "4,630m²",
+		"description": "DC-B opened in June 2022 at Ponte San Pietro. Aruba reported 8 MW of installed IT power and 4,630 m² of data hall space in 2025."
+	},
+	{
+		"ref": "datacentermap:16980",
+		"source": "https://va.mite.gov.it/File/Documento/1363998",
+		"accessed": "2027-01-02",
+		"evidence": "Valutazioni non sostanziali e ottimizzazioni sul progetto del Data Center D di cui allo Scenario 2 del Progetto ambientale",
+		"description": "Aruba’s January 2026 filing describes changes to the design of DC-D at its Ponte San Pietro campus."
 	},
 	{
 		"ref": "datacentermap:18073",
@@ -2711,6 +2952,13 @@
 		"evidence": "FRA11, Vantage Data Centers Germany GmbH, 63067: NAL-IT 16000 kW, PUE 1.3",
 		"capacityMw": 16,
 		"pue": 1.3
+	},
+	{
+		"ref": "datacentermap:3055",
+		"source": "https://www.vnet.sk/en/business/data/housing/",
+		"accessed": "2027-01-02",
+		"evidence": "SHC III | Námestie hraničiarov, Bratislava | 130 m² of data hall area",
+		"technicalSpace": "130m²"
 	},
 	{
 		"ref": "datacentermap:4201",
@@ -2755,6 +3003,16 @@
 		"pue": 1.63
 	},
 	{
+		"ref": "datacentermap:8653",
+		"source": "https://nextstream.com/data-centers.html?lang=en",
+		"accessed": "2027-01-02",
+		"evidence": "LIMLI01:{ addr:'Jr. Manuel Candamo 441, Lince, Lima',\n      it:0.65, free:0.57, pot:'1,22 MW', built:3755, space:1730, type:'V', floors:'4 + rooftop',\n      hallsTxt:'3 CPD + 5 telecom', cert:'Tier III Design",
+		"technicalSpace": "1,730m²",
+		"capacityMw": 0.65,
+		"tier": "Tier III (design)",
+		"description": "NextStream lists 650 kW of IT power and 1,730 m² of technical space at LIMLI01 in Lince, Lima."
+	},
+	{
 		"ref": "datacentermap:8703",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -2762,11 +3020,32 @@
 		"pue": 1.32
 	},
 	{
+		"ref": "datacentermap:900",
+		"source": "https://openaccessdc.net/johannesburg-data-centres",
+		"accessed": "2027-01-02",
+		"evidence": "Bryanston (JNB2): 3MW Site Load",
+		"capacityMw": 3
+	},
+	{
 		"ref": "datacentermap:9638",
 		"source": "https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/pdf/Penta_Paris_D236-3_Publication_FR-EN.xlsx",
 		"accessed": "2027-01-02",
 		"evidence": "| Power Usage Effectiveness | PUE | 1.7640155797906103 |",
 		"pue": 1.76
+	},
+	{
+		"ref": "datacentermap:9923",
+		"source": "https://chayora.com/en/chayora-launches-next-generation-of-high-density-data-center-solution-ingenuity",
+		"accessed": "2027-01-02",
+		"evidence": "Chayora’s Tianjin Data Center Campus, officially launched in October 2020, is the only data center in China to have obtained Uptime Institute’s Tier III Certificates across its design, facility, and operations categories.",
+		"yearBuilt": 2020
+	},
+	{
+		"ref": "datacentermap:9923",
+		"source": "https://chayora.com/en/decoding-computing-power-needs-embracing-the-data-center-revolution-in-the-aigc-era",
+		"accessed": "2027-01-02",
+		"evidence": "For example, the cooling system at the Chayora Tianjin Data Center utilizes innovative pre-cooling technology to extend natural cooling, lowering the annual average PUE to 1.19 and offering customers 100% renewable energy options.",
+		"pue": 1.19
 	},
 	{
 		"ref": "datacentreinfo:atnorth-copenhagen",
@@ -3273,6 +3552,13 @@
 		"yearBuilt": 2025
 	},
 	{
+		"ref": "osm:way/1432337904",
+		"source": "https://www.sec.gov/Archives/edgar/data/1807192/000095017023015950/cd-20221231.htm",
+		"accessed": "2027-01-02",
+		"evidence": "In October 2022, we have delivered MY06-1of 19MW in Malaysia",
+		"capacityMw": 19
+	},
+	{
 		"ref": "osm:way/1433631456",
 		"source": "https://odatadc.com/localidades-mexico/",
 		"accessed": "2027-01-02",
@@ -3357,6 +3643,15 @@
 		"pue": 1.55
 	},
 	{
+		"ref": "osm:way/1526522229",
+		"source": "https://nextstream.com/data-centers.html?lang=en",
+		"accessed": "2027-01-02",
+		"evidence": "MEXIX01:{ addr:'Calle Buenos Aires MZ.6 LT 3-5, Parque Industrial Fidepar La Hermandad, Ixtlahuaca',\n      it:1.28, free:0.76, pot:'+2,045 MW', energy:'3 MW', land:18866, built:5458, space:1568",
+		"technicalSpace": "1,568m²",
+		"capacityMw": 1.28,
+		"description": "NextStream lists 1.28 MW of IT power and 1,568 m² of technical space at MEXIX01 in Ixtlahuaca."
+	},
+	{
 		"ref": "osm:way/1536001837",
 		"source": "https://www.ctrls.com/datacenter-chennai/",
 		"accessed": "2027-01-02",
@@ -3383,6 +3678,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "IT Rooms 6 Surface 6.000 m2",
 		"technicalSpace": "6,000m²"
+	},
+	{
+		"ref": "osm:way/1552255808",
+		"source": "https://nabiax.com/en/our-data-centers/spain/alcala-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "The first phase is Tier IV certified by Uptime Institute , while the second has been designed and built under Tier III standards.",
+		"tier": "Tier III (design)"
 	},
 	{
 		"ref": "osm:way/168961578",
@@ -3746,6 +4048,21 @@
 		"pue": 1.53
 	},
 	{
+		"ref": "osm:way/624168990",
+		"source": "https://nextstream.com/data-centers.html?lang=en",
+		"accessed": "2027-01-02",
+		"evidence": "SCLAP01:{ addr:'Apoquindo 7071, Las Condes, Región Metropolitana',\n      it:1.2, energy:'1,2 MW', built:4200, space:1421, type:'V', floors:4, halls:13, cert:'Tier III TCCF",
+		"tier": "Tier III",
+		"technicalSpace": "1,421m²"
+	},
+	{
+		"ref": "osm:way/640329703",
+		"source": "https://www.telia.fi/business/data-center-services/data-center/helsinki-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "15 000 m² data hall space",
+		"technicalSpace": "15,000m²"
+	},
+	{
 		"ref": "osm:way/643236943",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -3918,6 +4235,16 @@
 		"capacityMw": 23
 	},
 	{
+		"ref": "peeringdb:fac/11543",
+		"source": "https://www.t-systems.com/resource/blob/1261534/ba9aea93f83a67d8512e04de92d11353/DL-EEffG-DE-2026-12.pdf",
+		"accessed": "2027-01-02",
+		"evidence": "Rechenzentrum Wien T-Center | Datum der Inbetriebnahme 2004 | Nutzfläche IT-Räume [m²] 2.918 | Installierte elektrische Nennleistung [kW] 2.000 | Effizienz des Rechenzentrums im letzten vollen Kalenderjahr [PUE] 1,45",
+		"capacityMw": 2,
+		"yearBuilt": 2004,
+		"technicalSpace": "2,918m²",
+		"pue": 1.45
+	},
+	{
 		"ref": "peeringdb:fac/11684",
 		"source": "https://ascenty.com/data-centers/localizacao/mexico/queretaro/queretaro-1/",
 		"accessed": "2027-01-02",
@@ -3937,6 +4264,21 @@
 		"accessed": "2027-01-02",
 		"evidence": "AUH6 will provide 31.8MW of IT load",
 		"capacityMw": 31.8
+	},
+	{
+		"ref": "peeringdb:fac/12345",
+		"source": "https://chayora.com/en/decoding-computing-power-needs-embracing-the-data-center-revolution-in-the-aigc-era",
+		"accessed": "2027-01-02",
+		"evidence": "For example, the cooling system at the Chayora Tianjin Data Center utilizes innovative pre-cooling technology to extend natural cooling, lowering the annual average PUE to 1.19 and offering customers 100% renewable energy options.",
+		"pue": 1.19
+	},
+	{
+		"ref": "peeringdb:fac/12345",
+		"source": "https://chayora.com/en/chayora-launches-next-generation-of-high-density-data-center-solution-ingenuity",
+		"accessed": "2027-01-02",
+		"evidence": "Chayora’s Tianjin Data Center Campus, officially launched in October 2020, is the only data center in China to have obtained Uptime Institute’s Tier III Certificates across its design, facility, and operations categories.",
+		"tier": "Tier III",
+		"yearBuilt": 2020
 	},
 	{
 		"ref": "peeringdb:fac/12502",
@@ -4047,6 +4389,13 @@
 		"capacityMw": 20
 	},
 	{
+		"ref": "peeringdb:fac/1439",
+		"source": "https://www.nessus.at/ndc1",
+		"accessed": "2027-01-02",
+		"evidence": "Kalenderjahr: 2025 | Gesamtenergieverbrauch: 2793194 kWh | Stromverbrauch der Informationstechnologie: 1955302 kWh",
+		"pue": 1.43
+	},
+	{
 		"ref": "peeringdb:fac/14516",
 		"source": "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm",
 		"accessed": "2027-01-02",
@@ -4066,6 +4415,17 @@
 		"accessed": "2027-01-02",
 		"evidence": "Kelowna 100% Kelowna, BC Grid (utility tariff) Cloud and colocation 1.1 MW",
 		"capacityMw": 1.1
+	},
+	{
+		"ref": "peeringdb:fac/14620",
+		"source": "https://www.raitec.at/de/unser-unternehmen/informationen-energieeffizienzgesetz.html",
+		"accessed": "2027-01-02",
+		"evidence": "RR1a | 8074 Raaba-Grambach | Inbetriebnahme 2013 | Fläche Serverräume 812,00 m² | Elektrische Nennleistung 500 kW | 2025 Stromverbrauch Gesamt 5.493.391 kWh | Stromverbrauch IT 3.222.281 kWh",
+		"capacityMw": 0.5,
+		"yearBuilt": 2013,
+		"technicalSpace": "812m²",
+		"pue": 1.7,
+		"description": "RAITEC reports 812 m² of server rooms at RR1a in Raaba-Grambach. The facility opened in 2013 and has a rated power of 500 kW."
 	},
 	{
 		"ref": "peeringdb:fac/14684",
@@ -4094,6 +4454,14 @@
 		"accessed": "2027-01-02",
 		"evidence": "Uptime Tier III (Facility)",
 		"tier": "Tier III"
+	},
+	{
+		"ref": "peeringdb:fac/15054",
+		"source": "https://newsroom.orange.com/two-new-orange-data-centers/?lang=eng",
+		"accessed": "2027-01-02",
+		"evidence": "By commissioning two new data centers, in Amilly in the Centre-Val de Loire region and in Val-de-Reuil in Normandy, where the first data center has been in operation since 2012, Orange is placing the energy efficiency of its infrastructures at the heart of its Net Zero Carbon goal by 2040. The two identical buildings will cover 16,000 sq. m., including 5,000 sq. m. of computer rooms.",
+		"technicalSpace": "5,000m²",
+		"yearBuilt": 2022
 	},
 	{
 		"ref": "peeringdb:fac/15128",
@@ -4227,6 +4595,22 @@
 		"capacityMw": 2.4
 	},
 	{
+		"ref": "peeringdb:fac/2108",
+		"source": "https://www.nexeren.com/nos-datacenters",
+		"accessed": "2027-01-02",
+		"evidence": "CBZ Cébazat – Clermont-Ferrand (63) 390 m 2 – 104 baies – 200 KW IT – PUE 1,26",
+		"capacityMw": 0.2,
+		"pue": 1.26,
+		"technicalSpace": "390m²"
+	},
+	{
+		"ref": "peeringdb:fac/225",
+		"source": "https://www.sunevision.com/mega-i",
+		"accessed": "2027-01-02",
+		"evidence": "350,000 sq ft Gross Floor Area 10MW Power Capacity",
+		"capacityMw": 10
+	},
+	{
 		"ref": "peeringdb:fac/2357",
 		"source": "https://www.cyrusone.com/data-centers/north-america/norwalk-ct",
 		"accessed": "2027-01-02",
@@ -4288,6 +4672,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "60.5MW of critical IT load, average power density of 2",
 		"capacityMw": 60.5
+	},
+	{
+		"ref": "peeringdb:fac/3109",
+		"source": "https://www.nessus.at/ndc2",
+		"accessed": "2027-01-02",
+		"evidence": "Kalenderjahr: 2025 | Gesamtenergieverbrauch: 6388721 kWh | Stromverbrauch der Informationstechnologie: 4790893 kWh",
+		"pue": 1.33
 	},
 	{
 		"ref": "peeringdb:fac/3535",
@@ -4556,6 +4947,21 @@
 		"accessed": "2027-01-02",
 		"evidence": "Isando Campus (JB1/JB3/JB5: 70MW)",
 		"capacityMw": 70
+	},
+	{
+		"ref": "peeringdb:fac/8507",
+		"source": "https://chayora.com/en/decoding-computing-power-needs-embracing-the-data-center-revolution-in-the-aigc-era",
+		"accessed": "2027-01-02",
+		"evidence": "For example, the cooling system at the Chayora Tianjin Data Center utilizes innovative pre-cooling technology to extend natural cooling, lowering the annual average PUE to 1.19 and offering customers 100% renewable energy options.",
+		"pue": 1.19
+	},
+	{
+		"ref": "peeringdb:fac/8507",
+		"source": "https://chayora.com/en/chayora-launches-next-generation-of-high-density-data-center-solution-ingenuity",
+		"accessed": "2027-01-02",
+		"evidence": "Chayora’s Tianjin Data Center Campus, officially launched in October 2020, is the only data center in China to have obtained Uptime Institute’s Tier III Certificates across its design, facility, and operations categories.",
+		"tier": "Tier III",
+		"yearBuilt": 2020
 	},
 	{
 		"ref": "peeringdb:fac/8639",

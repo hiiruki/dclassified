@@ -15726,6 +15726,13 @@
 			"accessed": "2026-12-29"
 		},
 		{
+			"operator": "VNET a.s.",
+			"country": "SK",
+			"website": "https://www.vnet.sk/en/business/data/housing/",
+			"source": "https://www.vnet.sk/en/business/data/housing/",
+			"accessed": "2027-01-02"
+		},
+		{
 			"operator": "VNET Group, Inc.",
 			"website": "https://www.vnet.com/",
 			"source": "https://www.vnet.com/",
@@ -15736,6 +15743,13 @@
 			"country": "CN",
 			"website": "https://www.vnet.com/",
 			"source": "https://www.vnet.com/",
+			"accessed": "2027-01-02"
+		},
+		{
+			"operator": "VNET Slovakia",
+			"country": "SK",
+			"website": "https://www.vnet.sk/en/business/data/housing/",
+			"source": "https://www.vnet.sk/en/business/data/housing/",
 			"accessed": "2027-01-02"
 		},
 		{

@@ -333,6 +333,41 @@ test('a curated site without a mapped building joins the listing with its code',
 	);
 });
 
+test('an explicit link picks the right building even when both share the campus code', () => {
+	const own = curated(
+		{
+			name: 'Aruba IT3 DC-C',
+			precision: 'city',
+			country: 'IT',
+			position: [9.5881, 45.6978],
+			capacityMw: 3,
+			same: ['datacentermap:16979']
+		},
+		'Aruba'
+	);
+	const listings = directory('datacentermap', [
+		{
+			key: '16977',
+			name: 'Aruba.it IT3 DC-A',
+			country: 'IT',
+			operator: 'Aruba',
+			position: [9.588697, 45.706868]
+		},
+		{
+			key: '16979',
+			name: 'Aruba.it IT3 DC-C',
+			country: 'IT',
+			operator: 'Aruba',
+			position: [9.590141, 45.706417]
+		}
+	]);
+	const { sites } = dedupe([...own, ...readDirectory(...listings)]);
+	expect(sites).toHaveLength(2);
+	expect(
+		sites.find((site) => site.refs.includes('datacentermap:16979'))?.capacityMw[0]?.value
+	).toBe(3);
+});
+
 test('listings a curated entry links become one site, others stay apart', () => {
 	const listings = [
 		...readDirectory(...directory('peeringdb', [{ name: 'NSSC-Abuja' }, { name: 'AMS7' }])),

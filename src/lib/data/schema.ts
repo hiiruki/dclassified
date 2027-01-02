@@ -320,6 +320,7 @@ export const SiteFactsSchema = v.array(
 		source: WebUrl,
 		accessed: IsoDate,
 		evidence: Text,
+		description: v.optional(Text),
 		...KEY_FACTS
 	})
 );

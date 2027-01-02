@@ -817,3 +817,17 @@ was taken from them.
 | Technical space | 23,706 | 22,717 |
 
 Most operators publish none of these per site, so most of the remaining fields stay empty.
+
+## 2027-01-02: installed power and campus expansion
+
+Aruba's [2025 disclosure](https://www.aruba.it/documents/certifications/it/dati-di-efficienza-energetica.aspx)
+gives installed IT power and data hall area by building. At Ponte San Pietro the three buildings
+share a campus code, so their explicit matches take precedence over a name match. In Rome only
+DC-A appears in the disclosure. [Aruba's filing](https://va.mite.gov.it/File/Documento/1278525)
+describes DC-B as under construction.
+
+[Telehouse South](https://www.telehouse.net/wp-content/uploads/2025/08/Telehouse-South-Fact-Sheet-2025.pdf)
+reports 7.4 MW in service and 18 MW at full build-out. [Nscale Glomfjord](https://www.nscale.com/ai-infrastructure/glomfjord)
+reports 30 MW in service and 60 MW after expansion. The map uses the operating figure in both cases.
+For Austrian sites reporting annual energy totals, PUE is total energy divided by IT energy for the
+same year, rounded to two decimals.

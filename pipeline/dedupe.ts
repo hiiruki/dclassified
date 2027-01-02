@@ -260,7 +260,9 @@ function joinOperatorLists(
 	const claims = new Map<SourceRecord[], SourceRecord[]>();
 	for (const record of unmapped) {
 		const found = (byCountry.get(record.draft.country) ?? []).filter((group) =>
-			group.some((member) => sameListing(record, member))
+			group.some((member) =>
+				record.same ? record.same.includes(refOf(member)) : sameListing(record, member)
+			)
 		);
 		const exact = found.filter((group) =>
 			group.some((one) => compareCodes(record, one) === 'same')

@@ -761,6 +761,13 @@
 		"certifications": ["ISO 50001", "ISO 14001", "ISO 9001", "PCI-DSS"]
 	},
 	{
+		"website": "https://www.telehouse.net/data-centre-services/uk/london/telehouse-south/",
+		"source": "https://www.telehouse.net/wp-content/uploads/2025/08/Telehouse-South-Fact-Sheet-2025.pdf",
+		"accessed": "2027-01-02",
+		"capacityMw": 7.4,
+		"description": "With an existing IT capacity of 7.4MW, Telehouse South will provide a maximum of 18MW of IT power on full build out."
+	},
+	{
 		"website": "https://www.verne.co/finland",
 		"source": "https://www.verne.co/hubfs/Datasheet-Finland.pdf",
 		"accessed": "2026-12-31",

@@ -277907,7 +277907,7 @@
 		},
 		{
 			"id": 18461,
-			"address": "Via di San Clemente, 53, Ponte San Pietro, 24036",
+			"address": "Via San Clemente 53, Ponte San Pietro, Lombardy, Italy",
 			"position": [9.588697, 45.706868],
 			"precision": "address",
 			"locationSource": "https://www.datacentermap.com/italy/bergamo/arubait-it3-dc-a/",
@@ -277915,40 +277915,23 @@
 			"checks": [
 				{
 					"source": "arcgis",
-					"url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=Via+di+San+Clemente%2C+53%2C+Ponte+San+Pietro%2C+24036%2C+Italy&f=json&maxLocations=3&outFields=Match_addr%2CAddr_type%2CPlace_addr",
+					"url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=Via+San+Clemente+53%2C+Ponte+San+Pietro%2C+Lombardy%2C+Italy&f=json&maxLocations=3&outFields=Match_addr%2CAddr_type%2CPlace_addr",
 					"accessed": "2027-01-01",
 					"matched": true,
 					"level": "address",
 					"position": [9.590486441548, 45.706616083955],
 					"label": "Via San Clemente 53, 24036, Ponte San Pietro, Bergamo",
-					"score": 99.99,
+					"score": 100,
 					"distanceM": 142
 				}
 			]
 		},
 		{
 			"id": 18462,
-			"address": "Via di San Clemente, 53, Ponte San Pietro, 24036",
+			"address": "Via San Clemente 53, Ponte San Pietro, Lombardy, Italy",
 			"position": [9.591506, 45.703374],
 			"precision": "address",
 			"locationSource": "https://www.datacentermap.com/italy/bergamo/arubait-it3-dc-b/",
-			"verdict": "unverified",
-			"checks": [
-				{
-					"source": "nominatim",
-					"url": "https://nominatim.openstreetmap.org/search?q=Via+di+San+Clemente%2C+53%2C+Ponte+San+Pietro%2C+24036%2C+Italy&format=jsonv2&limit=3&addressdetails=1&accept-language=en",
-					"accessed": "2027-01-01",
-					"matched": false,
-					"level": "address"
-				}
-			]
-		},
-		{
-			"id": 18464,
-			"address": "Via San Clemente 53, Ponte San Pietro, Lombardy, Italy",
-			"position": [9.590129, 45.703675],
-			"precision": "address",
-			"locationSource": "https://www.datacentermap.com/italy/bergamo/arubait-it3-dc-d/",
 			"verdict": "unverified",
 			"checks": [
 				{
@@ -277960,6 +277943,27 @@
 					"position": [9.590486441548, 45.706616083955],
 					"label": "Via San Clemente 53, 24036, Ponte San Pietro, Bergamo",
 					"score": 100,
+					"distanceM": 369
+				}
+			]
+		},
+		{
+			"id": 18464,
+			"address": "Via di San Clemente, 53, Ponte San Pietro, 24036",
+			"position": [9.590129, 45.703675],
+			"precision": "address",
+			"locationSource": "https://www.datacentermap.com/italy/bergamo/arubait-it3-dc-d/",
+			"verdict": "unverified",
+			"checks": [
+				{
+					"source": "arcgis",
+					"url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=Via+di+San+Clemente%2C+53%2C+Ponte+San+Pietro%2C+24036%2C+Italy&f=json&maxLocations=3&outFields=Match_addr%2CAddr_type%2CPlace_addr",
+					"accessed": "2027-01-01",
+					"matched": true,
+					"level": "address",
+					"position": [9.590486441548, 45.706616083955],
+					"label": "Via San Clemente 53, 24036, Ponte San Pietro, Bergamo",
+					"score": 99.99,
 					"distanceM": 328
 				}
 			]
