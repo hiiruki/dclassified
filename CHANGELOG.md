@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.9.0](https://github.com/hiiruki/dclassified/compare/v1.8.0...v1.9.0) (2027-01-02)
+
+
+### Features
+
+* **data:** fill capacity, PUE and more from registers and filings ([f7956ce](https://github.com/hiiruki/dclassified/commit/f7956ce001e46f9ab00ba88c8913d4f7d89df96aabd35838c4fb982b09c9a76f))
+* **data:** fill more site facts from operator disclosures ([dfc6061](https://github.com/hiiruki/dclassified/commit/dfc6061a7b5230f0471dd30f83a24321d052ec45ad52c8722dd7dc1a8529fee0))
+* draw a missing footprint on the 404 page ([628185e](https://github.com/hiiruki/dclassified/commit/628185ee9bde390118c4a785c563df6feb633091f9736c8e9a8dfc1fcc8956a2))
+* replace the site icon with the building D mark ([b6899a9](https://github.com/hiiruki/dclassified/commit/b6899a97177d64bd253539b7b143888c3b74b42f998a0a73ab4494418b761d39))
+
+
+### Bug fixes
+
+* **data:** add official logos for Layer3 and Galaxy Backbone ([1b781dd](https://github.com/hiiruki/dclassified/commit/1b781dd9a6f9d54958c3ae860dab4e02b1b1719ce6e156a95519748c1f5b6718))
+* **data:** audit OpenStreetMap records and rebuild dataset ([4517fbc](https://github.com/hiiruki/dclassified/commit/4517fbcd0585f32cb2b1d91597c3e5f10cc3371c91c465960bb2332192b81a00))
+* **data:** correct Aruba and Telehouse capacity and fill site facts ([dcf1fd7](https://github.com/hiiruki/dclassified/commit/dcf1fd7ba2fd78fc4913eb0127bfe6af8dc9278195641cf95252b24230fe6c89))
+* **data:** date the dataset by its last change ([7144f5e](https://github.com/hiiruki/dclassified/commit/7144f5ef5f9e9de2a12c42e784107b668af5e77d77bee2a8e8e52f4d2cbf0d66))
+* **data:** fill missing operator logos and correct mask contrast ([8ce0ee7](https://github.com/hiiruki/dclassified/commit/8ce0ee7cd162319762f3aafb57e071360126f2a723f45649fdaf6486b1309ab4))
+* **data:** fill missing operator websites and QuoVadis logo ([a1f9a43](https://github.com/hiiruki/dclassified/commit/a1f9a43dad36c6631d2ad7bfb8ef9ebb81d60197390c782decbf9cb32098a4f7))
+* **data:** include new operator logo in image sizes ([f719a52](https://github.com/hiiruki/dclassified/commit/f719a5270701243eb48e741a80b5b02a9d0fcc5b17849435f451db010a4935a7))
+* **data:** keep full change history and date each run ([fee4acd](https://github.com/hiiruki/dclassified/commit/fee4acde33f5c8d9f2516bac04bf99aa0edf3bd6d0806e3d48e3fbf552b74760))
+* **data:** merge Galaxy Backbone Abuja records and add facts ([d10b0d2](https://github.com/hiiruki/dclassified/commit/d10b0d283416bd2d15d66be951013665d333b4710a3e66163412a7d6f0ec137e))
+* **data:** paginate the full change history ([467bb24](https://github.com/hiiruki/dclassified/commit/467bb24e36b82659794c8c193b83b06a1dc4e5ef898144d803d889dde5f175e7))
+* **data:** rebuild the dataset with the corrected rules ([a9223c8](https://github.com/hiiruki/dclassified/commit/a9223c8b8335ab2ff4c93b453b1a49b214e89f69b7338e976204d40d146d4f53))
+* **pipeline:** count site codes within one operator ([97e1f21](https://github.com/hiiruki/dclassified/commit/97e1f21406d4f318599f720f4a46a497bfce20f475afe978f14aa36efc8579fc))
+* **pipeline:** repair texts and drop facts that cannot be true ([f6464a1](https://github.com/hiiruki/dclassified/commit/f6464a17c0bffee8fb1125698264e96b5545c203a5094f1c3af8be968242c2bd))
+
 ## [1.8.0](https://github.com/hiiruki/dclassified/compare/v1.7.0...v1.8.0) (2027-01-01)
 
 
