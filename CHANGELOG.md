@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.0](https://github.com/hiiruki/dclassified/compare/v1.10.0...v1.11.0) (2027-01-02)
+
+
+### Features
+
+* **data:** fill Equinix colocation space from IBX pages ([32fed01](https://github.com/hiiruki/dclassified/commit/32fed01537c23f01f44965dcfc88d191ceb8cc3769edc1c2a7d0bcaad5f66534))
+
 ## [1.10.0](https://github.com/hiiruki/dclassified/compare/v1.9.0...v1.10.0) (2027-01-02)
 
 
