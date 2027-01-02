@@ -42,6 +42,7 @@ export function readCurated(
 			},
 			shape: null,
 			isBuilding: false,
+			...(entry.same ? { same: entry.same } : {}),
 			labels: [entry.name],
 			operatorKeys: operatorKeys([operator], qids.get(nameWithoutLegalForm(operator))),
 			street: null

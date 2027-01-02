@@ -333,6 +333,20 @@ test('a curated site without a mapped building joins the listing with its code',
 	);
 });
 
+test('listings a curated entry links become one site, others stay apart', () => {
+	const listings = [
+		...readDirectory(...directory('peeringdb', [{ name: 'NSSC-Abuja' }, { name: 'AMS7' }])),
+		...readDirectory(...directory('datacentermap', [{ name: 'National Shared Services Center' }]))
+	];
+	expect(dedupe(listings).sites).toHaveLength(3);
+	const own = curated({
+		name: 'National Shared Services Centre',
+		same: ['peeringdb:entry-0', 'datacentermap:entry-0', 'baxtel:gone']
+	});
+	const { sites } = dedupe([...own, ...listings]);
+	expect(sites.map((site) => site.refs.length).sort()).toEqual([1, 3]);
+});
+
 test('a campus listing does not join two mapped buildings', () => {
 	const building = (id: number, name: string, meters: number) => {
 		const [found] = pick('node/2745067310');

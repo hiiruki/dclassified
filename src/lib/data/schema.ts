@@ -333,6 +333,8 @@ export const CuratedFileSchema = v.strictObject({
 		v.strictObject({
 			/** Unique and stable within the file. */
 			key: Slug,
+			/** Directory listings a person found to be this site although their names disagree. */
+			same: v.optional(v.array(Ref)),
 			kind: v.picklist(KINDS),
 			name: Text,
 			address: v.optional(Text),

@@ -175,6 +175,9 @@ not have stay empty. Directory facts that mention physical security details are 
 they reach a snapshot, because the project is also used by law enforcement.
 Listings that name the same operator and building are grouped before they are matched against
 mapped sites, so two directories that list one site become one, and each may add its own facts.
+Where listings name one site too differently for the rules, such as `NSSC-Abuja` and `National
+Shared Services Center`, a curated entry links them by ref in `same`. Use it only when a source
+shows that they are one site.
 
 Photographs in the snapshots are the directory's own URLs. `scripts/directories/photos.mjs` takes
 each one once, stores it in the R2 bucket and writes the path `/photos/...` under which the Worker

@@ -217898,23 +217898,6 @@
 			]
 		},
 		{
-			"id": 15316,
-			"address": "1243 Kur Mohammed Ave, Abuja, 900103",
-			"position": [7.493668, 9.065027],
-			"precision": "address",
-			"locationSource": "https://www.datacentermap.com/nigeria/abuja/national-shared-services-center-nssc/",
-			"verdict": "unverified",
-			"checks": [
-				{
-					"source": "nominatim",
-					"url": "https://nominatim.openstreetmap.org/search?q=1243+Kur+Mohammed+Ave%2C+Abuja%2C+900103%2C+Nigeria&format=jsonv2&limit=3&addressdetails=1&accept-language=en",
-					"accessed": "2026-12-31",
-					"matched": false,
-					"level": "address"
-				}
-			]
-		},
-		{
 			"id": 15317,
 			"address": "1rue de l'informatique, Lomé, 00000",
 			"position": [1.191654, 6.170281],
@@ -345206,30 +345189,6 @@
 				{
 					"source": "nominatim",
 					"url": "https://nominatim.openstreetmap.org/search?q=ul.+W%C5%82oc%C5%82awska+167%2C+Torun%2C+Kuyavian-Pomeranian+Voivodeship%2C+Poland&format=jsonv2&limit=3&addressdetails=1&accept-language=en",
-					"accessed": "2027-01-01",
-					"matched": false,
-					"level": "address"
-				}
-			]
-		},
-		{
-			"id": 28568,
-			"address": "70 Kur Mohammed Avenue, Abuja, Federal Capital Territory, Nigeria",
-			"position": [7.489297, 9.064331],
-			"precision": "city",
-			"locationSource": "https://www.openstreetmap.org/node/31203257",
-			"verdict": "unverified",
-			"checks": [
-				{
-					"source": "arcgis",
-					"url": "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=70+Kur+Mohammed+Avenue%2C+Abuja%2C+Federal+Capital+Territory%2C+Nigeria&f=json&maxLocations=3&outFields=Match_addr%2CAddr_type%2CPlace_addr",
-					"accessed": "2026-12-31",
-					"matched": false,
-					"level": "address"
-				},
-				{
-					"source": "nominatim",
-					"url": "https://nominatim.openstreetmap.org/search?q=70+Kur+Mohammed+Avenue%2C+Abuja%2C+Federal+Capital+Territory%2C+Nigeria&format=jsonv2&limit=3&addressdetails=1&accept-language=en",
 					"accessed": "2027-01-01",
 					"matched": false,
 					"level": "address"

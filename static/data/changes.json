@@ -14185,5 +14185,8 @@
 {"date":"2027-01-02","kind":"changed","id":28447,"slug":"oadc-rondebosch-28447","name":"OADC Rondebosch","fields":["website"]},
 {"date":"2027-01-02","kind":"changed","id":16068,"slug":"mtn-lusaka-data-centre-16068","name":"MTN Lusaka Data Centre","fields":["website"]},
 {"date":"2027-01-02","kind":"changed","id":20536,"slug":"adc-harare-20536","name":"ADC Harare","fields":["website"]},
-{"date":"2027-01-02","kind":"changed","id":21505,"slug":"adc-harare-21505","name":"ADC Harare","fields":["website"]}
+{"date":"2027-01-02","kind":"changed","id":21505,"slug":"adc-harare-21505","name":"ADC Harare","fields":["website"]},
+{"date":"2027-01-02","kind":"changed","id":9386,"slug":"galaxy-backbone-nssc-abuja-9386","name":"National Shared Services Centre Data Center 1 (NSSC DC1)","fields":["name","operator","capacityMw","tier","description","security","website"]},
+{"date":"2027-01-02","kind":"removed","id":15316,"slug":"national-shared-services-center-nssc-15316","name":"National Shared Services Center (NSSC)"},
+{"date":"2027-01-02","kind":"removed","id":28568,"slug":"galaxy-backbone-national-shared-services-centre-dc1-28568","name":"Galaxy Backbone National Shared Services Centre DC1"}
 ]

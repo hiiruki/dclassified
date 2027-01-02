@@ -164,8 +164,8 @@ export function sharesCode(a: string[], b: string[]): boolean {
 	return a.some((x) => b.some((y) => x === y || isCodeOf(x, y) || isCodeOf(y, x)));
 }
 
-/** Groups listings that name one site. */
-function groupListings(listed: SourceRecord[]): SourceRecord[][] {
+/** Groups listings that name one site. `linked` holds refs a person found to be one site. */
+function groupListings(listed: SourceRecord[], linked: string[][]): SourceRecord[][] {
 	const byCountry = Map.groupBy(listed, ({ draft }) => draft.country);
 	const groups: SourceRecord[][] = [];
 	for (const records of byCountry.values()) {
@@ -234,6 +234,11 @@ function groupListings(listed: SourceRecord[]): SourceRecord[][] {
 				compareRefs(refOf(x.a), refOf(y.a)) ||
 				compareRefs(refOf(x.b), refOf(y.b))
 		);
+		const byRef = new Map(records.map((record) => [refOf(record), record]));
+		for (const same of linked) {
+			const [first, ...rest] = same.flatMap((ref) => byRef.get(ref) ?? []);
+			for (const other of rest) unite(first as SourceRecord, other);
+		}
 		for (const { a, b } of pairs) unite(a, b);
 		for (const members of groupOf.values()) {
 			groups.push(members.sort((a, b) => compareRefs(refOf(a), refOf(b))));
@@ -698,7 +703,10 @@ export function dedupe(records: SourceRecord[], withheld = new Set<string>()): D
 			draft.kind === 'site' &&
 			draft.location.precision !== 'country'
 	);
-	const groups = groupListings(directory);
+	const groups = groupListings(
+		directory,
+		curated.flatMap(({ same }) => (same ? [same] : []))
+	);
 	joinOperatorLists(
 		curated.filter((record) => at(record).members.length === 1),
 		groups,

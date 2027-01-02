@@ -776,3 +776,16 @@ own header; `operator-logos.mjs` also recognises header and navbar classes aroun
 Three provider entries with singular spellings and the corrected Centre de Calcul name are linked
 by alias. Published operator logos rise from 5,472 to 5,477; 1,112 operators have no verified mark,
 most with no public website.
+
+## 2027-01-02: one record for Galaxy Backbone's Abuja site, and its capacity
+
+Three directories listed the National Shared Services Centre under names too different to match, so
+its facts were spread over IDs 9386, 15316 and 28568. Galaxy Backbone's FAQ names one data center in
+Abuja, so a curated entry now links the listings in `same`, and 9386 stays.
+
+Capacity is 0.825 MW, the figure the operator published with 128 racks; its old page is offline, so
+the source is the directory page that quotes it. The operator's new page says "10 MW+" for Abuja.
+That is not used: it is open-ended, twelve times the earlier figure without an announced expansion,
+and the same page counts three sites where the FAQ counts two. The 2 MW in one listing is what the
+site can grow to. No source gives a PUE for this site, QuoVadis Bermuda or Layer3, and none gives a
+capacity for the last two, so those fields stay empty.

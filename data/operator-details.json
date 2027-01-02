@@ -1043,6 +1043,25 @@
 		"photos": ["https://firebird.ai/assets/mega-dc-1.jpg?v=202607241030"]
 	},
 	{
+		"website": "https://gbb.com.ng/data-center/",
+		"source": "https://datacentreinfo.com/galaxy-backbone-nssc-dc1-abuja/",
+		"accessed": "2027-01-02",
+		"capacityMw": 0.825
+	},
+	{
+		"website": "https://gbb.com.ng/data-center/",
+		"source": "https://gbb.com.ng/2025/01/29/galaxy-backbone-limited-national-shared-service-dc1-ph1-abuja-achieves-uptime-institute-tier-iii-certification-of-constructed-facility/",
+		"accessed": "2027-01-02",
+		"certifications": [
+			"Uptime Institute: Tier III",
+			"ISO 9001:2015",
+			"ISO 20000",
+			"ISO 22301:2019",
+			"ISO 27001",
+			"PCI DSS"
+		]
+	},
+	{
 		"website": "https://gcx.com.kh/specifications/",
 		"source": "https://gcx.com.kh/specifications/",
 		"accessed": "2026-12-31",
@@ -7057,6 +7076,23 @@
 		"source": "https://www.qscale.com/q01-campus",
 		"accessed": "2026-12-31",
 		"pue": 1.2
+	},
+	{
+		"website": "https://www.quovadis.bm/",
+		"source": "https://www.quovadis.bm/datacentre-services/colocation/",
+		"accessed": "2027-01-02",
+		"technical": [
+			"N+N redundant power, UPS and cooling",
+			"Multiple power feeds, generators and on-site fuel storage",
+			"Raised floor",
+			"Full or half 48U racks"
+		]
+	},
+	{
+		"website": "https://www.quovadis.bm/",
+		"source": "https://www.quovadis.bm/blog/soc2-datacentre-compliance/",
+		"accessed": "2027-01-02",
+		"certifications": ["SOC 2 Type II"]
 	},
 	{
 		"website": "https://www.qtsdatacenters.com/data-centers/manassas",

@@ -44,6 +44,8 @@ export interface SourceRecord {
 	operatorKeys: string[];
 	/** Null when the source gives no house number, or gives it in free text only. */
 	street: Street | null;
+	/** Refs of directory listings that a curated entry says are this site. */
+	same?: string[];
 	/**
 	 * A point whose only evidence is the data-center tag and a name. Kept only when another source
 	 * publishes the same site.
