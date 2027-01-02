@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/hiiruki/dclassified/compare/v1.9.0...v1.10.0) (2027-01-02)
+
+
+### Features
+
+* **data:** fill site facts from remaining operator lists ([2894410](https://github.com/hiiruki/dclassified/commit/2894410f354dc74dd81dbfd81b4969ce9f6fa91fbd0e921ca8ec343edc982c7f))
+
 ## [1.9.0](https://github.com/hiiruki/dclassified/compare/v1.8.0...v1.9.0) (2027-01-02)
 
 
