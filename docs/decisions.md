@@ -868,3 +868,18 @@ differed from the record (SY5b) were left out. The pages give no per-building po
 PUE. Switch's MVA tables, Sabey's campus mission-critical square footage and PDG campus totals
 were also left out where the records are single buildings or the figures are "up to" or campus
 aggregates.
+
+## 2027-01-02: STACK building rows and Digital Realty building size
+
+STACK location pages list each building with its critical capacity in MW and floor area in sq ft.
+33 buildings gained a technical space figure from those rows. The same pages disagreed with
+directory claims for four capacities (CHI01A 15 MW, NAL01A 11 MW, NAL01B 51 MW, POR01B 72 MW) and
+for OSL03B's technical space (34,745 ft² instead of 900 m²); those directory claims were replaced
+by the operator's page.
+
+Digital Realty data center pages list "Total building size" in ft² and m². The dataset already
+uses that figure for technical space where it had one (for example ZUR1), so ten more sites were
+filled from the pages matched through the sitemap. NBO2's page conflicts with its 2026 property
+factsheet and was skipped; HND10+HND11 and STO1-6 were skipped because the page describes one
+part of a combined record. GDS's per-data-center area table appears only in its 2023 report and
+was left out as stale; H5 and Sabey campus totals were not split across buildings.

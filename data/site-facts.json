@@ -1911,11 +1911,25 @@
 		"capacityMw": 12
 	},
 	{
+		"ref": "baxtel:stack-mil01a",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil01/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL01A 12MW 156,723 SQ FT",
+		"technicalSpace": "156,723 ft²"
+	},
+	{
 		"ref": "baxtel:stack-mil01b",
 		"source": "https://www.stackinfra.com/locations/emea/milan/mil01/",
 		"accessed": "2027-01-02",
 		"evidence": "MIL01B 12MW 209,466 SQ FT",
 		"capacityMw": 12
+	},
+	{
+		"ref": "baxtel:stack-mil01b",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil01/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL01B 12MW 209,466 SQ FT",
+		"technicalSpace": "209,466 ft²"
 	},
 	{
 		"ref": "baxtel:stack-mil01c",
@@ -1925,6 +1939,13 @@
 		"capacityMw": 3
 	},
 	{
+		"ref": "baxtel:stack-mil01c",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil01/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL01C 3MW 28,955 SQ FT",
+		"technicalSpace": "28,955 ft²"
+	},
+	{
 		"ref": "baxtel:stack-mil05a",
 		"source": "https://www.stackinfra.com/locations/emea/milan/mil05/",
 		"accessed": "2027-01-02",
@@ -1932,11 +1953,25 @@
 		"capacityMw": 48
 	},
 	{
+		"ref": "baxtel:stack-mil05a",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil05/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL05A 48MW 296,858 SQ FT",
+		"technicalSpace": "296,858 ft²"
+	},
+	{
 		"ref": "baxtel:stack-mil05b",
 		"source": "https://www.stackinfra.com/locations/emea/milan/mil05/",
 		"accessed": "2027-01-02",
 		"evidence": "MIL05B 12MW 76,316 SQ FT",
 		"capacityMw": 12
+	},
+	{
+		"ref": "baxtel:stack-mil05b",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil05/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL05B 12MW 76,316 SQ FT",
+		"technicalSpace": "76,316 ft²"
 	},
 	{
 		"ref": "baxtel:stack-mil07",
@@ -2440,6 +2475,13 @@
 		"evidence": "Gedung pusat data JK2 mulai beroperasi dan memperoleh sertifikat Tier IV Facility dari Uptime Institute",
 		"accessed": "2027-01-02",
 		"tier": "Tier IV"
+	},
+	{
+		"ref": "curated:digital-realty/hkg10",
+		"source": "https://www.digitalrealty.com/data-centers/asia-pacific/hong-kong/hkg10",
+		"accessed": "2027-01-02",
+		"evidence": "Total building size : 186,500 ft² (17,350 m²)",
+		"technicalSpace": "186,500 ft² (17,350m²)"
 	},
 	{
 		"ref": "curated:digitalocean/blr1",
@@ -3053,6 +3095,99 @@
 		"pue": 1.53
 	},
 	{
+		"ref": "datacentermap:15001",
+		"source": "https://www.stackinfra.com/locations/emea/copenhagen/cop02/",
+		"accessed": "2027-01-02",
+		"evidence": "COP02A 48MW 233,135 SQ FT",
+		"technicalSpace": "233,135 ft²"
+	},
+	{
+		"ref": "datacentermap:15002",
+		"source": "https://www.stackinfra.com/locations/emea/copenhagen/cop02/",
+		"accessed": "2027-01-02",
+		"evidence": "COP02B 24MW 131,405 SQ FT",
+		"technicalSpace": "131,405 ft²"
+	},
+	{
+		"ref": "datacentermap:15008",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil04/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL04A 10MW 71,364 SQ FT",
+		"technicalSpace": "71,364 ft²"
+	},
+	{
+		"ref": "datacentermap:15009",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil04/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL04B 20MW 107,209 SQ FT",
+		"technicalSpace": "107,209 ft²"
+	},
+	{
+		"ref": "datacentermap:15010",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil04/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL04C 10MW 62,646 SQ FT",
+		"technicalSpace": "62,646 ft²"
+	},
+	{
+		"ref": "datacentermap:15011",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil04/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL04D 24MW 107,209 SQ FT",
+		"technicalSpace": "107,209 ft²"
+	},
+	{
+		"ref": "datacentermap:15012",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil06/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL06A 30 MW 164,688 SQ FT",
+		"technicalSpace": "164,688 ft²"
+	},
+	{
+		"ref": "datacentermap:15013",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil06/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL06B 10 MW 61,892 SQ FT",
+		"technicalSpace": "61,892 ft²"
+	},
+	{
+		"ref": "datacentermap:15014",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil09/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL09A 48MW 322,917 SQ FT",
+		"technicalSpace": "322,917 ft²"
+	},
+	{
+		"ref": "datacentermap:15017",
+		"source": "https://www.stackinfra.com/locations/asia-pacific/tokyo/tky01/",
+		"accessed": "2027-01-02",
+		"evidence": "TKY01B 18MW 228,000 SQ FT",
+		"technicalSpace": "228,000 ft²"
+	},
+	{
+		"ref": "datacentermap:15019",
+		"source": "https://www.stackinfra.com/locations/americas/dallas-fort-worth/dfw01/",
+		"accessed": "2027-01-02",
+		"evidence": "DFW01C 48MW 332,000 SQ FT",
+		"technicalSpace": "332,000 ft²"
+	},
+	{
+		"ref": "datacentermap:15020",
+		"source": "https://www.stackinfra.com/locations/americas/new-albany/nal01/",
+		"accessed": "2027-01-02",
+		"evidence": "NAL01B 51MW 332,000 SQ FT",
+		"technicalSpace": "332,000 ft²",
+		"capacityMw": 51
+	},
+	{
+		"ref": "datacentermap:15026",
+		"source": "https://www.stackinfra.com/locations/americas/portland/por01/",
+		"accessed": "2027-01-02",
+		"evidence": "POR01B 72MW 215,000 SQ FT",
+		"technicalSpace": "215,000 ft²",
+		"capacityMw": 72
+	},
+	{
 		"ref": "datacentermap:15108",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -3356,6 +3491,85 @@
 		"technicalSpace": "28,000+ ft²"
 	},
 	{
+		"ref": "datacentermap:9604",
+		"source": "https://www.stackinfra.com/locations/americas/chicago/chi01/",
+		"accessed": "2027-01-02",
+		"evidence": "CHI01A 15MW 221,000 SQ FT",
+		"technicalSpace": "221,000 ft²",
+		"capacityMw": 15
+	},
+	{
+		"ref": "datacentermap:9605",
+		"source": "https://www.stackinfra.com/locations/americas/chicago/chi01/",
+		"accessed": "2027-01-02",
+		"evidence": "CHI01B 24MW 202,000 SQ FT",
+		"technicalSpace": "202,000 ft²"
+	},
+	{
+		"ref": "datacentermap:9606",
+		"source": "https://www.stackinfra.com/locations/americas/dallas-fort-worth/dfw01/",
+		"accessed": "2027-01-02",
+		"evidence": "DFW01A 21MW 318,000 SQ FT",
+		"technicalSpace": "318,000 ft²"
+	},
+	{
+		"ref": "datacentermap:9607",
+		"source": "https://www.stackinfra.com/locations/americas/dallas-fort-worth/dfw01/",
+		"accessed": "2027-01-02",
+		"evidence": "DFW01B 11MW 156,000 SQ FT",
+		"technicalSpace": "156,000 ft²"
+	},
+	{
+		"ref": "datacentermap:9611",
+		"source": "https://www.stackinfra.com/locations/americas/new-albany/nal01/",
+		"accessed": "2027-01-02",
+		"evidence": "NAL01A 11MW 116,000 SQ FT",
+		"technicalSpace": "116,000 ft²",
+		"capacityMw": 11
+	},
+	{
+		"ref": "datacentermap:9617",
+		"source": "https://www.stackinfra.com/locations/emea/stockholm/sto01/",
+		"accessed": "2027-01-02",
+		"evidence": "STO01B 18 MW 80,729 SQ FT",
+		"technicalSpace": "80,729 ft²"
+	},
+	{
+		"ref": "datacentermap:9618",
+		"source": "https://www.stackinfra.com/locations/asia-pacific/tokyo/tky01/",
+		"accessed": "2027-01-02",
+		"evidence": "TKY01A 18MW 228,000 SQ FT",
+		"technicalSpace": "228,000 ft²"
+	},
+	{
+		"ref": "datacentermap:9623",
+		"source": "https://www.stackinfra.com/locations/emea/milan/mil03/",
+		"accessed": "2027-01-02",
+		"evidence": "MIL03A 5MW 40,688 SQ FT",
+		"technicalSpace": "40,688 ft²"
+	},
+	{
+		"ref": "datacentermap:9625",
+		"source": "https://www.stackinfra.com/locations/emea/oslo/osl03/",
+		"accessed": "2027-01-02",
+		"evidence": "OSL03B 3MW 34,745 SQ FT",
+		"technicalSpace": "34,745 ft²"
+	},
+	{
+		"ref": "datacentermap:9626",
+		"source": "https://www.stackinfra.com/locations/emea/oslo/osl03/",
+		"accessed": "2027-01-02",
+		"evidence": "OSL03C 3MW 33,874 SQ FT",
+		"technicalSpace": "33,874 ft²"
+	},
+	{
+		"ref": "datacentermap:9627",
+		"source": "https://www.stackinfra.com/locations/emea/oslo/osl03/",
+		"accessed": "2027-01-02",
+		"evidence": "OSL03D 6MW 37,845 SQ FT",
+		"technicalSpace": "37,845 ft²"
+	},
+	{
 		"ref": "datacentermap:9638",
 		"source": "https://stimmt-penta-infra.ams3.cdn.digitaloceanspaces.com/pdf/Penta_Paris_D236-3_Publication_FR-EN.xlsx",
 		"accessed": "2027-01-02",
@@ -3410,6 +3624,34 @@
 		"accessed": "2027-01-02",
 		"evidence": "this data centre offers 5.6MW of IT power",
 		"capacityMw": 5.6
+	},
+	{
+		"ref": "datacentreinfo:digital-realty-hong-kong-hkg10",
+		"source": "https://www.digitalrealty.com/data-centers/asia-pacific/hong-kong/hkg10",
+		"accessed": "2027-01-02",
+		"evidence": "Total building size : 186,500 ft² (17,350 m²)",
+		"technicalSpace": "186,500 ft² (17,350m²)"
+	},
+	{
+		"ref": "datacentreinfo:digital-realty-hong-kong-hkg11",
+		"source": "https://www.digitalrealty.com/data-centers/asia-pacific/hong-kong/hkg11",
+		"accessed": "2027-01-02",
+		"evidence": "Total building size : 180,500 ft² (16,800 m²)",
+		"technicalSpace": "180,500 ft² (16,800m²)"
+	},
+	{
+		"ref": "datacentreinfo:digital-realty-singapore-sin10",
+		"source": "https://www.digitalrealty.com/data-centers/asia-pacific/singapore/sin10",
+		"accessed": "2027-01-02",
+		"evidence": "Total building size : 378,000 ft² (35,150 m²)",
+		"technicalSpace": "378,000 ft² (35,150m²)"
+	},
+	{
+		"ref": "datacentreinfo:digital-realty-singapore-sin11",
+		"source": "https://www.digitalrealty.com/data-centers/asia-pacific/singapore/sin11",
+		"accessed": "2027-01-02",
+		"evidence": "Total building size : 90,500 ft² (8,400 m²)",
+		"technicalSpace": "90,500 ft² (8,400m²)"
 	},
 	{
 		"ref": "datacentreinfo:green-mountain-osl-enebakk",
@@ -3720,6 +3962,13 @@
 		"capacityMw": 7.8
 	},
 	{
+		"ref": "osm:relation/1190245",
+		"source": "https://www.digitalrealty.com/data-centers/emea/paris/par6",
+		"accessed": "2027-01-02",
+		"evidence": "Total building size : 26,000 ft² (2,400 m²)",
+		"technicalSpace": "26,000 ft² (2,400m²)"
+	},
+	{
 		"ref": "osm:relation/3945245",
 		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
 		"accessed": "2027-01-02",
@@ -3755,6 +4004,13 @@
 		"evidence": "Rechenzentrum CA31 - IN-Campus, IN-Campus GmbH, 85053: NAL-IT 2000 kW, PUE 1.32",
 		"capacityMw": 2,
 		"pue": 1.32
+	},
+	{
+		"ref": "osm:way/1028687251",
+		"source": "https://www.stackinfra.com/locations/emea/oslo/osl04/",
+		"accessed": "2027-01-02",
+		"evidence": "OSL04C 6MW 56,284 SQ FT",
+		"technicalSpace": "56,284 ft²"
 	},
 	{
 		"ref": "osm:way/105283862",
@@ -3835,6 +4091,20 @@
 		"accessed": "2027-01-02",
 		"evidence": "FRA21, Vantage Data Centers Germany GmbH, 65479: NAL-IT 1 kW, PUE 1.25",
 		"pue": 1.25
+	},
+	{
+		"ref": "osm:way/1164840308",
+		"source": "https://www.stackinfra.com/locations/emea/oslo/osl04/",
+		"accessed": "2027-01-02",
+		"evidence": "OSL04E 6MW 59,771 SQ FT",
+		"technicalSpace": "59,771 ft²"
+	},
+	{
+		"ref": "osm:way/1164840309",
+		"source": "https://www.stackinfra.com/locations/emea/oslo/osl04/",
+		"accessed": "2027-01-02",
+		"evidence": "OSL04A 6MW 59,771 SQ FT",
+		"technicalSpace": "59,771 ft²"
 	},
 	{
 		"ref": "osm:way/1227604493",
@@ -4386,6 +4656,13 @@
 		"pue": 1.35
 	},
 	{
+		"ref": "osm:way/289620443",
+		"source": "https://www.digitalrealty.com/data-centers/americas/silicon-valley/sfo10",
+		"accessed": "2027-01-02",
+		"evidence": "Total building size : 495,000 ft² (46,000 m²)",
+		"technicalSpace": "495,000 ft² (46,000m²)"
+	},
+	{
 		"ref": "osm:way/29120456",
 		"source": "https://corporate.ovhcloud.com/sites/default/files/2026-11/ovhcloud_2026_urd_en_mel_26_11_13_16h.pdf",
 		"accessed": "2027-01-02",
@@ -4586,6 +4863,13 @@
 		"pue": 1.59
 	},
 	{
+		"ref": "osm:way/538103967",
+		"source": "https://www.digitalrealty.com/data-centers/emea/dublin/dub3",
+		"accessed": "2027-01-02",
+		"evidence": "Total building size : 59,500 ft² (5,550 m²)",
+		"technicalSpace": "59,500 ft² (5,550m²)"
+	},
+	{
 		"ref": "osm:way/549728082",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -4613,6 +4897,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "Power capacity: 12 MWA PUE: 1.53 Tier:",
 		"pue": 1.53
+	},
+	{
+		"ref": "osm:way/59294476",
+		"source": "https://www.stackinfra.com/locations/americas/northern-virginia/nva01/",
+		"accessed": "2027-01-02",
+		"evidence": "NVA01A 17MW 180,000 SQ FT",
+		"technicalSpace": "180,000 ft²"
 	},
 	{
 		"ref": "osm:way/596690175",
@@ -4709,6 +5000,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "Colocation Space: 8,493 m² (91,418 ft²)",
 		"technicalSpace": "8,493m²"
+	},
+	{
+		"ref": "osm:way/72996440",
+		"source": "https://www.digitalrealty.com/data-centers/emea/paris/par5",
+		"accessed": "2027-01-02",
+		"evidence": "Total building size : 87,000 ft² (8,100 m²)",
+		"technicalSpace": "87,000 ft² (8,100m²)"
 	},
 	{
 		"ref": "osm:way/739640528",
@@ -4813,6 +5111,13 @@
 		"capacityMw": 10
 	},
 	{
+		"ref": "osm:way/933269953",
+		"source": "https://www.stackinfra.com/locations/emea/zurich/zur01/",
+		"accessed": "2027-01-02",
+		"evidence": "ZUR01A 10MW 160,877 SQ FT",
+		"technicalSpace": "160,877 ft²"
+	},
+	{
 		"ref": "osm:way/974080218",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -4826,6 +5131,13 @@
 		"evidence": "Critical Space: 19,500 SF",
 		"accessed": "2027-01-02",
 		"technicalSpace": "1,812m²"
+	},
+	{
+		"ref": "osm:way/981505634",
+		"source": "https://www.digitalrealty.com/data-centers/asia-pacific/sydney/syd11",
+		"accessed": "2027-01-02",
+		"evidence": "Total building size : 87,500 ft² (8,150 m²)",
+		"technicalSpace": "87,500 ft² (8,150m²)"
 	},
 	{
 		"ref": "osm:way/995740427",
