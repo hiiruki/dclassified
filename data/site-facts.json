@@ -2568,6 +2568,13 @@
 		"pue": 1.25
 	},
 	{
+		"ref": "datacentermap:10297",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/silicon-valley-data-centers/sv12x",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 10,498 m² (113,000 ft²)",
+		"technicalSpace": "10,498m²"
+	},
+	{
 		"ref": "datacentermap:10348",
 		"source": "https://www.nexeren.com/nos-datacenters",
 		"accessed": "2027-01-02",
@@ -2618,6 +2625,13 @@
 		"evidence": "TM One launched its state-of-the-art IPDC located in Nusajaya Technology Park, Iskandar Puteri, Johor in November 2017. The IPDC, which has been accredited with Tier-III Constructed Facilities by the Uptime Institute",
 		"accessed": "2027-01-02",
 		"yearBuilt": 2017
+	},
+	{
+		"ref": "datacentermap:11728",
+		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/japan-colocation/osaka-data-centers/os4x",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 4,925 m² (53,012 ft²)",
+		"technicalSpace": "4,925m²"
 	},
 	{
 		"ref": "datacentermap:11929",
@@ -3078,6 +3092,13 @@
 		"capacityMw": 60
 	},
 	{
+		"ref": "datacentermap:15726",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/chicago-data-centers/ch5",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 17,941 m² (193,110 ft²)",
+		"technicalSpace": "17,941m²"
+	},
+	{
 		"ref": "datacentermap:15956",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -3305,6 +3326,27 @@
 		"accessed": "2027-01-02",
 		"evidence": "Bryanston (JNB2): 3MW Site Load",
 		"capacityMw": 3
+	},
+	{
+		"ref": "datacentermap:9047",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/dallas-data-centers/da9",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 3,396 m² (36,554 ft²)",
+		"technicalSpace": "3,396m²"
+	},
+	{
+		"ref": "datacentermap:9057",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/new-york-data-centers/ny13",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 5,596 m² (60,235 ft²)",
+		"technicalSpace": "5,596m²"
+	},
+	{
+		"ref": "datacentermap:9158",
+		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/korea-colocation/seoul-data-center/sl2x",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 5,503 m² (59,229 ft²)",
+		"technicalSpace": "5,503m²"
 	},
 	{
 		"ref": "datacentermap:9454",
@@ -3649,6 +3691,13 @@
 		"pue": 1.14
 	},
 	{
+		"ref": "osm:node/6174794770",
+		"source": "https://www.equinix.com/data-centers/europe-colocation/france-colocation/paris-data-centers/pa7",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 2,844 m² (30,613 ft²)",
+		"technicalSpace": "2,844m²"
+	},
+	{
 		"ref": "osm:node/6371060723",
 		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
 		"accessed": "2027-01-02",
@@ -3724,6 +3773,13 @@
 		"pue": 1.27
 	},
 	{
+		"ref": "osm:way/1060567996",
+		"source": "https://www.equinix.com/data-centers/europe-colocation/france-colocation/bordeaux-data-centers/bx1",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 516 m² (5,554 ft²)",
+		"technicalSpace": "516m²"
+	},
+	{
 		"ref": "osm:way/1062506404",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -3779,6 +3835,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "FRA21, Vantage Data Centers Germany GmbH, 65479: NAL-IT 1 kW, PUE 1.25",
 		"pue": 1.25
+	},
+	{
+		"ref": "osm:way/1227604493",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/silicon-valley-data-centers/sv11",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 11,328 m² (121,930 ft²)",
+		"technicalSpace": "11,328m²"
 	},
 	{
 		"ref": "osm:way/1235869010",
@@ -3852,6 +3915,20 @@
 		"pue": 1.43
 	},
 	{
+		"ref": "osm:way/1309123033",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc6",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 5,516 m² (59,374 ft²)",
+		"technicalSpace": "5,516m²"
+	},
+	{
+		"ref": "osm:way/1309123034",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc4",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 5,629 m² (60,590 ft²)",
+		"technicalSpace": "5,629m²"
+	},
+	{
 		"ref": "osm:way/1319184206",
 		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/inzai-2",
 		"accessed": "2027-01-02",
@@ -3909,6 +3986,13 @@
 		"tier": "Tier III (design)"
 	},
 	{
+		"ref": "osm:way/1441543300",
+		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/australia-colocation/sydney-data-centers/sy7",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 1,513 m² (16,286 ft²)",
+		"technicalSpace": "1,513m²"
+	},
+	{
 		"ref": "osm:way/1443807295",
 		"source": "https://odatadc.com/localidades-mexico/",
 		"accessed": "2027-01-02",
@@ -3949,6 +4033,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "Área total de 22.373 m² Projetado conforme padrão Tier III",
 		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "osm:way/1448241854",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/mexico-colocation/monterrey-data-centers/mo1",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 1,161 m² (12,497 ft²)",
+		"technicalSpace": "1,161m²"
 	},
 	{
 		"ref": "osm:way/1448297728",
@@ -4023,6 +4114,13 @@
 		"technicalSpace": "6,000m²"
 	},
 	{
+		"ref": "osm:way/161126131",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/silicon-valley-data-centers/sv5",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 8,686 m² (93,495 ft²)",
+		"technicalSpace": "8,686m²"
+	},
+	{
 		"ref": "osm:way/168961578",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -4036,6 +4134,20 @@
 		"evidence": "GRASS-MERKUR GmbH Co KG, GRASS-MERKUR GmbH CO KG, 30559: NAL-IT 1600 kW, PUE 1.22",
 		"capacityMw": 1.6,
 		"pue": 1.22
+	},
+	{
+		"ref": "osm:way/193611211",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/new-york-data-centers/ny4",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 14,100 m² (151,771 ft²)",
+		"technicalSpace": "14,100m²"
+	},
+	{
+		"ref": "osm:way/193611219",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/new-york-data-centers/ny2",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 12,174 m² (131,040 ft²)",
+		"technicalSpace": "12,174m²"
 	},
 	{
 		"ref": "osm:way/195293320",
@@ -4060,6 +4172,27 @@
 		"technicalSpace": "2,541m²"
 	},
 	{
+		"ref": "osm:way/205823968",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/silicon-valley-data-centers/sv15",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 2,649 m² (28,514 ft²)",
+		"technicalSpace": "2,649m²"
+	},
+	{
+		"ref": "osm:way/205823970",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/silicon-valley-data-centers/sv16",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 1,420 m² (15,285 ft²)",
+		"technicalSpace": "1,420m²"
+	},
+	{
+		"ref": "osm:way/205823980",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/silicon-valley-data-centers/sv14",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 605 m² (6,512 ft²)",
+		"technicalSpace": "605m²"
+	},
+	{
 		"ref": "osm:way/216811192",
 		"source": "https://corporate.ovhcloud.com/sites/default/files/2026-11/ovhcloud_2026_urd_en_mel_26_11_13_16h.pdf",
 		"accessed": "2027-01-02",
@@ -4072,6 +4205,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "Vint Hill 43.0 29.9 1.44 2",
 		"pue": 1.44
+	},
+	{
+		"ref": "osm:way/225909388",
+		"source": "https://www.equinix.com/data-centers/europe-colocation/united-kingdom-colocation/london-data-centers/ld11x",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 3,168 m² (34,100 ft²)",
+		"technicalSpace": "3,168m²"
 	},
 	{
 		"ref": "osm:way/226250681",
@@ -4260,6 +4400,41 @@
 		"pue": 1.23
 	},
 	{
+		"ref": "osm:way/298127059",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc1",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 1,852 m² (19,935 ft²)",
+		"technicalSpace": "1,852m²"
+	},
+	{
+		"ref": "osm:way/298127361",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc5",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 5,346 m² (57,544 ft²)",
+		"technicalSpace": "5,346m²"
+	},
+	{
+		"ref": "osm:way/298127420",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc11",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 10,854 m² (116,831 ft²)",
+		"technicalSpace": "10,854m²"
+	},
+	{
+		"ref": "osm:way/298242260",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc3",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 6,228 m² (67,038 ft²)",
+		"technicalSpace": "6,228m²"
+	},
+	{
+		"ref": "osm:way/300969250",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc13",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 6,968 m² (75,003 ft²)",
+		"technicalSpace": "6,968m²"
+	},
+	{
 		"ref": "osm:way/334161493",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -4294,6 +4469,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "Scope 3 78.63 tCO2e PUE 1.2",
 		"pue": 1.2
+	},
+	{
+		"ref": "osm:way/359930465",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/seattle-data-centers/se3",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 3,387 m² (36,457 ft²)",
+		"technicalSpace": "3,387m²"
 	},
 	{
 		"ref": "osm:way/38246899",
@@ -4347,6 +4529,20 @@
 		"technicalSpace": "4,800m²"
 	},
 	{
+		"ref": "osm:way/450078003",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/culpeper-data-centers/cu2",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 5,797 m² (62,398 ft²)",
+		"technicalSpace": "5,797m²"
+	},
+	{
+		"ref": "osm:way/45131691",
+		"source": "https://www.equinix.com/data-centers/europe-colocation/united-kingdom-colocation/london-data-centers/ld9",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 15,372 m² (165,463 ft²)",
+		"technicalSpace": "15,372m²"
+	},
+	{
 		"ref": "osm:way/452352450",
 		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
 		"accessed": "2027-01-02",
@@ -4354,11 +4550,32 @@
 		"technicalSpace": "102,736m²"
 	},
 	{
+		"ref": "osm:way/45583050",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc14",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 3,952 m² (42,539 ft²)",
+		"technicalSpace": "3,952m²"
+	},
+	{
+		"ref": "osm:way/460050155",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc10",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 7,881 m² (84,830 ft²)",
+		"technicalSpace": "7,881m²"
+	},
+	{
 		"ref": "osm:way/483307714",
 		"source": "https://www.tierpoint.com/data-centers/texas/dallas-allen/",
 		"evidence": "29,000+ total square feet, 16,000+ square feet of raised floor space",
 		"accessed": "2027-01-02",
 		"technicalSpace": "16,000+ ft²"
+	},
+	{
+		"ref": "osm:way/507122061",
+		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/australia-colocation/melbourne-data-centers/me1",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 3,326 m² (35,801 ft²)",
+		"technicalSpace": "3,326m²"
 	},
 	{
 		"ref": "osm:way/51763539",
@@ -4384,11 +4601,25 @@
 		"pue": 1.21
 	},
 	{
+		"ref": "osm:way/567466101",
+		"source": "https://www.equinix.com/data-centers/europe-colocation/united-arab-emirates-colocation/abu-dhabi-center/ad1",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 1,230 m² (13,244 ft²)",
+		"technicalSpace": "1,230m²"
+	},
+	{
 		"ref": "osm:way/590889274",
 		"source": "https://www.bdxworld.com/bdx-data-center-spotlight-introducing-sin1-singapores-newest-data-center/",
 		"accessed": "2027-01-02",
 		"evidence": "Power capacity: 12 MWA PUE: 1.53 Tier:",
 		"pue": 1.53
+	},
+	{
+		"ref": "osm:way/596690175",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc12",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 10,621 m² (114,323 ft²)",
+		"technicalSpace": "10,621m²"
 	},
 	{
 		"ref": "osm:way/624168990",
@@ -4458,12 +4689,26 @@
 		"capacityMw": 20.7
 	},
 	{
+		"ref": "osm:way/714139865",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/new-york-data-centers/ny6",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 1,523 m² (16,393 ft²)",
+		"technicalSpace": "1,523m²"
+	},
+	{
 		"ref": "osm:way/723105663",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
 		"evidence": "NBG6, noris network AG, 90471: NAL-IT 4550 kW, PUE 1.24",
 		"capacityMw": 4.55,
 		"pue": 1.24
+	},
+	{
+		"ref": "osm:way/729376485",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/new-york-data-centers/ny11",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 8,493 m² (91,418 ft²)",
+		"technicalSpace": "8,493m²"
 	},
 	{
 		"ref": "osm:way/739640528",
@@ -4493,6 +4738,20 @@
 		"evidence": "DCRN II, PFALZKOM GmbH, 67112: NAL-IT 1000 kW, PUE 1.26",
 		"capacityMw": 1,
 		"pue": 1.26
+	},
+	{
+		"ref": "osm:way/793888408",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc15",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 10,740 m² (115,604 ft²)",
+		"technicalSpace": "10,740m²"
+	},
+	{
+		"ref": "osm:way/796933516",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc21",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 3,685 m² (39,665 ft²)",
+		"technicalSpace": "3,685m²"
 	},
 	{
 		"ref": "osm:way/803856364",
@@ -4533,6 +4792,13 @@
 		"pue": 1.32
 	},
 	{
+		"ref": "osm:way/882664393",
+		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/singapore-colocation/singapore-data-center/sg5",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 2,125 m² (22,873 ft²)",
+		"technicalSpace": "2,125m²"
+	},
+	{
 		"ref": "osm:way/897348404",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -4560,6 +4826,13 @@
 		"evidence": "Critical Space: 19,500 SF",
 		"accessed": "2027-01-02",
 		"technicalSpace": "1,812m²"
+	},
+	{
+		"ref": "osm:way/995740427",
+		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/australia-colocation/melbourne-data-centers/me4",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 3,460 m² (37,243 ft²)",
+		"technicalSpace": "3,460m²"
 	},
 	{
 		"ref": "peeringdb:fac/10062",
@@ -5004,12 +5277,26 @@
 		"capacityMw": 2.4
 	},
 	{
+		"ref": "peeringdb:fac/15854",
+		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/korea-colocation/seoul-data-center/sl4",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 1,129 m² (12,152 ft²)",
+		"technicalSpace": "1,129m²"
+	},
+	{
 		"ref": "peeringdb:fac/16304",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
 		"evidence": "AtlasEdge Technology Services Stuttgart GmbH - STR001, AE Technology Services Stuttgart GmbH, 71034: NAL-IT 1200 kW, PUE 2.22",
 		"capacityMw": 1.2,
 		"pue": 2.22
+	},
+	{
+		"ref": "peeringdb:fac/16886",
+		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/india-colocation/mumbai-data-centers/mb3",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 14,450 m² (155,538 ft²)",
+		"technicalSpace": "14,450m²"
 	},
 	{
 		"ref": "peeringdb:fac/16948",
@@ -5234,6 +5521,13 @@
 		"evidence": "NL-PDC1 PDC1, Previder BV: 530 kW IT, 5703451 kWh total, 4633451 kWh IT, 4500 m² computer room",
 		"pue": 1.23,
 		"technicalSpace": "4,500m²"
+	},
+	{
+		"ref": "peeringdb:fac/4443",
+		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/denver-data-centers/de1",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 1,125 m² (12,109 ft²)",
+		"technicalSpace": "1,125m²"
 	},
 	{
 		"ref": "peeringdb:fac/4701",
@@ -5471,6 +5765,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "The greenfield development rendered Uptime Tier III Design and LEED Silver certification",
 		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "peeringdb:fac/8417",
+		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/china-colocation/hong-kong-data-centers/hk4",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space: 5,244 m² (56,446 ft²)",
+		"technicalSpace": "5,244m²"
 	},
 	{
 		"ref": "peeringdb:fac/848",

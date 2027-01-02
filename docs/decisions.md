@@ -856,3 +856,15 @@ Kept out: Mapletree's lettable and gross floor areas (not technical space), PDG 
 where the record is one building or an aggregate of several sites, Keppel's gross floor areas,
 QTS and CoreSite pages without a per-building power figure, GDS and VNET aggregate capacities,
 and Equinix fleet PUE. No new source yielded a running-site PUE for a single building.
+
+## 2027-01-02: Equinix colocation space
+
+Equinix IBX pages list "Colocation Space" in m² and ft² in their building facilities table.
+The sitemap URL was matched to the site's facility code from its name, and the page title had to
+match that code and the site's direct website URL was used where present. 43 sites gained a
+technical space figure (one source per site). Pages without the table (xScale and regional
+pages), zero values (MA5), a page mapped to two unmapped records (FR7) and a title code that
+differed from the record (SY5b) were left out. The pages give no per-building power capacity or
+PUE. Switch's MVA tables, Sabey's campus mission-critical square footage and PDG campus totals
+were also left out where the records are single buildings or the figures are "up to" or campus
+aggregates.
