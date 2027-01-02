@@ -547,6 +547,11 @@ if (existsSync(logoCatalogDir)) {
 	info.push('data/logos is not present; logo bytes were not checked');
 }
 
+const imageSizes = existsSync(path('static/data/image-sizes.json'))
+	? (json('static/data/image-sizes.json') as Record<string, unknown>)
+	: {};
+if (!existsSync(path('static/data/image-sizes.json')))
+	fail('static/data/image-sizes.json is missing');
 let referencedLogos = 0;
 let missingMirrorLogos = 0;
 for (const [operator, logo] of Object.entries(staticLogos ?? {})) {
@@ -558,6 +563,16 @@ for (const [operator, logo] of Object.entries(staticLogos ?? {})) {
 	const key = logo.path.slice('/logos/operators/'.length, -'.webp'.length);
 	if (!catalogKeys.has(key))
 		fail(`static/data/logos.json ${operator} points to unknown logo ${key}`);
+	const size = imageSizes[logo.path];
+	if (
+		!Array.isArray(size) ||
+		size.length !== 2 ||
+		typeof size[0] !== 'number' ||
+		typeof size[1] !== 'number' ||
+		size[0] <= 0 ||
+		size[1] <= 0
+	)
+		fail(`static/data/image-sizes.json missing size for ${logo.path}`);
 	if (
 		existsSync(path('static/logos/operators')) &&
 		!existsSync(path('static/logos/operators/' + key + '.webp'))
