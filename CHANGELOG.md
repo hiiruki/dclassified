@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.0](https://github.com/hiiruki/dclassified/compare/v1.14.0...v1.15.0) (2027-01-02)
+
+
+### Features
+
+* **data:** fill colt, csquare and telehouse spaces ([038d5a6](https://github.com/hiiruki/dclassified/commit/038d5a62557f4d6e583862d844d813a6df48437755c067529b5f99448e0c8ec7))
+
 ## [1.14.0](https://github.com/hiiruki/dclassified/compare/v1.13.0...v1.14.0) (2027-01-02)
 
 
