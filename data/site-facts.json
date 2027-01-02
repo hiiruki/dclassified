@@ -1421,11 +1421,46 @@
 		"capacityMw": 12
 	},
 	{
+		"ref": "baxtel:ntt-osaka-north-1-osk12",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/asia-pacific/osaka-data-centers/osaka-osk12-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "The first building on our 36MW Osaka OSK12 Data Center campus will supply a 18MW of IT load and provide 5,000m² of server room space.",
+		"capacityMw": 18,
+		"technicalSpace": "5,000m²"
+	},
+	{
+		"ref": "baxtel:ntt-osaka-north-1-osk12",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_OsakaOSK12_EN?v=274e3bc3",
+		"accessed": "2027-01-02",
+		"evidence": "Osaka OSK12 Data Center first building: 18MW IT load, 5,000m² server room, standards equivalent to Uptime Tier III.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_OsakaOSK12_EN?v=274e3bc3",
+		"tier": "Tier III"
+	},
+	{
 		"ref": "baxtel:ntt-vienna",
 		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/emea/vienna-1-data-center",
 		"accessed": "2027-01-02",
 		"evidence": "Maximum IT load of 15.4MW, two separate UPS systems",
 		"capacityMw": 15.4
+	},
+	{
+		"ref": "baxtel:ntt-vienna",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Vienna1_EN?v=54ac60bc",
+		"accessed": "2027-01-02",
+		"evidence": "Vienna 1 Data Center, building A and B; compliance certifications listed.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Vienna1_EN?v=54ac60bc",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402",
+			"ISAE 3000",
+			"TISAX",
+			"EN 50600"
+		]
 	},
 	{
 		"ref": "baxtel:ntt-vikhroli-phase-iv",
@@ -3056,6 +3091,21 @@
 		"capacityMw": 30
 	},
 	{
+		"ref": "datacentermap:14137",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/asia-pacific/tokyo-11-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Tokyo TKY11 Data Center will supply a total of 24MW for IT load and provide server-room space of 7,360m².",
+		"technicalSpace": "7,360m²"
+	},
+	{
+		"ref": "datacentermap:14137",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Tokyo11_EN?v=de88fc58",
+		"accessed": "2027-01-02",
+		"evidence": "Tokyo TKY11 Data Center: 24MW IT load, 7,360m² server-room space, in compliance with international Tier III standards.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Tokyo11_EN?v=de88fc58",
+		"tier": "Tier III"
+	},
+	{
 		"ref": "datacentermap:14197",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -3106,6 +3156,28 @@
 		"evidence": "Datacenter FTH W, Atos Information Technology GmbH, 90766: NAL-IT 2400 kW, PUE 1.34",
 		"capacityMw": 2.4,
 		"pue": 1.34
+	},
+	{
+		"ref": "datacentermap:14662",
+		"source": "https://www.databank.com/data-centers/atlanta/lithia-springs/atl6/",
+		"accessed": "2027-01-02",
+		"evidence": "240,000 IT Square Footage 72 Critical IT Load",
+		"technicalSpace": "240,000 ft²"
+	},
+	{
+		"ref": "datacentermap:14663",
+		"source": "https://www.databank.com/data-centers/dallas/plano-campus/dfw8/",
+		"accessed": "2027-01-02",
+		"evidence": "126,000 IT Square Footage 40 Critical IT Load",
+		"technicalSpace": "126,000 ft²",
+		"capacityMw": 40
+	},
+	{
+		"ref": "datacentermap:14665",
+		"source": "https://www.databank.com/data-centers/northern-virginia/culpeper-campus/iad6/",
+		"accessed": "2027-01-02",
+		"evidence": "383,220 IT Square Footage 120 Critical IT Load",
+		"technicalSpace": "383,220 ft²"
 	},
 	{
 		"ref": "datacentermap:14871",
@@ -3307,6 +3379,30 @@
 		"capacityMw": 36
 	},
 	{
+		"ref": "datacentermap:16497",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/americas/phoenix-data-centers/phoenix-ph4-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "127,000 sqft of IT space",
+		"technicalSpace": "127,000 ft²"
+	},
+	{
+		"ref": "datacentermap:16497",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_PhoenixPH4_EN?v=048e6416",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_PhoenixPH4_EN?v=048e6416",
+		"certifications": [
+			"ISO 27001",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"NIST 800-53",
+			"HIPAA",
+			"CJIS",
+			"LEED"
+		]
+	},
+	{
 		"ref": "datacentermap:16615",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -3354,6 +3450,21 @@
 		"description": "Aruba’s January 2026 filing describes changes to the design of DC-D at its Ponte San Pietro campus."
 	},
 	{
+		"ref": "datacentermap:17227",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/asia-pacific/osaka-data-centers/keihanna-osk11-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Keihanna OSK11 Data Center will supply a total of 30MW of IT load and provide server-room space of 10,900m².",
+		"technicalSpace": "10,900m²"
+	},
+	{
+		"ref": "datacentermap:17227",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_KeihannaOSK11_EN?v=980d6760",
+		"accessed": "2027-01-02",
+		"evidence": "Keihanna OSK11 Data Center: 30MW of IT load, 10,900m² server-room space, meeting international Tier III standards.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_KeihannaOSK11_EN?v=980d6760",
+		"tier": "Tier III"
+	},
+	{
 		"ref": "datacentermap:17719",
 		"source": "https://odatadc.com/en/Brazilian-locations/",
 		"accessed": "2027-01-02",
@@ -3368,12 +3479,130 @@
 		"capacityMw": 132
 	},
 	{
+		"ref": "datacentermap:18846",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Berlin2_EN?v=314fc7ea",
+		"accessed": "2027-01-02",
+		"evidence": "Berlin 2 Data Center, building A and B; compliance certifications listed.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Berlin2_EN?v=314fc7ea",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402",
+			"ISAE 3000",
+			"TISAX",
+			"EN 50600"
+		]
+	},
+	{
+		"ref": "datacentermap:18849",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Munich2_EN?v=d75c91bb",
+		"accessed": "2027-01-02",
+		"evidence": "Munich 2 Data Center, building A and B; compliance certifications listed.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Munich2_EN?v=d75c91bb",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402",
+			"ISAE 3000",
+			"TISAX",
+			"EN 50600"
+		]
+	},
+	{
+		"ref": "datacentermap:18865",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/emea/london-data-centers/london-1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "12,800m ² of data center server space in the first building",
+		"technicalSpace": "12,800m²"
+	},
+	{
+		"ref": "datacentermap:18865",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_London1_EN?v=e5cbde7d",
+		"accessed": "2027-01-02",
+		"evidence": "London 1 Data Center fact sheet; 12,800m² first building, 32MW critical IT load.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_London1_EN?v=e5cbde7d"
+	},
+	{
+		"ref": "datacentermap:19308",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Vienna1_EN?v=54ac60bc",
+		"accessed": "2027-01-02",
+		"evidence": "Vienna 1 Data Center, building A and B; compliance certifications listed.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Vienna1_EN?v=54ac60bc",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402",
+			"ISAE 3000",
+			"TISAX",
+			"EN 50600"
+		]
+	},
+	{
+		"ref": "datacentermap:19309",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Vienna1_EN?v=54ac60bc",
+		"accessed": "2027-01-02",
+		"evidence": "Vienna 1 Data Center, building A and B; compliance certifications listed.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Vienna1_EN?v=54ac60bc",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402",
+			"ISAE 3000",
+			"TISAX",
+			"EN 50600"
+		]
+	},
+	{
 		"ref": "datacentermap:19327",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
 		"evidence": "FRA11, Vantage Data Centers Germany GmbH, 63067: NAL-IT 16000 kW, PUE 1.3",
 		"capacityMw": 16,
 		"pue": 1.3
+	},
+	{
+		"ref": "datacentermap:19861",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt4_EN?v=3d7d4242",
+		"accessed": "2027-01-02",
+		"evidence": "Frankfurt 4 Data Center fact sheet.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt4_EN?v=3d7d4242"
+	},
+	{
+		"ref": "datacentermap:19862",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt4_EN?v=3d7d4242",
+		"accessed": "2027-01-02",
+		"evidence": "Frankfurt 4 Data Center fact sheet.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt4_EN?v=3d7d4242"
+	},
+	{
+		"ref": "datacentermap:19863",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt4_EN?v=3d7d4242",
+		"accessed": "2027-01-02",
+		"evidence": "Frankfurt 4 Data Center fact sheet.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt4_EN?v=3d7d4242"
+	},
+	{
+		"ref": "datacentermap:19864",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt4_EN?v=3d7d4242",
+		"accessed": "2027-01-02",
+		"evidence": "Frankfurt 4 Data Center fact sheet.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt4_EN?v=3d7d4242"
 	},
 	{
 		"ref": "datacentermap:20070",
@@ -3390,11 +3619,57 @@
 		"tier": "Tier III (design)"
 	},
 	{
+		"ref": "datacentermap:20909",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HongKong_EN?v=2f7d2447",
+		"accessed": "2027-01-02",
+		"evidence": "Hong Kong Financial Data Center 2 certifications: ISO 27001, ISO 9001, ISO 50001, ISAE3402, PCI DSS, TVRA, LEED-CS 2009 Platinum, Uptime Institute M&O Stamp.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HongKong_EN?v=2f7d2447",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISAE 3402",
+			"PCI-DSS",
+			"LEED Platinum",
+			"TVRA",
+			"Uptime Institute M&O Stamp of Approval"
+		]
+	},
+	{
 		"ref": "datacentermap:20939",
 		"source": "https://sifyinfinitspaces.com/wp-content/uploads/2026/06/SISL_Annual-Report_2025-26.pdf",
 		"accessed": "2027-01-02",
 		"evidence": "Rabale T4 Data Center Built Capacity 8.10 MW",
 		"capacityMw": 8.1
+	},
+	{
+		"ref": "datacentermap:2644",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-6-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Mumbai 6 Data Center With 19.2MW of critical IT load and 8,400m² of combined data center server space",
+		"capacityMw": 19.2,
+		"technicalSpace": "8,400m²"
+	},
+	{
+		"ref": "datacentermap:2644",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai6_EN?v=b13dd7b9",
+		"accessed": "2027-01-02",
+		"evidence": "Mumbai 6 Data Center fact sheet; 19.2MW critical IT load, 8,400m² server space.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai6_EN?v=b13dd7b9"
+	},
+	{
+		"ref": "datacentermap:2645",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-vikhroli-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "With 2.4MW of critical IT load and 3,000m² of server space",
+		"technicalSpace": "3,000m²"
+	},
+	{
+		"ref": "datacentermap:2975",
+		"source": "https://www.databank.com/data-centers/houston/westway-park-campus/5150-westway-park-blvd/",
+		"accessed": "2027-01-02",
+		"evidence": "110,190 IT Square Footage 15.6 Critical IT Load",
+		"technicalSpace": "110,190 ft²"
 	},
 	{
 		"ref": "datacentermap:3055",
@@ -3425,6 +3700,22 @@
 		"capacityMw": 1
 	},
 	{
+		"ref": "datacentermap:5218",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-5-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Mumbai 5 offers 12.5MW of critical IT load and 6,700m² of combined data center server space",
+		"capacityMw": 12.5,
+		"technicalSpace": "6,700m²"
+	},
+	{
+		"ref": "datacentermap:5218",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai5_EN?v=c2d4c366",
+		"accessed": "2027-01-02",
+		"evidence": "Mumbai 5 Data Center certifications: ISO27001, ISO9001, ISO20000.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai5_EN?v=c2d4c366",
+		"certifications": ["ISO 27001", "ISO 9001", "ISO 20000"]
+	},
+	{
 		"ref": "datacentermap:5338",
 		"source": "https://tenpeaks.co.nz/data-centres/south",
 		"evidence": "As our first major Tier 3 Auckland data centre campus, the site currently operates with a capacity of 12.3MW across two pods.",
@@ -3451,6 +3742,28 @@
 		"evidence": "30,200 square feet of raised floor data center space",
 		"accessed": "2027-01-02",
 		"technicalSpace": "2,806m²"
+	},
+	{
+		"ref": "datacentermap:746",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/asia-pacific/hong-kong-data-centers/tai-po-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Tai Po provides 9.9MW of critical IT load and 5,000m² of combined data center server space",
+		"technicalSpace": "5,000m²"
+	},
+	{
+		"ref": "datacentermap:746",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HongKong_EN?v=2f7d2447",
+		"accessed": "2027-01-02",
+		"evidence": "Tai Po Data Center certifications: ISO 27001, ISO 9001, ISAE3402, PCI DSS, TVRA, Uptime Institute M&O Stamp of Approval.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HongKong_EN?v=2f7d2447",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISAE 3402",
+			"PCI-DSS",
+			"TVRA",
+			"Uptime Institute M&O Stamp of Approval"
+		]
 	},
 	{
 		"ref": "datacentermap:7650",
@@ -3510,6 +3823,118 @@
 		"accessed": "2027-01-02",
 		"evidence": "Colocation Space: 5,503 m² (59,229 ft²)",
 		"technicalSpace": "5,503m²"
+	},
+	{
+		"ref": "datacentermap:9358",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Bangkok3_EN?v=54afdf98",
+		"accessed": "2027-01-02",
+		"evidence": "Bangkok Data Centers fact sheet; TIA-942-C Rated-3 certification for Bangkok 2.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Bangkok3_EN?v=54afdf98"
+	},
+	{
+		"ref": "datacentermap:9359",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/asia-pacific/cyberjaya-data-centers/cyberjaya-4-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Cyberjaya 4 is located in a low-risk area and provides 2.7MW of critical IT load and 5,200m² of combined data center server space",
+		"technicalSpace": "5,200m²"
+	},
+	{
+		"ref": "datacentermap:9359",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Cyberjaya4_EN?v=0cfebaea",
+		"accessed": "2027-01-02",
+		"evidence": "Cyberjaya 4 Data Center certification: ISO 27001, PCI DSS, LEED, Green Building Index, SSAE 16 SOC1 Type 1, TIA-924 Rated 3.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Cyberjaya4_EN?v=0cfebaea",
+		"certifications": [
+			"ISO 27001",
+			"PCI-DSS",
+			"LEED",
+			"Green Building Index",
+			"SSAE 16",
+			"SOC 1",
+			"TIA-924"
+		]
+	},
+	{
+		"ref": "datacentermap:9360",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/asia-pacific/cyberjaya-data-centers/cyberjaya-5-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Cyberjaya 5 offers 7MW of critical IT load and 5,500m² of combined data center server space",
+		"technicalSpace": "5,500m²"
+	},
+	{
+		"ref": "datacentermap:9360",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Cyberjaya6_EN?v=c9fcf5c6",
+		"accessed": "2027-01-02",
+		"evidence": "Cyberjaya 5/CBJ5 and Cyberjaya 6/CBJ6 certifications: ISO 27001, ISO 20000, PCI DSS, SOC1, TVRA, GreenRE, Uptime Institute Tier-III TCDD and TCCF.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Cyberjaya6_EN?v=c9fcf5c6",
+		"certifications": [
+			"ISO 27001",
+			"ISO 20000",
+			"PCI-DSS",
+			"SOC 1",
+			"TVRA",
+			"GreenRE",
+			"Uptime Institute: Tier III"
+		]
+	},
+	{
+		"ref": "datacentermap:9361",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/asia-pacific/cyberjaya-data-centers/cyberjaya-6-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Cyberjaya 6 offers 7MW of critical IT load and 4,890m² of combined data center server space",
+		"technicalSpace": "4,890m²"
+	},
+	{
+		"ref": "datacentermap:9361",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Cyberjaya6_EN?v=c9fcf5c6",
+		"accessed": "2027-01-02",
+		"evidence": "Cyberjaya 5/CBJ5 and Cyberjaya 6/CBJ6 certifications: ISO 27001, ISO 20000, PCI DSS, SOC1, TVRA, GreenRE, Uptime Institute Tier-III TCDD and TCCF.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Cyberjaya6_EN?v=c9fcf5c6",
+		"certifications": [
+			"ISO 27001",
+			"ISO 20000",
+			"PCI-DSS",
+			"SOC 1",
+			"TVRA",
+			"GreenRE",
+			"Uptime Institute: Tier III"
+		]
+	},
+	{
+		"ref": "datacentermap:9362",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/asia-pacific/ho-chi-minh-city-1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Ho Chi Minh City 1 Data Center will provide a total of 6MW of critical IT load capacity and 3,100m2 of data center server space",
+		"technicalSpace": "3,100m²"
+	},
+	{
+		"ref": "datacentermap:9362",
+		"source": "https://dam.nttdata.com/api/public/content/282a636a026d4d099e9a941b9a765114?v=7703e48f",
+		"accessed": "2027-01-02",
+		"evidence": "Ho Chi Minh City 1 Data Center fact sheet; 6MW critical IT load capacity and 3,100m2 data center server space.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/282a636a026d4d099e9a941b9a765114?v=7703e48f"
+	},
+	{
+		"ref": "datacentermap:9365",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/asia-pacific/jakarta-data-centers/jakarta-3-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Specifications Power 45.6MW of critical IT load",
+		"capacityMw": 45.6
+	},
+	{
+		"ref": "datacentermap:9365",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/asia-pacific/jakarta-data-centers/jakarta-3-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Jakarta 3 offers 45MW of IT load and 18,000m² of combined data center server space",
+		"technicalSpace": "18,000m²"
+	},
+	{
+		"ref": "datacentermap:9365",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Jakarta3_EN?v=5a736bb1",
+		"accessed": "2027-01-02",
+		"evidence": "Our Jakarta 3 Data Center (JKT3), open since April 2022, is bringing world-class data center services to Indonesia.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Jakarta3_EN?v=5a736bb1",
+		"yearBuilt": 2022
 	},
 	{
 		"ref": "datacentermap:9454",
@@ -3603,6 +4028,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "| Power Usage Effectiveness | PUE | 1.7640155797906103 |",
 		"pue": 1.76
+	},
+	{
+		"ref": "datacentermap:9668",
+		"source": "https://www.databank.com/data-centers/atlanta/lithia-springs/4764-bakers-ferry-rd/",
+		"accessed": "2027-01-02",
+		"evidence": "160,200 IT Square Footage 48 Critical IT Load",
+		"technicalSpace": "160,200 ft²"
 	},
 	{
 		"ref": "datacentermap:9782",
@@ -3717,11 +4149,70 @@
 		"tier": "Tier III"
 	},
 	{
+		"ref": "datacentreinfo:ntt-data-bangkok-2-data-center",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Bangkok3_EN?v=54afdf98",
+		"accessed": "2027-01-02",
+		"evidence": "Bangkok Data Centers fact sheet; TIA-942-C Rated-3 certification for Bangkok 2.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Bangkok3_EN?v=54afdf98"
+	},
+	{
+		"ref": "datacentreinfo:ntt-data-jakarta-3-data-center",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Jakarta3_EN?v=5a736bb1",
+		"accessed": "2027-01-02",
+		"evidence": "Our Jakarta 3 Data Center (JKT3), open since April 2022, is bringing world-class data center services to Indonesia.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Jakarta3_EN?v=5a736bb1",
+		"yearBuilt": 2022
+	},
+	{
 		"ref": "datacentreinfo:ntt-data-netmagic-vikhroli",
 		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-vikhroli-data-center",
 		"accessed": "2027-01-02",
 		"evidence": "Power 2.4MW of critical IT load",
 		"capacityMw": 2.4
+	},
+	{
+		"ref": "datacentreinfo:ntt-data-netmagic-vikhroli",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-vikhroli-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "With 2.4MW of critical IT load and 3,000m² of server space",
+		"technicalSpace": "3,000m²"
+	},
+	{
+		"ref": "datacentreinfo:ntt-data-serangoon-data-center",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/asia-pacific/serangoon-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Serangoon Data Center provides 8.6MW of critical IT load and 5,000m² of combined data center server space",
+		"capacityMw": 8.6,
+		"technicalSpace": "5,000m²"
+	},
+	{
+		"ref": "datacentreinfo:ntt-data-serangoon-data-center",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Serangoon_EN?v=43fcb19e",
+		"accessed": "2027-01-02",
+		"evidence": "Serangoon Data Center: launched in 2012, built to tier-3 specifications, certified ISO 27001.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Serangoon_EN?v=43fcb19e",
+		"certifications": ["ISO 27001"],
+		"tier": "Tier III",
+		"yearBuilt": 2012
+	},
+	{
+		"ref": "datacentreinfo:ntt-vienna-1-data-center",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Vienna1_EN?v=54ac60bc",
+		"accessed": "2027-01-02",
+		"evidence": "Vienna 1 Data Center, building A and B; compliance certifications listed.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Vienna1_EN?v=54ac60bc",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402",
+			"ISAE 3000",
+			"TISAX",
+			"EN 50600"
+		]
 	},
 	{
 		"ref": "datacentreinfo:penta-infra-lej01",
@@ -3828,6 +4319,42 @@
 		"evidence": "AtlasEdge Technology Services SH GmbH - HAM002, Atlasedge Technology Services SH GmbH, 22926: NAL-IT 1200 kW, PUE 1.33",
 		"capacityMw": 1.2,
 		"pue": 1.33
+	},
+	{
+		"ref": "osm:node/13019363655",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Munich2_EN?v=d75c91bb",
+		"accessed": "2027-01-02",
+		"evidence": "Munich 2 Data Center, building A and B; compliance certifications listed.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Munich2_EN?v=d75c91bb",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402",
+			"ISAE 3000",
+			"TISAX",
+			"EN 50600"
+		]
+	},
+	{
+		"ref": "osm:node/13154826379",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA11_EN?v=891042ac",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA11_EN?v=891042ac",
+		"certifications": [
+			"ISO 27001",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"NIST 800-53",
+			"HIPAA",
+			"Energy Star",
+			"LEED"
+		]
 	},
 	{
 		"ref": "osm:node/13252574597",
@@ -4026,6 +4553,25 @@
 		"pue": 1.25
 	},
 	{
+		"ref": "osm:way/1006228571",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Berlin2_EN?v=314fc7ea",
+		"accessed": "2027-01-02",
+		"evidence": "Berlin 2 Data Center, building A and B; compliance certifications listed.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Berlin2_EN?v=314fc7ea",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402",
+			"ISAE 3000",
+			"TISAX",
+			"EN 50600"
+		]
+	},
+	{
 		"ref": "osm:way/1016166666",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -4114,11 +4660,43 @@
 		"pue": 2.33
 	},
 	{
+		"ref": "osm:way/1133544548",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Bengaluru_EN?v=c8089102",
+		"accessed": "2027-01-02",
+		"evidence": "Bengaluru 3 Data Center fact sheet; 12MW IT power and 5,800m² server space.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Bengaluru_EN?v=c8089102"
+	},
+	{
 		"ref": "osm:way/1145623809",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
 		"evidence": "FRA21, Vantage Data Centers Germany GmbH, 65479: NAL-IT 1 kW, PUE 1.25",
 		"pue": 1.25
+	},
+	{
+		"ref": "osm:way/1154636644",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/americas/chicago-data-centers/chicago-ch1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "CH1 provides 126,000ft² of data floor space",
+		"technicalSpace": "126,000 ft²"
+	},
+	{
+		"ref": "osm:way/1154636644",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_ChicagoCH1_EN?v=44370b57",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_ChicagoCH1_EN?v=44370b57",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"NIST 800-53",
+			"HIPAA",
+			"Energy Star",
+			"LEED Gold"
+		]
 	},
 	{
 		"ref": "osm:way/1164840308",
@@ -4199,11 +4777,32 @@
 		"pue": 1.41
 	},
 	{
+		"ref": "osm:way/1266882484",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt4_EN?v=3d7d4242",
+		"accessed": "2027-01-02",
+		"evidence": "Frankfurt 4 Data Center fact sheet.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt4_EN?v=3d7d4242"
+	},
+	{
+		"ref": "osm:way/1266882485",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt4_EN?v=3d7d4242",
+		"accessed": "2027-01-02",
+		"evidence": "Frankfurt 4 Data Center fact sheet.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt4_EN?v=3d7d4242"
+	},
+	{
 		"ref": "osm:way/1295098902",
 		"source": "https://odatadc.com/localidades-chile/",
 		"accessed": "2027-01-02",
 		"evidence": "Área total de 70.000 m² Projetado conforme padrão Tier III",
 		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "osm:way/1307057575",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai7_EN?v=7f743633",
+		"accessed": "2027-01-02",
+		"evidence": "Mumbai 7 Data Center fact sheet; 25.6MW critical IT load, 10,300m² server space.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai7_EN?v=7f743633"
 	},
 	{
 		"ref": "osm:way/1309117123",
@@ -4246,6 +4845,24 @@
 		"accessed": "2027-01-02",
 		"evidence": "16,680 IT Square Footage 3 Critical IT Load",
 		"technicalSpace": "16,680 ft²"
+	},
+	{
+		"ref": "osm:way/1356594646",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_PhoenixPH1_EN?v=05da6795",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_PhoenixPH1_EN?v=05da6795",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"NIST 800-53",
+			"HIPAA",
+			"Energy Star",
+			"LEED Gold"
+		]
 	},
 	{
 		"ref": "osm:way/1359150050",
@@ -4303,6 +4920,14 @@
 		"accessed": "2027-01-02",
 		"evidence": "Área total de 15.535 m² Projetado conforme padrão Tier III",
 		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "osm:way/1446350367",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_ChicagoCH3_EN?v=b835d734",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_ChicagoCH3_EN?v=b835d734",
+		"certifications": ["ISO 27001", "SOC 1", "SOC 2", "PCI-DSS", "NIST 800-53", "HIPAA", "LEED"]
 	},
 	{
 		"ref": "osm:way/1448054817",
@@ -4419,6 +5044,34 @@
 		"technicalSpace": "6,000m²"
 	},
 	{
+		"ref": "osm:way/1594362525",
+		"source": "https://www.databank.com/data-centers/dallas/red-oak-campus/dfw9/",
+		"accessed": "2027-01-02",
+		"evidence": "200,000 IT Square Footage 60 Critical IT Load",
+		"technicalSpace": "200,000 ft²"
+	},
+	{
+		"ref": "osm:way/1594362526",
+		"source": "https://www.databank.com/data-centers/dallas/red-oak-campus/dfw10/",
+		"accessed": "2027-01-02",
+		"evidence": "200,000 IT Square Footage 60 Critical IT Load",
+		"technicalSpace": "200,000 ft²"
+	},
+	{
+		"ref": "osm:way/1594362527",
+		"source": "https://www.databank.com/data-centers/dallas/red-oak-campus/dfw11/",
+		"accessed": "2027-01-02",
+		"evidence": "200,000 IT Square Footage 60 Critical IT Load",
+		"technicalSpace": "200,000 ft²"
+	},
+	{
+		"ref": "osm:way/1594362528",
+		"source": "https://www.databank.com/data-centers/dallas/red-oak-campus/dfw12/",
+		"accessed": "2027-01-02",
+		"evidence": "200,000 IT Square Footage 60 Critical IT Load",
+		"technicalSpace": "200,000 ft²"
+	},
+	{
 		"ref": "osm:way/1596847992",
 		"source": "https://www.cyrusone.com/data-centers/emea/frankfurt-germany-fra7",
 		"accessed": "2027-01-02",
@@ -4440,12 +5093,55 @@
 		"pue": 1.23
 	},
 	{
+		"ref": "osm:way/169993479",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/asia-pacific/serangoon-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Serangoon Data Center provides 8.6MW of critical IT load and 5,000m² of combined data center server space",
+		"capacityMw": 8.6,
+		"technicalSpace": "5,000m²"
+	},
+	{
+		"ref": "osm:way/169993479",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Serangoon_EN?v=43fcb19e",
+		"accessed": "2027-01-02",
+		"evidence": "Serangoon Data Center: launched in 2012, built to tier-3 specifications, certified ISO 27001.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Serangoon_EN?v=43fcb19e",
+		"certifications": ["ISO 27001"],
+		"tier": "Tier III",
+		"yearBuilt": 2012
+	},
+	{
 		"ref": "osm:way/190427363",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
 		"evidence": "GRASS-MERKUR GmbH Co KG, GRASS-MERKUR GmbH CO KG, 30559: NAL-IT 1600 kW, PUE 1.22",
 		"capacityMw": 1.6,
 		"pue": 1.22
+	},
+	{
+		"ref": "osm:way/190868312",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/americas/sacramento-data-centers/sacramento-ca-3-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "CA3 offers 14MW of critical IT load and 64,723ft² of data floor space",
+		"technicalSpace": "64,723 ft²"
+	},
+	{
+		"ref": "osm:way/190868312",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_SacramentoCA3_EN?v=bd787fbb",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_SacramentoCA3_EN?v=bd787fbb",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"NIST 800-53",
+			"HIPAA",
+			"Energy Star",
+			"LEED Certified"
+		]
 	},
 	{
 		"ref": "osm:way/193611211",
@@ -4768,6 +5464,75 @@
 		"technicalSpace": "70,000 ft²"
 	},
 	{
+		"ref": "osm:way/30324253",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Berlin_EN?v=5ef41b26",
+		"accessed": "2027-01-02",
+		"evidence": "Berlin 1 Data Center 11,800+m² IT space; compliance certifications listed.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Berlin_EN?v=5ef41b26",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"TIA-942",
+			"ISAE 3402",
+			"ISAE 3000",
+			"TISAX"
+		]
+	},
+	{
+		"ref": "osm:way/32560290",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/americas/sacramento-data-centers/sacramento-ca-2-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "CA2 offers 26.1MW of critical IT load and 87,855ft² of data floor space",
+		"technicalSpace": "87,855 ft²"
+	},
+	{
+		"ref": "osm:way/32560290",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_SacramentoCA2_EN?v=eecff1ff",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_SacramentoCA2_EN?v=eecff1ff",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"NIST 800-53",
+			"HIPAA",
+			"Energy Star",
+			"LEED Certified"
+		]
+	},
+	{
+		"ref": "osm:way/32560292",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/americas/sacramento-data-centers/sacramento-ca-1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "CA1 offers 12.6MW of critical IT load and 85,000ft² of data floor space",
+		"technicalSpace": "85,000 ft²"
+	},
+	{
+		"ref": "osm:way/32560292",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_SacramentoCA1_EN?v=1977288b",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_SacramentoCA1_EN?v=1977288b",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"NIST 800-53",
+			"HIPAA",
+			"Energy Star",
+			"LEED Gold"
+		]
+	},
+	{
 		"ref": "osm:way/334161493",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -4809,6 +5574,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "Colocation Space: 3,387 m² (36,457 ft²)",
 		"technicalSpace": "3,387m²"
+	},
+	{
+		"ref": "osm:way/370529088",
+		"source": "https://dam.nttdata.com/api/public/content/499a80f442dd48d6ac4cdfe583606c2b?v=33a81438",
+		"accessed": "2027-01-02",
+		"evidence": "Zurich 1 Data Center fact sheet; 10,800+m² IT space.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/499a80f442dd48d6ac4cdfe583606c2b?v=33a81438"
 	},
 	{
 		"ref": "osm:way/38246899",
@@ -4876,6 +5648,41 @@
 		"technicalSpace": "4,800m²"
 	},
 	{
+		"ref": "osm:way/447245005",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Slough2_EN?v=ed9f9139",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Slough2_EN?v=ed9f9139",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 14001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402",
+			"ISAE 3000"
+		]
+	},
+	{
+		"ref": "osm:way/447245010",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Slough3_EN?v=cbdf49e9",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Slough3_EN?v=cbdf49e9",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 14001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402"
+		]
+	},
+	{
 		"ref": "osm:way/450078003",
 		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/culpeper-data-centers/cu2",
 		"accessed": "2027-01-02",
@@ -4940,11 +5747,51 @@
 		"pue": 1.59
 	},
 	{
+		"ref": "osm:way/52059176",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/americas/hillsboro-hi1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "offers 36MW of critical IT load, 138,000ft² of data floor space",
+		"technicalSpace": "138,000 ft²"
+	},
+	{
+		"ref": "osm:way/52059176",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HillsboroHI1_EN?v=a8667fbb",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HillsboroHI1_EN?v=a8667fbb",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"NIST 800-53",
+			"HIPAA",
+			"Energy Star",
+			"LEED Gold",
+			"Cleaner Air Oregon"
+		]
+	},
+	{
 		"ref": "osm:way/538103967",
 		"source": "https://www.digitalrealty.com/data-centers/emea/dublin/dub3",
 		"accessed": "2027-01-02",
 		"evidence": "Total building size : 59,500 ft² (5,550 m²)",
 		"technicalSpace": "59,500 ft² (5,550m²)"
+	},
+	{
+		"ref": "osm:way/545388839",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/asia-pacific/bangkok-data-centers/bangkok-2-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Specifications Power 5MW of critical IT load",
+		"capacityMw": 5
+	},
+	{
+		"ref": "osm:way/545388839",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Bangkok3_EN?v=54afdf98",
+		"accessed": "2027-01-02",
+		"evidence": "Bangkok Data Centers fact sheet; TIA-942-C Rated-3 certification for Bangkok 2.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Bangkok3_EN?v=54afdf98"
 	},
 	{
 		"ref": "osm:way/549728082",
@@ -4983,11 +5830,65 @@
 		"technicalSpace": "180,000 ft²"
 	},
 	{
+		"ref": "osm:way/595216849",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HemelHempstead3_EN?v=edbdb9a7",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HemelHempstead3_EN?v=edbdb9a7",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 14001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402",
+			"ISAE 3000"
+		]
+	},
+	{
 		"ref": "osm:way/596690175",
 		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc12",
 		"accessed": "2027-01-02",
 		"evidence": "Colocation Space: 10,621 m² (114,323 ft²)",
 		"technicalSpace": "10,621m²"
+	},
+	{
+		"ref": "osm:way/610977485",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA2_EN?v=1b733ce6",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA2_EN?v=1b733ce6",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"NIST 800-53",
+			"HIPAA",
+			"Energy Star",
+			"LEED Gold"
+		]
+	},
+	{
+		"ref": "osm:way/61995368",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HemelHempstead2_EN?v=22d801da",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HemelHempstead2_EN?v=22d801da",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 14001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402",
+			"ISAE 3000"
+		]
 	},
 	{
 		"ref": "osm:way/624168990",
@@ -5011,6 +5912,24 @@
 		"evidence": "WDF51, SAP SE, 69190: NAL-IT 8000 kW, PUE 1.27",
 		"capacityMw": 8,
 		"pue": 1.27
+	},
+	{
+		"ref": "osm:way/649365751",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA3_EN?v=39594553",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA3_EN?v=39594553",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"NIST 800-53",
+			"HIPAA",
+			"Energy Star",
+			"LEED Gold"
+		]
 	},
 	{
 		"ref": "osm:way/660060853",
@@ -5055,6 +5974,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "Amsterdam 1 provides 20.7MW of critical IT load",
 		"capacityMw": 20.7
+	},
+	{
+		"ref": "osm:way/710298085",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Amsterdam1_EN?v=02747b51",
+		"accessed": "2027-01-02",
+		"evidence": "Amsterdam 1 fact sheet; 20.7MW critical IT load, 7,700+m² IT space.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Amsterdam1_EN?v=02747b51"
 	},
 	{
 		"ref": "osm:way/714120969",
@@ -5130,6 +6056,42 @@
 		"technicalSpace": "10,740m²"
 	},
 	{
+		"ref": "osm:way/793888429",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA5_EN?v=a5b92eff",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA5_EN?v=a5b92eff",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"NIST 800-53",
+			"HIPAA",
+			"Energy Star",
+			"LEED Gold"
+		]
+	},
+	{
+		"ref": "osm:way/793888430",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA4_EN?v=3303764a",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA4_EN?v=3303764a",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"NIST 800-53",
+			"HIPAA",
+			"Energy Star",
+			"LEED Gold"
+		]
+	},
+	{
 		"ref": "osm:way/796933516",
 		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc21",
 		"accessed": "2027-01-02",
@@ -5160,6 +6122,20 @@
 		"yearBuilt": 2014
 	},
 	{
+		"ref": "osm:way/825504801",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/emea/london-data-centers/london-1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "12,800m ² of data center server space in the first building",
+		"technicalSpace": "12,800m²"
+	},
+	{
+		"ref": "osm:way/825504801",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_London1_EN?v=e5cbde7d",
+		"accessed": "2027-01-02",
+		"evidence": "London 1 Data Center fact sheet; 12,800m² first building, 32MW critical IT load.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_London1_EN?v=e5cbde7d"
+	},
+	{
 		"ref": "osm:way/868909749",
 		"source": "https://www.cyrusone.com/data-centers/emea/dublin-ireland",
 		"accessed": "2027-01-02",
@@ -5187,6 +6163,24 @@
 		"accessed": "2027-01-02",
 		"evidence": "Colocation Space: 2,125 m² (22,873 ft²)",
 		"technicalSpace": "2,125m²"
+	},
+	{
+		"ref": "osm:way/888253616",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_SiliconValleySV1_EN?v=55446c47",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_SiliconValleySV1_EN?v=55446c47",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"NIST 800-53",
+			"HIPAA",
+			"Energy Star",
+			"LEED Gold"
+		]
 	},
 	{
 		"ref": "osm:way/897348404",
@@ -5230,6 +6224,31 @@
 		"accessed": "2027-01-02",
 		"evidence": "Total building size : 87,500 ft² (8,150 m²)",
 		"technicalSpace": "87,500 ft² (8,150m²)"
+	},
+	{
+		"ref": "osm:way/989525011",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HemelHempstead4_EN?v=7e02f02f",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HemelHempstead4_EN?v=7e02f02f",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 14001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402",
+			"ISAE 3000"
+		]
+	},
+	{
+		"ref": "osm:way/990537858",
+		"source": "https://www.cyrusone.com/data-centers/north-america/sterling-virginia-nva9",
+		"accessed": "2027-01-02",
+		"evidence": "Key Features: 700,000 sq. ft. Technical IT Space 38 MW Total IT Capacity",
+		"technicalSpace": "700,000 ft²"
 	},
 	{
 		"ref": "osm:way/995740427",
@@ -5305,6 +6324,22 @@
 		"accessed": "2027-01-02",
 		"evidence": "Capacidade de energia da unidade 31 MW",
 		"capacityMw": 31
+	},
+	{
+		"ref": "peeringdb:fac/1187",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Hamburg1_EN?v=f92687cc",
+		"accessed": "2027-01-02",
+		"evidence": "Hamburg 1 Data Center, IT load 0.8MW; compliance certifications listed.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Hamburg1_EN?v=f92687cc",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"TISAX"
+		]
 	},
 	{
 		"ref": "peeringdb:fac/12164",
@@ -5436,11 +6471,60 @@
 		"capacityMw": 30
 	},
 	{
+		"ref": "peeringdb:fac/13647",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/india/mumbai-data-centers/navi-mumbai-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Navi Mumbai Data Center (NAV1A), is spread across 37,000m 2 and has the capacity to host 5,000 racks and 30MW of IT power.",
+		"technicalSpace": "37,000m²"
+	},
+	{
+		"ref": "peeringdb:fac/13647",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_NaviMumbai_EN?v=6457a107",
+		"accessed": "2027-01-02",
+		"evidence": "Navi Mumbai Data Center (NAV1A) fact sheet; 37,000m² and 30MW IT power.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_NaviMumbai_EN?v=6457a107"
+	},
+	{
 		"ref": "peeringdb:fac/13720",
 		"source": "https://ascenty.com/data-centers/localizacao/brasil/sao-paulo-capital/sao-paulo-4/",
 		"accessed": "2027-01-02",
 		"evidence": "Capacidade de energia da unidade 9 MW",
 		"capacityMw": 9
+	},
+	{
+		"ref": "peeringdb:fac/13928",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HongKong_EN?v=2f7d2447",
+		"accessed": "2027-01-02",
+		"evidence": "Hong Kong Financial Data Center certifications: M&O Stamp of Approval from The Uptime Institute, ISO 27001, ISO 9001, ISO 50001, ISAE3402, PCI DSS, TVRA, LEED-CS Gold and Platinum.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HongKong_EN?v=2f7d2447",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISAE 3402",
+			"PCI-DSS",
+			"LEED Gold",
+			"LEED Platinum",
+			"TVRA",
+			"Uptime Institute M&O Stamp of Approval"
+		]
+	},
+	{
+		"ref": "peeringdb:fac/13972",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Johannesburg1_EN?v=787db297",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Johannesburg1_EN?v=787db297",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402",
+			"ISAE 3000"
+		]
 	},
 	{
 		"ref": "peeringdb:fac/14049",
@@ -5756,6 +6840,13 @@
 		"capacityMw": 2.4
 	},
 	{
+		"ref": "peeringdb:fac/2003",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-vikhroli-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "With 2.4MW of critical IT load and 3,000m² of server space",
+		"technicalSpace": "3,000m²"
+	},
+	{
 		"ref": "peeringdb:fac/2108",
 		"source": "https://www.nexeren.com/nos-datacenters",
 		"accessed": "2027-01-02",
@@ -5784,6 +6875,25 @@
 		"accessed": "2027-01-02",
 		"evidence": "Maximum IT load of 15.4MW, two separate UPS systems",
 		"capacityMw": 15.4
+	},
+	{
+		"ref": "peeringdb:fac/2363",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Vienna1_EN?v=54ac60bc",
+		"accessed": "2027-01-02",
+		"evidence": "Vienna 1 Data Center, building A and B; compliance certifications listed.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Vienna1_EN?v=54ac60bc",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"ISAE 3402",
+			"ISAE 3000",
+			"TISAX",
+			"EN 50600"
+		]
 	},
 	{
 		"ref": "peeringdb:fac/2401",
@@ -5835,11 +6945,67 @@
 		"yearBuilt": 2016
 	},
 	{
+		"ref": "peeringdb:fac/277",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt1_EN?v=0c8f6093",
+		"accessed": "2027-01-02",
+		"evidence": "Frankfurt 1 Data Center; ISO, PCI DSS, TISAX, EN 50600, TIA-942, ISAE certifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt1_EN?v=0c8f6093",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"TIA-942",
+			"ISAE 3402",
+			"ISAE 3000",
+			"TISAX",
+			"EN 50600"
+		]
+	},
+	{
 		"ref": "peeringdb:fac/2831",
 		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/emea/frankfurt-data-centers/frankfurt-3-data-center",
 		"accessed": "2027-01-02",
 		"evidence": "60.5MW of critical IT load, average power density of 2",
 		"capacityMw": 60.5
+	},
+	{
+		"ref": "peeringdb:fac/2831",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt3_EN?v=e0b426e5",
+		"accessed": "2027-01-02",
+		"evidence": "Frankfurt 3 Data Center; ISO, PCI DSS, TISAX, EN 50600, TIA-942, ISAE certifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt3_EN?v=e0b426e5",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"TIA-942",
+			"ISAE 3402",
+			"ISAE 3000",
+			"TISAX",
+			"EN 50600"
+		]
+	},
+	{
+		"ref": "peeringdb:fac/2832",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt2_EN?v=dacce65a",
+		"accessed": "2027-01-02",
+		"evidence": "Frankfurt 2 Data Center, IT load 1.1MW; compliance certifications listed.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt2_EN?v=dacce65a",
+		"certifications": [
+			"ISO 27001",
+			"ISO 9001",
+			"ISO 50001",
+			"ISO 22301",
+			"ISO 45001",
+			"PCI-DSS",
+			"TISAX"
+		]
 	},
 	{
 		"ref": "peeringdb:fac/3109",
@@ -5912,6 +7078,21 @@
 		"capacityMw": 12.5
 	},
 	{
+		"ref": "peeringdb:fac/4228",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-5-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Mumbai 5 offers 12.5MW of critical IT load and 6,700m² of combined data center server space",
+		"technicalSpace": "6,700m²"
+	},
+	{
+		"ref": "peeringdb:fac/4228",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai5_EN?v=c2d4c366",
+		"accessed": "2027-01-02",
+		"evidence": "Mumbai 5 Data Center certifications: ISO27001, ISO9001, ISO20000.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai5_EN?v=c2d4c366",
+		"certifications": ["ISO 27001", "ISO 9001", "ISO 20000"]
+	},
+	{
 		"ref": "peeringdb:fac/4257",
 		"source": "https://assets.sttelemediagdc.com/sttgdc/global_en/public/2026-03/STT_Singapore_5_Factsheet_vMarch2026.pdf",
 		"accessed": "2027-01-02",
@@ -5939,6 +7120,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "2MW of critical IT load, power options from 3–6kVA, UPS systems with N+N redundancy",
 		"capacityMw": 2
+	},
+	{
+		"ref": "peeringdb:fac/4701",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/india/chennai-data-centers/chennai-1-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Chennai 1 Data Center offers 1,500m 2 of data center server space and 2MW of IT load",
+		"technicalSpace": "1,500m²"
 	},
 	{
 		"ref": "peeringdb:fac/4924",
@@ -6008,6 +7196,13 @@
 		"yearBuilt": 2017
 	},
 	{
+		"ref": "peeringdb:fac/5865",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Jakarta_EN?v=2181609d",
+		"accessed": "2027-01-02",
+		"evidence": "Jakarta data centers fact sheet; Jakarta 2 provides 9.4MW critical IT load and 7,700m² IT space.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Jakarta_EN?v=2181609d"
+	},
+	{
 		"ref": "peeringdb:fac/59",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -6028,6 +7223,24 @@
 		"accessed": "2027-01-02",
 		"evidence": "TECHNICAL SPACE Data Center Floor: 624sqm Meet Me Rooms: 80sqm Energy Centers: 190sqm",
 		"technicalSpace": "624m²"
+	},
+	{
+		"ref": "peeringdb:fac/6554",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_DallasTX1_EN?v=bbfc0a04",
+		"accessed": "2027-01-02",
+		"evidence": "Fact sheet lists compliance certifications and data center specifications.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_DallasTX1_EN?v=bbfc0a04",
+		"certifications": [
+			"ISO 27001",
+			"ISO 50001",
+			"SOC 1",
+			"SOC 2",
+			"PCI-DSS",
+			"NIST 800-53",
+			"HIPAA",
+			"Energy Star",
+			"LEED Certified"
+		]
 	},
 	{
 		"ref": "peeringdb:fac/6593",
@@ -6122,6 +7335,13 @@
 		"technicalSpace": "400m²"
 	},
 	{
+		"ref": "peeringdb:fac/7426",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Amsterdam1_EN?v=02747b51",
+		"accessed": "2027-01-02",
+		"evidence": "Amsterdam 1 fact sheet; 20.7MW critical IT load, 7,700+m² IT space.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Amsterdam1_EN?v=02747b51"
+	},
+	{
 		"ref": "peeringdb:fac/7579",
 		"source": "https://ascenty.com/data-centers/localizacao/brasil/sao-paulo-capital/sao-paulo-1/",
 		"accessed": "2027-01-02",
@@ -6150,11 +7370,32 @@
 		"capacityMw": 4.5
 	},
 	{
+		"ref": "peeringdb:fac/7988",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/india/bengaluru-data-centers/bengaluru-2-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Bengaluru 2 offers a full range of data center services and provides 4.5MW of critical IT load",
+		"technicalSpace": "4,000m²"
+	},
+	{
 		"ref": "peeringdb:fac/7989",
 		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/bengaluru-data-centers/bengaluru-3-data-center",
 		"accessed": "2027-01-02",
 		"evidence": "Bengaluru 3 provides 12MW of critical IT load",
 		"capacityMw": 12
+	},
+	{
+		"ref": "peeringdb:fac/7989",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/india/bengaluru-data-centers/bengaluru-3-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Bengaluru 3 provides 12MW of critical IT load and 5,800m² of data center server space",
+		"technicalSpace": "5,800m²"
+	},
+	{
+		"ref": "peeringdb:fac/7989",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Bengaluru_EN?v=c8089102",
+		"accessed": "2027-01-02",
+		"evidence": "Bengaluru 3 Data Center fact sheet; 12MW IT power and 5,800m² server space.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Bengaluru_EN?v=c8089102"
 	},
 	{
 		"ref": "peeringdb:fac/8083",
@@ -6281,10 +7522,38 @@
 		"capacityMw": 19.2
 	},
 	{
+		"ref": "peeringdb:fac/9868",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-6-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Mumbai 6 Data Center With 19.2MW of critical IT load and 8,400m² of combined data center server space",
+		"technicalSpace": "8,400m²"
+	},
+	{
+		"ref": "peeringdb:fac/9868",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai6_EN?v=b13dd7b9",
+		"accessed": "2027-01-02",
+		"evidence": "Mumbai 6 Data Center fact sheet; 19.2MW critical IT load, 8,400m² server space.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai6_EN?v=b13dd7b9"
+	},
+	{
 		"ref": "peeringdb:fac/9869",
 		"source": "https://www.nttdata.com/en-us/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-7-data-center",
 		"accessed": "2027-01-02",
 		"evidence": "Power 25.6MW of critical IT load",
 		"capacityMw": 25.6
+	},
+	{
+		"ref": "peeringdb:fac/9869",
+		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/india/mumbai-data-centers/mumbai-7-data-center",
+		"accessed": "2027-01-02",
+		"evidence": "Mumbai 7 Data Center With 25.6MW of critical IT load and 10,300m² of data center server space",
+		"technicalSpace": "10,300m²"
+	},
+	{
+		"ref": "peeringdb:fac/9869",
+		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai7_EN?v=7f743633",
+		"accessed": "2027-01-02",
+		"evidence": "Mumbai 7 Data Center fact sheet; 25.6MW critical IT load, 10,300m² server space.",
+		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai7_EN?v=7f743633"
 	}
 ]

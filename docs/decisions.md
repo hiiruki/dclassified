@@ -897,3 +897,45 @@ DataBank pages state "IT Square Footage" and "Critical IT Load". Five sites gain
 area. Plano DFW3's directory capacity of 13.5 MW was replaced by the operator's 12 MW critical
 IT load. EdgeConneX Munich MUC01 gained its 2,787 m² space figure. Vantage replied with a
 challenge page; QTS, CoreSite, T5, Flexential, H5 and Sabey had no usable per-building table.
+
+## 2027-01-02: NTT facility pages and DataBank rows
+
+NTT Global Data Centers location pages list critical IT load and server-room space per facility.
+The sitemap exposed 75 facility pages; 42 sites were filled or updated: 32 NTT records (including
+duplicate directory records for the same facility), nine DataBank records and CyrusOne NVA9.
+DataBank pages supplied floor areas for DFW9, DFW10, DFW11, DFW12, HOU1, ATL5, ATL6, DFW8 and
+IAD6. Directory capacity claims were replaced by the operator's figures where they disagreed:
+DataBank DFW8 (40.5 to 40 MW), NTT Serangoon (12 to 8.6 MW, both records), Bangkok 2 (4.5 to
+5 MW), Jakarta 3 (15.2 to 45.6 MW), Mumbai 5 (28 to 12.5 MW) and Mumbai 6 (21 to 19.2 MW).
+Osaka OSK12's 18 MW and 5,000 m² are the first building's figures, not the 36 MW campus.
+
+Vantage passed Cloudflare when opened in the Mac browser, but its individual location URLs now
+redirect to the global locations page, which lists markets only. QTS facility pages have no
+capacity or floor area; Sabey, H5 and CoreSite pages give campus totals rather than building
+rows. Frankfurt 1/2/3/4, Amsterdam 1 and other pages with "plus" or "once fully built out"
+areas were left out, as were shared campus pages for multi-building NTT records.
+
+## 2027-01-02: NTT fact sheets and datasheets
+
+NTT facility pages link PDF fact sheets on dam.nttdata.com and images.datacenter.hello.global.ntt.
+Their certifications and links were read for 46 newly linked PDFs. 71 NTT sites gained a
+datasheet link, 45 sites gained operator certifications, two sites gained Tier III (Tokyo TKY11
+and Osaka OSK12) and one gained a year built (Jakarta 3, 2022). Serangoon's existing Tier III
+and 2012 values and Jakarta 3's 2022 value were confirmed. The value was applied to every active
+record for the same NTT facility, including duplicate directory records. `SiteFactsSchema` now
+also accepts optional `certifications` and `datasheet`; the pipeline already supported both
+fields in `attachFields`, and `docs/data.md` documents them.
+
+The fact sheets do not publish running-site PUE; Cyberjaya's "as low as 1.6" is a target and was
+left out. They also disagree with the newer operator pages on floor area or power at Ashburn VA11
+(307,267 vs 300,000 sq ft), Sacramento CA3 (68,469 vs 64,723 sq ft), Mumbai 5/6 (300,000 sq ft and
+28/21 MW vs 6,700/8,400 m² and 12.5/19.2 MW), Bengaluru 3 (250,000 sq ft vs 5,800 m²) and Ho Chi
+Minh City 1 (5,000 vs 3,100 m²); the page values were kept. Frankfurt 4 and the city brochures
+without per-building specifications were used only as datasheet links. Wrong links were skipped:
+Chennai 1/2, Noida and Mumbai BSE point to a market article, Bangkok 2 points to Bangkok 3's PDF,
+Cyberjaya 5 points to Cyberjaya 4's PDF, Ashburn VA7 is 404, TX4 and Jakarta 2A have no active
+record, and the Frankfurt 5 flyer is not a fact sheet.
+
+The offline archive now has 956 datasheet entries and 797 PDFs in R2 under `datasheets/`; the 46
+new NTT PDFs were downloaded to `pipeline/.cache/datasheets/` and uploaded to R2. All active
+datasheet URLs are covered by `data/datasheets.json`.

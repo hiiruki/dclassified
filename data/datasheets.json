@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-31",
+	"generated": "2027-01-02",
 	"entries": [
 		{
 			"url": "http://assets.airtel.in/nxtra/pdf/Chennai-DC-Brochure-2024_Final.pdf",
@@ -519,12 +519,246 @@
 			"contentType": "application/pdf"
 		},
 		{
+			"url": "https://dam.nttdata.com/api/public/content/282a636a026d4d099e9a941b9a765114?v=7703e48f",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/05bda0dbd264-282a636a026d4d099e9a941b9a765114.pdf",
+			"bytes": 349116,
+			"sha256": "bd9097207974567aabbc4d46dc59f88d786306cc1385e3b4fed9b7eafa5c3156",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/499a80f442dd48d6ac4cdfe583606c2b?v=33a81438",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/4c72b6a3b8fe-499a80f442dd48d6ac4cdfe583606c2b.pdf",
+			"bytes": 434315,
+			"sha256": "81f6ea898b7861808f3eddc7c736a24e4da2ad8197bd17b7a1892b0b3de36501",
+			"contentType": "application/pdf"
+		},
+		{
 			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Amsterdam1_EN?v=02747b51",
 			"status": "downloaded",
 			"accessed": "2026-12-31",
 			"file": "/datasheets/5d55a951941a-gdc-factsheet-amsterdam1-en.pdf",
 			"bytes": 367581,
 			"sha256": "6a3d4659a3784d59bfb167824dd570d493bf7068306d87d5ba4982c53c4af1f4",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA11_EN?v=891042ac",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/549f7301e0a0-gdc-factsheet-ashburnva11-en.pdf",
+			"bytes": 2234712,
+			"sha256": "d9514e8b09cbedba87f74905d4b838d5156a7f477823f507fdf327e0cd31fe61",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA2_EN?v=1b733ce6",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/f05f72c24f16-gdc-factsheet-ashburnva2-en.pdf",
+			"bytes": 744576,
+			"sha256": "1a7bbc7c1a7b4ed03755149b5ffd96435c1ff7f07d3adc8a85018566f1be27a3",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA3_EN?v=39594553",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/07e7f56d88c4-gdc-factsheet-ashburnva3-en.pdf",
+			"bytes": 896055,
+			"sha256": "22b73e567fe5258850bde7058142bcc35f93b07bebb7d4604450e532d5c2a48a",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA4_EN?v=3303764a",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/d0cd4fadaab9-gdc-factsheet-ashburnva4-en.pdf",
+			"bytes": 744495,
+			"sha256": "85eaad40ef7c9b56d9051bf040e78f96769013e87c961dbab886677085cf8a91",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_AshburnVA5_EN?v=a5b92eff",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/e4a634d237a6-gdc-factsheet-ashburnva5-en.pdf",
+			"bytes": 728919,
+			"sha256": "43e8327b2f54aa34aabd8aa6c90035ed2999241fd5292b8cef34466c485cab1e",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Bangkok3_EN?v=54afdf98",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/368ba5dfa888-gdc-factsheet-bangkok3-en.pdf",
+			"bytes": 1376635,
+			"sha256": "d3fee9aa28022e5dc0136e1ec1f818cf019d58b59a7197e9f5e7e50881f94920",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Bengaluru_EN?v=c8089102",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/e73b1b63e71d-gdc-factsheet-bengaluru-en.pdf",
+			"bytes": 581998,
+			"sha256": "223556d79ed4160e38ad185cd0b4eb3d3dc49d2c019b61e6025370e4087335f8",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Berlin_EN?v=5ef41b26",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/6a0c74f7efd0-gdc-factsheet-berlin-en.pdf",
+			"bytes": 332330,
+			"sha256": "532171cd70fdde49b1e4f4f922e6474c86069b2dff6ad5e3254ee4b60fe4b3ec",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Berlin2_EN?v=314fc7ea",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/7109c5648010-gdc-factsheet-berlin2-en.pdf",
+			"bytes": 394029,
+			"sha256": "1f5ffbea64833917fb83e762a6c362266163be31ebc8d61a4d5cea5898029023",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_ChicagoCH1_EN?v=44370b57",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/67e9fc582d69-gdc-factsheet-chicagoch1-en.pdf",
+			"bytes": 807608,
+			"sha256": "45f7996c751724fa4e2c037e6dafee39da1b09b7fdb4ed5e439d163f9c288d10",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_ChicagoCH3_EN?v=b835d734",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/332b0bbbac3c-gdc-factsheet-chicagoch3-en.pdf",
+			"bytes": 468916,
+			"sha256": "3785546a2b6b47b082ae3dbd3c53e4dc3f0eb18476c79ece8f17f261fe401c2e",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Cyberjaya4_EN?v=0cfebaea",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/fd7ba75f03e2-gdc-factsheet-cyberjaya4-en.pdf",
+			"bytes": 741529,
+			"sha256": "50bf386abb539286c95ea2b02f7ced80b4e74e3113ea0fe6f7001df46736fef3",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Cyberjaya6_EN?v=c9fcf5c6",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/75c917250f88-gdc-factsheet-cyberjaya6-en.pdf",
+			"bytes": 2021577,
+			"sha256": "458f0daa024181c87205427add54448dc577081dcdd5fb59c9f900a39f804df5",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_DallasTX1_EN?v=bbfc0a04",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/e90cc4387256-gdc-factsheet-dallastx1-en.pdf",
+			"bytes": 723619,
+			"sha256": "ba6b9a5cfd2d7eb0837e5b15abb7ae9fdfa9accc1636a62f55bdc85fdc7b569e",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt1_EN?v=0c8f6093",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/115936f9b80e-gdc-factsheet-frankfurt1-en.pdf",
+			"bytes": 277608,
+			"sha256": "5dc6daa7b0b965dfc6ca73c29be82557d2ae52c4e2fd37dd28e2b8e3068ff828",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt2_EN?v=dacce65a",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/bba50547fdef-gdc-factsheet-frankfurt2-en.pdf",
+			"bytes": 394177,
+			"sha256": "edc86cb21352a22471d2ea3a614cd5bf6e74b762c80b257665f5038bce918caa",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt3_EN?v=e0b426e5",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/9934755c76d0-gdc-factsheet-frankfurt3-en.pdf",
+			"bytes": 279783,
+			"sha256": "d3e2f028e32043078b6d7c766e3dcc5ff982bbe5433b149c61bd6175d172cec0",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Frankfurt4_EN?v=3d7d4242",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/424d44cd643a-gdc-factsheet-frankfurt4-en.pdf",
+			"bytes": 411678,
+			"sha256": "1e79ca0027ddafca97619613dee76cf2d91f3392b07f93cf56cc03b88dda8264",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Hamburg1_EN?v=f92687cc",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/178f107363d0-gdc-factsheet-hamburg1-en.pdf",
+			"bytes": 320726,
+			"sha256": "f35341cfb3005915e0f17731545d52e8943bd27c2e176f7c566a37cc2d2e085c",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HemelHempstead2_EN?v=22d801da",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/694dc59db4fd-gdc-factsheet-hemelhempstead2-en.pdf",
+			"bytes": 363917,
+			"sha256": "386f70b3c482c345573540efe3d803383e82273cb74b6228dfc8151f65e6ad79",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HemelHempstead3_EN?v=edbdb9a7",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/bb0620cdf5b4-gdc-factsheet-hemelhempstead3-en.pdf",
+			"bytes": 369117,
+			"sha256": "d9023fc25fcac98fdbfa2f6213de70a2985ab636c60153cdd3e83bb096f12bf3",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HemelHempstead4_EN?v=7e02f02f",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/ce1bfe9f5407-gdc-factsheet-hemelhempstead4-en.pdf",
+			"bytes": 351911,
+			"sha256": "9528d8b19b9b95d23fe0e16c435463408970c5078062f263e5d0642d40f63340",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HillsboroHI1_EN?v=a8667fbb",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/d41d7df065e4-gdc-factsheet-hillsborohi1-en.pdf",
+			"bytes": 1226358,
+			"sha256": "b52a3db8806ce1edd3b9ee422c038ac6b79f466eed4fcb28fda5c235cd39dfb0",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HongKong_EN?v=2f7d2447",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/19ac0547b802-gdc-factsheet-hongkong-en.pdf",
+			"bytes": 1204203,
+			"sha256": "6880d6a41e71c653b68a251279f528753bf93354a0aec9197d40c35aa95e8045",
 			"contentType": "application/pdf"
 		},
 		{
@@ -537,12 +771,192 @@
 			"contentType": "application/pdf"
 		},
 		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Jakarta3_EN?v=5a736bb1",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/205545dbfa0f-gdc-factsheet-jakarta3-en.pdf",
+			"bytes": 1243210,
+			"sha256": "f4d7bb0c42a4d01a075205e3020767deb983de72f6a9538693d71122418e0c66",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Johannesburg1_EN?v=787db297",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/00a4414de9d2-gdc-factsheet-johannesburg1-en.pdf",
+			"bytes": 3153878,
+			"sha256": "c5e02557dcacef1922f872994b61e31be4062dbb051253aeadcc72c3fbe69c51",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_KeihannaOSK11_EN?v=980d6760",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/59077307b82f-gdc-factsheet-keihannaosk11-en.pdf",
+			"bytes": 1240457,
+			"sha256": "04785b687a0238750550d7db4644959be10caba006b94f2c96ad0196750f2d3e",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_London1_EN?v=e5cbde7d",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/166bc18794b5-gdc-factsheet-london1-en.pdf",
+			"bytes": 405051,
+			"sha256": "7172596bca0f99aa136994b595cac06178710b5804c800d6d8dbf2fb3db14cdf",
+			"contentType": "application/pdf"
+		},
+		{
 			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Madrid1_EN",
 			"status": "downloaded",
 			"accessed": "2026-12-31",
 			"file": "/datasheets/2034277fd6f4-gdc-factsheet-madrid1-en.pdf",
 			"bytes": 450915,
 			"sha256": "5eedf68ee2f3e07e1162874064c278483035cb2fcd4efa0797afbaf099da4837",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai5_EN?v=c2d4c366",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/aa4f73009dee-gdc-factsheet-mumbai5-en.pdf",
+			"bytes": 616470,
+			"sha256": "65f5ec2b5ba4759e98897391b5de7e0f1d57bd7ff272549c8c83edd6aa00cc53",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai6_EN?v=b13dd7b9",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/6fc976396551-gdc-factsheet-mumbai6-en.pdf",
+			"bytes": 475797,
+			"sha256": "17919b31b72bf6ef05215e4561f6d8372f4306d324bb58e6613997b07b0acc42",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Mumbai7_EN?v=7f743633",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/e59a5240ae04-gdc-factsheet-mumbai7-en.pdf",
+			"bytes": 815423,
+			"sha256": "4215cd950f0ec7784bde75e0d6ec01b82cd2a239b3859c46b9f5695791568290",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Munich2_EN?v=d75c91bb",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/f703f60afadf-gdc-factsheet-munich2-en.pdf",
+			"bytes": 506370,
+			"sha256": "1f4adabf7dab848cf6af30e9413a7e4bde3412aac78f9c2b30b1a56334cfc74e",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_NaviMumbai_EN?v=6457a107",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/fea182b166d9-gdc-factsheet-navimumbai-en.pdf",
+			"bytes": 799289,
+			"sha256": "2b133ccdd3bdc96743eec0f9f72ac3d0f9afe67ffd21bc891831ea1f66a5ea7e",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_OsakaOSK12_EN?v=274e3bc3",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/62099827a020-gdc-factsheet-osakaosk12-en.pdf",
+			"bytes": 1320207,
+			"sha256": "ba34aec320f590a2206046d5d44b06bdd954c1e4d0bc44d33d42b17020445fc7",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_PhoenixPH1_EN?v=05da6795",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/f5cf9e3e4958-gdc-factsheet-phoenixph1-en.pdf",
+			"bytes": 623098,
+			"sha256": "75f0446559b56fa26d4bb576581a6f18a76ac5f9854eafba74c6445c91a4dad9",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_PhoenixPH4_EN?v=048e6416",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/1c7c1df05d28-gdc-factsheet-phoenixph4-en.pdf",
+			"bytes": 2073436,
+			"sha256": "c5d9b3b9e8719fb62da82bf3c7b35a5b8a9def50443500f8357ec71ac14968a5",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_SacramentoCA1_EN?v=1977288b",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/a04e03be814c-gdc-factsheet-sacramentoca1-en.pdf",
+			"bytes": 581332,
+			"sha256": "b8834e829d2c966ee6a7aecad39e2dd668ebd9659e3e65bed8a13d95b3412ece",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_SacramentoCA2_EN?v=eecff1ff",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/333b4d8264a2-gdc-factsheet-sacramentoca2-en.pdf",
+			"bytes": 548101,
+			"sha256": "2250b5eac0af4070210656bba4bbf9b94faaa1d4fb4a4281235fe9db07a4963a",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_SacramentoCA3_EN?v=bd787fbb",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/f93c79c51c7b-gdc-factsheet-sacramentoca3-en.pdf",
+			"bytes": 396536,
+			"sha256": "f916f780a925205cc424cbac158050a368dd31538d0f8b461d16a7b23fb6f8db",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Serangoon_EN?v=43fcb19e",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/bfd250517408-gdc-factsheet-serangoon-en.pdf",
+			"bytes": 809889,
+			"sha256": "5547f6b3ff3bd77352d8b053960915129c92d0725846f158a60f15a66350cfc7",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_SiliconValleySV1_EN?v=55446c47",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/59de63448192-gdc-factsheet-siliconvalleysv1-en.pdf",
+			"bytes": 632988,
+			"sha256": "1711bb009d59f4cae0c0aafb28ba44b3c3225bebf39fcde661e0d27cb9ad4a49",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Slough2_EN?v=ed9f9139",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/62d993ca2526-gdc-factsheet-slough2-en.pdf",
+			"bytes": 323017,
+			"sha256": "d7b101593d9b0f6b822273382306b6ae8048c8d6700ae32dd659665dbef7ec27",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Slough3_EN?v=cbdf49e9",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/18c71c28ad12-gdc-factsheet-slough3-en.pdf",
+			"bytes": 366445,
+			"sha256": "9535d6f78f81c3a66ddcc8c02788e398686588565e528395e3562e22a52b32a1",
+			"contentType": "application/pdf"
+		},
+		{
+			"url": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Tokyo11_EN?v=de88fc58",
+			"status": "downloaded",
+			"accessed": "2027-01-02",
+			"file": "/datasheets/ee5ddb80f979-gdc-factsheet-tokyo11-en.pdf",
+			"bytes": 1202060,
+			"sha256": "f4d12e60ff82e11f0585c58a585b65be161a1bcf8dba0cadb0c150af3d872761",
 			"contentType": "application/pdf"
 		},
 		{
