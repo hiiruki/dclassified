@@ -217,6 +217,22 @@ export const WithheldSchema = v.array(
 );
 export type Withheld = v.InferOutput<typeof WithheldSchema>;
 
+/** Official operator websites used to fill a site whose own sources gave none. */
+export const OperatorWebsitesSchema = v.strictObject({
+	checked: IsoDate,
+	entries: v.array(
+		v.strictObject({
+			operator: Text,
+			/** Only for sites in this country; omit when the website is the operator's global one. */
+			country: v.optional(CountryCode),
+			website: WebUrl,
+			source: WebUrl,
+			accessed: IsoDate
+		})
+	)
+});
+export type OperatorWebsites = v.InferOutput<typeof OperatorWebsitesSchema>;
+
 /** `data/osm-rejected.json`: OpenStreetMap elements reviewed as something other than a data center. */
 export const OsmRejectedSchema = v.strictObject({
 	checked: IsoDate,

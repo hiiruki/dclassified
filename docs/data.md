@@ -150,6 +150,13 @@ placeholder operator (`Page not found`, `Unknown Company`, `N/A`, `Data Center`)
 without an operator before dedupe. `scripts/sync-local-assets.ts` copies only photos and logos
 referenced by the published dataset into `static/` for local preview, so stale files do not linger.
 
+**Operator websites.** `data/operator-websites.json` records official operator websites for
+operators whose sites lack one. Each entry names its source page and read date: pages captured by
+the logo collector, checked homepages, and PeeringDB organisation records whose normalised name,
+country and host match the operator. An entry is global or limited to one country.
+`pipeline/websites.ts` fills only empty `website` claims and leaves existing claims first.
+`pnpm verify:data` checks duplicates and lost domains.
+
 **Directory snapshots come from slow crawls, not from the refresh.** PeeringDB answers one API call;
 Data Center Map and Baxtel need a browser, paging and billions of requests that the weekly refresh
 must not make. Their listings live in `data/directories/*.json`, committed with the date they were

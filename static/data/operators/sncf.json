@@ -1,4 +1,4 @@
 [
-{"id":1521,"slug":"datacenter-sncf-resarail-1521","name":"Datacenter SNCF RESARAIL","operator":"SNCF","city":null,"country":"FR","status":"operating","precision":"building","position":[3.088343,50.622875],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
-{"id":1725,"slug":"sncf-1725","name":null,"operator":"SNCF","city":null,"country":"FR","status":"operating","precision":"building","position":[4.816493,45.724286],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+{"id":1521,"slug":"datacenter-sncf-resarail-1521","name":"Datacenter SNCF RESARAIL","operator":"SNCF","city":null,"country":"FR","status":"operating","precision":"building","position":[3.088343,50.622875],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.groupe-sncf.com/fr"},
+{"id":1725,"slug":"sncf-1725","name":null,"operator":"SNCF","city":null,"country":"FR","status":"operating","precision":"building","position":[4.816493,45.724286],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.groupe-sncf.com/fr"}
 ]

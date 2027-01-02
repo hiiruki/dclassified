@@ -13,6 +13,7 @@ import {
 	LogosSchema,
 	MetaSchema,
 	OperatorDetailsSchema,
+	OperatorWebsitesSchema,
 	SearchIndexSchema,
 	SiteIndexSchema,
 	WithheldSchema
@@ -84,6 +85,7 @@ for (const name of await jsonFiles('data/directories/')) {
 const operatorPages = (await readData('data/operator-details.json', OperatorDetailsSchema)) ?? [];
 const operatorDatasheets =
 	(await readData('data/operator-datasheets.json', OperatorDetailsSchema)) ?? [];
+const operatorWebsites = await readData('data/operator-websites.json', OperatorWebsitesSchema);
 const locationChecks = await readData('data/location-checks.json', LocationCheckFileSchema);
 
 const withheld = await readData('data/withheld.json', WithheldSchema);
@@ -126,6 +128,7 @@ const result = build(
 		directories,
 		operatorPages,
 		operatorDatasheets,
+		operatorWebsites: operatorWebsites ?? undefined,
 		locationChecks,
 		withheld,
 		locate
@@ -138,6 +141,7 @@ const {
 	reviews,
 	matched,
 	merged,
+	websitesFilled,
 	filled,
 	cleaned,
 	locationCorrected,
@@ -166,6 +170,7 @@ const summary = summarize(meta, metaBefore, diff(previous.details, all), result.
 	`${osm.data.length} OpenStreetMap elements, ${curated.size} curated files and ${[...directories.values()].reduce((sum, file) => sum + file.entries.length, 0)} directory listings read`,
 	`${Object.keys(logos).length} operator logos matched to ${logoFile?.entries.length ?? 0} provider logos`,
 	countOld(curated.values(), osm.fetched),
+	`${websitesFilled} sites filled with an operator website`,
 	`${filled} sites filled from ${operatorPages.length} operator pages and ${operatorDatasheets.length} datasheets`,
 	`${cleaned} conflicting directory claims removed`,
 	`${locationCorrected} locations corrected by two independent geocoders`,

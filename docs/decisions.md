@@ -732,6 +732,16 @@ skipped or, for bare points, kept only when another source confirms the same sit
 exceptions are in `data/osm-rejected.json`. 221 sites left the map, and IDs stay in `data/ids.json`
 with a removal date.
 
+## 2027-01-02: incomplete records are filled from official pages
+
+QuoVadis Datacentre had no website or operator logo because its listing came only from Data Center
+Map. Its official site gives the datacentre page, address and logo. `data/operator-websites.json`
+now collects official operator sites from pages already captured for logos, checked homepages,
+exact name/country/brand matches in PeeringDB organisations, and a site's homepage reused only
+within the same operator and country. The pipeline fills an empty `website` claim on 9,186 sites
+from 2,695 entries; existing claims are never replaced. QuoVadis logo is from its own header and
+its site now links to its datacentre page.
+
 ## 2027-01-02: D / Site is the icon
 
 The old favicon was two thin map lines and a redaction bar, and the lines vanished at 16px. The

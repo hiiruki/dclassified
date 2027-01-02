@@ -1,6 +1,6 @@
 {
 	"source": "https://github.com/hiiruki/dclassified",
-	"accessed": "2027-01-01",
+	"accessed": "2027-01-02",
 	"entries": [
 		{
 			"key": "1-telecom-servicos-de-internet-ltda-official",
@@ -11625,6 +11625,14 @@
 			"logo": "https://static.datacentermap.com/company/quinbrook-infrastructure-partners/logo.webp",
 			"path": "/logos/operators/quinbrook-infrastructure-partners-datacentermap.webp",
 			"color": "/logos/color/quinbrook-infrastructure-partners-datacentermap.webp"
+		},
+		{
+			"key": "quovadis-services-ltd-official",
+			"name": "QuoVadis Services Ltd",
+			"page": "https://www.quovadis.bm/",
+			"logo": "https://www.quovadis.bm/",
+			"path": "/logos/operators/quovadis-services-ltd-official.webp",
+			"color": "/logos/color/quovadis-services-ltd-official.webp"
 		},
 		{
 			"key": "r-l-carriers-wikidata",

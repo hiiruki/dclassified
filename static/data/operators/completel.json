@@ -1,4 +1,4 @@
 [
-{"id":1694,"slug":"datacenter-completel-1694","name":"Datacenter Completel","operator":"Completel","city":null,"country":"FR","status":"operating","precision":"building","position":[2.395241,48.91016],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
+{"id":1694,"slug":"datacenter-completel-1694","name":"Datacenter Completel","operator":"Completel","city":null,"country":"FR","status":"operating","precision":"building","position":[2.395241,48.91016],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.completel.fr/"},
 {"id":6560,"slug":"completel-val-de-reuil-6560","name":"Completel Val de Reuil","operator":"Completel","city":"Paris","country":"FR","status":"operating","precision":"address","position":[2.243667,48.889321],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://www.completel.fr/"}
 ]

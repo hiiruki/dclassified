@@ -1,4 +1,4 @@
 [
-{"id":1195,"slug":"cpd-gobierno-de-navarra-1195","name":"CPD Gobierno de Navarra","operator":"Nasertic","city":null,"country":"ES","status":"operating","precision":"address","position":[-1.624566,42.813918],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
-{"id":5018,"slug":"cpd-gobierno-de-navarra-5018","name":"CPD Gobierno de Navarra","operator":"Nasertic","city":null,"country":"ES","status":"operating","precision":"building","position":[-1.65969,42.817786],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+{"id":1195,"slug":"cpd-gobierno-de-navarra-1195","name":"CPD Gobierno de Navarra","operator":"Nasertic","city":null,"country":"ES","status":"operating","precision":"address","position":[-1.624566,42.813918],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.nasertic.es/en"},
+{"id":5018,"slug":"cpd-gobierno-de-navarra-5018","name":"CPD Gobierno de Navarra","operator":"Nasertic","city":null,"country":"ES","status":"operating","precision":"building","position":[-1.65969,42.817786],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.nasertic.es/en"}
 ]

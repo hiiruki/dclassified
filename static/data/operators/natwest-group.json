@@ -1,4 +1,4 @@
 [
-{"id":1827,"slug":"rbs-melville-gate-data-centre-1827","name":"RBS Melville Gate Data Centre","operator":"NatWest Group","city":null,"country":"GB","status":"operating","precision":"building","position":[-3.086442,55.894312],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
-{"id":2050,"slug":"rbs-data-centre-2050","name":"RBS Data Centre","operator":"NatWest Group","city":null,"country":"GB","status":"operating","precision":"building","position":[-2.901222,55.94503],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+{"id":1827,"slug":"rbs-melville-gate-data-centre-1827","name":"RBS Melville Gate Data Centre","operator":"NatWest Group","city":null,"country":"GB","status":"operating","precision":"building","position":[-3.086442,55.894312],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.natwestgroup.com/"},
+{"id":2050,"slug":"rbs-data-centre-2050","name":"RBS Data Centre","operator":"NatWest Group","city":null,"country":"GB","status":"operating","precision":"building","position":[-2.901222,55.94503],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.natwestgroup.com/"}
 ]

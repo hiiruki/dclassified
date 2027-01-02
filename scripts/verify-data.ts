@@ -24,6 +24,7 @@ import {
 	LogosSchema,
 	MetaSchema,
 	OperatorDetailsSchema,
+	OperatorWebsitesSchema,
 	OsmRejectedSchema,
 	QualitySchema,
 	SearchIndexSchema,
@@ -97,6 +98,7 @@ const operatorDatasheets = readSchema('data/operator-datasheets.json', OperatorD
 const datasheetArchive = readSchema('data/datasheets.json', DatasheetArchiveSchema);
 const locationChecks = readSchema('data/location-checks.json', LocationCheckFileSchema);
 const osmRejected = readSchema('data/osm-rejected.json', OsmRejectedSchema);
+const operatorWebsites = readSchema('data/operator-websites.json', OperatorWebsitesSchema);
 const logoCatalogs = [
 	readSchema('data/logos.json', LogoFileSchema),
 	readSchema('data/logos-baxtel.json', LogoFileSchema),
@@ -178,6 +180,14 @@ for (const ref of withheldRefs) {
 for (const ref of rejectedRefs) {
 	if (active.some((facility) => facility.refs.includes(ref)))
 		fail(`rejected OpenStreetMap element ${ref} is published`);
+}
+const websiteOperators = new Set<string>();
+for (const entry of operatorWebsites?.entries ?? []) {
+	const key = `${entry.operator}\0${entry.country ?? ''}`;
+	if (websiteOperators.has(key))
+		fail(`data/operator-websites.json repeats ${entry.operator} (${entry.country ?? 'global'})`);
+	websiteOperators.add(key);
+	if (isLostHost(entry.website)) fail(`operator website ${entry.website} is a lost domain`);
 }
 
 // 2. Field quality and cleansing checks.

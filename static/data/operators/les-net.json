@@ -1,4 +1,4 @@
 [
-{"id":16135,"slug":"les-net-ywg3-16135","name":"Les.Net YWG3","operator":"Les.Net","city":"Winnipeg","country":"CA","status":"operating","precision":"address","position":[-97.136601,49.896521],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
-{"id":16136,"slug":"les-net-ywg5-16136","name":"Les.Net YWG5","operator":"Les.Net","city":"Winnipeg","country":"CA","status":"operating","precision":"address","position":[-97.146307,49.892296],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+{"id":16135,"slug":"les-net-ywg3-16135","name":"Les.Net YWG3","operator":"Les.Net","city":"Winnipeg","country":"CA","status":"operating","precision":"address","position":[-97.136601,49.896521],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.les.net/"},
+{"id":16136,"slug":"les-net-ywg5-16136","name":"Les.Net YWG5","operator":"Les.Net","city":"Winnipeg","country":"CA","status":"operating","precision":"address","position":[-97.146307,49.892296],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.les.net/"}
 ]

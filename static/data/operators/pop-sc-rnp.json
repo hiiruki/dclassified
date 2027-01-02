@@ -1,4 +1,4 @@
 [
 {"id":7829,"slug":"rnp-pop-sc-7829","name":"RNP/POP-SC","operator":"PoP-SC/RNP","city":"Florianópolis","country":"BR","status":"operating","precision":"address","position":[-48.519641,-27.600595],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"http://ix.br/adesao/sc/"},
-{"id":27727,"slug":"rnp-pop-sc-27727","name":"RNP/POP-SC","operator":"PoP-SC/RNP","city":null,"country":"BR","status":"operating","precision":"address","position":[-48.517731,-27.601385],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+{"id":27727,"slug":"rnp-pop-sc-27727","name":"RNP/POP-SC","operator":"PoP-SC/RNP","city":null,"country":"BR","status":"operating","precision":"address","position":[-48.517731,-27.601385],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.pop-sc.rnp.br/"}
 ]

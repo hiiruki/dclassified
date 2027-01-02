@@ -1,4 +1,4 @@
 [
-{"id":2445,"slug":"data-center-2445","name":"万国数据深圳3号数据中心","operator":"万国数据","city":"深圳","country":"CN","status":"operating","precision":"building","position":[114.045075,22.507247],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null},
-{"id":4799,"slug":"data-center-4799","name":"万国数据（深圳福田数据中心）","operator":"万国数据","city":"深圳","country":"CN","status":"operating","precision":"building","position":[114.053746,22.505731],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":null}
+{"id":2445,"slug":"data-center-2445","name":"万国数据深圳3号数据中心","operator":"万国数据","city":"深圳","country":"CN","status":"operating","precision":"building","position":[114.045075,22.507247],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.gds-services.com/zh_cn/"},
+{"id":4799,"slug":"data-center-4799","name":"万国数据（深圳福田数据中心）","operator":"万国数据","city":"深圳","country":"CN","status":"operating","precision":"building","position":[114.053746,22.505731],"capacityMw":null,"pue":null,"yearBuilt":null,"tier":null,"security":[],"description":null,"website":"https://www.gds-services.com/zh_cn/"}
 ]

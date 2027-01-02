@@ -6,6 +6,7 @@ import {
 	type IdMap,
 	type LocationCheckFile,
 	type OperatorDetails,
+	type OperatorWebsites,
 	type Withheld
 } from '../src/lib/data/schema.ts';
 import type { LocateCountry } from './country.ts';
@@ -23,6 +24,7 @@ import {
 	unifyCities
 } from './clean.ts';
 import { attachLocationChecks, outvotePositions } from './location.ts';
+import { attachOperatorWebsites } from './websites.ts';
 import { attachOperatorDetails } from './operator-details.ts';
 import { DraftSchema, validate } from './validate.ts';
 import { withhold } from './withheld.ts';
@@ -36,6 +38,7 @@ export interface Sources {
 	directories?: Map<string, DirectoryFile>;
 	operatorPages?: OperatorDetails;
 	operatorDatasheets?: OperatorDetails;
+	operatorWebsites?: OperatorWebsites;
 	locationChecks?: LocationCheckFile | null;
 	withheld: Withheld;
 	locate: LocateCountry;
@@ -55,6 +58,7 @@ export function build(
 		directories = new Map(),
 		operatorPages = [],
 		operatorDatasheets = [],
+		operatorWebsites,
 		locationChecks = null,
 		withheld,
 		locate
@@ -91,6 +95,7 @@ export function build(
 	);
 	const enriched = enrich(open.sites, wikidata.data, wikidata.fetched);
 	const { facilities, ids, gone } = assignIds(enriched, open.ids, osm.fetched);
+	const websitesFilled = attachOperatorWebsites(facilities, operatorWebsites);
 	const left = gone.filter(({ id }) => !open.heldIds.has(id));
 	const all = [...facilities, ...keepRemoved(left, previous)].sort((a, b) => a.id - b.id);
 	const filledPages = attachOperatorDetails(facilities, operatorPages);
@@ -140,6 +145,7 @@ export function build(
 		reviews: open.reviews,
 		matched,
 		merged,
+		websitesFilled,
 		filled,
 		cleaned,
 		locationCorrected,
