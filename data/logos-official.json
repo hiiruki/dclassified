@@ -2332,7 +2332,7 @@
 		},
 		{
 			"key": "centre-de-calcul-de-l-institut-national-de-physique-nucla-ai-official",
-			"name": "Centre de Calcul de l'Institut National de Physique NuclÃ©aire et de Physique des Particules",
+			"name": "Centre de Calcul de l'Institut National de Physique Nucléaire et de Physique des Particules",
 			"page": "https://cc.in2p3.fr/",
 			"logo": "https://cc.in2p3.fr/wp-content/uploads/2018/03/logosimpleCC.jpg",
 			"path": "/logos/operators/centre-de-calcul-de-l-institut-national-de-physique-nucla-ai-official.webp",
@@ -5347,6 +5347,14 @@
 			"color": "/logos/color/gabon-internet-exchange-gabix-official.webp"
 		},
 		{
+			"key": "galaxy-backbone-official",
+			"name": "Galaxy Backbone",
+			"page": "https://gbb.com.ng/",
+			"logo": "https://gbb.com.ng/wp-content/uploads/2026/11/gbb-logo-header-360x150-1.webp",
+			"path": "/logos/operators/galaxy-backbone-official.webp",
+			"color": "/logos/color/galaxy-backbone-official.webp"
+		},
+		{
 			"key": "galaxy-communications-official",
 			"name": "Galaxy Communications",
 			"page": "https://ovni.com/",
@@ -7953,6 +7961,14 @@
 			"logo": "https://peeringdb-media-prod.s3.amazonaws.com/media/logos_user_supplied/org-19647-8b366be2.jpg",
 			"path": "/logos/operators/lawton-information-services-llc-peeringdb.webp",
 			"color": "/logos/color/lawton-information-services-llc-peeringdb.webp"
+		},
+		{
+			"key": "layer3-official",
+			"name": "Layer3",
+			"page": "https://www.layer3.ng/",
+			"logo": "https://www.layer3.ng/",
+			"path": "/logos/operators/layer3-official.webp",
+			"color": "/logos/color/layer3-official.webp"
 		},
 		{
 			"key": "leitwerk-rechenzentren-appenweier-lahr-official",

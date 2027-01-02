@@ -235,7 +235,11 @@ function pickLogo(brand) {
 		for (let node = element, depth = 0; node && node !== document.body; node = node.parentElement) {
 			if (depth > 0 && depth < 5) around += ` ${attributes(node)}`;
 			if (depth < 6 && node.tagName === 'A' && isHome(node.href)) home = true;
-			if (/^(HEADER|NAV)$/.test(node.tagName) || node.getAttribute('role') === 'banner')
+			if (
+				/^(HEADER|NAV)$/.test(node.tagName) ||
+				node.getAttribute('role') === 'banner' ||
+				/\b(site-)?(header|navbar|masthead|topbar)\b/i.test(node.getAttribute('class') ?? '')
+			)
 				header = true;
 			depth++;
 		}

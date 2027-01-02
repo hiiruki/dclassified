@@ -768,3 +768,11 @@ the data differs from the previous files, and otherwise the newest change-log da
 nothing new keeps it. About, the map masthead, list, statistics, quality, sources, dataset page and
 the Dataset JSON-LD all read this date. The files are rewritten when the generated date moves;
 later no-change runs still leave them as they are.
+
+## 2027-01-02: operator logos come from the operator's own site
+
+Layer3 had no logo and Galaxy Backbone had only a directory mark. Both now use the mark in their
+own header; `operator-logos.mjs` also recognises header and navbar classes around an inline SVG.
+Three provider entries with singular spellings and the corrected Centre de Calcul name are linked
+by alias. Published operator logos rise from 5,472 to 5,477; 1,112 operators have no verified mark,
+most with no public website.

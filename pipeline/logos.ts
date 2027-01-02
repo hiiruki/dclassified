@@ -105,6 +105,11 @@ const ALIASES: Record<string, string> = {
 	'volt data centers': 'volt-data-center',
 	'pt dwi tunggal putra gsd division': 'dtp-official',
 	株式会社アット東京: 'at-tokyo-corporation-official',
+	'centre de calcul de l institut national de physique nucleaire et de physique des particules':
+		'centre-de-calcul-de-l-institut-national-de-physique-nucla-ai-official',
+	'heartland business system': 'baxtel-heartland-business-systems',
+	'itd network': 'itd-networks',
+	'mountain west technology network': 'mountain-west-technology-networks',
 	// Telin's legal name; by its words alone it would take the neuCentrIX mark of its parent.
 	'telekomunikasi indonesia': 'telin',
 	'faculty of computer science and engineering ss cyril and methodius university in skopje':
