@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.0](https://github.com/hiiruki/dclassified/compare/v1.12.0...v1.13.0) (2027-01-02)
+
+
+### Features
+
+* **data:** fill operator specs and NTT fact sheet data ([48d5510](https://github.com/hiiruki/dclassified/commit/48d5510263742905c4216a5af953aefe0ae4a575bc421c65c8da8b3c81ab2c50))
+
 ## [1.12.0](https://github.com/hiiruki/dclassified/compare/v1.11.0...v1.12.0) (2027-01-02)
 
 
