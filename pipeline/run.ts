@@ -19,7 +19,7 @@ import {
 	WithheldSchema
 } from '../src/lib/data/schema.ts';
 import { build } from './build.ts';
-import { detectChanges } from './changes.ts';
+import { detectChanges, recordChanges } from './changes.ts';
 import { createCountryLocator } from './country.ts';
 import { countOld } from './curated.ts';
 import {
@@ -159,11 +159,13 @@ const baseline = storedChanges.find((entry) => entry.kind === 'baseline') ?? {
 	kind: 'baseline' as const,
 	count: active.length
 };
-const detected = detectChanges(previous.details, all, osm.fetched, result.ids);
-const changes = [
-	baseline,
-	...[...storedChanges.filter((entry) => entry.kind !== 'baseline'), ...detected].slice(-5000)
-];
+const detected = detectChanges(
+	previous.details,
+	all,
+	new Date().toISOString().slice(0, 10),
+	result.ids
+);
+const changes = recordChanges(storedChanges, detected, baseline);
 const files = buildFiles(all, result.ids, reviews, index, search, meta, logos, changes);
 
 const summary = summarize(meta, metaBefore, diff(previous.details, all), result.ids, [

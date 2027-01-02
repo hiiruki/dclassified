@@ -429,7 +429,7 @@ What this cannot do:
 | `static/data/meta.json` | Totals |
 | `static/data/profile.json` | Filterable facts per active site: capacity, PUE, year built, tier and security count |
 | `static/data/quality.json` | Field and source coverage counts shown on the data quality page |
-| `static/data/changes.json` | Added, removed and changed sites since the previous run |
+| `static/data/changes.json` | Added, removed and changed sites since the baseline, appended each run with its run date |
 | `static/data/countries/<CC>.json` | Light JSON of the active sites in one country |
 | `static/data/operators/<slug>.json` | Light JSON of the active sites of one operator with two or more sites |
 | `static/data/details/<country>.json` | Full records, removed sites included; large countries are split into numbered files such as `US-1.json`..`US-5.json` |

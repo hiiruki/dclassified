@@ -55,10 +55,21 @@ export function detectChanges(
 	const current = new Map(all.map((facility) => [facility.id, facility]));
 	const entries: ChangeEntry[] = [];
 	for (const facility of all) {
-		if (facility.removed !== null) continue;
 		const before = previous.get(facility.id);
 		const slug = slugs.get(facility.id);
-		const name = facility.name[0]?.value;
+		const name = facility.name[0]?.value ?? before?.name[0]?.value;
+		if (facility.removed !== null) {
+			if (before && before.removed === null) {
+				entries.push({
+					date,
+					kind: 'removed',
+					id: facility.id,
+					...(slug && { slug }),
+					...(name && { name })
+				});
+			}
+			continue;
+		}
 		if (!before || before.removed !== null) {
 			entries.push({
 				date,
@@ -94,4 +105,13 @@ export function detectChanges(
 		});
 	}
 	return entries;
+}
+
+/** Keep every earlier run's entries, followed by this run's changes. */
+export function recordChanges(
+	stored: ChangeEntry[],
+	detected: ChangeEntry[],
+	baseline: ChangeEntry
+): ChangeEntry[] {
+	return [baseline, ...stored.filter((entry) => entry.kind !== 'baseline'), ...detected];
 }

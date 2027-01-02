@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Facility } from '../src/lib/data/schema.ts';
-import { detectChanges } from './changes.ts';
+import { detectChanges, recordChanges } from './changes.ts';
 
 const source = { source: 'https://example.com/listing', accessed: '2026-12-29' };
 const facility = (id: number, rest: Partial<Facility> = {}): Facility => ({
@@ -50,4 +50,37 @@ test('reports added, changed and removed sites from the previous run', () => {
 		{ date: '2027-01-01', kind: 'added', id: 3, slug: 's-3', name: 'Site 3' },
 		{ date: '2027-01-01', kind: 'removed', id: 2, slug: 's-2', name: 'Site 2' }
 	]);
+});
+
+test('reports a site marked removed in the current records', () => {
+	const before = new Map([[1, facility(1)]]);
+	const after = [facility(1, { removed: '2027-01-01' })];
+	expect(detectChanges(before, after, '2027-01-01', ids)).toEqual([
+		{
+			date: '2027-01-01',
+			kind: 'removed',
+			id: 1,
+			slug: 's-1',
+			name: 'Site 1'
+		}
+	]);
+});
+
+test('keeps earlier history when a run has many changes', () => {
+	const baseline = { date: '2026-12-27', kind: 'baseline' as const, count: 26004 };
+	const stored = [
+		baseline,
+		...Array.from({ length: 5001 }, (_, i) => ({
+			date: '2026-12-27',
+			kind: 'changed' as const,
+			id: i + 10,
+			fields: ['website']
+		}))
+	];
+	const detected = [{ date: '2027-01-02', kind: 'added' as const, id: 99999 }];
+	const changes = recordChanges(stored, detected, baseline);
+	expect(changes).toHaveLength(5003);
+	expect(changes[0]).toEqual(baseline);
+	expect(changes[5001]).toEqual(stored[5001]);
+	expect(changes.at(-1)).toEqual(detected[0]);
 });

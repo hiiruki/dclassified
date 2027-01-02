@@ -749,3 +749,13 @@ icon is now a square D around the building marker, built on a 16px grid with the
 `signal` and `site` tokens. The favicon fills the tile, while home screen icons leave 10% for
 corner masks. The same mark is the kit in `docs/brand/dclassified-logo-kit.zip`; `pnpm assets`
 draws the PNG icons with Chromium.
+
+## 2027-01-02: the change log keeps every run
+
+The change log stamped entries with the Overpass snapshot date and kept only the latest 5,000
+entries. Runs on one snapshot all looked alike, a large refresh erased the earlier history, and
+sites marked removed in the new records were skipped because they stayed in the detail files.
+Entries now use the run date, removals are detected when the removed date appears, and every run
+is appended without dropping old entries; `/changes` shows the full record while the Atom feed
+still carries the latest 100. The recorded 5,000 entries before the website fill are restored and
+the 9,186 website changes are dated 2027-01-02.
