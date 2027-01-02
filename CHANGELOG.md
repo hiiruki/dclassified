@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.14.0](https://github.com/hiiruki/dclassified/compare/v1.13.0...v1.14.0) (2027-01-02)
+
+
+### Features
+
+* **data:** fill stack, atnorth and digital realty rows ([5c9fbce](https://github.com/hiiruki/dclassified/commit/5c9fbcecad5a527448e89f65eba859760c33f6f76f48938b535659fe7fd9d33e))
+
 ## [1.13.0](https://github.com/hiiruki/dclassified/compare/v1.12.0...v1.13.0) (2027-01-02)
 
 
