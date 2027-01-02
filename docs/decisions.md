@@ -939,3 +939,35 @@ record, and the Frankfurt 5 flyer is not a fact sheet.
 The offline archive now has 956 datasheet entries and 797 PDFs in R2 under `datasheets/`; the 46
 new NTT PDFs were downloaded to `pipeline/.cache/datasheets/` and uploaded to R2. All active
 datasheet URLs are covered by `data/datasheets.json`.
+
+## 2027-01-02: STACK, atNorth, Equinix, Digital Realty and EdgeConneX rows
+
+STACK location pages list a row per building with floor area and MW. Eight building records
+gained technical space. STACK ATL01A replaced its Baxtel area of 54,000 sq ft with the
+operator's 105,000 sq ft; ATL01B, SVY02A, SVY01C, SVY01D, TOR01A, TOR01B and TOR01C gained
+133,000, 466,000, 357,000, 300,000, 89,000, 217,000 and 212,000 sq ft. Row capacities matched
+the directory capacities already on those records. Campus rows and rows naming no active
+building were skipped. atNorth site pages supplied DEN01's 27,728 m² campus size, SWE01's
+6,400 m² facility size, ICE03's 50 MW campus capacity and DEN02's duplicate record 500 MW.
+Hectare figures on those pages are land area and were skipped, as were PUE targets of ≤1.2.
+
+Equinix facility pages supplied colocation space for MN1 (1,363 m²), MN3 (150 m²), FR7
+(6,889 m², both records) and LD9 (15,372 m²). Pages that say "This data can't be displayed right
+now" were skipped, as were MA5's zero space and FR2's campus total for the fractional FR2.6
+record. Digital Realty facility pages list compliance certifications per site. Those lists were
+added to 16 records: eight had no certification field and eight had directory-only claims from
+DataCenterMap or DataCentreInfo, which the operator page replaces. Digital Realty pages publish
+total building size rather than technical space and no capacity, so no floor area or MW changed.
+
+EdgeConneX's 61 location pages yielded CBD Kuala Lumpur (6 MW current power, 19,200 m² space)
+and Tianjin TJ1 (two 1,000 m² Phase 1 data halls, 2,000 m²). Buenos Aires already carried the
+operator's 3.5 MW and 23,043 sq ft, and Jakarta's existing 6 MW operator data sheet was kept
+over the older page's 2 MW operational figure. Planned values such as "up to" and campus totals
+covering several buildings were skipped. CloudHQ's QRO Campus page gives 660 MW total critical
+IT load for the planned Querétaro campus. Other CloudHQ capacity holes belong to individual
+buildings inside multi-building LHR, LC and MCC campuses and were left empty.
+
+The batch changed 36 active sites without adding or removing any: capacity filled for 4 sites,
+technical space for 16 (including one operator replacement of a directory area), and
+certifications filled for 8 sites with 8 more directory certification claims replaced by
+Digital Realty's own compliance lists.

@@ -209,6 +209,13 @@
 		"capacityMw": 18
 	},
 	{
+		"ref": "baxtel:atnorth-den02",
+		"source": "https://www.atnorth.com/nordic-data-centers/denmark-data-centers/varde-mega-site/",
+		"accessed": "2027-01-02",
+		"evidence": "500 MW Campus power capacity",
+		"capacityMw": 500
+	},
+	{
 		"ref": "baxtel:atruvia-karlsruhe-durlach-rzo",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -719,6 +726,20 @@
 		"accessed": "2027-01-02",
 		"evidence": "First phase for Bukit Jalil planned for 22.4 MW with expansion to 67 MW",
 		"capacityMw": 67
+	},
+	{
+		"ref": "baxtel:edgeconnex-cbd-kuala-lumpur",
+		"source": "https://www.edgeconnex.com/locations/asia-pacific/kl-malaysia/",
+		"accessed": "2027-01-02",
+		"evidence": "Power CBD: 6 MW",
+		"capacityMw": 6
+	},
+	{
+		"ref": "baxtel:edgeconnex-cbd-kuala-lumpur",
+		"source": "https://www.edgeconnex.com/locations/asia-pacific/kl-malaysia/",
+		"accessed": "2027-01-02",
+		"evidence": "Space CBD: 19,200 m²",
+		"technicalSpace": "19,200m²"
 	},
 	{
 		"ref": "baxtel:edgeconnex-fyresdal-campus",
@@ -2491,6 +2512,13 @@
 		"tier": "Tier III"
 	},
 	{
+		"ref": "curated:atnorth/ice03",
+		"source": "https://www.atnorth.com/nordic-data-centers/iceland-data-centers/akureyri-mega-site/",
+		"accessed": "2027-01-02",
+		"evidence": "50 MW Campus power capacity",
+		"capacityMw": 50
+	},
+	{
 		"ref": "curated:bdx/hkg2",
 		"source": "https://www.bdxworld.com/bdx-data-center-spotlight-introducing-hkg2-hong-kong-new-territories-data-center/",
 		"accessed": "2027-01-02",
@@ -2531,6 +2559,20 @@
 		"accessed": "2027-01-02",
 		"evidence": "Total building size : 186,500 ft² (17,350 m²)",
 		"technicalSpace": "186,500 ft² (17,350m²)"
+	},
+	{
+		"ref": "curated:digital-realty/iah10",
+		"source": "https://www.digitalrealty.com/data-centers/americas/houston/iah10",
+		"accessed": "2027-01-02",
+		"evidence": "compliance programs meet and exceed rigorous industry standards. SOC2 SOC3 PCI-DSS ISO 27001",
+		"certifications": ["SOC2", "SOC3", "PCI-DSS", "ISO 27001"]
+	},
+	{
+		"ref": "curated:digital-realty/zag1",
+		"source": "https://www.digitalrealty.com/data-centers/emea/zagreb/zag1",
+		"accessed": "2027-01-02",
+		"evidence": "compliance coverage. ISO 14001 ISO 22301 ISO 27001 PCI-DSS SOC2 SOC3 ISO 9001",
+		"certifications": ["ISO 14001", "ISO 22301", "ISO 27001", "PCI-DSS", "SOC2", "SOC3", "ISO 9001"]
 	},
 	{
 		"ref": "curated:digitalocean/blr1",
@@ -2723,6 +2765,20 @@
 		"evidence": "TM One launched its state-of-the-art IPDC located in Nusajaya Technology Park, Iskandar Puteri, Johor in November 2017. The IPDC, which has been accredited with Tier-III Constructed Facilities by the Uptime Institute",
 		"accessed": "2027-01-02",
 		"yearBuilt": 2017
+	},
+	{
+		"ref": "datacentermap:11502",
+		"source": "https://www.stackinfra.com/locations/americas/silicon-valley/svy01/",
+		"accessed": "2027-01-02",
+		"evidence": "SVY01D 300,000 SQ FT 24MW",
+		"technicalSpace": "300,000 ft²"
+	},
+	{
+		"ref": "datacentermap:11503",
+		"source": "https://www.stackinfra.com/locations/americas/silicon-valley/svy01/",
+		"accessed": "2027-01-02",
+		"evidence": "SVY01C 357,000 SQ FT 36MW",
+		"technicalSpace": "357,000 ft²"
 	},
 	{
 		"ref": "datacentermap:11728",
@@ -3258,6 +3314,13 @@
 		"technicalSpace": "228,000 ft²"
 	},
 	{
+		"ref": "datacentermap:15018",
+		"source": "https://www.stackinfra.com/locations/americas/atlanta/atl01/",
+		"accessed": "2027-01-02",
+		"evidence": "ATL01B 133,000 SQ FT 12MW",
+		"technicalSpace": "133,000 ft²"
+	},
+	{
 		"ref": "datacentermap:15019",
 		"source": "https://www.stackinfra.com/locations/americas/dallas-fort-worth/dfw01/",
 		"accessed": "2027-01-02",
@@ -3271,6 +3334,20 @@
 		"evidence": "NAL01B 51MW 332,000 SQ FT",
 		"technicalSpace": "332,000 ft²",
 		"capacityMw": 51
+	},
+	{
+		"ref": "datacentermap:15021",
+		"source": "https://www.stackinfra.com/locations/americas/toronto/tor01/",
+		"accessed": "2027-01-02",
+		"evidence": "TOR01B 217,000 SQ FT 24MW",
+		"technicalSpace": "217,000 ft²"
+	},
+	{
+		"ref": "datacentermap:15022",
+		"source": "https://www.stackinfra.com/locations/americas/toronto/tor01/",
+		"accessed": "2027-01-02",
+		"evidence": "TOR01C 212,000 SQ FT 24MW",
+		"technicalSpace": "212,000 ft²"
 	},
 	{
 		"ref": "datacentermap:15026",
@@ -3944,6 +4021,13 @@
 		"technicalSpace": "28,000+ ft²"
 	},
 	{
+		"ref": "datacentermap:9601",
+		"source": "https://www.stackinfra.com/locations/americas/atlanta/atl01/",
+		"accessed": "2027-01-02",
+		"evidence": "ATL01A 105,000 SQ FT 8MW",
+		"technicalSpace": "105,000 ft²"
+	},
+	{
 		"ref": "datacentermap:9604",
 		"source": "https://www.stackinfra.com/locations/americas/chicago/chi01/",
 		"accessed": "2027-01-02",
@@ -3981,6 +4065,13 @@
 		"capacityMw": 11
 	},
 	{
+		"ref": "datacentermap:9616",
+		"source": "https://www.stackinfra.com/locations/americas/silicon-valley/svy02/",
+		"accessed": "2027-01-02",
+		"evidence": "SVY02A 466,000 SQ FT 48MW",
+		"technicalSpace": "466,000 ft²"
+	},
+	{
 		"ref": "datacentermap:9617",
 		"source": "https://www.stackinfra.com/locations/emea/stockholm/sto01/",
 		"accessed": "2027-01-02",
@@ -3993,6 +4084,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "TKY01A 18MW 228,000 SQ FT",
 		"technicalSpace": "228,000 ft²"
+	},
+	{
+		"ref": "datacentermap:9619",
+		"source": "https://www.stackinfra.com/locations/americas/toronto/tor01/",
+		"accessed": "2027-01-02",
+		"evidence": "TOR01A 89,000 SQ FT 8MW",
+		"technicalSpace": "89,000 ft²"
 	},
 	{
 		"ref": "datacentermap:9623",
@@ -4051,6 +4149,23 @@
 		"tier": "Tier III (design)"
 	},
 	{
+		"ref": "datacentermap:9849",
+		"source": "https://www.digitalrealty.com/data-centers/emea/dusseldorf/dus3",
+		"accessed": "2027-01-02",
+		"evidence": "Compliance We’re globally certified by the industry’s most trusted organizations. TISAX PCI-DSS SOC2 SOC3 ISO 9001 ISO 14001 ISO 22301 ISO 27001 ISO 50001",
+		"certifications": [
+			"TISAX",
+			"PCI-DSS",
+			"SOC2",
+			"SOC3",
+			"ISO 9001",
+			"ISO 14001",
+			"ISO 22301",
+			"ISO 27001",
+			"ISO 50001"
+		]
+	},
+	{
 		"ref": "datacentermap:9923",
 		"source": "https://chayora.com/en/chayora-launches-next-generation-of-high-density-data-center-solution-ingenuity",
 		"accessed": "2027-01-02",
@@ -4107,11 +4222,50 @@
 		"technicalSpace": "378,000 ft² (35,150m²)"
 	},
 	{
+		"ref": "datacentreinfo:digital-realty-singapore-sin10",
+		"source": "https://www.digitalrealty.com/data-centers/asia-pacific/singapore/sin10",
+		"accessed": "2027-01-02",
+		"evidence": "compliance programs meet and exceed rigorous industry standards. SOC2 SOC3 PCI-DSS ISO 9001 ISO 14001 ISO 27001 MAS ISO 50001",
+		"certifications": [
+			"SOC2",
+			"SOC3",
+			"PCI-DSS",
+			"ISO 9001",
+			"ISO 14001",
+			"ISO 27001",
+			"MAS",
+			"ISO 50001"
+		]
+	},
+	{
 		"ref": "datacentreinfo:digital-realty-singapore-sin11",
 		"source": "https://www.digitalrealty.com/data-centers/asia-pacific/singapore/sin11",
 		"accessed": "2027-01-02",
 		"evidence": "Total building size : 90,500 ft² (8,400 m²)",
 		"technicalSpace": "90,500 ft² (8,400m²)"
+	},
+	{
+		"ref": "datacentreinfo:digital-realty-singapore-sin11",
+		"source": "https://www.digitalrealty.com/data-centers/asia-pacific/singapore/sin11",
+		"accessed": "2027-01-02",
+		"evidence": "compliance standards, ensuring your peace of mind. SOC2 SOC3 PCI-DSS ISO 9001 ISO 14001 ISO 27001 ISO 50001 MAS",
+		"certifications": [
+			"SOC2",
+			"SOC3",
+			"PCI-DSS",
+			"ISO 9001",
+			"ISO 14001",
+			"ISO 27001",
+			"ISO 50001",
+			"MAS"
+		]
+	},
+	{
+		"ref": "datacentreinfo:edgeconnex-tianjin-tj1",
+		"source": "https://www.edgeconnex.com/locations/asia-pacific/tianjin/",
+		"accessed": "2027-01-02",
+		"evidence": "Phase 1: 2 x 1,000m2 data halls (500 52U racks per hall) on stream",
+		"technicalSpace": "2,000m²"
 	},
 	{
 		"ref": "datacentreinfo:green-mountain-osl-enebakk",
@@ -4503,6 +4657,13 @@
 		"yearBuilt": 2017
 	},
 	{
+		"ref": "osm:node/8109664813",
+		"source": "https://www.digitalrealty.com/data-centers/americas/atlanta/atl13",
+		"accessed": "2027-01-02",
+		"evidence": "Compliance We’re globally certified by the industry’s most trusted organizations. SOC2 SOC3 PCI-DSS ISO 27001",
+		"certifications": ["SOC2", "SOC3", "PCI-DSS", "ISO 27001"]
+	},
+	{
 		"ref": "osm:node/9006976458",
 		"source": "https://www.rvo.nl/sites/default/files/2026-11/Rapportages%20energie-effici%C3%ABntie%20datacentra.xlsx",
 		"accessed": "2027-01-02",
@@ -4522,6 +4683,23 @@
 		"accessed": "2027-01-02",
 		"evidence": "Total building size : 26,000 ft² (2,400 m²)",
 		"technicalSpace": "26,000 ft² (2,400m²)"
+	},
+	{
+		"ref": "osm:relation/1190245",
+		"source": "https://www.digitalrealty.com/data-centers/emea/paris/par6",
+		"accessed": "2027-01-02",
+		"evidence": "compliance standards, ensuring your peace of mind. PCI-DSS HDS SOC2 SOC3 ISO 14001 ISO 22301 ISO 27001 ISO 45001 ISO 50001",
+		"certifications": [
+			"PCI-DSS",
+			"HDS",
+			"SOC2",
+			"SOC3",
+			"ISO 14001",
+			"ISO 22301",
+			"ISO 27001",
+			"ISO 45001",
+			"ISO 50001"
+		]
 	},
 	{
 		"ref": "osm:relation/3945245",
@@ -4958,6 +5136,13 @@
 		"yearBuilt": 2028
 	},
 	{
+		"ref": "osm:way/1448123115",
+		"source": "http://cloudhq.com/facilities/qro-campus/",
+		"accessed": "2027-01-02",
+		"evidence": "Total Critical IT Load 660 MW Available Critical IT Load 660 MW",
+		"capacityMw": 660
+	},
+	{
 		"ref": "osm:way/1448123638",
 		"source": "https://odatadc.com/localidades-mexico/",
 		"accessed": "2027-01-02",
@@ -4991,6 +5176,25 @@
 		"accessed": "2027-01-02",
 		"evidence": "annualised power usage effectiveness (PUE) of 1.21",
 		"pue": 1.21
+	},
+	{
+		"ref": "osm:way/1498014204",
+		"source": "https://www.digitalrealty.com/data-centers/emea/madrid/mad4",
+		"accessed": "2027-01-02",
+		"evidence": "compliance coverage. PCI-DSS ENS SOC1 SOC2 SOC3 ISO 9001 ISO 14001 ISO 22301 ISO 27001 ISO 50001 ISO 20000-1",
+		"certifications": [
+			"PCI-DSS",
+			"ENS",
+			"SOC1",
+			"SOC2",
+			"SOC3",
+			"ISO 9001",
+			"ISO 14001",
+			"ISO 22301",
+			"ISO 27001",
+			"ISO 50001",
+			"ISO 20000-1"
+		]
 	},
 	{
 		"ref": "osm:way/1517230843",
@@ -5109,6 +5313,22 @@
 		"certifications": ["ISO 27001"],
 		"tier": "Tier III",
 		"yearBuilt": 2012
+	},
+	{
+		"ref": "osm:way/173030069",
+		"source": "https://www.digitalrealty.com/data-centers/asia-pacific/singapore/sin10",
+		"accessed": "2027-01-02",
+		"evidence": "compliance programs meet and exceed rigorous industry standards. SOC2 SOC3 PCI-DSS ISO 9001 ISO 14001 ISO 27001 MAS ISO 50001",
+		"certifications": [
+			"SOC2",
+			"SOC3",
+			"PCI-DSS",
+			"ISO 9001",
+			"ISO 14001",
+			"ISO 27001",
+			"MAS",
+			"ISO 50001"
+		]
 	},
 	{
 		"ref": "osm:way/190427363",
@@ -5238,6 +5458,13 @@
 		"pue": 1.18
 	},
 	{
+		"ref": "osm:way/230033517",
+		"source": "https://www.equinix.com/data-centers/europe-colocation/germany-colocation/frankfurt-data-centers/fr7",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space 6,889 m 2 (74,153 ft 2 )",
+		"technicalSpace": "6,889m²"
+	},
+	{
 		"ref": "osm:way/230210322",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -5259,6 +5486,21 @@
 		"accessed": "2027-01-02",
 		"evidence": "Frankfurt 3, NorthC Deutschland GMBH, 60326: NAL-IT 1586 kW, PUE 1.71",
 		"pue": 1.71
+	},
+	{
+		"ref": "osm:way/25629568",
+		"source": "https://www.digitalrealty.com/data-centers/emea/copenhagen/cph1",
+		"accessed": "2027-01-02",
+		"evidence": "Compliance We’re globally certified by the industry’s most trusted organizations. SOC2 SOC3 ISO 27001 ISO 22301 ISO 50001 ISO 14001 PCI-DSS",
+		"certifications": [
+			"SOC2",
+			"SOC3",
+			"ISO 27001",
+			"ISO 22301",
+			"ISO 50001",
+			"ISO 14001",
+			"PCI-DSS"
+		]
 	},
 	{
 		"ref": "osm:way/258148708",
@@ -5399,6 +5641,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "Total building size : 495,000 ft² (46,000 m²)",
 		"technicalSpace": "495,000 ft² (46,000m²)"
+	},
+	{
+		"ref": "osm:way/289620443",
+		"source": "https://www.digitalrealty.com/data-centers/americas/silicon-valley/sfo10",
+		"accessed": "2027-01-02",
+		"evidence": "compliance coverage. SOC2 SOC3 PCI-DSS",
+		"certifications": ["SOC2", "SOC3", "PCI-DSS"]
 	},
 	{
 		"ref": "osm:way/29120456",
@@ -5711,6 +5960,13 @@
 		"technicalSpace": "3,952m²"
 	},
 	{
+		"ref": "osm:way/459613192",
+		"source": "https://www.equinix.com/data-centers/europe-colocation/united-kingdom-colocation/london-data-centers/ld9",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space 15,372 m 2 (165,463 ft 2 )",
+		"technicalSpace": "15,372m²"
+	},
+	{
 		"ref": "osm:way/460050155",
 		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/washington-dc-data-centers/dc10",
 		"accessed": "2027-01-02",
@@ -5778,6 +6034,22 @@
 		"accessed": "2027-01-02",
 		"evidence": "Total building size : 59,500 ft² (5,550 m²)",
 		"technicalSpace": "59,500 ft² (5,550m²)"
+	},
+	{
+		"ref": "osm:way/538103967",
+		"source": "https://www.digitalrealty.com/data-centers/emea/dublin/dub3",
+		"accessed": "2027-01-02",
+		"evidence": "Compliance We’re globally certified by the industry’s most trusted organizations. SOC2 SOC3 ISO 9001 ISO 22301 ISO 27001 PCI-DSS ISO 14001 ISO 50001",
+		"certifications": [
+			"SOC2",
+			"SOC3",
+			"ISO 9001",
+			"ISO 22301",
+			"ISO 27001",
+			"PCI-DSS",
+			"ISO 14001",
+			"ISO 50001"
+		]
 	},
 	{
 		"ref": "osm:way/545388839",
@@ -5983,6 +6255,22 @@
 		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_Amsterdam1_EN?v=02747b51"
 	},
 	{
+		"ref": "osm:way/714007221",
+		"source": "https://www.digitalrealty.com/data-centers/emea/dublin/dub1",
+		"accessed": "2027-01-02",
+		"evidence": "compliance programs meet and exceed rigorous industry standards. SOC2 SOC3 PCI-DSS ISO 9001 ISO 14001 ISO 22301 ISO 27001 ISO 50001",
+		"certifications": [
+			"SOC2",
+			"SOC3",
+			"PCI-DSS",
+			"ISO 9001",
+			"ISO 14001",
+			"ISO 22301",
+			"ISO 27001",
+			"ISO 50001"
+		]
+	},
+	{
 		"ref": "osm:way/714120969",
 		"source": "https://www.databank.com/data-centers/dallas/plano-campus/plano-data-center/",
 		"accessed": "2027-01-02",
@@ -6018,6 +6306,23 @@
 		"accessed": "2027-01-02",
 		"evidence": "Total building size : 87,000 ft² (8,100 m²)",
 		"technicalSpace": "87,000 ft² (8,100m²)"
+	},
+	{
+		"ref": "osm:way/72996440",
+		"source": "https://www.digitalrealty.com/data-centers/emea/paris/par5",
+		"accessed": "2027-01-02",
+		"evidence": "compliance coverage. PCI-DSS HDS SOC2 SOC3 ISO 14001 ISO 22301 ISO 27001 ISO 45001 ISO 50001",
+		"certifications": [
+			"PCI-DSS",
+			"HDS",
+			"SOC2",
+			"SOC3",
+			"ISO 14001",
+			"ISO 22301",
+			"ISO 27001",
+			"ISO 45001",
+			"ISO 50001"
+		]
 	},
 	{
 		"ref": "osm:way/739640528",
@@ -6136,6 +6441,13 @@
 		"datasheet": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_London1_EN?v=e5cbde7d"
 	},
 	{
+		"ref": "osm:way/86258178",
+		"source": "https://www.equinix.com/data-centers/europe-colocation/germany-colocation/frankfurt-data-centers/fr7",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space 6,889 m 2 (74,153 ft 2 )",
+		"technicalSpace": "6,889m²"
+	},
+	{
 		"ref": "osm:way/868909749",
 		"source": "https://www.cyrusone.com/data-centers/emea/dublin-ireland",
 		"accessed": "2027-01-02",
@@ -6226,6 +6538,13 @@
 		"technicalSpace": "87,500 ft² (8,150m²)"
 	},
 	{
+		"ref": "osm:way/981505634",
+		"source": "https://www.digitalrealty.com/data-centers/asia-pacific/sydney/syd11",
+		"accessed": "2027-01-02",
+		"evidence": "compliance programs meet and exceed rigorous industry standards. SOC1 SOC2 SOC3 PCI-DSS ISO 9001 ISO 14001 ISO 27001",
+		"certifications": ["SOC1", "SOC2", "SOC3", "PCI-DSS", "ISO 9001", "ISO 14001", "ISO 27001"]
+	},
+	{
 		"ref": "osm:way/989525011",
 		"source": "https://dam.nttdata.com/api/public/content/GDC_FactSheet_HemelHempstead4_EN?v=7e02f02f",
 		"accessed": "2027-01-02",
@@ -6279,6 +6598,13 @@
 		"evidence": "RZ Hörde, DOKOM Gesellschaft für Telekommunikation mbH, 44263: NAL-IT 290 kW, PUE 1.47",
 		"capacityMw": 0.29,
 		"pue": 1.47
+	},
+	{
+		"ref": "peeringdb:fac/10888",
+		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/philippines-colocation/manila-data-centers/mn3",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space 150 m 2 (1,615 ft 2 )",
+		"technicalSpace": "150m²"
 	},
 	{
 		"ref": "peeringdb:fac/11144",
@@ -6490,6 +6816,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "Capacidade de energia da unidade 9 MW",
 		"capacityMw": 9
+	},
+	{
+		"ref": "peeringdb:fac/13751",
+		"source": "https://www.atnorth.com/nordic-data-centers/sweden-data-centers/stockholm-metro-site/",
+		"accessed": "2027-01-02",
+		"evidence": "6400 SQM Facility size 12 MW Site power capacity",
+		"technicalSpace": "6,400m²"
 	},
 	{
 		"ref": "peeringdb:fac/13928",
@@ -6780,6 +7113,13 @@
 		"pue": 2.22
 	},
 	{
+		"ref": "peeringdb:fac/16667",
+		"source": "https://www.atnorth.com/nordic-data-centers/denmark-data-centers/copenhagen-metro-site/",
+		"accessed": "2027-01-02",
+		"evidence": "27728 SQM Campus size 30 MW Campus power capacity",
+		"technicalSpace": "27,728m²"
+	},
+	{
 		"ref": "peeringdb:fac/16886",
 		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/india-colocation/mumbai-data-centers/mb3",
 		"accessed": "2027-01-02",
@@ -6845,6 +7185,21 @@
 		"accessed": "2027-01-02",
 		"evidence": "With 2.4MW of critical IT load and 3,000m² of server space",
 		"technicalSpace": "3,000m²"
+	},
+	{
+		"ref": "peeringdb:fac/208",
+		"source": "https://www.digitalrealty.com/data-centers/emea/stockholm/sto1",
+		"accessed": "2027-01-02",
+		"evidence": "compliance coverage. SOC2 SOC3 PCI-DSS ISO 27001 ISO 22301 ISO 14001 ISO 50001",
+		"certifications": [
+			"SOC2",
+			"SOC3",
+			"PCI-DSS",
+			"ISO 27001",
+			"ISO 22301",
+			"ISO 14001",
+			"ISO 50001"
+		]
 	},
 	{
 		"ref": "peeringdb:fac/2108",
@@ -7194,6 +7549,13 @@
 		"evidence": "TM One launched its state-of-the-art IPDC located in Nusajaya Technology Park, Iskandar Puteri, Johor in November 2017. The IPDC, which has been accredited with Tier-III Constructed Facilities by the Uptime Institute",
 		"accessed": "2027-01-02",
 		"yearBuilt": 2017
+	},
+	{
+		"ref": "peeringdb:fac/5817",
+		"source": "https://www.equinix.com/data-centers/asia-pacific-colocation/philippines-colocation/manila-data-centers/mn1",
+		"accessed": "2027-01-02",
+		"evidence": "Colocation Space 1,363 m 2 (14,671 ft 2 )",
+		"technicalSpace": "1,363m²"
 	},
 	{
 		"ref": "peeringdb:fac/5865",
