@@ -103,6 +103,20 @@
 		"technicalSpace": "21,900m²"
 	},
 	{
+		"ref": "baxtel:airtrunk-johor-jhb3",
+		"source": "https://airtrunk.com/location/jhb3-johor-bahru/",
+		"accessed": "2027-01-02",
+		"evidence": "with 11,150m2 of technical data hall area, 3,300m2 of office and storage area and 8 data halls",
+		"technicalSpace": "11,150m²"
+	},
+	{
+		"ref": "baxtel:airtrunk-johor-jhb4",
+		"source": "https://airtrunk.com/location/jhb4-johor-bahru/",
+		"accessed": "2027-01-02",
+		"evidence": "with 11,150m2 of technical data hall area, 3,300m2 of office and storage area and 8 data halls",
+		"technicalSpace": "11,150m²"
+	},
+	{
 		"ref": "baxtel:airtrunk-osaka-osk1",
 		"source": "https://airtrunk.com/airtrunk-to-build-second-osaka-hyperscale-data-centre-to-support-ai-growth/",
 		"accessed": "2027-01-02",
@@ -430,11 +444,25 @@
 		"yearBuilt": 2030
 	},
 	{
+		"ref": "baxtel:colt-chennai-1",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/chennai",
+		"accessed": "2027-01-02",
+		"evidence": "On completion, it will deliver 96MW of IT power.",
+		"capacityMw": 96
+	},
+	{
 		"ref": "baxtel:colt-inzai-1",
 		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/inzai",
 		"accessed": "2027-01-02",
 		"evidence": "Delivering 8MW of IT power, this site has",
 		"capacityMw": 8
+	},
+	{
+		"ref": "baxtel:colt-inzai-1",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/inzai",
+		"accessed": "2027-01-02",
+		"evidence": "Delivering 8MW of IT power, this site has 4,000m2 of white space.",
+		"technicalSpace": "4,000m²"
 	},
 	{
 		"ref": "baxtel:colt-inzai-3",
@@ -451,11 +479,25 @@
 		"capacityMw": 20
 	},
 	{
+		"ref": "baxtel:colt-inzai-4",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/inzai-4",
+		"accessed": "2027-01-02",
+		"evidence": "will deliver 20MW of IT power across 8,747m2 of white space.",
+		"technicalSpace": "8,747m²"
+	},
+	{
 		"ref": "baxtel:colt-inzai-5",
 		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/inzai-5",
 		"accessed": "2027-01-02",
 		"evidence": "this hyperscale data centre will offer 32MW of IT power",
 		"capacityMw": 32
+	},
+	{
+		"ref": "baxtel:colt-inzai-5",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/inzai-5",
+		"accessed": "2027-01-02",
+		"evidence": "Gross Floor Area 30,159 ㎡",
+		"technicalSpace": "30,159m²"
 	},
 	{
 		"ref": "baxtel:colt-les-ulis-par1",
@@ -465,11 +507,25 @@
 		"capacityMw": 24
 	},
 	{
+		"ref": "baxtel:colt-les-ulis-par1",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-europe/paris-south-west",
+		"accessed": "2027-01-02",
+		"evidence": "provides 24MW of IT power across a gross technical site area of 9,384 ㎡",
+		"technicalSpace": "9,384m²"
+	},
+	{
 		"ref": "baxtel:colt-powergate",
 		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-europe/london-west",
 		"accessed": "2027-01-02",
 		"evidence": "Delivering 9.4MW of IT power, the site spans",
 		"capacityMw": 9.4
+	},
+	{
+		"ref": "baxtel:colt-powergate",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-europe/london-west",
+		"accessed": "2027-01-02",
+		"evidence": "With a gross technical site area of 9,553m2 and 9.4MW of IT power",
+		"technicalSpace": "9,553m²"
 	},
 	{
 		"ref": "baxtel:compass-hoffman-estates",
@@ -1932,11 +1988,25 @@
 		"capacityMw": 30
 	},
 	{
+		"ref": "baxtel:skybox-northern-virginia",
+		"source": "https://skyboxdatacenters.com/locations/skybox-nova",
+		"accessed": "2027-01-02",
+		"evidence": "NORTHERN VIRGINIA 30 MW 210,500 SF",
+		"technicalSpace": "210,500 ft²"
+	},
+	{
 		"ref": "baxtel:skybox-powercampus-dallas",
 		"source": "https://skyboxdatacenters.com/locations/dallas",
 		"accessed": "2027-01-02",
 		"evidence": "PowerCampus® DALLAS Lancaster, TX 1,000,000 SF 200 MW Critical Load",
 		"capacityMw": 200
+	},
+	{
+		"ref": "baxtel:skybox-powercampus-dallas",
+		"source": "https://skyboxdatacenters.com/locations/powercampus-dallas",
+		"accessed": "2027-01-02",
+		"evidence": "PowerCampus® Dallas 300 MW 1,000,000 SF",
+		"technicalSpace": "1,000,000 ft²"
 	},
 	{
 		"ref": "baxtel:soluna-dorothy-3a",
@@ -2304,11 +2374,25 @@
 		"capacityMw": 20
 	},
 	{
+		"ref": "baxtel:telehouse-beijing-bda",
+		"source": "https://www.telehouse.net/data-centre-services/china/beijing/telehouse-beijing-bda/",
+		"accessed": "2027-01-02",
+		"evidence": "The Telehouse Beijing facility is able to offer 25,000m² of colocation space spread over two floors with dedicated UPS on each floor.",
+		"technicalSpace": "25,000m²"
+	},
+	{
 		"ref": "baxtel:telehouse-chelsea-center-85-10th-avenue",
 		"source": "https://www.telehouse.net/data-centre-services/usa/new-york/telehouse-new-york-chelsea/",
 		"accessed": "2027-01-02",
 		"evidence": "Current PUE level at 1.69",
 		"pue": 1.69
+	},
+	{
+		"ref": "baxtel:telehouse-magny-2",
+		"source": "https://www.telehouse.net/data-centre-services/france/paris/telehouse-paris-magny-2/",
+		"accessed": "2027-01-02",
+		"evidence": "Composed of 5 new buildings for a total surface area of 12,000m²",
+		"technicalSpace": "12,000m²"
 	},
 	{
 		"ref": "baxtel:telekom-malaysia-ipdc-1",
@@ -2699,6 +2783,20 @@
 		"accessed": "2027-01-02",
 		"evidence": "Phase One of MEGA IDC, launched successfully in 2024, offers around 500,000 sq. ft. of GFA and 50MW power capacity.",
 		"capacityMw": 50
+	},
+	{
+		"ref": "datacentermap:10102",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-europe/frankfurt-three",
+		"accessed": "2027-01-02",
+		"evidence": "Gross Floor Area 17,500 ㎡",
+		"technicalSpace": "17,500m²"
+	},
+	{
+		"ref": "datacentermap:10108",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/inzai",
+		"accessed": "2027-01-02",
+		"evidence": "Delivering 8MW of IT power, this site has 4,000m2 of white space.",
+		"technicalSpace": "4,000m²"
 	},
 	{
 		"ref": "datacentermap:10274",
@@ -3404,6 +3502,13 @@
 		"capacityMw": 60
 	},
 	{
+		"ref": "datacentermap:15653",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-europe/london-5",
+		"accessed": "2027-01-02",
+		"evidence": "Data Hall Space 5,000 m2",
+		"technicalSpace": "5,000m²"
+	},
+	{
 		"ref": "datacentermap:15726",
 		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/chicago-data-centers/ch5",
 		"accessed": "2027-01-02",
@@ -3542,11 +3647,25 @@
 		"tier": "Tier III"
 	},
 	{
+		"ref": "datacentermap:1759",
+		"source": "https://www.csquare.com/data-centers/northern-virginia",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 57,927 sq. ft. of raised floor",
+		"technicalSpace": "57,927 ft²"
+	},
+	{
 		"ref": "datacentermap:17719",
 		"source": "https://odatadc.com/en/Brazilian-locations/",
 		"accessed": "2027-01-02",
 		"evidence": "Data Center SP02 ... Designed to Tier III standard.",
 		"tier": "Tier III (design)"
+	},
+	{
+		"ref": "datacentermap:1781",
+		"source": "https://www.csquare.com/data-centers/los-angeles",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 73,952 sq. ft. of raised floor",
+		"technicalSpace": "73,952 ft²"
 	},
 	{
 		"ref": "datacentermap:18073",
@@ -3756,6 +3875,55 @@
 		"technicalSpace": "130m²"
 	},
 	{
+		"ref": "datacentermap:3648",
+		"source": "https://www.csquare.com/data-centers/albuquerque",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 12,921 sq. ft of raised floor",
+		"technicalSpace": "12,921 ft²"
+	},
+	{
+		"ref": "datacentermap:3649",
+		"source": "https://www.csquare.com/data-centers/atlanta",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 102,421 sq. ft. of raised floor",
+		"technicalSpace": "102,421 ft²"
+	},
+	{
+		"ref": "datacentermap:3652",
+		"source": "https://www.csquare.com/data-centers/columbus",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 18,704 sq. ft. of raised floor",
+		"technicalSpace": "18,704 ft²"
+	},
+	{
+		"ref": "datacentermap:3653",
+		"source": "https://www.csquare.com/data-centers/dallas-fortworth",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 133,298 sq. ft. of raised floor",
+		"technicalSpace": "133,298 ft²"
+	},
+	{
+		"ref": "datacentermap:3657",
+		"source": "https://www.csquare.com/data-centers/northern-virginia",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 21,643 sq. ft. of raised floor",
+		"technicalSpace": "21,643 ft²"
+	},
+	{
+		"ref": "datacentermap:3668",
+		"source": "https://www.csquare.com/data-centers/seattle",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 29,279 sq. ft. of raised floor",
+		"technicalSpace": "29,279 ft²"
+	},
+	{
+		"ref": "datacentermap:3673",
+		"source": "https://www.csquare.com/data-centers/toronto",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 2,368 sq. m. of raised floor",
+		"technicalSpace": "2,368m²"
+	},
+	{
 		"ref": "datacentermap:4201",
 		"source": "https://www.sec.gov/Archives/edgar/data/1526125/000110465921049104/gds-20201231x20f.htm",
 		"accessed": "2027-01-02",
@@ -3768,6 +3936,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "SH1 2H11 Purpose-Built Leased 6,432",
 		"technicalSpace": "6,432m²"
+	},
+	{
+		"ref": "datacentermap:4672",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-europe/rotterdam",
+		"accessed": "2027-01-02",
+		"evidence": "data hall space of 11,400m2",
+		"technicalSpace": "11,400m²"
 	},
 	{
 		"ref": "datacentermap:5097",
@@ -3843,11 +4018,32 @@
 		]
 	},
 	{
+		"ref": "datacentermap:7476",
+		"source": "https://www.csquare.com/data-centers/toronto",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 3,450 sq. m. of raised floor",
+		"technicalSpace": "3,450m²"
+	},
+	{
+		"ref": "datacentermap:7477",
+		"source": "https://www.csquare.com/data-centers/phoenix",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 40,456 sq. ft. of raised floor",
+		"technicalSpace": "40,456 ft²"
+	},
+	{
 		"ref": "datacentermap:7650",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
 		"evidence": "Hamburg-Grasweg, q.beyond AG, 22303: NAL-IT 2800 kW, PUE 1.49",
 		"pue": 1.49
+	},
+	{
+		"ref": "datacentermap:8060",
+		"source": "https://www.csquare.com/data-centers/phoenix",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 50,256 sq. ft. of raised floor",
+		"technicalSpace": "50,256 ft²"
 	},
 	{
 		"ref": "datacentermap:8181",
@@ -3872,6 +4068,55 @@
 		"accessed": "2027-01-02",
 		"evidence": "Penta Kölm, Penta Datacenter Holding B.V., 51105: NAL-IT VnV kW, PUE 1.32",
 		"pue": 1.32
+	},
+	{
+		"ref": "datacentermap:8854",
+		"source": "https://www.csquare.com/data-centers/seattle",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 21,371 sq. ft. of raised floor",
+		"technicalSpace": "21,371 ft²"
+	},
+	{
+		"ref": "datacentermap:8856",
+		"source": "https://www.csquare.com/data-centers/new-york-new-jersey",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 59,572 sq. ft. of raised floor",
+		"technicalSpace": "59,572 ft²"
+	},
+	{
+		"ref": "datacentermap:8857",
+		"source": "https://www.csquare.com/data-centers/boston",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 38,977 sq. ft. of usable space",
+		"technicalSpace": "38,977 ft²"
+	},
+	{
+		"ref": "datacentermap:8859",
+		"source": "https://www.csquare.com/data-centers/los-angeles",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 52,470 sq. ft. of raised floor",
+		"technicalSpace": "52,470 ft²"
+	},
+	{
+		"ref": "datacentermap:8861",
+		"source": "https://www.csquare.com/data-centers/dallas-fortworth",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 61,348 sq. ft. of raised floor",
+		"technicalSpace": "61,348 ft²"
+	},
+	{
+		"ref": "datacentermap:8862",
+		"source": "https://www.csquare.com/data-centers/dallas-fortworth",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 43,366 sq. ft. of raised floor",
+		"technicalSpace": "43,366 ft²"
+	},
+	{
+		"ref": "datacentermap:8980",
+		"source": "https://www.csquare.com/data-centers/los-angeles",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 22,987 sq. ft. of raised floor",
+		"technicalSpace": "22,987 ft²"
 	},
 	{
 		"ref": "datacentermap:900",
@@ -3900,6 +4145,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "Colocation Space: 5,503 m² (59,229 ft²)",
 		"technicalSpace": "5,503m²"
+	},
+	{
+		"ref": "datacentermap:9302",
+		"source": "https://skyboxdatacenters.com/locations/skybox-nova",
+		"accessed": "2027-01-02",
+		"evidence": "NORTHERN VIRGINIA 30 MW 210,500 SF",
+		"technicalSpace": "210,500 ft²"
 	},
 	{
 		"ref": "datacentermap:9358",
@@ -4019,6 +4271,13 @@
 		"evidence": "172,000+ total square feet, 28,000+ square feet of raised floor space",
 		"accessed": "2027-01-02",
 		"technicalSpace": "28,000+ ft²"
+	},
+	{
+		"ref": "datacentermap:9594",
+		"source": "https://skyboxdatacenters.com/locations/austin-i",
+		"accessed": "2027-01-02",
+		"evidence": "Building 1 supports 30 MW in a 141,000 SF envelope",
+		"technicalSpace": "141,000 ft²"
 	},
 	{
 		"ref": "datacentermap:9601",
@@ -5011,6 +5270,13 @@
 		"capacityMw": 15
 	},
 	{
+		"ref": "osm:way/1319184206",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/inzai-2",
+		"accessed": "2027-01-02",
+		"evidence": "Delivering 15MW of IT power, this site has 5,000m 2 of white space.",
+		"technicalSpace": "5,000m²"
+	},
+	{
 		"ref": "osm:way/1319704150",
 		"source": "https://adainfrastructure.com/en-US/docklands",
 		"accessed": "2027-01-02",
@@ -5297,6 +5563,14 @@
 		"pue": 1.23
 	},
 	{
+		"ref": "osm:way/168961578",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-europe/frankfurt-city",
+		"accessed": "2027-01-02",
+		"evidence": "offers 1.2MW of IT power across a gross technical site area of 2,620㎡.",
+		"capacityMw": 1.2,
+		"technicalSpace": "2,620m²"
+	},
+	{
 		"ref": "osm:way/169993479",
 		"source": "https://www.nttdata.com/en-id/services/global-data-centers/global-locations/asia-pacific/serangoon-data-center",
 		"accessed": "2027-01-02",
@@ -5362,6 +5636,13 @@
 			"Energy Star",
 			"LEED Certified"
 		]
+	},
+	{
+		"ref": "osm:way/192528287",
+		"source": "https://www.csquare.com/data-centers/denver",
+		"accessed": "2027-01-02",
+		"evidence": "Quick Facts 21,938 sq. ft. of raised floor",
+		"technicalSpace": "21,938 ft²"
 	},
 	{
 		"ref": "osm:way/193611211",
@@ -6330,6 +6611,14 @@
 		"accessed": "2027-01-02",
 		"evidence": "( 2,440 m² totales disponibles)",
 		"technicalSpace": "2,440m²"
+	},
+	{
+		"ref": "osm:way/746750722",
+		"source": "https://www.coltdatacentres.net/our-locations/data-centre-locations-asia/tokyo-shiohama",
+		"accessed": "2027-01-02",
+		"evidence": "offers 5.6MW of IT power across a gross technical floor area of 21,348m2.",
+		"capacityMw": 5.6,
+		"technicalSpace": "21,348m²"
 	},
 	{
 		"ref": "osm:way/758138835",

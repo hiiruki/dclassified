@@ -971,3 +971,34 @@ The batch changed 36 active sites without adding or removing any: capacity fille
 technical space for 16 (including one operator replacement of a directory area), and
 certifications filled for 8 sites with 8 more directory certification claims replaced by
 Digital Realty's own compliance lists.
+
+## 2027-01-02: Colt DCS, Csquare, Telehouse, Skybox and AirTrunk rows
+
+Colt DCS location pages give IT power and gross/white space per site. Thirteen records gained
+technical space or capacity: Inzai 1 (4,000 m², both directory records), Inzai 2 (5,000 m²),
+Inzai 4 (8,747 m²), Inzai 5 (30,159 m²), Shiohama (5.6 MW and 21,348 m²), Frankfurt City
+(1.2 MW and 2,620 m²), Frankfurt Three (17,500 m²), London 5 (5,000 m²), London West/Powergate
+(9,553 m²), Les Ulis PAR1 (9,384 m²), Rotterdam (11,400 m², replacing a 10,000 m² directory
+value) and Chennai 1 (96 MW). Shiohama and Frankfurt City corrected directory capacities of
+15 MW and 2.4 MW to the operator's 5.6 MW and 1.2 MW. Combined pages with no per-building split
+were skipped: Berlin 1 and 2 (54 MW), Frankfurt 4 and 5 (63 MW), Mumbai 1 and 2 (22 MW), London
+6-8 (98 MW), Paris 5 and 6 (55 MW) and Yoshikawa (80 MW). London 4 was skipped because the page
+describes a 31 MW development under construction while the record is operating; Rotterdam's
+"potential maximum" 15 MW was kept only as its existing capacity, not added again.
+
+Csquare market pages have one specification block per data center with raised-floor or usable
+area. Twenty single-record sites gained technical space. Eight replaced directory claims:
+EWR5 (98,600 to 59,572 sq ft), LAX5 (70,580 to 52,470), BOS4 (62,257 to 38,977 usable sq ft),
+SEA3 (50,400 to 21,371), PHX3 (73,500 to 50,256), ATL1 (67,675 to 102,421), DFW2 (77,124 to
+43,366) and DFW3 (77,124 to 61,348). Other values filled empty fields: LAX3, LAX4, IAD3, IAD4,
+DEN2, SEA2, CMH1, PHX1, YYZ1 (2,368 m²), YYZ2 (3,450 m²), ABQ1 and DFW1. Pages shared by several
+records were skipped (EWR2, EWR3, SFO1, SFO2, SFO3, SFO4, DEN1, BOS1, MSP1, SEA1 and the
+multi-pod IAD1/IAD2 blocks). Utility power was not treated as IT capacity.
+
+Telehouse pages gave Beijing BDA's 25,000 m² colocation space and Magny 2's 12,000 m² IT space.
+Skybox pages supplied facility areas for Nova/Northern Virginia (210,500 sq ft, both duplicate
+records), Austin I (141,000 sq ft) and the PowerCampus Dallas campus record (1,000,000 sq ft).
+AirTrunk's JHB3 and JHB4 pages each give 11,150 m² of technical data hall area; their "+MW"
+capacity values are lower bounds and were skipped. The batch changed 41 active sites: technical
+space filled for 31 sites (9 directory values replaced) and capacity filled for 1 site (2 more
+directory capacity claims corrected).
