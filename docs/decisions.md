@@ -883,3 +883,17 @@ filled from the pages matched through the sitemap. NBO2's page conflicts with it
 factsheet and was skipped; HND10+HND11 and STO1-6 were skipped because the page describes one
 part of a combined record. GDS's per-data-center area table appears only in its 2023 report and
 was left out as stale; H5 and Sabey campus totals were not split across buildings.
+
+## 2027-01-02: CyrusOne, DataBank and EdgeConneX floor areas
+
+CyrusOne pages state "Technical IT Space" in sq ft or sq m and "Total IT Capacity" in MW per
+facility. Six records gained a technical space figure, including the combined NVA1/NVA2/NVA3
+record whose name matches its page. NVA5 gained its 116 MW total capacity; HOU3 uses the page's
+building-specific 174,000 sq ft line, not the campus total. Pages for multi-building campuses
+(PHX, CHI, DFW, SAT, NVA9-NVA10 and others) were not copied onto single buildings.
+CIN3's URL serves CIN2's page, so it was skipped.
+
+DataBank pages state "IT Square Footage" and "Critical IT Load". Five sites gained their floor
+area. Plano DFW3's directory capacity of 13.5 MW was replaced by the operator's 12 MW critical
+IT load. EdgeConneX Munich MUC01 gained its 2,787 m² space figure. Vantage replied with a
+challenge page; QTS, CoreSite, T5, Flexential, H5 and Sabey had no usable per-building table.

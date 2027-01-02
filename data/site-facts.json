@@ -2470,6 +2470,20 @@
 		"pue": 1.35
 	},
 	{
+		"ref": "curated:cyrusone/fra5",
+		"source": "https://www.cyrusone.com/data-centers/emea/frankfurt-germany-fra5",
+		"accessed": "2027-01-02",
+		"evidence": "Key Features: 18,000 sq. m. Technical IT Space 54 MW Total IT Capacity",
+		"technicalSpace": "18,000m²"
+	},
+	{
+		"ref": "curated:cyrusone/lon6",
+		"source": "https://www.cyrusone.com/data-centers/emea/london-uk-lon6",
+		"accessed": "2027-01-02",
+		"evidence": "Key Features: 30,000 sq. m. Technical IT Space 108 MW Total IT Capacity",
+		"technicalSpace": "30,000m²"
+	},
+	{
 		"ref": "curated:dci-indonesia/h1-jk2",
 		"source": "https://d2gr9f68xie3i0.cloudfront.net/uploads/media_libraries/1774859795115-bpn28p.pdf#page=104",
 		"evidence": "Gedung pusat data JK2 mulai beroperasi dan memperoleh sertifikat Tier IV Facility dari Uptime Institute",
@@ -2573,6 +2587,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "EdgeConneX MUC01, EdgeconneX, 80339: NAL-IT 2000 kW, PUE 1.36",
 		"pue": 1.36
+	},
+	{
+		"ref": "curated:edgeconnex/muc01",
+		"source": "https://www.edgeconnex.com/locations/emea/munich/",
+		"accessed": "2027-01-02",
+		"evidence": "Space 2,787 m2 / 30,000 sqf",
+		"technicalSpace": "2,787m²"
 	},
 	{
 		"ref": "curated:edgeconnex/yawata",
@@ -3186,6 +3207,13 @@
 		"evidence": "POR01B 72MW 215,000 SQ FT",
 		"technicalSpace": "215,000 ft²",
 		"capacityMw": 72
+	},
+	{
+		"ref": "datacentermap:15037",
+		"source": "https://www.cyrusone.com/data-centers/north-america/houston-tx",
+		"accessed": "2027-01-02",
+		"evidence": "HOU3: 174,000 sq. ft. HOU4: 173,000 sq. ft.",
+		"technicalSpace": "174,000 ft²"
 	},
 	{
 		"ref": "datacentermap:15108",
@@ -4213,6 +4241,13 @@
 		"capacityMw": 70
 	},
 	{
+		"ref": "osm:way/1351049826",
+		"source": "https://www.databank.com/data-centers/silicon-valley/santa-clara/",
+		"accessed": "2027-01-02",
+		"evidence": "16,680 IT Square Footage 3 Critical IT Load",
+		"technicalSpace": "16,680 ft²"
+	},
+	{
 		"ref": "osm:way/1359150050",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -4382,6 +4417,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "IT Rooms 6 Surface 6.000 m2",
 		"technicalSpace": "6,000m²"
+	},
+	{
+		"ref": "osm:way/1596847992",
+		"source": "https://www.cyrusone.com/data-centers/emea/frankfurt-germany-fra7",
+		"accessed": "2027-01-02",
+		"evidence": "Key Features: 25,266 sq. m. Technical IT Space 81 MW Total IT Capacity",
+		"technicalSpace": "25,266m²"
 	},
 	{
 		"ref": "osm:way/161126131",
@@ -4712,6 +4754,20 @@
 		"technicalSpace": "6,968m²"
 	},
 	{
+		"ref": "osm:way/300970759",
+		"source": "https://www.databank.com/data-centers/northern-virginia/ashburn-campus/ashburn/",
+		"accessed": "2027-01-02",
+		"evidence": "85,330 IT Square Footage 9.9 Critical IT Load",
+		"technicalSpace": "85,330 ft²"
+	},
+	{
+		"ref": "osm:way/300970761",
+		"source": "https://www.databank.com/data-centers/northern-virginia/ashburn-campus/iad4/",
+		"accessed": "2027-01-02",
+		"evidence": "70,000 IT Square Footage 20 Critical IT Load",
+		"technicalSpace": "70,000 ft²"
+	},
+	{
 		"ref": "osm:way/334161493",
 		"source": "https://rechenzentrumsregister.bund.de/de/annual-reports/",
 		"accessed": "2027-01-02",
@@ -4799,6 +4855,20 @@
 		"capacityMw": 44
 	},
 	{
+		"ref": "osm:way/435324552",
+		"source": "https://www.cyrusone.com/data-centers/north-america/sterling-va-nva1-nva3",
+		"accessed": "2027-01-02",
+		"evidence": "Key Features: 420,000 sq. ft. Technical IT Space 44 MW Total IT Capacity",
+		"technicalSpace": "420,000 ft²"
+	},
+	{
+		"ref": "osm:way/435817145",
+		"source": "https://www.cyrusone.com/data-centers/north-america/sterling-va-nva5-nva7",
+		"accessed": "2027-01-02",
+		"evidence": "Key Features: 1,177,019 sq. ft. Technical IT Space 116 MW Total IT Capacity",
+		"capacityMw": 116
+	},
+	{
 		"ref": "osm:way/437827192",
 		"source": "https://nabiax.com/en/our-data-centers/spain/alcala-data-center/",
 		"accessed": "2027-01-02",
@@ -4839,6 +4909,13 @@
 		"accessed": "2027-01-02",
 		"evidence": "Colocation Space: 7,881 m² (84,830 ft²)",
 		"technicalSpace": "7,881m²"
+	},
+	{
+		"ref": "osm:way/465032631",
+		"source": "https://www.databank.com/data-centers/dallas/1100-empire-central-place/",
+		"accessed": "2027-01-02",
+		"evidence": "35,900 IT Square Footage 4 Critical IT Load",
+		"technicalSpace": "35,900 ft²"
 	},
 	{
 		"ref": "osm:way/483307714",
@@ -4980,6 +5057,14 @@
 		"capacityMw": 20.7
 	},
 	{
+		"ref": "osm:way/714120969",
+		"source": "https://www.databank.com/data-centers/dallas/plano-campus/plano-data-center/",
+		"accessed": "2027-01-02",
+		"evidence": "72,230 IT Square Footage 12 Critical IT Load",
+		"technicalSpace": "72,230 ft²",
+		"capacityMw": 12
+	},
+	{
 		"ref": "osm:way/714139865",
 		"source": "https://www.equinix.com/data-centers/americas-colocation/united-states-colocation/new-york-data-centers/ny6",
 		"accessed": "2027-01-02",
@@ -5073,6 +5158,13 @@
 		"capacityMw": 3,
 		"pue": 1.42,
 		"yearBuilt": 2014
+	},
+	{
+		"ref": "osm:way/868909749",
+		"source": "https://www.cyrusone.com/data-centers/emea/dublin-ireland",
+		"accessed": "2027-01-02",
+		"evidence": "Key Features: 22,854 sq. m. Technical IT Space 14 MW Total IT Capacity",
+		"technicalSpace": "22,854m²"
 	},
 	{
 		"ref": "osm:way/881232573",

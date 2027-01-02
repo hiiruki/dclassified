@@ -17015,5 +17015,18 @@
 {"date":"2027-01-02","kind":"changed","id":29379,"slug":"digital-realty-hong-kong-hkg10-29379","name":"Digital Realty Hong Kong HKG10","fields":["technicalSpace"]},
 {"date":"2027-01-02","kind":"changed","id":29380,"slug":"digital-realty-hong-kong-hkg11-29380","name":"Digital Realty Hong Kong HKG11","fields":["technicalSpace"]},
 {"date":"2027-01-02","kind":"changed","id":29381,"slug":"digital-realty-singapore-sin10-29381","name":"Digital Realty Singapore SIN10","fields":["technicalSpace"]},
-{"date":"2027-01-02","kind":"changed","id":29382,"slug":"digital-realty-singapore-sin11-29382","name":"Digital Realty Singapore SIN11","fields":["technicalSpace"]}
+{"date":"2027-01-02","kind":"changed","id":29382,"slug":"digital-realty-singapore-sin11-29382","name":"Digital Realty Singapore SIN11","fields":["technicalSpace"]},
+{"date":"2027-01-02","kind":"changed","id":2384,"slug":"databank-iad1-2384","name":"DataBank IAD1","fields":["technicalSpace"]},
+{"date":"2027-01-02","kind":"changed","id":2385,"slug":"databank-iad4-2385","name":"DataBank IAD4","fields":["technicalSpace"]},
+{"date":"2027-01-02","kind":"changed","id":2605,"slug":"cyrusone-nva1-nva2-nva3-2605","name":"CyrusOne NVA1/NVA2/NVA3","fields":["technicalSpace"]},
+{"date":"2027-01-02","kind":"changed","id":2610,"slug":"cyrusone-nva5-2610","name":"CyrusOne NVA5","fields":["capacityMw"]},
+{"date":"2027-01-02","kind":"changed","id":2732,"slug":"databank-dallas-empire-central-data-center-2732","name":"DataBank Dallas Empire Central Data Center","fields":["technicalSpace"]},
+{"date":"2027-01-02","kind":"changed","id":3179,"slug":"databank-plano-data-center-3179","name":"DataBank Plano Data Center","fields":["capacityMw","technicalSpace"]},
+{"date":"2027-01-02","kind":"changed","id":3497,"slug":"cyrusone-dub1-3497","name":"CyrusOne DUB1","fields":["technicalSpace"]},
+{"date":"2027-01-02","kind":"changed","id":4606,"slug":"databank-santa-clara-sfo1-4606","name":"DataBank Santa Clara SFO1","fields":["technicalSpace"]},
+{"date":"2027-01-02","kind":"changed","id":5658,"slug":"cyrusone-fra-vii-5658","name":"CyrusOne FRA7","fields":["technicalSpace"]},
+{"date":"2027-01-02","kind":"changed","id":5758,"slug":"cyrusone-fra5-5758","name":"CyrusOne FRA5","fields":["technicalSpace"]},
+{"date":"2027-01-02","kind":"changed","id":5760,"slug":"cyrusone-hou3-5760","name":"CyrusOne HOU3","fields":["technicalSpace"]},
+{"date":"2027-01-02","kind":"changed","id":5763,"slug":"cyrusone-lon6-5763","name":"CyrusOne LON6","fields":["technicalSpace"]},
+{"date":"2027-01-02","kind":"changed","id":5903,"slug":"edgeconnex-muc01-5903","name":"EdgeConneX MUC01","fields":["technicalSpace"]}
 ]
