@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Facility } from '../src/lib/data/schema.ts';
-import { detectChanges, recordChanges } from './changes.ts';
+import { datasetDate, detectChanges, recordChanges } from './changes.ts';
 
 const source = { source: 'https://example.com/listing', accessed: '2026-12-29' };
 const facility = (id: number, rest: Partial<Facility> = {}): Facility => ({
@@ -64,6 +64,15 @@ test('reports a site marked removed in the current records', () => {
 			name: 'Site 1'
 		}
 	]);
+});
+
+test('uses today after a new difference and the newest recorded date otherwise', () => {
+	const baseline = { date: '2026-12-27', kind: 'baseline' as const, count: 26004 };
+	const entries = [baseline, { date: '2027-01-02', kind: 'changed' as const, id: 1 }];
+	expect(datasetDate(true, '2027-01-03', entries, '2026-12-27')).toBe('2027-01-03');
+	expect(datasetDate(false, '2027-01-03', entries, '2026-12-27')).toBe('2027-01-02');
+	expect(datasetDate(false, '2027-01-03', [baseline], '2026-12-27')).toBe('2026-12-27');
+	expect(datasetDate(false, '2027-01-03', [baseline])).toBe('2027-01-03');
 });
 
 test('keeps earlier history when a run has many changes', () => {

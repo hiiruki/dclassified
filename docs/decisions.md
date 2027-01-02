@@ -759,3 +759,12 @@ Entries now use the run date, removals are detected when the removed date appear
 is appended without dropping old entries. `/changes` shows 500 entries per page with links through
 the full record, while the Atom feed carries the latest 100. The recorded 5,000 entries before the
 website fill are restored and the 9,186 website changes are dated 2027-01-02.
+
+## 2027-01-02: the last changed date follows the data
+
+`meta.generated` used the day of the OpenStreetMap snapshot, so About still said "Last changed
+2026-12-27" after 9,186 websites changed on 2027-01-02. The generated date is now the run day when
+the data differs from the previous files, and otherwise the newest change-log date, so a run with
+nothing new keeps it. About, the map masthead, list, statistics, quality, sources, dataset page and
+the Dataset JSON-LD all read this date. The files are rewritten when the generated date moves;
+later no-change runs still leave them as they are.

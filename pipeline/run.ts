@@ -19,7 +19,7 @@ import {
 	WithheldSchema
 } from '../src/lib/data/schema.ts';
 import { build } from './build.ts';
-import { detectChanges, recordChanges } from './changes.ts';
+import { datasetDate, detectChanges, recordChanges } from './changes.ts';
 import { createCountryLocator } from './country.ts';
 import { countOld } from './curated.ts';
 import {
@@ -149,26 +149,26 @@ const {
 	campuses,
 	skipped
 } = result;
-const meta = buildMeta(active, osm.fetched);
-const index = v.parse(SiteIndexSchema, buildIndex(active, result.ids, osm.fetched));
-const search = v.parse(SearchIndexSchema, buildSearch(active, index));
-const logos = v.parse(LogosSchema, matchLogos(index.operators, logoFile));
+const today = new Date().toISOString().slice(0, 10);
 const storedChanges = (await readData('data/changes.json', ChangeLogSchema)) ?? [];
 const baseline = storedChanges.find((entry) => entry.kind === 'baseline') ?? {
 	date: osm.fetched,
 	kind: 'baseline' as const,
 	count: active.length
 };
-const detected = detectChanges(
-	previous.details,
-	all,
-	new Date().toISOString().slice(0, 10),
-	result.ids
-);
+const detected = detectChanges(previous.details, all, today, result.ids);
 const changes = recordChanges(storedChanges, detected, baseline);
+const differences = diff(previous.details, all);
+const changed =
+	differences.added.length + differences.changed.length + differences.removed.length > 0;
+const generated = datasetDate(changed, today, changes, metaBefore?.generated);
+const meta = buildMeta(active, generated);
+const index = v.parse(SiteIndexSchema, buildIndex(active, result.ids, generated));
+const search = v.parse(SearchIndexSchema, buildSearch(active, index));
+const logos = v.parse(LogosSchema, matchLogos(index.operators, logoFile));
 const files = buildFiles(all, result.ids, reviews, index, search, meta, logos, changes);
 
-const summary = summarize(meta, metaBefore, diff(previous.details, all), result.ids, [
+const summary = summarize(meta, metaBefore, differences, result.ids, [
 	`${osm.data.length} OpenStreetMap elements, ${curated.size} curated files and ${[...directories.values()].reduce((sum, file) => sum + file.entries.length, 0)} directory listings read`,
 	`${Object.keys(logos).length} operator logos matched to ${logoFile?.entries.length ?? 0} provider logos`,
 	countOld(curated.values(), osm.fetched),
@@ -197,7 +197,7 @@ const unchanged = await Promise.all(
 		return existsSync(file) && sameButDates(await readFile(file, 'utf8'), text);
 	})
 );
-if (stale.length === 0 && unchanged.every(Boolean)) {
+if (stale.length === 0 && metaBefore?.generated === generated && unchanged.every(Boolean)) {
 	console.log('Nothing but dates changed, files left as they are.');
 } else {
 	await mkdir(new URL(DETAILS, ROOT), { recursive: true });

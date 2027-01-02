@@ -285,8 +285,9 @@ function checkClaims(facility: Facility) {
 		const short = claims?.[0]?.value.filter((item) => item.length === 1).length ?? 0;
 		if (short > 2) damaged.push(`${facility.id} has a list of single letters`);
 	}
-	const year = facility.yearBuilt?.[0]?.value;
-	const readIn = Number(meta?.generated.slice(0, 4));
+	const yearClaim = facility.yearBuilt?.[0];
+	const year = yearClaim?.value;
+	const readIn = Number((yearClaim?.accessed ?? today).slice(0, 4));
 	const isOperating = facility.status[0]?.value === 'operating';
 	if (year !== undefined && (isOperating ? year > readIn : year < readIn)) {
 		impossible.push(`${facility.id} is ${facility.status[0]?.value} but built in ${year}`);

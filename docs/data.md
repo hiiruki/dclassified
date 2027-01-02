@@ -61,9 +61,9 @@ Files are written elsewhere first and then moved into place, the ID map last. A 
 interrupted can be repeated. Only the very first run needs `static/data/details/` deleted for that.
 
 OpenStreetMap facts carry the date of the map data Overpass reports, Wikidata facts the day they
-were read. When a run finds nothing new but dates, the files
-stay as they are. When anything did change, every record gets the new date, so the raw diff is
-large; read the summary instead.
+were read. `meta.generated`, `quality.generated` and `index.generated` are the day the published
+data last changed, not the day of the map snapshot. A run that finds nothing new keeps that date;
+files stay as they are.
 
 The refresh runs weekly on a runner without a cache and opens a pull request with the summary. A run
 with everything to download took 18 seconds and 515 MB of memory.

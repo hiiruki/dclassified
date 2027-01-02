@@ -115,3 +115,16 @@ export function recordChanges(
 ): ChangeEntry[] {
 	return [baseline, ...stored.filter((entry) => entry.kind !== 'baseline'), ...detected];
 }
+
+/** Date shown as the dataset's last change: today after a new difference, else the newest recorded date. */
+export function datasetDate(
+	changed: boolean,
+	today: string,
+	changes: ChangeEntry[],
+	previous?: string
+): string {
+	if (changed) return today;
+	let latest = previous ?? today;
+	for (const entry of changes) if (entry.date > latest) latest = entry.date;
+	return latest;
+}
